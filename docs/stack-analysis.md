@@ -35,14 +35,36 @@ fields, aliases, and constant-size memory copies. Full LTO makes this analysis
 operate on the combined program. Memory analysis tracks an allocation or global
 and a byte offset; writes to another field do not contaminate a pointer field.
 Variable offsets into immutable homogeneous pointer tables resolve to the union of
-whole elements when stride alignment and nonwrapping index arithmetic are proven.
-This includes packed groups of pointer arrays produced by constant splitting.
+whole elements when stride alignment and nonwrapping index arithmetic are proven,
+including a loop's pointer that advances by whole elements. This includes packed
+groups of pointer arrays produced by constant splitting. A table whose pointers
+are all functions or null is a function table: the analysis carries it as one
+item and expands it only where it reports the targets of a call, so a call
+through it follows every entry, however many there are. Loads from other pointer
+tables list what each element holds, within the limit below.
 Other variable offsets, partial pointer writes, volatile/atomic accesses, unsupported
 pointer representations, and unknown writers remain conservative. Escaping
 objects can be modified by unmodeled calls; their affected loads become unknown.
 
-Memory analysis defaults to 32 functions or locations per proven value and 256
-fixed-point iterations. `-mllvm -avm-stack-target-limit=N` and
+The memory analysis traces every pointer in the program, so the pass first tries
+to answer from constant data alone every question that it would ask: the targets
+of each indirect call without a proven set, and the functions that `atexit` and
+local destructor registrations receive. It answers a question when the value
+comes only from constants through loads, address arithmetic, casts, selects and
+PHIs, and every load reads a constant, and it evaluates just those instructions,
+by the same rules. If that answers every question, as in a program whose indirect
+calls all load from constant tables, nothing else is traced; if one is left over,
+such as a call through writable memory or a function argument, or a call whose
+only target is a registration function, the whole-program analysis runs and
+answers them all.
+
+Memory analysis defaults to 32 functions, function tables or locations per proven
+value and 256 fixed-point iterations. A value with more locations than that first
+forgets the offsets within each object, so that a pointer which walks one object
+still names it, and becomes unknown only if it names more objects than the limit.
+The passes that the analysis needs, and so its time, grow with the limit, since a
+loop's pointer gains one offset in each pass until the limit stops it; prefer a
+constant function table to a higher limit. `-mllvm -avm-stack-target-limit=N` and
 `-mllvm -avm-stack-analysis-iterations=N` configure native Clang compilation;
 use `-Wl,-mllvm=-avm-stack-target-limit=N` and
 `-Wl,-mllvm=-avm-stack-analysis-iterations=N` for LTO links. Exhausting either

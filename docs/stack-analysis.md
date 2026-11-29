@@ -41,7 +41,10 @@ groups of pointer arrays produced by constant splitting. A table whose pointers
 are all functions or null is a function table: the analysis carries it as one
 item and expands it only where it reports the targets of a call, so a call
 through it follows every entry, however many there are. Loads from other pointer
-tables list what each element holds, within the limit below.
+tables list what each element holds. An address that was itself loaded, such as
+a table chosen from a table of tables, takes a variable index too when all that
+it may hold starts a whole element. A load that would reach outside a constant
+is undefined and adds nothing.
 Other variable offsets, partial pointer writes, volatile/atomic accesses, unsupported
 pointer representations, and unknown writers remain conservative. Escaping
 objects can be modified by unmodeled calls; their affected loads become unknown.
@@ -58,22 +61,25 @@ such as a call through writable memory or a function argument, or a call whose
 only target is a registration function, the whole-program analysis runs and
 answers them all.
 
-Memory analysis defaults to 32 functions, function tables or locations per proven
-value and 256 fixed-point iterations. A value with more locations than that first
-forgets the offsets within each object, so that a pointer which walks one object
-still names it, and becomes unknown only if it names more objects than the limit.
-The passes that the analysis needs, and so its time, grow with the limit, since a
-loop's pointer gains one offset in each pass until the limit stops it; prefer a
-constant function table to a higher limit. `-mllvm -avm-stack-target-limit=N` and
-`-mllvm -avm-stack-analysis-iterations=N` configure native Clang compilation;
-use `-Wl,-mllvm=-avm-stack-target-limit=N` and
-`-Wl,-mllvm=-avm-stack-analysis-iterations=N` for LTO links. Exhausting either
-limit leaves the continuation unknown; candidate lists are never truncated
-into a proof, and a partial fixed point is never used as a complete set.
-Gap diagnostics distinguish unsupported/unknown flow, target limits, and
-iteration limits. Existing LLVM proofs (including virtual-call metadata and
-called-value propagation's small sets) remain valid independently of these
-additional analysis limits. These settings do not limit diagnostic path output.
+A pointer value keeps every function, function table and object that it may name,
+however many, since a program has only so many of each. Only the offsets within
+one object are bounded, at 8 by default: a loop's pointer gains one offset in
+each pass of the analysis, so past the limit the value forgets that object's
+offsets and still names the object. A variable load through it resolves from a
+constant pointer table as above; from writable memory or other data it is
+unknown. The passes that the analysis needs, and so its time, grow with the
+limit, which `-mllvm -avm-stack-offset-limit=N` sets. The analysis also stops
+after 256 fixed-point iterations, `-mllvm -avm-stack-analysis-iterations=N`.
+These configure native Clang compilation; use
+`-Wl,-mllvm=-avm-stack-offset-limit=N` and
+`-Wl,-mllvm=-avm-stack-analysis-iterations=N` for LTO links. Exhausting the
+iteration limit leaves every continuation that needed the analysis unknown;
+candidate lists are never truncated into a proof, and a partial fixed point is
+never used as a complete set. Gap diagnostics distinguish unsupported/unknown
+flow from the iteration limit. Existing LLVM proofs (including virtual-call
+metadata and called-value propagation's small sets) remain valid independently
+of these additional analysis limits. These settings do not limit diagnostic
+path output.
 
 For a proven set, the backend emits one alternative stack edge per candidate
 using the ordinary nine-byte records. LLD follows all candidates and takes the
@@ -570,7 +576,7 @@ emitted after its body. Each nine-byte record contains:
 | 8 | Flags: 1 = indirect, 2 = true tail transfer, 4 = incomplete, 8 = function marker, 16 = init array, 32 = fini array, 64 = local registry, 128 = guarded weak hook |
 
 Indirect gap codes are 0 (unspecified/legacy), 1 (unsupported or unknown pointer
-flow), 2 (target limit), and 3 (iteration limit). Dispatch flags are exclusive;
+flow), and 3 (iteration limit). Dispatch flags are exclusive;
 array/registry flags require an indirect call, while a guarded weak hook can be
 direct or indirect. A separate `.avm.stackdtors` section contains seven-byte
 records: relocated caller (3), relocated registered target or zero (3), and

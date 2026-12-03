@@ -224,12 +224,13 @@ foreach(variant IN ITEMS O0 O2 O2-fp O2-nodebug LTO)
         INCLUDE_DIRS "${AVM_SYSROOT_DIR}/include"
         COMPILE_OPTIONS ${variant_options}
         DEPENDS avm_sysroot)
+    avm_select_startup_object(startup crt0.o ${variant_options})
     avm_add_image(
         OBJECTS "${variant_dir}/fixture.o" "${variant_dir}/tail.o"
         OUTPUT_ELF "${variant_dir}/fixture.elf"
         OUTPUT_IMAGE "${variant_dir}/fixture.bin"
         ENTRY _start
-        STARTUP "${AVM_SYSROOT_DIR}/lib/crt0.o"
+        STARTUP "${startup}"
         LIBRARIES "${AVM_SYSROOT_DIR}/lib/libavm.a"
                   "${AVM_SYSROOT_DIR}/lib/libavm-builtins.a"
         GC_SECTIONS
@@ -278,13 +279,16 @@ if(Python3_Interpreter_FOUND)
     # The relaxation fixture is linked with and without relaxation. Its verifier
     # checks that the relaxed DWARF agrees with the relaxed instruction layout
     # after confirming that inlining and relaxation both happened.
+    # The LLDB variable checks also require a physical main frame and use
+    # instruction offsets relative to its entry.
+    set(AVM_RELAX_DEBUG_COMPILE_OPTIONS -g -O2 -flto -fomit-frame-pointer)
     set(AVM_RELAX_DEBUG_DIR "${CMAKE_CURRENT_BINARY_DIR}/relax_debug_info")
     avm_add_object(
         OUTPUT "${AVM_RELAX_DEBUG_DIR}/fixture.o"
         SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/debug/relax_debug_info_fixture.cpp"
         LANGUAGE CXX
         INCLUDE_DIRS "${AVM_SYSROOT_DIR}/include"
-        COMPILE_OPTIONS -g -O2 -flto -fomit-frame-pointer
+        COMPILE_OPTIONS ${AVM_RELAX_DEBUG_COMPILE_OPTIONS}
         DEPENDS avm_sysroot)
     # The base unit holds a single function, so its compile unit has one range and
     # a nonzero DW_AT_low_pc. Its location lists must select a zero base first.
@@ -293,7 +297,7 @@ if(Python3_Interpreter_FOUND)
         SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/debug/relax_debug_info_base.cpp"
         LANGUAGE CXX
         INCLUDE_DIRS "${AVM_SYSROOT_DIR}/include"
-        COMPILE_OPTIONS -g -O2 -flto -fomit-frame-pointer
+        COMPILE_OPTIONS ${AVM_RELAX_DEBUG_COMPILE_OPTIONS}
         DEPENDS avm_sysroot)
     avm_add_image(
         OBJECTS "${AVM_RELAX_DEBUG_DIR}/fixture.o"

@@ -84,6 +84,7 @@ avm_add_check(avm_rtti_exception_ptr_run
 add_dependencies(avm_tests_run avm_rtti_exception_ptr_run)
 
 include(cmake/CxxAbi.cmake)
+include(cmake/CrtLto.cmake)
 include(cmake/Interpreter.cmake)
 include(cmake/Debugger.cmake)
 include(cmake/Math.cmake)

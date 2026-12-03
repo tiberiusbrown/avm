@@ -15,6 +15,29 @@ can make a bound incomplete. These do not themselves fail linking. Their
 known fixed costs and independent direct paths still participate in overflow
 checking. Rebuild old objects to get automatic metadata.
 
+## Startup and inlining
+
+Full-LTO links can inline `main`, `setup`, `loop`, and `avm_test_main` into
+`_start` when the [bitcode startup](../runtime/README.md#compile-link-and-package)
+is selected. The regular LTO backend matches each direct CRT call to its
+available definition's calling convention before optimization. Native entry
+definitions can still be called from bitcode startup using the CRT convention.
+LLVM uses its normal inlining costs. A sole CRT call to a local nonreturning
+entry still gets the usual cost calculation when its continuation is
+unreachable. A physical call on that path holds a return record for the life
+of the program.
+
+Stack analysis counts physical frames and call boundaries in the finalized
+code. An inlined entry has no separate machine frame and no three-byte return
+record for the removed call. Its stack slots and spills count in the finalized
+`_start` frame. Inlining can increase peak usage, for example when setup-only
+slots enlarge the fixed startup frame that stays allocated during loop calls.
+Compare the full paths printed by `--avm-print-stack-usage` when measuring this
+tradeoff. DWARF can still describe the source-level entry as a logical inline
+frame. The raw `_start` frame remains the physical unwind boundary. The compact
+AVD1 crash mapping records a physical function and a source location for each
+address. The full inline call chain is available in the ELF's DWARF.
+
 ## Proven indirect-call targets
 
 AVM executable LTO links use closed-world visibility: no dynamically linked

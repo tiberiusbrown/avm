@@ -73,6 +73,10 @@ cmake --install build --config RelWithDebInfo --component avm-sdk --prefix build
 `avm_audio_demo_update` refreshes the demo package explicitly.
 
 Installed SDK consumers can use `find_package(AVM CONFIG REQUIRED)` and `avm_add_program(...)`. Set `AVM_DIR` to `<sdk>/share/avm/cmake`, or add the SDK prefix to `CMAKE_PREFIX_PATH`. The audio demo uses this same interface; enable `AVM_BUILD_EXAMPLES` to build it in-tree. Its tracked music headers are regenerated only by the explicit `audio_demo_assets` target.
+The installed sysroot supplies native and full-LTO variants of the standard
+startup objects. Pass `-flto=full` in both `COMPILE_OPTIONS` and
+`LINK_OPTIONS` for whole-program optimization of application and CRT code.
+See the [startup options and SDK example](runtime/README.md#compile-link-and-package).
 The runtime header integration checks live beside the runtime fixtures; the LLVM
 fork keeps compiler-only lit tests.
 

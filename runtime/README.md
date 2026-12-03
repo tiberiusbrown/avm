@@ -257,7 +257,7 @@ compile defaults. For C++, exceptions, RTTI, thread-safe statics, and
 catch-all runtime in [C++ exceptions](#c-exceptions), and the default language
 mode is `-std=c++23`. The SDK supplies Clang's target-independent builtin headers and
 AVM's freestanding headers; it does not include a hosted C++ standard library.
-A link adds `crt0.o`, `libavm.a`,
+A link adds the selected startup object, `libavm.a`,
 `libavm-builtins.a`, and `--gc-sections`, then runs `llvm-avm-image
 --development`. Explicit Clang options can override compile defaults.
 `--sysroot=PATH` selects another AVM sysroot. Standard `-c`, `-S`, `-E`,
@@ -284,13 +284,51 @@ with `-flto=full` and link the resulting bitcode objects with `avm-clang`:
 accepts a mix of bitcode and native AVM objects; only the bitcode objects
 participate in LTO.
 
+The SDK ships two variants of each startup object under `sysroot/lib`:
+
+| Entry functions | Native | Full LTO |
+| --- | --- | --- |
+| `main()` (default) | `crt0.o` | `crt0.lto.o` |
+| `setup()` and `loop()` | `crt0_sketch.o` | `crt0_sketch.lto.o` |
+| `avm_test_main()` | `crt0_test.o` | `crt0_test.lto.o` |
+
+The final effective LTO option at link time controls automatic selection.
+`-flto` and `-flto=full` select the bitcode variant of a standard startup
+basename. ThinLTO and native links select the native variant. Pass the option
+again when linking previously compiled bitcode objects to enable this
+selection. The runtime archives are native in all modes.
+
+An explicit `.lto.o` basename selects that SDK artifact in any mode.
+`--avm-startup=none` omits startup. Custom filenames and paths are passed
+through as supplied. To use native startup with a full-LTO application, pass
+`--avm-startup=<sdk>/sysroot/lib/crt0.o` with the path to the desired object.
+
+```cmake
+avm_add_program(my_game
+    SOURCES main.cpp
+    STARTUP crt0_sketch.o
+    COMPILE_OPTIONS -flto=full
+    LINK_OPTIONS -flto=full
+)
+```
+
+This example links `crt0_sketch.lto.o` automatically. Before full-LTO
+optimization, LLVM matches direct CRT calls to the calling conventions of the
+available application definitions. Ordinary C calling conventions work
+without annotations, and existing `preserve_none` definitions also work.
+The optimizer can inline the entries into `_start` using its usual cost model.
+The startup sequence still initializes its termination context and runs
+constructors before invoking application code. The [stack analysis
+guide](../docs/stack-analysis.md) explains how inlining changes the physical
+stack bound.
+
 Use `-L`, `-l`, `-Wl,`, and `-Xlinker` for linking. Use
 `--avm-startup=crt0_sketch.o` for `setup()`/`loop()` programs,
 `--avm-entry=SYMBOL` for a custom entry, `--avm-image=PATH` to choose the
 image path, or `--avm-no-image` to keep only the ELF. `-nostartfiles` and
 `-nodefaultlibs` disable the respective defaults; `-nostdlib` disables both.
-C++ entry functions such as
-`main`, `setup`, and `loop` must use `extern "C"` linkage.
+C++ entry functions such as `main`, `setup`, and `loop` must use
+`extern "C"` linkage.
 
 The equivalent manual commands are:
 
@@ -319,8 +357,9 @@ To create an Arduboy FX package, use `avm-image app.elf -o app.arduboy`.
 It includes the SDK's `bin/avm/interp.hex`, `fxdata.bin`, and an erased
 `fxsave.bin` when the program has saved bytes. Optional `--title`,
 `--description`, `--author`, `--genre`, and
-`--game-version` flags set the package metadata; `--interpreter` overrides the
-bundled HEX.
+`--game-version` flags set the package metadata. Use `--interpreter` to
+override the bundled HEX or `--screenshot path/to/image.png` to embed a PNG
+screenshot referenced by `info.json`.
 
 Keep application objects before the archives. Static archive resolution uses
 references from objects already seen by the linker.

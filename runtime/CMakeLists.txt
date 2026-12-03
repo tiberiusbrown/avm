@@ -113,6 +113,9 @@ file(GENERATE OUTPUT "${AVM_RUNTIME_HEADER_MANIFEST}"
 set(AVM_CRT0_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/crt0.o")
 set(AVM_CRT0_TEST_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/crt0_test.o")
 set(AVM_CRT0_SKETCH_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/crt0_sketch.o")
+set(AVM_CRT0_LTO_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/crt0.lto.o")
+set(AVM_CRT0_TEST_LTO_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/crt0_test.lto.o")
+set(AVM_CRT0_SKETCH_LTO_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/crt0_sketch.lto.o")
 set(AVM_CRT_INIT_FINI_HEADER "${AVM_RUNTIME_SOURCE_DIR}/crt/init_fini.h")
 
 avm_add_runtime_object(
@@ -134,6 +137,34 @@ avm_add_runtime_object(
     SOURCE "${AVM_RUNTIME_SOURCE_DIR}/crt/crt0_sketch.c"
     LANGUAGE C
     INCLUDE_DIRS "${AVM_RUNTIME_INCLUDE_DIR}"
+    DEPENDS "${AVM_CRT_INIT_FINI_HEADER}"
+)
+
+# A bitcode caller must allow unwinding across application calls. Line tables
+# give the inliner a source location for the CRT calls in debug applications.
+set(AVM_CRT_LTO_OPTIONS -flto=full -fexceptions -gline-tables-only)
+avm_add_object(
+    OUTPUT "${AVM_CRT0_LTO_OBJECT}"
+    SOURCE "${AVM_RUNTIME_SOURCE_DIR}/crt/crt0.c"
+    LANGUAGE C
+    INCLUDE_DIRS "${AVM_RUNTIME_INCLUDE_DIR}"
+    COMPILE_OPTIONS ${AVM_CRT_LTO_OPTIONS}
+    DEPENDS "${AVM_CRT_INIT_FINI_HEADER}"
+)
+avm_add_object(
+    OUTPUT "${AVM_CRT0_TEST_LTO_OBJECT}"
+    SOURCE "${AVM_RUNTIME_SOURCE_DIR}/crt/crt0_test.c"
+    LANGUAGE C
+    INCLUDE_DIRS "${AVM_RUNTIME_INCLUDE_DIR}"
+    COMPILE_OPTIONS ${AVM_CRT_LTO_OPTIONS}
+    DEPENDS "${AVM_CRT_INIT_FINI_HEADER}"
+)
+avm_add_object(
+    OUTPUT "${AVM_CRT0_SKETCH_LTO_OBJECT}"
+    SOURCE "${AVM_RUNTIME_SOURCE_DIR}/crt/crt0_sketch.c"
+    LANGUAGE C
+    INCLUDE_DIRS "${AVM_RUNTIME_INCLUDE_DIR}"
+    COMPILE_OPTIONS ${AVM_CRT_LTO_OPTIONS}
     DEPENDS "${AVM_CRT_INIT_FINI_HEADER}"
 )
 
@@ -485,6 +516,9 @@ add_custom_target(avm_runtime
         "${AVM_CRT0_OBJECT}"
         "${AVM_CRT0_TEST_OBJECT}"
         "${AVM_CRT0_SKETCH_OBJECT}"
+        "${AVM_CRT0_LTO_OBJECT}"
+        "${AVM_CRT0_TEST_LTO_OBJECT}"
+        "${AVM_CRT0_SKETCH_LTO_OBJECT}"
         "${AVM_RUNTIME_LIBRARY}"
         "${AVM_BUILTINS_LIBRARY}"
 )
@@ -536,6 +570,9 @@ set(AVM_SYSROOT_STAGE_FILES
     "${AVM_CRT0_OBJECT}|${AVM_SYSROOT_LIB_DIR}/crt0.o"
     "${AVM_CRT0_TEST_OBJECT}|${AVM_SYSROOT_LIB_DIR}/crt0_test.o"
     "${AVM_CRT0_SKETCH_OBJECT}|${AVM_SYSROOT_LIB_DIR}/crt0_sketch.o"
+    "${AVM_CRT0_LTO_OBJECT}|${AVM_SYSROOT_LIB_DIR}/crt0.lto.o"
+    "${AVM_CRT0_TEST_LTO_OBJECT}|${AVM_SYSROOT_LIB_DIR}/crt0_test.lto.o"
+    "${AVM_CRT0_SKETCH_LTO_OBJECT}|${AVM_SYSROOT_LIB_DIR}/crt0_sketch.lto.o"
     "${AVM_RUNTIME_LIBRARY}|${AVM_SYSROOT_LIB_DIR}/libavm.a"
     "${AVM_BUILTINS_LIBRARY}|${AVM_SYSROOT_LIB_DIR}/libavm-builtins.a"
 )

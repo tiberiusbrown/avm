@@ -399,7 +399,7 @@ void load_file(absim::arduboy_t& arduboy,
 std::vector<std::uint8_t> run_image(fs::path const& interpreter,
                                     fs::path const& image,
                                     std::uint64_t advance_limit,
-                                    bool fxc)
+                                    bool fxc, bool check_native_bounds)
 {
     auto arduboy = std::make_unique<absim::arduboy_t>();
     if(fxc) {
@@ -417,11 +417,16 @@ std::vector<std::uint8_t> run_image(fs::path const& interpreter,
     cpu.autobreaks.reset();
     cpu.enabled_autobreaks.reset();
     cpu.enabled_autobreaks.set(absim::AB_BREAK);
+    if(check_native_bounds)
+        cpu.enabled_autobreaks.set(absim::AB_OOB_DEREF);
     avm_test::observe_spi_writes(cpu);
 
     arduboy->debugger_state.allow_nonstep_breakpoints = true;
     arduboy->debugger_state.paused = false;
     arduboy->advance(advance_limit);
+
+    if(check_native_bounds && cpu.autobreaks.test(absim::AB_OOB_DEREF))
+        throw std::runtime_error("The interpreter dereferenced an out-of-bounds native address");
 
     if(!arduboy->debugger_state.paused ||
        !cpu.autobreaks.test(absim::AB_BREAK)) {
@@ -612,8 +617,10 @@ void run_test(test_case_t const& test,
 
     std::vector<std::uint8_t> const expected = test.expected == "@PASS"
         ? std::vector<std::uint8_t>{'P', '\n'} : read_binary_file(test.expected);
+    // Flash reads must not issue an AVR SRAM load at the guest AS0 address.
+    bool const check_native_bounds = test.source.stem() == "flash_window_loads";
     std::vector<std::uint8_t> const actual =
-        run_image(interpreter, test.image, advance_limit, fxc);
+        run_image(interpreter, test.image, advance_limit, fxc, check_native_bounds);
 
     if(normalize_newlines(actual) != normalize_newlines(expected)) {
         write_binary_file(test.actual, actual);

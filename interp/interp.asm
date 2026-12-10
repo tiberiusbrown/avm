@@ -593,6 +593,12 @@
 #define SECONDARY_LIMIT            r25
 #define SECONDARY_MULTIPLIER       r26
 
+; F7 preloads a multiplier for its five-word slots. Its four-word load slots
+; use the FOUR constant and their own upper bound.
+#define F7_WIDE_MULTIPLIER         r25
+#define F7_LOAD_SLOTS               0x40
+#define F7_DENSE_SLOTS              0x84
+
 ; Fixed FF decoder scratch. Architectural CC lives in GPIOR0 and is never
 ; modified by FF handlers or their native helpers.
 #define FF_SECONDARY               r24
@@ -2076,8 +2082,14 @@ primary_F4_dense_3word_page_c:
 emit_primary_bounded_page primary_F5_dense_4word_page_a, 0x60, f5_table, secondary_width_4_stub
 ; F6 bound 0x50, four-word slots.
 emit_primary_bounded_page primary_F6_dense_4word_page_b, 0x50, f6_table, secondary_width_4_stub
-; F7 bound 0x90, five-word slots.
-emit_primary_bounded_page primary_F7_dense_5word_page_a, 0x84, f7_table, secondary_width_5_stub
+; F7 loads use four-word slots. Bias Z to index the entries that follow at
+; five words per opcode. The load path adds back one word per load slot.
+primary_F7_split_dense_page:
+    ldi  F7_WIDE_MULTIPLIER, 5
+    ldi  r30, lo8(pm(f7_table - 2 * F7_LOAD_SLOTS))
+    ldi  r31, hi8(pm(f7_table - 2 * F7_LOAD_SLOTS))
+    rjmp f7_dense_decode
+    assert_primary_slot_width primary_F7_split_dense_page
 ; F8 uses a shared CSET decoder. Flag selection and the register-file pointer
 ; high byte fill the same three setup cycles as the former table preloads.
 primary_F8_simple_condition_page:
@@ -2786,9 +2798,9 @@ fa_shift_decode_end:
 ; above. Bypassing a multiplier-loading stub leaves
 ; enough time to use the exact 17-cycle reverse SPI handoff.
 ;
-; F0 and F2-F7 use the generic multiplier decoder. Their primary prefix slots
-; preload the entry limit and word-address table base in Z, then one of the
-; four remaining width stubs supplies the natural slot width.
+; F2, F3, F5, and F6 use the generic multiplier decoder. Their primary prefix
+; slots preload the entry limit and table base in Z. The two width stubs
+; supply the natural slot width. F0, F4, and F7 use dedicated decoders.
 
 bounded_width_2_decode_start:
 bounded_width_2_decode:
@@ -2837,14 +2849,6 @@ secondary_width_4_stub_end:
     .error "four-word secondary-width stub is not exactly two AVR words"
 .endif
 
-secondary_width_5_stub:
-    ldi  SECONDARY_MULTIPLIER, 5
-    rjmp bounded_page_decode
-secondary_width_5_stub_end:
-.if (secondary_width_5_stub_end - secondary_width_5_stub) != 4
-    .error "five-word secondary-width stub is not exactly two AVR words"
-.endif
-
 bounded_page_decode:
     ; The setup/stub path reaches this IN at the first legal read cycle. Read
     ; the completed secondary byte, then immediately launch speculative fetch
@@ -2879,9 +2883,37 @@ secondary_overflow:
     rjmp secondary_overflow_dispatch
 
 bounded_page_decoder_end:
-.if (bounded_page_decoder_end - bounded_page_decoder_start) != 38
-    .error "generic bounded decoder, four width stubs and the overflow landing must occupy 19 AVR words"
+.if (bounded_page_decoder_end - bounded_page_decoder_start) != 34
+    .error "generic bounded decoder, two width stubs and the overflow landing must occupy 17 AVR words"
 .endif
+
+; The standard cycle-17 IN and cycle-18 OUT handoff leaves time to select the
+; slot width. Z indexes the five-word slots directly. For the four-word
+; loads, restore the table base before multiplying the secondary by four.
+f7_dense_decode:
+    add   VM_PCL, ONE
+    adc   VM_PCM, ZERO
+    adc   VM_PCH, ZERO
+    in    SECONDARY_OPCODE, SPDR
+    out   SPDR, ZERO
+
+    cpi   SECONDARY_OPCODE, F7_LOAD_SLOTS
+    brsh  .Lf7_dense_other
+    subi  r30, lo8(-F7_LOAD_SLOTS)
+    sbci  r31, hi8(-F7_LOAD_SLOTS)
+    mul   SECONDARY_OPCODE, FOUR
+    add   r30, r0
+    adc   r31, r1
+    ijmp
+.Lf7_dense_other:
+    cpi   SECONDARY_OPCODE, F7_DENSE_SLOTS
+    brsh  .Lf7_dense_overflow
+    mul   SECONDARY_OPCODE, F7_WIDE_MULTIPLIER
+    add   r30, r0
+    adc   r31, r1
+    ijmp
+.Lf7_dense_overflow:
+    rjmp  f7_overflow
 
 ; F4 decoder. The primary slot reaches it on cycle 14, and the secondary byte
 ; becomes readable on cycle 17. The generic stub spends cycles 14-16 loading its
@@ -4340,34 +4372,36 @@ invalid_secondary_instruction_func:
     .endif
 .endm
 
-; Flash-capable F7 post-increment scalar loads keep the five-word slot. LD8U
-; classifies the pre-increment address in the slot and clears the high byte in
-; its continuation. LD16 has no room to classify before its second load, so the
-; continuation recovers the pre-increment address with SBIW after the write-back.
-.macro emit_f7_ld8u_post dstl, dsth, addr, cont
-.Lf7_ld8u_post_start_\@:
+; For each source, use the otherwise invalid alias slot as a nearby
+; flash trampoline. Its first word still traps if selected by guest bytecode.
+.macro emit_f7_post_load width, addr, dstl, dsth
+.Lf7_post_load_start_\@:
+.ifc \addr,\dstl
+    rjmp  secondary_invalid_b_func
+f7_post\width\()_flash_\addr:
+    adiw  r26, \width
+    movw  \addr, r26
+    rjmp  f7_post\width\()_flash
+.else
     movw  r26, \addr
     cpi   r27, 0x0B
-    ld    \dstl, X+
-    movw  \addr, r26
-    rjmp  \cont
-.Lf7_ld8u_post_end_\@:
-    .if (.Lf7_ld8u_post_end_\@ - .Lf7_ld8u_post_start_\@) != 10
-        .error "F7 LD8U postincrement slot is not exactly five words"
+    brsh  f7_post\width\()_flash_\addr
+    rjmp  f7_post\width\()_ram_\dstl
+.endif
+    .if (. - .Lf7_post_load_start_\@) != 8
+        .error "F7 load slot is not exactly four words"
     .endif
 .endm
 
-.macro emit_f7_ld16_post dstl, dsth, addr, cont
-.Lf7_ld16_post_start_\@:
-    movw  r26, \addr
-    ld    \dstl, X+
-    ld    \dsth, X+
-    movw  \addr, r26
-    rjmp  \cont
-.Lf7_ld16_post_end_\@:
-    .if (.Lf7_ld16_post_end_\@ - .Lf7_ld16_post_start_\@) != 10
-        .error "F7 LD16 postincrement slot is not exactly five words"
-    .endif
+.macro emit_f7_post_group emit, width, addr
+    \emit \width, \addr, r8, r9
+    \emit \width, \addr, r10, r11
+    \emit \width, \addr, r12, r13
+    \emit \width, \addr, r14, r15
+    \emit \width, \addr, r16, r17
+    \emit \width, \addr, r18, r19
+    \emit \width, \addr, r20, r21
+    \emit \width, \addr, r22, r23
 .endm
 
 .macro emit_f7_st16_post addr, srcl, srch
@@ -4375,6 +4409,10 @@ invalid_secondary_instruction_func:
     movw  r26, \addr
     st    X+, \srcl
     st    X+, \srch
+.ifc \addr,\srcl
+; One writeback entry per source also serves the RAM load continuations.
+f7_post_writeback_\addr:
+.endif
     movw  \addr, r26
     rjmp  cluster_c_tail_18
 .Lf7_st16_post_end_\@:
@@ -4419,19 +4457,6 @@ invalid_secondary_instruction_func:
 .Lf7_lsr32_end_\@:
     .if (.Lf7_lsr32_end_\@ - .Lf7_lsr32_start_\@) != 10
         .error "F7 LSR32 slot is not exactly five words"
-    .endif
-.endm
-
-.macro emit_f7_invalid trap
-.Lf7_invalid_start_\@:
-    rjmp  \trap
-    nop
-    nop
-    nop
-    nop
-.Lf7_invalid_end_\@:
-    .if (.Lf7_invalid_end_\@ - .Lf7_invalid_start_\@) != 10
-        .error "F7 reserved slot is not exactly five words"
     .endif
 .endm
 
@@ -7163,71 +7188,15 @@ f6_table_end:
 .endif
 
 f7_table:
-    ; F7: bounded five-word postincrement, 32-bit, and BOOL table
-    emit_f7_ld8u_post r8, r9, r16, f7_ld8u_d0_cont
-    emit_f7_ld8u_post r10, r11, r16, f7_ld8u_d1_cont
-    emit_f7_ld8u_post r12, r13, r16, f7_ld8u_d2_cont
-    emit_f7_ld8u_post r14, r15, r16, f7_ld8u_d3_cont
-    emit_f7_invalid secondary_invalid_b_func
-    emit_f7_ld8u_post r18, r19, r16, f7_ld8u_d5_cont
-    emit_f7_ld8u_post r20, r21, r16, f7_ld8u_d6_cont
-    emit_f7_ld8u_post r22, r23, r16, f7_ld8u_d7_cont
-    emit_f7_ld8u_post r8, r9, r18, f7_ld8u_d0_cont
-    emit_f7_ld8u_post r10, r11, r18, f7_ld8u_d1_cont
-    emit_f7_ld8u_post r12, r13, r18, f7_ld8u_d2_cont
-    emit_f7_ld8u_post r14, r15, r18, f7_ld8u_d3_cont
-    emit_f7_ld8u_post r16, r17, r18, f7_ld8u_d4_cont
-    emit_f7_invalid secondary_invalid_b_func
-    emit_f7_ld8u_post r20, r21, r18, f7_ld8u_d6_cont
-    emit_f7_ld8u_post r22, r23, r18, f7_ld8u_d7_cont
-    emit_f7_ld8u_post r8, r9, r20, f7_ld8u_d0_cont
-    emit_f7_ld8u_post r10, r11, r20, f7_ld8u_d1_cont
-    emit_f7_ld8u_post r12, r13, r20, f7_ld8u_d2_cont
-    emit_f7_ld8u_post r14, r15, r20, f7_ld8u_d3_cont
-    emit_f7_ld8u_post r16, r17, r20, f7_ld8u_d4_cont
-    emit_f7_ld8u_post r18, r19, r20, f7_ld8u_d5_cont
-    emit_f7_invalid secondary_invalid_b_func
-    emit_f7_ld8u_post r22, r23, r20, f7_ld8u_d7_cont
-    emit_f7_ld8u_post r8, r9, r22, f7_ld8u_d0_cont
-    emit_f7_ld8u_post r10, r11, r22, f7_ld8u_d1_cont
-    emit_f7_ld8u_post r12, r13, r22, f7_ld8u_d2_cont
-    emit_f7_ld8u_post r14, r15, r22, f7_ld8u_d3_cont
-    emit_f7_ld8u_post r16, r17, r22, f7_ld8u_d4_cont
-    emit_f7_ld8u_post r18, r19, r22, f7_ld8u_d5_cont
-    emit_f7_ld8u_post r20, r21, r22, f7_ld8u_d6_cont
-    emit_f7_invalid secondary_invalid_b_func
-    emit_f7_ld16_post r8, r9, r16, f7_ld16_cont
-    emit_f7_ld16_post r10, r11, r16, f7_ld16_cont
-    emit_f7_ld16_post r12, r13, r16, f7_ld16_cont
-    emit_f7_ld16_post r14, r15, r16, f7_ld16_cont
-    emit_f7_invalid secondary_invalid_b_func
-    emit_f7_ld16_post r18, r19, r16, f7_ld16_cont
-    emit_f7_ld16_post r20, r21, r16, f7_ld16_cont
-    emit_f7_ld16_post r22, r23, r16, f7_ld16_cont
-    emit_f7_ld16_post r8, r9, r18, f7_ld16_cont
-    emit_f7_ld16_post r10, r11, r18, f7_ld16_cont
-    emit_f7_ld16_post r12, r13, r18, f7_ld16_cont
-    emit_f7_ld16_post r14, r15, r18, f7_ld16_cont
-    emit_f7_ld16_post r16, r17, r18, f7_ld16_cont
-    emit_f7_invalid secondary_invalid_b_func
-    emit_f7_ld16_post r20, r21, r18, f7_ld16_cont
-    emit_f7_ld16_post r22, r23, r18, f7_ld16_cont
-    emit_f7_ld16_post r8, r9, r20, f7_ld16_cont
-    emit_f7_ld16_post r10, r11, r20, f7_ld16_cont
-    emit_f7_ld16_post r12, r13, r20, f7_ld16_cont
-    emit_f7_ld16_post r14, r15, r20, f7_ld16_cont
-    emit_f7_ld16_post r16, r17, r20, f7_ld16_cont
-    emit_f7_ld16_post r18, r19, r20, f7_ld16_cont
-    emit_f7_invalid secondary_invalid_b_func
-    emit_f7_ld16_post r22, r23, r20, f7_ld16_cont
-    emit_f7_ld16_post r8, r9, r22, f7_ld16_cont
-    emit_f7_ld16_post r10, r11, r22, f7_ld16_cont
-    emit_f7_ld16_post r12, r13, r22, f7_ld16_cont
-    emit_f7_ld16_post r14, r15, r22, f7_ld16_cont
-    emit_f7_ld16_post r16, r17, r22, f7_ld16_cont
-    emit_f7_ld16_post r18, r19, r22, f7_ld16_cont
-    emit_f7_ld16_post r20, r21, r22, f7_ld16_cont
-    emit_f7_invalid secondary_invalid_b_func
+    ; Four-word load slots, followed by five-word store and 32-bit slots.
+    emit_f7_post_group emit_f7_post_load, 1, r16
+    emit_f7_post_group emit_f7_post_load, 1, r18
+    emit_f7_post_group emit_f7_post_load, 1, r20
+    emit_f7_post_group emit_f7_post_load, 1, r22
+    emit_f7_post_group emit_f7_post_load, 2, r16
+    emit_f7_post_group emit_f7_post_load, 2, r18
+    emit_f7_post_group emit_f7_post_load, 2, r20
+    emit_f7_post_group emit_f7_post_load, 2, r22
     emit_f7_st16_post r16, r8, r9
     emit_f7_st16_post r16, r10, r11
     emit_f7_st16_post r16, r12, r13
@@ -7297,7 +7266,7 @@ f7_table:
     emit_f7_lsr32 r16, r17, r18, r19
     emit_f7_lsr32 r20, r21, r22, r23
 f7_table_end:
-.if (f7_table_end - f7_table) != (2 * 0x84 * 5)
+.if (f7_table_end - f7_table) != (2 * (F7_LOAD_SLOTS * 4 + (F7_DENSE_SLOTS - F7_LOAD_SLOTS) * 5))
     .error "f7_table has incorrect size"
 .endif
 
@@ -7312,51 +7281,58 @@ cluster_c_end:
     .error "secondary cadence Cluster C must occupy 9 AVR words"
 .endif
 
-; F7 continuations. Each LD8U destination keeps a native RAM continuation that
-; clears the high byte and returns through Cluster C. The flash decode is shared:
-; SECONDARY_OPCODE still names the destination index in bits 2:0, so
-; Z = 8 + 2 * index needs no destination-specific copy. SBIW restores the
-; pre-increment address before the shared primary flash body reads it.
-.macro emit_f7_ld8u_cont label, dsth
-\label:
-    brsh  f7_ld8u_shared_flash
+; RAM load entries arrive with the checked address in X. Their continuations
+; perform the load and select a shared pointer writeback using bits 4:3.
+.macro emit_f7_post_ram width, dstl, dsth
+f7_post\width\()_ram_\dstl:
+    ld    \dstl, X+
+.if \width == 1
     clr   \dsth
-    rjmp  cluster_c_tail_18
+.else
+    ld    \dsth, X+
+.endif
+    rjmp  f7_post_writeback
 .endm
 
-f7_ld8u_shared_flash:
-    sbiw  r26, 1
-    mov   r30, SECONDARY_OPCODE
-    andi  r30, 0x07
-    lsl   r30
-    subi  r30, -8                ; Z = register-file address of the destination
-    jmp   primary_ld8u_flash
+.macro emit_f7_post_ram_group width
+    emit_f7_post_ram \width, r8, r9
+    emit_f7_post_ram \width, r10, r11
+    emit_f7_post_ram \width, r12, r13
+    emit_f7_post_ram \width, r14, r15
+    emit_f7_post_ram \width, r16, r17
+    emit_f7_post_ram \width, r18, r19
+    emit_f7_post_ram \width, r20, r21
+    emit_f7_post_ram \width, r22, r23
+.endm
 
-emit_f7_ld8u_cont f7_ld8u_d0_cont, r9
-emit_f7_ld8u_cont f7_ld8u_d1_cont, r11
-emit_f7_ld8u_cont f7_ld8u_d2_cont, r13
-emit_f7_ld8u_cont f7_ld8u_d3_cont, r15
-emit_f7_ld8u_cont f7_ld8u_d4_cont, r17
-emit_f7_ld8u_cont f7_ld8u_d5_cont, r19
-emit_f7_ld8u_cont f7_ld8u_d6_cont, r21
-emit_f7_ld8u_cont f7_ld8u_d7_cont, r23
+    emit_f7_post_ram_group 1
+    emit_f7_post_ram_group 2
 
-; One LD16 continuation serves all eight destinations. The table slot has already
-; written the destination pair, so the RAM path needs no destination dispatch.
-; The flash path decodes the destination from SECONDARY_OPCODE as above.
-f7_ld16_cont:
-    sbiw  r26, 2
-    cpi   r27, 0x0B
-    brsh  f7_ld16_flash
-    rjmp  cluster_c_tail_18
-f7_ld16_flash:
+f7_post_writeback:
+    sbrc  SECONDARY_OPCODE, 4
+    rjmp  .Lf7_post_upper
+    sbrc  SECONDARY_OPCODE, 3
+    rjmp  f7_post_writeback_r18
+    rjmp  f7_post_writeback_r16
+.Lf7_post_upper:
+    sbrc  SECONDARY_OPCODE, 3
+    rjmp  f7_post_writeback_r22
+    rjmp  f7_post_writeback_r20
+
+; Recover the read address after writeback. SECONDARY_OPCODE holds the
+; destination index in bits 2:0, giving the native address 8 + 2 * index.
+.macro emit_f7_post_flash width, reader
+f7_post\width\()_flash:
+    sbiw  r26, \width
     mov   r30, SECONDARY_OPCODE
     andi  r30, 0x07
     lsl   r30
     subi  r30, -8
-    jmp   primary_ld16_flash
+    jmp   \reader
+.endm
 
-
+emit_f7_post_flash 1, primary_ld8u_flash
+emit_f7_post_flash 2, primary_ld16_flash
 
 ; FA contains immediate body jumps,
 ; register-count forwarding entries, and destination-specialized shift bodies;
@@ -7736,9 +7712,9 @@ fe_mul16_bodies_end:
     .error "FE MUL16 shared bodies must occupy exactly 128 bytes"
 .endif
 
-; The active secondary executable tables must occupy exactly 6,894 bytes.
-.if ((f0_veneer_table_end - f0_veneer_table) + (f1_table_end - f1_table) + (f2_table_end - f2_table) + (f3_table_end - f3_table) + (f4_table_end - f4_table) + (f5_table_end - f5_table) + (f6_table_end - f6_table) + (f7_table_end - f7_table) + (fa_immediate_jump_table_end - fa_immediate_jump_table) + (fa_forward_table_end - fa_forward_table) + (cmov_table_end - cmov_table) + (fe_forward_table_end - fe_forward_table)) != 6294
-    .error "secondary executable tables must occupy exactly 6294 bytes"
+; Size of the active secondary executable tables.
+.if ((f0_veneer_table_end - f0_veneer_table) + (f1_table_end - f1_table) + (f2_table_end - f2_table) + (f3_table_end - f3_table) + (f4_table_end - f4_table) + (f5_table_end - f5_table) + (f6_table_end - f6_table) + (f7_table_end - f7_table) + (fa_immediate_jump_table_end - fa_immediate_jump_table) + (fa_forward_table_end - fa_forward_table) + (cmov_table_end - cmov_table) + (fe_forward_table_end - fe_forward_table)) != 6166
+    .error "secondary executable tables must occupy exactly 6166 bytes"
 .endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

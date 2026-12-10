@@ -1,2 +1,3 @@
 add_subdirectory(audio_demo)
 add_subdirectory(dazzle_dash_port)
+add_subdirectory(lasertank_port)

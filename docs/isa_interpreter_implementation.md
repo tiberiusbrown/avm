@@ -460,9 +460,10 @@ The resulting fixed-width secondary latencies for the shown organization, measur
 | `F5 LD8U` | 38 |
 | `F6 TST16` | 39 |
 | Other `F6` forms | 38 |
-| `F7 LD8U+` | 39 |
-| `F7 LD16+`, `F7 ST16+` | 40 |
-| Other `F7` forms | 38 |
+| `F7 LD8U r0,[r6+]` from SRAM | 51 |
+| `F7 LD16 r0,[r6+]` from SRAM | 52 |
+| `F7 ST16+` | 40 |
+| Other dense `F7` forms | 38 |
 | `F8` | 41 |
 | `EC` 16-bit division/remainder | 57-266, data-dependent |
 | `ED-EE` displaced byte / word memory | 54 / 55 |
@@ -479,7 +480,9 @@ The compiler, linker, and image packer place immutable AS0 objects in this windo
 
 A read whose effective AS0 address is in `0x0B00-0xFFFF` is performed from the external W25Q128 image at image-relative offset `address - 0x0600` through the existing fixed-count reader, which applies `data_page_data` as for every program-space read. The window is read-only. Writes and guest objects that cross `0x0AFF/0x0B00` are outside this contract. The linker never places a writable object in the window, and it rejects a window section larger than `0xF500` bytes.
 
-The classification is a single `CPI` on the high byte of the captured address. Every slot captures its address before any destination write, so `rD == rA` remains legal. A flash branch abandons the in-flight opcode stream, performs one independent read transaction, advances `VM_PC` past the instruction exactly once, and re-seeks the stream at the following opcode. `VM_FLAGS` is preserved. Post-increment forms advance the 16-bit guest pointer by the access width and keep the ordinary writeback order.
+The classification is a single `CPI` on the high byte of the captured address. Every slot captures its address before any destination write, so ordinary loads support `rD == rA`. A flash branch abandons the in-flight opcode stream, performs one independent read transaction, advances `VM_PC` past the instruction exactly once, and re-seeks the stream at the following opcode. `VM_FLAGS` is preserved. Post-increment forms advance the 16-bit guest pointer by the access width and keep the ordinary writeback order.
+
+Dense `F7` post-increment loads branch to flash before issuing a native SRAM load. The four-word slots use the reserved destination/pointer alias slots for nearby flash branches. Entry at a reserved opcode still traps. On the SRAM path, byte and word loads share pointer writeback with `ST16`. Instruction benchmarks measure 51 cycles from SRAM and 258 from flash for `LD8U r0,[r6+]`. The corresponding `LD16 r0,[r6+]` takes 52 and 274 cycles. [Instruction timings](../bench/reference/cycles_instruction.txt)
 
 Implemented flash reads:
 
@@ -653,7 +656,7 @@ Sharing the startup seek and `JMP8` continuations, shortening operand decode, an
 | `F4` | Bounded dense 3-word page C | 2 | 38 |
 | `F5` | Bounded dense 4-word page A | 2 | 38-39 |
 | `F6` | Bounded dense 4-word page B | 2 | 38-39 |
-| `F7` | Bounded dense 5-word page A | 2 | 38-40 |
+| `F7` | Four-word load slots, five-word store and arithmetic slots, and decoded trailing forms | 2 | See Section 16 |
 | `F8` | Shared runtime simple-condition decoder | 2 | 41 |
 | `F9` | Dedicated runtime-decoded full-register bitwise page | 2 | 49-51 |
 | `FA` | Upper-register immediate/register-count 16-bit shift page | 2 | count-dependent; 42-80 |
@@ -881,7 +884,7 @@ The 32-bit cold operations are encoded as three-byte `F0` instructions:
 | `6A` | `LD32 qD,[rA]` followed by `RRSPEC` | 3 | 83 in RAM |
 | `6B` | `ST32 [rA],qS` followed by `RRSPEC` | 3 | 80 |
 
-`BOOL rD` is encoded in `F7`, where its fixed-width upper-register implementation avoids runtime register decoding.
+`BOOL rD` is encoded in `F7` and uses the shared runtime handler described in Section 30.3.
 
 #### 9.4.1. `RRSPEC` encoding
 
@@ -1570,35 +1573,29 @@ rjmp  cluster_b_tail_18_delay_1
 
 A postincrement pointer in a lower register uses `F0 6D dddWaaaP` with `W=0` and `P=1`. The three-operation `NEG16` sequence is smaller and faster than a `COM`/add-one formulation.
 
-## 16. `F7`: bounded 5-word table A
+## 16. `F7` postincrement and arithmetic page
 
-Bounds: `secondary < 0x90`, with the dense table ending at `0x84`. Pointer `rA` in the postincrement memory families is restricted to `r4-r7`. `ASR32.1` and `BOOL` (`0x84-0x8F`) execute about 200 times in the whole benchmark suite and are handled by the runtime-decoded overflow handler described in Section 30.3 instead of 12 table slots (120 bytes).
+The decoder uses four-word slots through `0x3F` and five-word slots from `0x40` through `0x83`. It preloads the table base minus 64 AVR words before multiplying the secondary by five. The load path restores the table base before multiplying by four. The overflow handler described in Section 30.3 serves `0x84-0x8F` and rejects `0x90-0xFF`. Postincrement pointers use `r4-r7`.
 
-| Secondary | Instruction | Entries | Final cadence |
-|---|---|---:|---:|
-| `00-1F` | `LD8U rD,[rA+]` | 32 | 18 |
-| `20-3F` | `LD16 rD,[rA+]` | 32 | 19 |
-| `40-5F` | `ST16 [rA+],rS` | 32 | 19 |
-| `60-6F` | `ADD32 qD,qS` | 16 | 18 |
-| `70-7F` | `SUB32 qD,qS` | 16 | 18 |
-| `80-83` | `LSR32.1 qD` | 4 | 18 |
-| `84-87` | `ASR32.1 qD` | 4 | overflow handler: 66 cycles |
-| `88-8F` | `BOOL rD` | 8 | overflow handler: 58 cycles |
+| Secondary | Instruction | Entries | Complete cycles |
+|---|---|---:|---|
+| `00-1F` | `LD8U rD,[rA+]` | 32 | 51 SRAM / 258 flash for `rA = r6` |
+| `20-3F` | `LD16 rD,[rA+]` | 32 | 52 SRAM / 274 flash for `rA = r6` |
+| `40-5F` | `ST16 [rA+],rS` | 32 | 40 |
+| `60-6F` | `ADD32 qD,qS` | 16 | 38 |
+| `70-7F` | `SUB32 qD,qS` | 16 | 38 |
+| `80-83` | `LSR32.1 qD` | 4 | 38 |
+| `84-87` | `ASR32.1 qD` | 4 | 61 |
+| `88-8F` | `BOOL rD` | 8 | 53 |
+
+Each valid load slot copies the original pointer into `X` and compares its high byte with `0x0B`. SRAM loads jump to a continuation shared by all pointer registers for that destination and width. Bits 4:3 of the secondary select one of the four pointer writeback entries inside the `ST16` slots, after the native stores. Flash loads advance the pointer in the reserved alias slot and pass the original address to the shared flash reader.
 
 ```asm
-; LD8U rD,[rA+]
+; Valid LD8U or LD16 slot
 movw  X, aL
-ld    dL, X+
-movw  aL, X
-clr   dH
-rjmp  cluster_c_tail_18
-
-; LD16 rD,[rA+]
-movw  X, aL
-ld    dL, X+
-ld    dH, X+
-movw  aL, X
-rjmp  cluster_c_tail_18
+cpi   XH, 0x0B
+brsh  width_and_pointer_flash_entry
+rjmp  width_and_destination_sram_entry
 
 ; ST16 [rA+],rS
 movw  X, aL
@@ -1627,25 +1624,11 @@ ror   d2
 ror   d1
 ror   d0
 rjmp  cluster_c_tail_18
-
-; ASR32.1 qD
-asr   d3
-ror   d2
-ror   d1
-ror   d0
-rjmp  cluster_c_tail_18
-
-; BOOL rD
-or    dL, dH
-clr   dH
-cpse  dL, r2
-mov   dL, r3
-rjmp  cluster_c_tail_18
 ```
 
 Postincrement pointers in lower registers use `F0 6C` for loads or `F0 6D` for stores with `P=1`.
 
-`CPSE` plus the optional one-word `MOV` takes two cycles on either path. Postincrement loads reserve `rD == rA`. A 32-bit register copy uses two `MOV16` operations, and a one-bit left shift uses `ADD32 qD,qD`.
+Postincrement loads reserve `rD == rA`. A 32-bit register copy uses two `MOV16` operations, and a one-bit left shift uses `ADD32 qD,qD`.
 
 ## 17. `F8`: shared runtime CSET decoder
 
@@ -2887,7 +2870,7 @@ The one-byte indirect-control and return forms can share the seek/restart handle
 
 ### 22.3. Secondary prefixes
 
-The primary slots preload three page-specific values:
+The primary slots for `F2`, `F3`, `F5`, and `F6` preload three page-specific values:
 
 ```text
 entry limit
@@ -2911,25 +2894,9 @@ page_stub:
 
 The generic decoder consumes the secondary byte, starts the following transfer, checks the loaded limit, multiplies by the loaded slot width, adds the preloaded table base, and performs one `IJMP`.
 
-Four generic slot widths share two-word stubs:
+The generic decoder and its two-word stubs for slot widths three and four occupy 34 bytes. `F1` and `FE` share a 28-byte width-two decoder. `F0`, `F4`, and `F7` use dedicated bounded decoders, with the `F7` decoder selecting between the two slot widths described in Section 16. The 64-byte `F8` decoder/dispatch, the 40-byte `FA` shift decoder, the `F9` and `FF` runtime decoders, and the `FB-FD` condition gate are separate.
 
-```text
-slot widths 1, 3, 4, and 5
-```
-
-`F1` and `FE` bypass those stubs and share a dedicated width-two decoder. `FA` uses its own combined immediate/register-count decoder. The exact non-floating secondary-decoder infrastructure is:
-
-```text
-4 generic width stubs and generic decoder   20 words / 40 bytes
-shared width-two decoder                    14 words / 28 bytes
-dedicated `FA` shift decoder                20 words / 40 bytes
-                                             ------------------
-total                                       54 words / 108 bytes
-```
-
-The `FF` decoder and soft-float bridge are measured separately. The bounded-table pages are `F0-F7` and `FE`. `F8`, `F9`, `FA`, and `FF` use dedicated decoders, and `FB-FD` use their separate shared condition gate. The 64-byte F8 decoder/dispatch is additional to the 108-byte subtotal above. The generic multiplier-stub path reaches a standard cycle-17/18 `IN; OUT` handoff. The shared two-word and F8 decoders instead use an exact cycle-17 reverse handoff. In both cases, PC-update work occupies transfer slack rather than extending the post-transfer critical path.
-
-The reference interpreter uses the decode, table, forwarding, and shared-body structures in Sections 9-21 for `F0-FE`, the dedicated `FF` decoder in Section 21.1, the dedicated `EC` division handler, and the shared `ED-EE` displaced-memory handler in Section 21.3. The generic multiplier decoder serves `F0`, `F2`, `F3` and `F5-F7`; the shared width-two decoder serves `F1` and `FE`; `F4` has its own bounded decoder (`f4_decode`); dedicated handlers serve `EC`, `ED-EE`, `F8`, `F9`, `FA`, and `FF`; the `ED-EE` and `F9` handlers are placed near the primary table; and `FB-FD` use their shared condition gate. The example physical layout places executable tables and shared bodies in the `RJMP`-reachable clusters described in Section 26.
+The generic and `F7` decoders use the standard cycle-17/18 `IN; OUT` handoff. The shared width-two and `F8` decoders use the exact cycle-17 reverse handoff. PC updates occupy transfer slack. The example physical layout places executable tables and shared bodies in the `RJMP`-reachable clusters described in Section 26.
 
 ### 22.4. Reference latency summary
 
@@ -2958,14 +2925,14 @@ The primary dispatch multiplier is a two-cycle AVR `MUL`.
 ## 23. Two-byte dense-page pipeline
 
 1. Primary dispatch consumes the prefix opcode and starts fetching the secondary byte.
-2. `EC` enters its division decoder; `F0` and `F2-F7` enter the generic multiplier decoder; `F1` and `FE` enter the shared width-two decoder; `F8`, `F9`, `FA`, and `FF` enter dedicated runtime decoders; `FB-FD` enter the shared condition gate. The three-byte `ED-EE` families use their own two-handoff decoder rather than this two-byte page pipeline.
+2. `F2`, `F3`, `F5`, and `F6` enter the generic multiplier decoder. `F1` and `FE` enter the shared width-two decoder. `FB-FD` enter the shared condition gate. `EC`, `F0`, `F4`, `F7`, `F8`, `F9`, `FA`, and `FF` have dedicated decoders. The three-byte `ED-EE` families use their own two-handoff decoder.
 3. The selected decoder advances `PC`, consumes the secondary byte, and starts speculative fetch of the following primary opcode.
 4. A truncated page performs one upper-bound check.
-5. A direct dense page calculates the fixed-stride word address and executes one `IJMP` into the operand-specialized slot. A condition-false `FB-FD` instruction bypasses its shared table.
+5. A direct dense page calculates the slot's word address and executes one `IJMP`. `F7` selects the stride by secondary range. A condition-false `FB-FD` instruction bypasses its shared table.
 6. `EC` dynamically decodes two architectural registers and runs its shared 16-iteration divider. `FF` decodes pair operands and enters an inline handler or the soft-float bridge. `F1-F7` slots perform the operation and `RJMP` to their assigned cluster continuation. `F8` selects the saved flag and destination register at runtime and dispatches locally. `F9` dynamically decodes both architectural-register pointers, performs the selected bitwise operation, and returns through Cluster A. `FA` immediate entries jump directly to shared shift bodies while register-count entries forward through `MOV`/`RJMP` pairs. `FB-FD` use the shared conditional-move table, and `FE` slots forward to shared multiplication bodies.
 7. The assigned cluster continuation consumes the speculative following primary byte and resumes primary dispatch.
 
-There is no run-time architectural-register decoding for the dense `F1-F7` fast paths, `FA`, `FB-FD`, or `FE`. `FF` deliberately decodes pair operands at run time. `EC`, `F0 69-6D`, `F8`, and `F9` dynamically decode architectural-register operands from their trailing byte. `FA` uses immediate body jumps plus register-count forwarding entries, `FE` uses forwarding entries, and `FB-FD` share one operand table.
+The dense `F1-F7` slots specialize operands at assembly time. The shared `F7` SRAM-load continuations decode the pointer register for writeback, and the flash continuations decode the destination. `EC`, `F0 69-6D`, `F8`, `F9`, and `FF` decode architectural-register operands at runtime. `FA` uses immediate body jumps plus register-count forwarding entries, `FE` uses forwarding entries, and `FB-FD` share one operand table.
 
 ---
 
@@ -2975,7 +2942,7 @@ Use a secondary register in AVR `r16-r31`:
 
 ```asm
 cp    secondary, page_limit
-brsh  .Linvalid_secondary
+brsh  secondary_overflow
 ```
 
 Valid path:
@@ -2991,14 +2958,14 @@ Shared code cost:
 
 ```text
 CP + BRSH in the generic decoder    2 words
-adjacent invalid-secondary RJMP     1 word
+adjacent overflow RJMP              1 word
 ```
 
-The comparison and invalid shim are emitted once, not once per page. Each page contributes only its preloaded limit and two-word multiplier stub, included in the 68-byte combined bounded-decoder infrastructure.
+Pages using the generic decoder share the comparison and overflow branch. The three-word pages share one multiplier stub and the four-word pages share another. The generic and shared width-two decoders occupy 62 bytes combined.
 
 For two- through four-word pages, these two valid-path cycles can replace cadence padding. For larger pages, the check remains worthwhile even if it contributes to a small overrun: omitting the unused table tail saves hundreds or thousands of bytes.
 
-The nine bounded-table pages perform this upper-bound check in either the generic or shared width-two decoder. `F8` checks `secondary < 0x30` in its dedicated decoder. `FB-FD` use `secondary < 0x80`; bit 6 selects the inverse condition and bits 5:0 index the shared table. `F9` needs no register-field bounds check because each operand is a three-bit index; operation value `11` traps locally. `FE` uses `secondary < 0x40`. The duplicate upper-register combinations removed from `F1`, `F2`, and `F5`, together with the contiguous `MOV32` additions in `F2`, leave each valid range contiguous.
+The nine bounded-table pages check the upper bound in their respective decoders. `F8` checks `secondary < 0x30` in its dedicated decoder. `FB-FD` use `secondary < 0x80`; bit 6 selects the inverse condition and bits 5:0 index the shared table. `F9` needs no register-field bounds check because each operand is a three-bit index; operation value `11` traps locally. `FE` uses `secondary < 0x40`. The duplicate upper-register combinations removed from `F1`, `F2`, and `F5`, together with the contiguous `MOV32` additions in `F2`, leave each valid range contiguous.
 
 ---
 
@@ -3010,7 +2977,7 @@ slotAddressWords = tableBaseWords + secondary * slotWords
 
 ### 25.1. Generic multiplier decoder
 
-`F0` and `F2-F7` use four two-word width stubs and one generic multiplier decoder. With cycle-9 primary entry, the setup/stub path reaches the secondary-byte `IN` on cycle 17 and the following-primary `OUT` on cycle 18:
+`F2`, `F3`, `F5`, and `F6` use two two-word width stubs and one generic multiplier decoder. With cycle-9 primary entry, the setup/stub path reaches the secondary-byte `IN` on cycle 17 and the following-primary `OUT` on cycle 18:
 
 ```asm
 bounded_page_decode:
@@ -3022,18 +2989,18 @@ bounded_page_decode:
     adc   r6, r2
 
     cp    secondary, page_limit
-    brsh  invalid_secondary
+    brsh  secondary_overflow
 
     mul   secondary, page_multiplier
     add   ZL, r0
     adc   ZH, r1
     ijmp
 
-invalid_secondary:
-    rjmp  trap_entry
+secondary_overflow:
+    rjmp  secondary_overflow_dispatch
 ```
 
-Reading `SPDR` before the new `OUT` makes this a standard handoff; it needs no interrupt mask or SREG wrapper. The four width stubs plus decoder and invalid shim occupy **20 words / 40 bytes**.
+Reading `SPDR` before the new `OUT` makes this a standard handoff; it needs no interrupt mask or SREG wrapper. The two width stubs, decoder, and trap and overflow landings occupy **17 words / 34 bytes**.
 
 ### 25.2. Shared two-word decoder
 
@@ -3050,7 +3017,7 @@ bounded_width_2_decode:
     adc   r6, r2
 
     cp    secondary, page_limit
-    brsh  invalid_secondary
+    brsh  secondary_overflow
 
     add   ZL, secondary
     adc   ZH, ZERO
@@ -3059,7 +3026,7 @@ bounded_width_2_decode:
     ijmp
 ```
 
-The two complete 16-bit additions preserve the ninth offset bit for `F1` entries `0x80-0x8F`. This decoder occupies **14 words / 28 bytes**. With the generic decoder and stubs, bounded-page infrastructure occupies **34 words / 68 bytes**. The dedicated `FA` decoder adds **20 words / 40 bytes**, for **54 words / 108 bytes** of secondary decode infrastructure in total.
+The two complete 16-bit additions form the slot's word address and preserve carry into the high byte. This decoder occupies **14 words / 28 bytes**.
 
 ### 25.3. Dedicated `FA` shift decoder
 
@@ -3092,7 +3059,7 @@ The companion CALL/ADJSP/SETSP checks add **20 bytes**, moving the core span fro
 
 ### 26.2. Reference order and estimated word ranges
 
-The following single-section order is a reference layout that keeps the major static transfers in range. The listed fixed-size blocks reflect the shown assembly sequences. The ordinary `F0` body block uses the budgeted allocation from Section 34; implementations may vary within the permitted size range provided all static transfers remain in range and no interior power-of-two alignment gaps are introduced.
+The following reference layout estimates the original fixed-width table arrangement, before the trailing families moved to runtime handlers and the `F7` load slots shrank. It illustrates the placement constraints that keep major static transfers in range. Section 33 gives the current executable table sizes. Implementations keep all static transfers in range and avoid interior power-of-two alignment gaps.
 
 | Order | Block | Start word | End word, exclusive | Words | Bytes |
 |---:|---|---:|---:|---:|---:|
@@ -3394,7 +3361,7 @@ mov   dL, r3
 rjmp  cluster_c_tail_18
 ```
 
-The zero and nonzero paths are equal-time. These improvements justify moving `INC16`/`DEC16` from `F6` to `F4` and retaining the five-word `BOOL` implementation in `F7`.
+The zero and nonzero paths of the former dense `BOOL` implementation have equal timing. The current shared handler also uses the constant one.
 
 The former five-word `CSET` slots used `MOV dL,r3`. The shared F8 decoder now uses `EOR r25,r3` to invert the materialized bit when secondary bit 3 is set.
 
@@ -3468,9 +3435,10 @@ The sequences shown in the page definitions illustrate efficient implementations
 | `F5 CMP`, `LD16`, `ST16` | 39 |
 | `F6 TST16` | 39 |
 | Other `F6` slots | 38 |
-| `F7 LD8U+` | 39 |
-| `F7 LD16+`, `ST16+` | 40 |
-| Other `F7` slots | 38 |
+| `F7 LD8U r0,[r6+]` from SRAM | 51 |
+| `F7 LD16 r0,[r6+]` from SRAM | 52 |
+| `F7 ST16+` | 40 |
+| Other dense `F7` slots | 38 |
 | `F8` all conditions | 41 |
 | `ED-EE` byte / word memory | 54 / 55 |
 | `F9 AND` / `OR` / `XOR` | 49 / 50 / 51 |
@@ -3511,7 +3479,7 @@ Sections 9 and 19 give the cycle targets used when sizing and arranging the refe
 | `F4` | 184 | 3 | 1104 | 1536 | 432 |
 | `F5` | 96 | 4 | 768 | 2048 | 1280 |
 | `F6` | 80 | 4 | 640 | 2048 | 1408 |
-| `F7` | 144 | 5 | 1440 | 2560 | 1120 |
+| `F7` | 132 | 4 (loads), 5 (others) | 1192 | 2432 | 1240 |
 | `FA` register table | 48 | 2 | 192 | 1024 | 832 |
 | `FB-FD` shared table | 64 | 2 | 256 | 1024 | 768 |
 | `FE` | 64 | 2 | 256 | 1024 | 768 |
@@ -3761,7 +3729,9 @@ The block occupies 95 AVR words (190 bytes), including the six-word copy helper 
 
 ## 30.3. Runtime-decoded trailing families
 
-A dense page is a fixed-width table indexed by the secondary byte, so a rarely executed family costs its full slot width in every entry. Only families at the end of a page can leave the table without changing the encoding: the page's bound is lowered to the end of the last remaining family, and the bound check, instead of trapping, branches to `secondary_overflow_dispatch`. The dispatcher identifies the page from the limit register (`r25`), which is unique per page except that F3 and FE both use `0x40`; the table base in `Z` separates those two. A secondary beyond the family's own range is still an invalid-secondary trap. Each handler decodes its operands from the secondary byte at run time and ends in the standard dispatch; it starts after the bound check on cycle 25 or later, so the following opcode's read is always legal.
+Moving a trailing family out of its dense table lowers the table bound. An opcode at or above that bound branches to the overflow path. The shared dispatcher identifies the page from the limit register (`r25`) and uses the table base in `Z` to distinguish `F3` from `FE`, which both use `0x40`. The dedicated `F7` decoder branches directly to its overflow handler. Each handler validates the secondary, decodes its operands at runtime, and ends in the standard dispatch.
+
+The table records the original move to runtime handlers. The dedicated `F7` decoder later reduced `ASR32.1` to 61 cycles and `BOOL` to 53 cycles.
 
 | Page | Family | Secondaries | Table bytes removed | Cycles before | Cycles after | Suite executions |
 |---|---|---|---:|---:|---:|---:|
@@ -3866,17 +3836,17 @@ F3 table                           384
 F4 table                         1,104
 F5 table                           768
 F6 table                           640
-F7 table                         1,320
+F7 table                         1,192
 FA immediate jump table              26
 FA register forwarding table         192
 shared FB-FD move table             256
 FE forwarding table                256
 FF fixed-register table            120
                                   ------
-all executable tables            8,466 bytes
+all executable tables            8,338 bytes
 ```
 
-The secondary executable tables total **6,414 bytes**, including the 120-byte FF table (the F1, F3 and F7 tables stop before their runtime-decoded trailing families, Section 30.3). `EC`, `ED-EE`, `F8`, and `F9` have no executable tables. The 64-byte F8 decoder/dispatch is accounted for separately. Runtime-decoded `F0` subsystems and the 74-byte `ED-EE` handler are accounted for separately.
+The secondary executable tables total **6,286 bytes**, including the 120-byte FF table (the F1, F3 and F7 tables stop before their runtime-decoded trailing families, Section 30.3). `EC`, `ED-EE`, `F8`, and `F9` have no executable tables. The 64-byte F8 decoder/dispatch is accounted for separately. Runtime-decoded `F0` subsystems and the 74-byte `ED-EE` handler are accounted for separately.
 
 ## 34. Reference core-size estimate
 

@@ -15,8 +15,8 @@
    37   SEXT8 r0
    48   SWAP8 r0
    37   BSWAP16 r0
-   58   BOOL r0 (zero)
-   58   BOOL r0 (nonzero)
+   53   BOOL r0 (zero)
+   53   BOOL r0 (nonzero)
    19   PUSH16 r0
    18   POP16 r0
    35   ADJSP simm8
@@ -46,7 +46,7 @@
    36   LSR16.1 r0
    36   ASR16.1 r0
    38   LSR32.1 q0
-   66   ASR32.1 q0
+   61   ASR32.1 q0
    42   SHL16V r4,r5 (count 0)
    45   SHL16V r4,r5 (count 1)
    50   SHL16V r4,r5 (count 2)
@@ -360,10 +360,10 @@
    44   LD16 r0,[r6] (dense F5)
   267   LD16 r0,[r6] (flash dense F5)
    39   ST16 [r6],r0 (dense F5)
-   43   LD8U r0,[r6+] (dense F7)
-  259   LD8U r0,[r6+] (flash dense F7)
-   46   LD16 r0,[r6+] (dense F7)
-  277   LD16 r0,[r6+] (flash dense F7)
+   51   LD8U r0,[r6+] (dense F7)
+  258   LD8U r0,[r6+] (flash dense F7)
+   52   LD16 r0,[r6+] (dense F7)
+  274   LD16 r0,[r6+] (flash dense F7)
    38   ST8 [r6+],r0 (dense F6)
    40   ST16 [r6+],r0 (dense F7)
    72   LD8U r0,[r1] (cold general F0)

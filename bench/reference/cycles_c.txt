@@ -5,7 +5,7 @@
      1645150   bitfields.c
       728686   boolean_select.c
       230702   bounded_multiply.c
-       51723   bounded_shifts.c
+       51763   bounded_shifts.c
      1265654   bubble1.c
      1124534   bubble2.c
      1736356   bubble4.c
@@ -19,8 +19,8 @@
        58561   complex_casinh_O0.c
        22944   complex_catanh.c
        23776   complex_catanh_O0.c
-       47997   complex_cpow.c
-       49701   complex_cpow_O0.c
+       47992   complex_cpow.c
+       49696   complex_cpow_O0.c
          808   complex_creal.c
         1640   complex_creal_O0.c
       569607   conditional_fdiv_likely.c
@@ -28,26 +28,26 @@
       454603   conditional_fdiv_skipped.c
       569607   conditional_fdiv_taken.c
       423627   conditional_fdiv_unlikely.c
-     6975947   constant_arith.c
+     6988235   constant_arith.c
        42462   constant_init.c
       126138   count_leading_zeros.c
       211390   count_trailing_zeros.c
       736662   crc16.c
-     1977896   ctype_isalnum.c
-     1714728   ctype_isalpha.c
-     1729120   ctype_isblank.c
-     1729120   ctype_iscntrl.c
-     1609872   ctype_isdigit.c
-     1609872   ctype_isgraph.c
-     1609872   ctype_islower.c
-     1609872   ctype_isprint.c
-     1933848   ctype_ispunct.c
-     1801080   ctype_isspace.c
-     1609872   ctype_isupper.c
-     1977896   ctype_isxdigit.c
-     1615832   ctype_tolower.c
-     1615832   ctype_toupper.c
-     1438927   div_pow2.c
+     1988176   ctype_isalnum.c
+     1725008   ctype_isalpha.c
+     1739400   ctype_isblank.c
+     1739400   ctype_iscntrl.c
+     1620152   ctype_isdigit.c
+     1620152   ctype_isgraph.c
+     1620152   ctype_islower.c
+     1620152   ctype_isprint.c
+     1944128   ctype_ispunct.c
+     1811360   ctype_isspace.c
+     1620152   ctype_isupper.c
+     1988176   ctype_isxdigit.c
+     1626112   ctype_tolower.c
+     1626112   ctype_toupper.c
+     1441327   div_pow2.c
       461284   divmod.c
        20902   draw_text.c
        20949   draw_text_P.c
@@ -62,7 +62,7 @@
     10421377   loop_control.c
      3266708   loop_shapes.c
       159365   math_acos.c
-      199633   math_acosh.c
+      199473   math_acosh.c
       155863   math_asin.c
       161207   math_asin_general.c
       200619   math_asinh.c
@@ -73,15 +73,15 @@
       207679   math_atanh.c
       213543   math_cbrt.c
        36826   math_ceil.c
-      120407   math_classify.c
-       50717   math_classify_fpclassify_exceptional.c
-       63785   math_classify_fpclassify_normal.c
+      120087   math_classify.c
+       50597   math_classify_fpclassify_exceptional.c
+       63625   math_classify_fpclassify_normal.c
        38013   math_classify_isfinite_exceptional.c
        38013   math_classify_isfinite_normal.c
        39741   math_classify_isinf_exceptional.c
        39741   math_classify_isinf_normal.c
-       38781   math_classify_isnan_exceptional.c
-       38781   math_classify_isnan_normal.c
+       38621   math_classify_isnan_exceptional.c
+       38621   math_classify_isnan_normal.c
        40765   math_classify_isnormal_exceptional.c
        40765   math_classify_isnormal_normal.c
        35389   math_classify_signbit_exceptional.c
@@ -133,7 +133,7 @@
        86763   math_lrint.c
        60079   math_lround.c
       102131   math_modf.c
-       22625   math_nan.c
+       22785   math_nan.c
        77043   math_nearbyint.c
       124880   math_nextafter.c
       480337   math_pow.c
@@ -292,14 +292,14 @@
       152735   math_trig_tan_large.c
       125780   math_trig_tan_poles.c
        35586   math_trunc.c
-       17444   memory_services.c
+       17828   memory_services.c
      1036912   mixed_width.c
       754074   multiply.c
-     1135227   narrow_arithmetic.c
+     1149563   narrow_arithmetic.c
      1249833   normalized_loads.c
       784606   packed_fields.c
       280619   pointer_table.c
-      886687   pointer_walk.c
+      903071   pointer_walk.c
       210826   poly12_guest.c
       142677   poly12_native.c
        36901   poly1_guest.c
@@ -318,61 +318,61 @@
       499082   progmem_widen_ldp32_words.c
      1412178   record_scan.c
       138473   record_stride.c
-      378141   record_stride_nested.c
+      379037   record_stride_nested.c
      2126351   register_cleanup.c
      1817334   reverse_walk.c
       946559   rotate32.c
      1218632   saturating_math.c
       701062   select.c
-      382303   shifts.c
+      384223   shifts.c
      1626323   short_circuit.c
       354586   sieve.c
       284922   small_memops.c
       149790   stack_array.c
       241989   stack_base_nested.c
-     2329879   stack_frames.c
+     2376919   stack_frames.c
      6835186   state_machine.c
-     4182497   stdio_scan_float.c
-     4604065   stdio_scan_integer.c
-     2993025   stdio_scan_string.c
-      152410   stdlib_abs.c
-      919660   stdlib_atoi.c
-     5759375   stdlib_atol.c
-    50143725   stdlib_atoll.c
-      213003   stdlib_div.c
-      184239   stdlib_labs.c
-     1464360   stdlib_ldiv.c
+     4184577   stdio_scan_float.c
+     4605505   stdio_scan_integer.c
+     2992961   stdio_scan_string.c
+      153690   stdlib_abs.c
+      920300   stdlib_atoi.c
+     5760015   stdlib_atol.c
+    50188397   stdlib_atoll.c
+      213643   stdlib_div.c
+      185519   stdlib_labs.c
+     1465128   stdlib_ldiv.c
       824461   stdlib_llabs.c
-    35291007   stdlib_lldiv.c
-     4400040   stdlib_strtod.c
-     4382760   stdlib_strtof.c
-     6677703   stdlib_strtol.c
-    58573427   stdlib_strtoll.c
-     6749895   stdlib_strtoul.c
-    59952323   stdlib_strtoull.c
-     2125256   string_memchr.c
-     4529710   string_memchr_p.c
-    24560877   string_scan.c
-     1177256   string_strchr.c
-     2303950   string_strchr_p.c
-     4777605   string_strcspn.c
-     5679004   string_strcspn_p.c
-     1518661   string_strncmp.c
-     2136538   string_strncmp_p.c
-      915077   string_strnlen.c
-     1841391   string_strnlen_p.c
-     4872584   string_strpbrk.c
-     4684594   string_strpbrk_p.c
-     1596872   string_strrchr.c
-     3388942   string_strrchr_p.c
-     6483173   string_strspn.c
-     7754204   string_strspn_p.c
-     1882024   string_strstr.c
-     2121970   string_strstr_p.c
-     3365942   string_strtok.c
-     4371977   string_strtok_p.c
-     3532783   string_strtok_r.c
-     4240329   string_strtok_r_p.c
+    35291775   stdlib_lldiv.c
+     4400680   stdlib_strtod.c
+     4383400   stdlib_strtof.c
+     6678343   stdlib_strtol.c
+    58623859   stdlib_strtoll.c
+     6750535   stdlib_strtoul.c
+    60004675   stdlib_strtoull.c
+     2127176   string_memchr.c
+     4531630   string_memchr_p.c
+    24635949   string_scan.c
+     1179176   string_strchr.c
+     2305870   string_strchr_p.c
+     4779365   string_strcspn.c
+     5680924   string_strcspn_p.c
+     1549509   string_strncmp.c
+     2157018   string_strncmp_p.c
+      936037   string_strnlen.c
+     1843311   string_strnlen_p.c
+     4874504   string_strpbrk.c
+     4686514   string_strpbrk_p.c
+     1598792   string_strrchr.c
+     3390862   string_strrchr_p.c
+     6484933   string_strspn.c
+     7756124   string_strspn_p.c
+     1883944   string_strstr.c
+     2123890   string_strstr_p.c
+     3368502   string_strtok.c
+     4374537   string_strtok_p.c
+     3535343   string_strtok_r.c
+     4242889   string_strtok_r_p.c
       432399   struct_copy.c
       905559   switch.c
         2744   sys_memcmp.c
@@ -394,9 +394,9 @@
        35690   tilessprite16.c
        32496   tilessprite16_cached.c
        69032   tilessprite_cached.c
-      491528   volatile_rmw.c
+      493448   volatile_rmw.c
       498034   wide_add_sub.c
      1044534   wide_compare.c
      2070045   wide_divmod.c
-      424518   wide_mul.c
-      178755   wide_shifts.c
+      425478   wide_mul.c
+      178735   wide_shifts.c

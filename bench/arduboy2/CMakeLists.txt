@@ -21,7 +21,7 @@ ExternalProject_Add(avm_bench_arduino_avr_core
 
 set(bench_sources)
 set(bench_objects)
-foreach(name main logic sprites hud frame)
+foreach(name main logic sprites hud frame shapes)
     set(source "${CMAKE_CURRENT_SOURCE_DIR}/${name}.cpp")
     set(object "${CMAKE_CURRENT_BINARY_DIR}/avm/${name}.o")
     list(APPEND bench_sources "${source}")

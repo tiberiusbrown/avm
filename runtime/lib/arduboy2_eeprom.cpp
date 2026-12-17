@@ -4,6 +4,7 @@
 namespace {
 // Keep the native Arduboy2 layout so existing device settings are readable.
 constexpr uintptr_t system_flags = 1;
+constexpr uintptr_t audio_on_off = 2;
 constexpr uintptr_t unit_id = 8;
 constexpr uintptr_t unit_name = 10;
 constexpr uint8_t show_name = 1u << 0;
@@ -25,6 +26,19 @@ void write_flag(uint8_t mask, bool value)
     const uint8_t previous = read_byte(system_flags);
     update_byte(system_flags, value ? previous | mask : previous & ~mask);
 }
+}
+
+void Arduboy2Audio::begin()
+{
+    if(read_byte(audio_on_off))
+        on();
+    else
+        off();
+}
+
+void Arduboy2Audio::saveOnOff()
+{
+    update_byte(audio_on_off, enabled());
 }
 
 uint16_t Arduboy2Base::readUnitID()

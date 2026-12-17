@@ -38,7 +38,7 @@ file(GLOB library_sources "${library}/*.cpp")
 execute_process(COMMAND "${AVR_GXX}" ${flags} -std=gnu++11 -fno-exceptions
     -fno-threadsafe-statics -Wl,--gc-sections
     "${SOURCE_DIR}/main.cpp" "${SOURCE_DIR}/logic.cpp" "${SOURCE_DIR}/sprites.cpp"
-    "${SOURCE_DIR}/hud.cpp" "${SOURCE_DIR}/frame.cpp"
+    "${SOURCE_DIR}/hud.cpp" "${SOURCE_DIR}/frame.cpp" "${SOURCE_DIR}/shapes.cpp"
     ${library_sources} "${core}/Print.cpp" "${core}/WMath.cpp" "${core}/new.cpp"
     ${core_objects} -o "${OUTPUT_DIR}/arduboy2.elf" COMMAND_ERROR_IS_FATAL ANY)
 execute_process(COMMAND "${AVR_OBJCOPY}" -O ihex -R .eeprom "${OUTPUT_DIR}/arduboy2.elf"

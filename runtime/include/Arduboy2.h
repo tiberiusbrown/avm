@@ -30,7 +30,7 @@
 #define HEX 16
 
 #define AVM_ARDUBOY2_UNAVAILABLE(message) __attribute__((unavailable(message)))
-#define AVM_ARDUBOY2_GUEST_WARNING(condition, message) \
+#define AVM_ARDUBOY2_WARNING(condition, message) \
     __attribute__((diagnose_if(condition, message, "warning")))
 
 class String;
@@ -60,10 +60,10 @@ public:
     static void off();
     static void toggle() { enabled() ? off() : on(); }
 
-    AVM_ARDUBOY2_UNAVAILABLE("AVM initializes audio independently of Arduboy2 settings")
-    static void begin();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM audio does not use the Arduboy2 EEPROM setting")
-    static void saveOnOff();
+    static void begin()
+        AVM_ARDUBOY2_WARNING(true, "audio.begin applies the saved mute setting to the AVM mixer");
+    static void saveOnOff()
+        AVM_ARDUBOY2_WARNING(true, "audio.saveOnOff stores the mute setting. Call audio.begin to restore it");
 };
 
 class Arduboy2Core {
@@ -95,11 +95,11 @@ public:
     static uint8_t SPItransferAndRead(uint8_t data);
     AVM_ARDUBOY2_UNAVAILABLE("AVM presents the shared framebuffer; use drawBitmap and display")
     static void paint8Pixels(uint8_t pixels);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM presents the shared framebuffer; copy the image to getBuffer and use display")
+    AVM_ARDUBOY2_UNAVAILABLE("AVM cannot paint the display independently of the framebuffer")
     static void paintScreen(const uint8_t PROGMEM *image);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM presents the shared framebuffer; copy the image to getBuffer and use display")
+    AVM_ARDUBOY2_UNAVAILABLE("AVM cannot paint the display independently of the framebuffer")
     static void paintScreen(uint8_t *image, bool clear = false);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM presents the shared framebuffer; use clear and display")
+    AVM_ARDUBOY2_UNAVAILABLE("AVM cannot blank the display independently of the framebuffer")
     static void blank();
 
     AVM_ARDUBOY2_UNAVAILABLE("AVM guests have no RGB LED control")
@@ -144,80 +144,82 @@ public:
     static void display(bool clear) { avm_display(clear); }
     static void clear();
     static void fillScreen(uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "fillScreen with inversion renders in AVM guest code");
+        AVM_ARDUBOY2_WARNING(color > WHITE, "fillScreen with inversion renders in AVM guest code");
     static void drawPixel(int16_t x, int16_t y, uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(true,
+        AVM_ARDUBOY2_WARNING(true,
             "drawPixel renders in AVM guest code. Use native sprite or rectangle drawing for groups of pixels");
     static uint8_t getPixel(uint8_t x, uint8_t y)
-        AVM_ARDUBOY2_GUEST_WARNING(true,
+        AVM_ARDUBOY2_WARNING(true,
             "getPixel reads the framebuffer in AVM guest code. Use getBuffer for bulk reads");
     static void drawFastHLine(int16_t x, int16_t y, uint8_t w, uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "drawFastHLine with inversion renders in AVM guest code")
+        AVM_ARDUBOY2_WARNING(color > WHITE, "drawFastHLine with inversion renders in AVM guest code")
     {
         fillRect(x, y, w, 1, color);
     }
     static void drawFastVLine(int16_t x, int16_t y, uint8_t h, uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "drawFastVLine with inversion renders in AVM guest code")
+        AVM_ARDUBOY2_WARNING(color > WHITE, "drawFastVLine with inversion renders in AVM guest code")
     {
         fillRect(x, y, 1, h, color);
     }
     static void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
                          uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(true,
+        AVM_ARDUBOY2_WARNING(true,
             "drawLine renders in AVM guest code. Use drawFastHLine or drawFastVLine for solid axis-aligned lines");
     static void drawRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
                          uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "drawRect with inversion renders in AVM guest code");
+        AVM_ARDUBOY2_WARNING(color > WHITE, "drawRect with inversion renders in AVM guest code");
     static void fillRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
                          uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "fillRect with inversion renders in AVM guest code");
+        AVM_ARDUBOY2_WARNING(color > WHITE, "fillRect with inversion renders in AVM guest code");
     static void drawCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(true,
+        AVM_ARDUBOY2_WARNING(true,
             "drawCircle renders in AVM guest code. Use a sprite for frequently drawn circles");
     static void fillCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(true,
+        AVM_ARDUBOY2_WARNING(true,
             "fillCircle renders in AVM guest code. Use a sprite for frequently drawn circles");
     static void drawBitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
                            uint8_t w, uint8_t h, uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(true,
+        AVM_ARDUBOY2_WARNING(true,
             "drawBitmap renders in AVM guest code; add a sprite header and use Sprites::drawSelfMasked or Sprites::drawErase for frequent draws");
     static void drawSlowXYBitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
                                  uint8_t w, uint8_t h, uint8_t color = WHITE)
-        AVM_ARDUBOY2_GUEST_WARNING(true,
+        AVM_ARDUBOY2_WARNING(true,
             "drawSlowXYBitmap renders in AVM guest code; convert the asset to page-major Sprites format for frequent draws");
 
     static bool collide(Point point, Rect rect);
     static bool collide(Rect a, Rect b);
 
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy boot sequence; use begin")
-    static void beginDoFirst();
+    static void beginDoFirst()
+        AVM_ARDUBOY2_WARNING(true,
+            "beginDoFirst uses AVM startup and skips native startup button actions");
     AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy boot sequence")
     static void flashlight();
     AVM_ARDUBOY2_UNAVAILABLE("AVM has no system button actions")
     static void systemButtons();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    static void bootLogo();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
+    static void bootLogo()
+        AVM_ARDUBOY2_WARNING(true, "bootLogo animates without LED effects on AVM");
+    AVM_ARDUBOY2_UNAVAILABLE("AVM does not decode the compressed Arduboy logo. Use bootLogo")
     static void bootLogoCompressed();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    static void bootLogoSpritesSelfMasked();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    static void bootLogoSpritesOverwrite();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    static void bootLogoSpritesBSelfMasked();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    static void bootLogoSpritesBOverwrite();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy boot logo sequence")
-    static bool bootLogoShell(void (&drawLogo)(int16_t));
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    static const uint8_t PROGMEM arduboy_logo[];
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
+    static void bootLogoSpritesSelfMasked()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesSelfMasked animates without LED effects on AVM");
+    static void bootLogoSpritesOverwrite()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesOverwrite animates without LED effects on AVM");
+    static void bootLogoSpritesBSelfMasked()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesBSelfMasked animates without LED effects on AVM");
+    static void bootLogoSpritesBOverwrite()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesBOverwrite animates without LED effects on AVM");
+    static bool bootLogoShell(void (&drawLogo)(int16_t))
+        AVM_ARDUBOY2_WARNING(true, "bootLogoShell animates the supplied logo without LED effects");
+    static const uint8_t PROGMEM arduboy_logo[176];
+    AVM_ARDUBOY2_UNAVAILABLE("AVM supplies the uncompressed Arduboy bitmap and sprite")
     static const uint8_t PROGMEM arduboy_logo_compressed[];
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    static const uint8_t PROGMEM arduboy_logo_sprite[];
+    static const uint8_t PROGMEM arduboy_logo_sprite[178];
 
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no frame overrun LED; use nextFrame")
-    static bool nextFrameDEV();
+    static bool nextFrameDEV()
+        AVM_ARDUBOY2_WARNING(true, "nextFrameDEV uses nextFrame without the frame overrun LED")
+    {
+        return nextFrame();
+    }
     AVM_ARDUBOY2_UNAVAILABLE("AVM frame pacing does not measure cpuLoad")
     static int cpuLoad();
     AVM_ARDUBOY2_UNAVAILABLE("use buttonsState or the polled justPressed and justReleased APIs")
@@ -228,18 +230,18 @@ public:
     AVM_ARDUBOY2_UNAVAILABLE("AVM does not decode Arduboy compressed bitmaps; convert the asset to drawBitmap or Sprites format")
     static void drawCompressed(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
                                uint8_t color = WHITE);
-    AVM_ARDUBOY2_UNAVAILABLE("drawRoundRect is outside the AVM Arduboy2 graphics subset")
     static void drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t r,
-                              uint8_t color = WHITE);
-    AVM_ARDUBOY2_UNAVAILABLE("fillRoundRect is outside the AVM Arduboy2 graphics subset")
+                              uint8_t color = WHITE)
+        AVM_ARDUBOY2_WARNING(true, "drawRoundRect rasterizes its corners in AVM guest code");
     static void fillRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t r,
-                              uint8_t color = WHITE);
-    AVM_ARDUBOY2_UNAVAILABLE("drawTriangle is outside the AVM Arduboy2 graphics subset; use drawLine")
+                              uint8_t color = WHITE)
+        AVM_ARDUBOY2_WARNING(true, "fillRoundRect rasterizes its corners in AVM guest code");
     static void drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
-                             int16_t x2, int16_t y2, uint8_t color = WHITE);
-    AVM_ARDUBOY2_UNAVAILABLE("fillTriangle is outside the AVM Arduboy2 graphics subset")
+                             int16_t x2, int16_t y2, uint8_t color = WHITE)
+        AVM_ARDUBOY2_WARNING(true, "drawTriangle renders with drawLine in AVM guest code");
     static void fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
-                             int16_t x2, int16_t y2, uint8_t color = WHITE);
+                             int16_t x2, int16_t y2, uint8_t color = WHITE)
+        AVM_ARDUBOY2_WARNING(true, "fillTriangle computes its scanlines in AVM guest code");
 
     static uint16_t readUnitID();
     static void writeUnitID(uint16_t id);
@@ -251,6 +253,14 @@ public:
     static void writeShowUnitNameFlag(bool value);
     static bool readShowBootLogoLEDsFlag();
     static void writeShowBootLogoLEDsFlag(bool value);
+
+protected:
+    static void drawLogoBitmap(int16_t y);
+    static void drawLogoSpritesSelfMasked(int16_t y);
+    static void drawLogoSpritesOverwrite(int16_t y);
+    static void drawLogoSpritesBSelfMasked(int16_t y);
+    static void drawLogoSpritesBOverwrite(int16_t y);
+    static bool animateBootLogo(void (&drawLogo)(int16_t), uint8_t frame_delay);
 };
 
 class Arduboy2 : public Arduboy2Base {
@@ -279,7 +289,7 @@ public:
 
     static void drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t bg,
                          uint8_t size)
-        AVM_ARDUBOY2_GUEST_WARNING(size && (size > 1 || color > WHITE || bg > WHITE),
+        AVM_ARDUBOY2_WARNING(size && (size > 1 || color > WHITE || bg > WHITE),
             "drawChar with scaling or inversion renders in AVM guest code");
     size_t write(uint8_t c);
     size_t write(const uint8_t *buffer, size_t size);
@@ -300,19 +310,32 @@ public:
         return count + println();
     }
 
-    AVM_ARDUBOY2_UNAVAILABLE("AVM does not ship the Arduboy boot logo")
-    void bootLogoText();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy boot logo sequence")
-    void bootLogoExtra();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM Arduboy2 text uses printable ASCII")
-    static void setTextRawMode(bool raw);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM Arduboy2 text uses printable ASCII")
-    static bool getTextRawMode();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM uses AVM_FONT_5X7 instead of the Arduboy font table")
+    void bootLogo()
+        AVM_ARDUBOY2_WARNING(true, "bootLogo animates without LED effects on AVM");
+    AVM_ARDUBOY2_UNAVAILABLE("AVM does not decode the compressed Arduboy logo. Use bootLogo")
+    void bootLogoCompressed();
+    void bootLogoSpritesSelfMasked()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesSelfMasked animates without LED effects on AVM");
+    void bootLogoSpritesOverwrite()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesOverwrite animates without LED effects on AVM");
+    void bootLogoSpritesBSelfMasked()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesBSelfMasked animates without LED effects on AVM");
+    void bootLogoSpritesBOverwrite()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoSpritesBOverwrite animates without LED effects on AVM");
+    void bootLogoText()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoText animates without LED effects on AVM");
+    void bootLogoExtra()
+        AVM_ARDUBOY2_WARNING(true, "bootLogoExtra displays the saved unit name using Arduboy2 glyphs");
+    static void setTextRawMode(bool raw) { text_raw = raw; }
+    static bool getTextRawMode() { return text_raw; }
+    AVM_ARDUBOY2_UNAVAILABLE("use setTextRawMode to select the Arduboy2 glyph set")
     static const uint8_t PROGMEM font5x7[];
     size_t print(double value, int digits = 2);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM Arduboy2 print supports double; cast explicitly or format a string")
-    size_t print(long double value, int digits = 2);
+    size_t print(long double value, int digits = 2)
+        AVM_ARDUBOY2_WARNING(true, "print formats long double through the AVM double overload")
+    {
+        return print(static_cast<double>(value), digits);
+    }
     AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduino String; pass a C string")
     size_t print(const String &text);
     AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduino Printable")
@@ -321,12 +344,13 @@ public:
     size_t print(const __FlashStringHelper *text);
 
 private:
+    static void drawLogoText(int16_t y);
     static int16_t cursor_x, cursor_y;
     static uint8_t text_color, text_background, text_size;
-    static bool text_wrap;
+    static bool text_wrap, text_raw;
 };
 
 #undef AVM_ARDUBOY2_UNAVAILABLE
-#undef AVM_ARDUBOY2_GUEST_WARNING
+#undef AVM_ARDUBOY2_WARNING
 
 #endif

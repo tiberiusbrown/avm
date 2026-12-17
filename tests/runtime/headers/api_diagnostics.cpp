@@ -21,7 +21,7 @@ void test_unsupported_arduboy2(Arduboy2 &arduboy)
   arduboy.setRGBled(0, 0, 0); // expected-error {{AVM guests have no RGB LED control}}
   arduboy.SPItransfer(42); // expected-error {{AVM guests have no direct SPI access}}
   arduboy.setTextRawMode(true); // expected-error {{AVM Arduboy2 text uses printable ASCII}}
-  arduboy.audio.saveOnOff(); // expected-error {{AVM has no Arduboy system EEPROM}}
+  arduboy.audio.saveOnOff(); // expected-error {{AVM audio does not use the Arduboy2 EEPROM setting}}
   arduboy.drawCompressed(0, 0, nullptr); // expected-error {{AVM does not decode Arduboy compressed bitmaps}}
 }
 

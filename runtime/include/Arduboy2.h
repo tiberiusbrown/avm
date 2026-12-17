@@ -13,6 +13,10 @@
 #define INVERT 2
 #define CLEAR_BUFFER true
 
+#define ARDUBOY_UNIT_NAME_LEN 6
+#define ARDUBOY_UNIT_NAME_BUFFER_SIZE (ARDUBOY_UNIT_NAME_LEN + 1)
+#define EEPROM_STORAGE_SPACE_START 16
+
 #define UP_BUTTON (1u << 7)
 #define RIGHT_BUTTON (1u << 6)
 #define LEFT_BUTTON (1u << 5)
@@ -56,9 +60,9 @@ public:
     static void off();
     static void toggle() { enabled() ? off() : on(); }
 
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM; AVM initializes audio")
+    AVM_ARDUBOY2_UNAVAILABLE("AVM initializes audio independently of Arduboy2 settings")
     static void begin();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM; save settings with avm_save")
+    AVM_ARDUBOY2_UNAVAILABLE("AVM audio does not use the Arduboy2 EEPROM setting")
     static void saveOnOff();
 };
 
@@ -237,25 +241,15 @@ public:
     static void fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
                              int16_t x2, int16_t y2, uint8_t color = WHITE);
 
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static uint16_t readUnitID();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static void writeUnitID(uint16_t id);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static uint8_t readUnitName(char *name);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static void writeUnitName(const char *name);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static bool readShowBootLogoFlag();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static void writeShowBootLogoFlag(bool value);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static bool readShowUnitNameFlag();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static void writeShowUnitNameFlag(bool value);
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static bool readShowBootLogoLEDsFlag();
-    AVM_ARDUBOY2_UNAVAILABLE("AVM has no Arduboy system EEPROM")
     static void writeShowBootLogoLEDsFlag(bool value);
 };
 

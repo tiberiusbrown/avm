@@ -68,7 +68,7 @@ function(avm_add_runtime_object)
 endfunction()
 
 set(RUNTIME_SOURCES
-    assert atexit audio_state audio_tone avm wctype wchar_string wchar_numeric wchar_time wchar_stream
+    assert atexit audio_state audio_tone avm eeprom wctype wchar_string wchar_numeric wchar_time wchar_stream
     wchar_format wchar_scan ctype exit fenv font_5x7 font_br4 font_br5 font_br5d_x5 font_br5n
     font_adafruit font_bangalor font_berkelium1541 font_berkelium64 font_birchleaf
     font_blackletter font_blockkie font_bserif font_chunkysans6 font_chunkysans8
@@ -233,6 +233,7 @@ function(avm_runtime_cxx stem source)
 endfunction()
 
 avm_runtime_cxx(arduboy2 lib/arduboy2.cpp)
+avm_runtime_cxx(arduboy2_eeprom lib/arduboy2_eeprom.cpp)
 avm_runtime_cxx(arduboy2_text lib/arduboy2_text.cpp)
 avm_runtime_cxx(cxxabi lib/cxxabi.cpp)
 

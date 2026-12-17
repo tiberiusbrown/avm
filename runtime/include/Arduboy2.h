@@ -309,7 +309,7 @@ public:
 
     static void drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t bg,
                          uint8_t size)
-        AVM_ARDUBOY2_WARNING(size && (size > 1 || color > WHITE || bg > WHITE),
+        AVM_ARDUBOY2_WARNING(size && (size > 2 || color > WHITE || bg > WHITE),
             "drawChar with scaling or inversion renders in AVM guest code");
     size_t write(uint8_t c);
     size_t write(const uint8_t *buffer, size_t size);

@@ -306,8 +306,9 @@ These include per-pixel access, triangle rasterization,
 select guest-rendered lines, circles, or rounded corners, the compiler warns
 for those calls as well. When the arguments
 are known at compile time, it also warns for inverted screen fills, rectangles,
-or fast lines, and for scaled or inverted `drawChar`. Black and white fills
-and size-1 black and white glyphs use native drawing. For frequent sprite
+or fast lines, and for `drawChar` with inversion or sizes greater than two.
+Black and white fills and size-1 and size-2 black and white glyphs use native
+drawing. For frequent sprite
 draws, use the native sprite modes and convert separate masks to interleaved
 image/mask bytes for `drawPlusMask`.
 
@@ -329,8 +330,9 @@ interpreter with the `eeprom_program` service for updates.
   Other bytes use `?`, apart from the normal newline and carriage-return
   handling. `setTextRawMode(true)` selects Arduboy2's 256-glyph CP437 sprite
   font and draws newline and carriage return as glyphs. Both modes use native
-  sprites for size-1 black or white text. Larger and inverted glyphs draw
-  scaled bitmap runs into the framebuffer.
+  sprites for size-1 and size-2 black or white text. The compiler generates the
+  2× sprites from the original 5-column glyphs, preserving the 12×16 character
+  cell. Larger and inverted glyphs draw scaled bitmap runs into the framebuffer.
 - `print` accepts RAM C strings, `F()` strings, characters, integers,
   and `double`. AVM's formatter handles bases 2, 8, 10, and 16 and
   fixed-point floating output. Floating precision is clamped to 0–9 places

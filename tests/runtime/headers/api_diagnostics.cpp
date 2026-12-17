@@ -64,7 +64,7 @@ void test_slow_arduboy2(const uint8_t PROGMEM *bitmap, const uint8_t PROGMEM *ma
   Arduboy2::drawRect(0, 0, 8, 8, INVERT); // expected-warning {{drawRect with inversion renders in AVM guest code}}
   Arduboy2::drawFastHLine(0, 0, 8, INVERT); // expected-warning {{drawFastHLine with inversion renders in AVM guest code}}
   Arduboy2::drawFastVLine(0, 0, 8, INVERT); // expected-warning {{drawFastVLine with inversion renders in AVM guest code}}
-  Arduboy2::drawChar(0, 0, 'A', WHITE, BLACK, 2); // expected-warning {{drawChar with scaling or inversion renders in AVM guest code}}
+  Arduboy2::drawChar(0, 0, 'A', WHITE, BLACK, 3); // expected-warning {{drawChar with scaling or inversion renders in AVM guest code}}
   Arduboy2::drawChar(0, 0, 'A', INVERT, BLACK, 1); // expected-warning {{drawChar with scaling or inversion renders in AVM guest code}}
   Arduboy2::drawChar(0, 0, 'A', WHITE, INVERT, 1); // expected-warning {{drawChar with scaling or inversion renders in AVM guest code}}
 }
@@ -82,6 +82,7 @@ void test_accelerated_arduboy2(const uint8_t PROGMEM *bitmap)
   Arduboy2::drawRoundRect(0, 0, 8, 8, 4);
   Arduboy2::fillRoundRect(0, 0, 8, 8, 4);
   Arduboy2::drawChar(0, 0, 'A', WHITE, BLACK, 1);
+  Arduboy2::drawChar(0, 0, 'A', WHITE, BLACK, 2);
   Arduboy2::setTextRawMode(true);
   (void)Arduboy2::getTextRawMode();
   Sprites::drawPlusMask(0, 0, bitmap, 0);

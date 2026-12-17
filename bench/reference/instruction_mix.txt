@@ -253,7 +253,7 @@ virtual_dispatch.cpp: 690785 cycles; 12291 executions; 56.203 cycles/op
   Families: LOAD 36.318% CALL/RET 17.566% BRANCH 16.887% ADD 10.895% STACK 5.485% MOV 5.132%
 
 Encoding coverage
-Defined executable forms: 231; observed: 125; never executed: 106
+Defined executable forms: 232; observed: 125; never executed: 107
 Reserved/invalid opcode slots and assembly pseudos excluded by the MC decoder.
 Observed forms / workloads exercising them:
   ADD16.general/F2                12
@@ -450,6 +450,7 @@ Unobserved executable forms:
   SYS.draw_textfv
   SYS.draw_textfv_p
   SYS.draw_tilemap
+  SYS.eeprom_program
   SYS.expf
   SYS.fmodf
   SYS.generate_random_seed

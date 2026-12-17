@@ -686,6 +686,25 @@ def main():
             "debug_counter = 4660" in output,
             "same-value guest store did not trigger a write watchpoint")
 
+    # avm run-for does not resume through LLDB, so breakpoint changes made at a
+    # stop must already be in effect in the emulator.
+    source = Path(__file__).with_name("fixture.c").read_text(encoding="utf-8")
+    idle_line = next(number for number, line in
+                     enumerate(source.splitlines(), 1) if "avm_idle();" in line)
+    idle_breakpoint = f"breakpoint set --file fixture.c --line {idle_line}"
+    for removal in ("breakpoint delete 1", "breakpoint disable 1"):
+        output, records = lldb(
+            executable, c_image, idle_breakpoint, "run", removal,
+            "avm run-for 200000cycles")
+        require(records[-1]["reason"] == "deadline",
+                f"run-for stopped at a breakpoint after {removal}: {output}")
+    output, records = lldb(
+        executable, c_image,
+        "breakpoint set --name main", "run", idle_breakpoint,
+        "avm run-for 200000cycles")
+    require(records[-1]["reason"] == "breakpoint",
+            f"run-for missed a newly set breakpoint: {output}")
+
     output, records = lldb(
         executable, c_image,
         "breakpoint set --name main", "run", "avm watch write 0x500 1",

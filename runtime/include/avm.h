@@ -10,6 +10,7 @@
 #include <avm/audio.h>
 #include <avm/pgmspace.h>
 #include <avm/tilemap.h>
+#include <avm/tones.h>
 
 #define AVM_SYS_INLINE static __inline__
 

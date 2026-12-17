@@ -2995,9 +2995,241 @@ void core_audio(char** args) {
         <<"Timer1 including entry/vector: "<<h.isrmin<<".."<<h.isrmax<<" cycles; CPU "
         <<100.*h.isrmax/2048<<"%\nobserved idle service gap: "<<h.latencymax/16000.<<" ms\n";
 }
+// Tone mode: SYS 0x38 commands 17..19, driven by the 4 ms service with Timer1 off. Speaker
+// pins are timed with the CPU parked, so only the timers move them.
+constexpr unsigned tones_voice[3]={notes,notes+11,update_controls}, tones_mode=duty_spare;
+constexpr unsigned tone_end=0x8000, tone_repeat=0x8001, tone_loud=0x8000;
+
+void tones(char** args) {
+    harness h(args);
+    auto& c=h.c();
+    auto sequence=[&](uint32_t at, std::initializer_list<unsigned> values) {
+        std::vector<uint8_t> bytes;
+        for(auto v : values) { bytes.push_back(uint8_t(v)); bytes.push_back(uint8_t(v>>8)); }
+        h.asset(at,bytes);
+    };
+    auto play=[&](unsigned voice, uint32_t at) { h.command(17,at,voice); };
+    auto wait=[&](unsigned voice) { return h.word(tones_voice[voice]+6); };
+    auto status=[&](unsigned voice) { return c.data[tones_voice[voice]+8]; };
+    auto period=[&](unsigned voice) { return h.word(tones_voice[voice]+9); };
+    // Cycles of the next `count` level changes of one speaker pin.
+    auto edges=[&](unsigned bit, unsigned count, uint64_t limit) {
+        std::vector<uint64_t> result;
+        auto resume=c.pc; auto flags=c.data[reg::addr::SREG], previous=c.prev_sreg;
+        c.pc=uint16_t(h.sym("default_isr"));
+        c.data[reg::addr::SREG]&=0x7f; c.prev_sreg&=0x7f;
+        auto start=c.cycle_count; unsigned level=c.data[reg::addr::PINC]&bit;
+        while(result.size()<count && c.cycle_count-start<limit) {
+            h.tick();
+            unsigned now=c.data[reg::addr::PINC]&bit;
+            if(now!=level) { result.push_back(c.cycle_count-start); level=now; }
+        }
+        c.pc=resume; c.data[reg::addr::SREG]=flags; c.prev_sreg=previous;
+        return result;
+    };
+    auto near=[](uint64_t value, uint64_t expected, uint64_t slack) {
+        return value+slack>=expected && value<=expected+slack;
+    };
+    // A full output cycle of period_us microseconds; Timer4 resolves one part in 512.
+    auto check_wave=[&](unsigned bit, unsigned period_us) {
+        auto t=edges(bit,6,16ull*period_us*6+100000);
+        require(t.size()==6,"speaker pin did not toggle");
+        for(unsigned i=3;i<6;++i)
+            require(near(t[i]-t[i-2],16ull*period_us,16ull*period_us/400+4),"wrong tone frequency");
+        ++h.cases;
+    };
+    auto silent=[&] {
+        require(edges(0xc0,1,600000).empty(),"silent tone output toggled");
+        ++h.cases;
+    };
+
+    // Melody alone, on PC7 through Timer4.
+    sequence(0x20000,{1000,0});
+    play(0,0x20000);
+    require(c.data[tones_mode]==1 && c.data[reg::addr::TIMSK1]==0 && c.data[reg::addr::TCCR1B]==0,
+        "tone mode left the synthesis timer running");
+    require(c.data[reg::addr::TCCR4A]==0x82 && c.data[reg::addr::TCCR3A]==0 && status(0)==2,
+        "melody did not take Timer4 alone");
+    check_wave(0x80,1000);
+    // Every prescaler the 31 Hz to 31 kHz range needs.
+    for(unsigned us : {32u,100u,955u,1024u,1025u,2273u,4096u,8000u,16000u,30578u,32767u}) {
+        sequence(0x20100,{us,0});
+        play(0,0x20100);
+        edges(0x80,2,16ull*us*4+100000); // the running period finishes before a new TOP applies
+        check_wave(0x80,us);
+    }
+
+    // High volume drives the two pins in antiphase.
+    sequence(0x20200,{2000|tone_loud,0});
+    play(0,0x20200);
+    require(c.data[reg::addr::TCCR4A]==0x42,"high volume did not select the complementary output");
+    edges(0x80,2,200000);
+    for(unsigned i=0;i<64;++i) {
+        edges(0x80,1,100000);
+        auto pins=c.data[reg::addr::PINC]&0xc0;
+        require(pins==0x80 || pins==0x40,"high-volume pins were not in antiphase");
+    }
+    ++h.cases;
+
+    // Two voices: independent frequencies, and no antiphase drive.
+    sequence(0x20300,{1516,0});
+    play(1,0x20300);
+    require(c.data[reg::addr::TCCR4A]==0x82 && c.data[reg::addr::TCCR3A]==0x43 &&
+        c.data[reg::addr::TCCR3B]==0x1a,"harmony did not take Timer3");
+    edges(0xc0,4,200000);
+    check_wave(0x40,1516);
+    check_wave(0x80,2000);
+
+    // A timer that was silent starts its next note without first wrapping its counter.
+    auto restart=[&](unsigned voice, unsigned bit) {
+        sequence(0x20400,{30000,0});
+        sequence(0x20500,{100,0});
+        h.command(18,7);
+        play(voice,0x20400);
+        edges(bit,3,1500000);
+        edges(bit,1,200000); // stop well into a period
+        h.command(18,1u<<voice);
+        play(voice,0x20500);
+        auto t=edges(bit,1,1500000);
+        require(t.size()==1 && t[0]<=16*100+64,"restarted note was delayed");
+        ++h.cases;
+    };
+    restart(1,0x40);
+    restart(0,0x80);
+    // A rest stops the timer the same way.
+    h.command(18,7);
+    sequence(0x20600,{30000,20,0,8,100,0});
+    play(0,0x20600);
+    edges(0x80,2,600000);
+    h.elapsed(5);
+    silent();
+    require(status(0)==1 && period(0)==0,"rest did not silence the voice");
+    h.elapsed(2);
+    {
+        auto t=edges(0x80,1,1500000);
+        require(t.size()==1 && t[0]<=16*100+64,"note after a rest was delayed");
+    }
+    // The sequence position and remainder are exact however the ticks arrive: overshoot carries.
+    h.command(18,7);
+    sequence(0x21000,{1000,7,2000,13,3000,10,tone_repeat});
+    const std::array<unsigned,3> lengths{7,13,10}, pitches{1000,2000,3000};
+    play(0,0x21000);
+    play(1,0x21000);
+    unsigned elapsed_ms=0;
+    for(unsigned ticks : {1u,1u,2u,1u,5u,1u,3u,17u,1u,64u,255u,2u,100u}) {
+        h.elapsed(ticks);
+        elapsed_ms+=4*ticks;
+        unsigned at=elapsed_ms%30, note=0;
+        while(at>=lengths[note]) at-=lengths[note++];
+        for(unsigned voice=0;voice<2;++voice)
+            require(period(voice)==pitches[note] && wait(voice)==lengths[note]-at && status(voice)==1,
+                "sequence drifted");
+        require(unsigned(c.data[reg::addr::OCR3AL] | c.data[reg::addr::OCR3AH]<<8)==pitches[note]-1,
+            "Timer3 missed a sequence step");
+        ++h.cases;
+    }
+
+    // Long durations, END, and the effect voice over the melody.
+    h.command(18,7);
+    sequence(0x22000,{1000,65535,tone_end});
+    sequence(0x22100,{500,9,tone_end});
+    play(0,0x22000);
+    play(2,0x22100);
+    require(period(0)==1000 && period(2)==500,"effect or melody did not start");
+    check_wave(0x80,500);
+    h.elapsed(3);
+    require(status(2)==0 && status(0)==1 && wait(0)==65535-12,"effect did not end over the melody");
+    edges(0x80,2,100000);
+    check_wave(0x80,1000);
+    for(unsigned i=0;i<65;++i) h.elapsed(255); // past 65535 ms
+    require(status(0)==0 && period(0)==0 && c.data[reg::addr::TCCR4A]==0,"END did not stop the voice");
+    silent();
+
+    // A sequence in SRAM, selected by bit 23 of the source.
+    const std::array<unsigned,5> ram{1200,8,1400,8,tone_repeat};
+    for(unsigned i=0;i<ram.size();++i) h.word(0x300+2*i,uint16_t(ram[i]));
+    play(1,0x800300);
+    require(period(1)==1200 && wait(1)==8,"SRAM sequence did not start");
+    h.elapsed(2);
+    require(period(1)==1400 && wait(1)==8,"SRAM sequence did not advance");
+    h.elapsed(2);
+    require(period(1)==1200 && wait(1)==8,"SRAM sequence did not repeat");
+    ++h.cases;
+
+    // Volume zero mutes without stopping; the volume mode overrides each note's request.
+    sequence(0x23000,{1000,0});
+    h.command(18,7);
+    play(0,0x23000);
+    h.command(5,0);
+    h.elapsed(1);
+    require(status(0)==2 && c.data[reg::addr::TCCR4A]==0,"volume zero did not mute");
+    silent();
+    h.command(5,1);
+    h.elapsed(1);
+    require(c.data[reg::addr::TCCR4A]==0x82,"nonzero volume did not restore the tone");
+    h.command(19,2);
+    h.elapsed(1);
+    require(c.data[reg::addr::TCCR4A]==0x42,"always-high volume mode ignored");
+    h.command(19,1);
+    play(0,0x20200);
+    require(c.data[reg::addr::TCCR4A]==0x82,"always-normal volume mode ignored");
+    h.command(19,0);
+    h.command(5,128);
+    ++h.cases;
+
+    // Commands that would disturb the voice records are harmless in tone mode.
+    sequence(0x24000,{700,0});
+    play(2,0x24000);
+    h.command(13,0);
+    h.command(11,100);
+    h.command(12,100);
+    h.command(2);
+    h.command(8);
+    h.command(6);
+    require(c.data[tones_mode]==1 && c.data[rate]==0 && c.data[reg::addr::TIMSK1]==0 &&
+        status(2)==2 && period(2)==700,"AVMS command disturbed tone mode");
+    h.command(13,1);
+    h.command(11,255);
+    h.command(12,255);
+    h.command(9);
+    require(h.word(16)==0,"tone voices leaked into AVMS status");
+    ++h.cases;
+
+    // AVMS output takes the timers back, and a later tone takes them again.
+    auto synthesis=[&] {
+        require(c.data[tones_mode]==0 && c.data[reg::addr::TCCR3A]==0 && c.data[reg::addr::TCCR3B]==0 &&
+            c.timer4.ocrNc==255 && c.data[reg::addr::TC4H]==0 && c.data[reg::addr::TCCR4A]==0x42 &&
+            c.data[reg::addr::TCCR4B]==1,"synthesis output was not restored");
+        ++h.cases;
+    };
+    h.asset(0x25000,harness::midi_fixture({1, 0,0x11,69,24, 250,0,1}));
+    h.command(0,0x25000);
+    synthesis();
+    require(c.data[music+5]==1,"music did not start after tones");
+    play(0,0x23000);
+    require(c.data[tones_mode]==1 && c.data[music+5]==0 && c.data[sfx+5]==0 &&
+        c.data[reg::addr::TIMSK1]==0,"tone did not stop AVMS playback");
+    for(unsigned ch=0;ch<4;++ch)
+        require(c.data[controls+3*ch+2]==255,"tone mode left a synthesis voice running");
+    h.command(10,(uint32_t(harness::increment(69))<<16)|1,16);
+    synthesis();
+    h.command(7);
+    play(0,0x23000);
+    h.command(7);
+    require(c.data[tones_mode]==0 && c.data[reg::addr::TCCR3A]==0 && c.data[reg::addr::TCCR4A]==0 &&
+        c.data[reg::addr::TIMSK1]==0,"disable did not leave tone mode");
+    silent();
+    // Stop does nothing outside tone mode.
+    h.command(18,7);
+    require(c.data[tones_mode]==0,"stop entered tone mode");
+    h.command(6);
+    synthesis();
+    std::cout<<h.cases<<" native tone cases passed\n";
+}
 void run_suite(std::string const& name,char** args) {
     if(name=="core-isa") core_isa(args);
     else if(name=="core-audio") core_audio(args);
+    else if(name=="tones") tones(args);
     else if(name=="demo") {demo(args); demo(args,true);}
     else if(name=="playlist-assets") playlist_assets(args);
     else if(name=="formatter") formatter(args);
@@ -3057,7 +3289,7 @@ int main(int argc,char** argv) {
             return 0;
         }
         require(argc>=4 && argc<=9,"usage: avm_audio_tests interpreter.hex interpreter.lst audio.bin [demo.bin [formatter.bin [large_c.bin [large_cpp.bin [playlist.bin]]]]]");
-        core_isa(argv); core_audio(argv);
+        core_isa(argv); core_audio(argv); tones(argv);
         if(argc>=5) {
             char* demoargs[]{argv[0],argv[1],argv[2],argv[4]};
             demo(demoargs);

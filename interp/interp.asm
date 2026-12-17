@@ -139,6 +139,32 @@
     .error "audio compact pointers must fit in one SRAM page"
 .endif
 
+; Tone mode drives Timer3 and Timer4 directly from note sequences; Timer1 and
+; the synthesis interrupt stay off. It never runs alongside AVMS playback, so it
+; reuses AVMS state: two reserved bytes, the desired voice banks for voices 0
+; and 1, and the unpublished staging records for voice 2.
+;
+; A voice record is {cursor:u24, start:u24, wait_ms:u16, status:u8, period:u16}.
+; Status is 0 stopped, 1 playing, 2 holding. Cursor bit 23 selects SRAM. The
+; period is in microseconds, with bit 15 requesting high volume.
+#define data_tones_mode              data_audio_duty_spare
+#define data_tones_volume_mode       data_audio_noise_spare
+#define TONE_START    3
+#define TONE_WAIT     6
+#define TONE_STATUS   8
+#define TONE_PERIOD   9
+#define TONE_RECORD   11
+#define data_tones_voice0            data_audio_music_notes
+#define data_tones_voice1            (data_tones_voice0+TONE_RECORD)
+#define data_tones_voice2            data_audio_update_controls
+
+.if (data_tones_voice1 + TONE_RECORD) > (data_audio_sfx_notes + 8)
+    .error "tone voices 0 and 1 must fit in the desired voice banks"
+.endif
+.if (data_tones_voice2 + TONE_RECORD) > data_audio_update_spare
+    .error "tone voice 2 must fit in the staging records"
+.endif
+
 #define data_end_private             data_audio_end
 #define data_audio_dirty             data_end_private
 ; Reseed commands are transient, never part of retained desired voice state.
@@ -7908,7 +7934,7 @@ startup_clear_framebuffer_loop:
     rjmp 1b
     ; Timer0 initialization already cleared Timer1's power gate in PRR0.
     lds  r24, PRR1
-    andi r24, (0xff ^ _BV(PRTIM4))
+    andi r24, (0xff ^ (_BV(PRTIM4) | _BV(PRTIM3))) ; Timer3 serves tone mode
     sts  PRR1, r24
     ldi  r30, lo8(audio_init_zero_registers)
     ldi  r31, hi8(audio_init_zero_registers)
@@ -15181,6 +15207,11 @@ audio_service_func:
     lds  r30, data_audio_ticks_pending
     sts  data_audio_ticks_pending, ZERO
     sei
+    lds  r24, data_tones_mode
+    tst  r24
+    breq 1f
+    rjmp tones_service
+1:
     lds  r24, data_audio_music+AUDIO_STATUS
     lds  r25, data_audio_sfx+AUDIO_STATUS
     or   r24, r25
@@ -15480,7 +15511,13 @@ audio_rewind:
 ; Buffer 0 is owned by synthesis; prepare buffer 1 only after acknowledgment.
 ; Publishing one descriptor byte hands off the complete chord, preserving phase.
 ; Wait with interrupts enabled; stopped output / disabled IRQs apply directly.
+; Tone mode keeps a voice in the staging records, so it publishes nothing.
 audio_commit:
+    lds  r20, data_tones_mode
+    tst  r20
+    breq 1f
+    ret
+1:
     rcall audio_commit_prepare
     lds  r20, data_audio_reseed
     ori  r20, 0x80
@@ -15774,7 +15811,7 @@ sys_audio_impl:
     brne 1f
     rjmp audio_queue_fade
 1:
-    rjmp .Laudio_command_done ; reserved commands ignored
+    rjmp tones_commands
 .Laudio_stop_music:
     sts  data_audio_fade_volume, ZERO
     sts  data_audio_music+AUDIO_STATUS, ZERO
@@ -15807,10 +15844,19 @@ sys_audio_impl:
     sts  data_audio_sfx_volume, VM_R4L
     rjmp .Laudio_command_commit
 .Laudio_enable_command:
-    rcall audio_enable
-    ; Publish the desired state, so that idle voices are stopped even before any play.
-    rjmp .Laudio_command_commit
+    rjmp audio_enable_output
 .Laudio_disable_command:
+    lds  r24, data_tones_mode
+    tst  r24
+    breq 1f
+    rcall tones_leave
+1:
+    rcall audio_shutdown
+    ; Consume any pending packet and publish silence with the reader stopped.
+    rcall audio_commit
+    rjmp .Laudio_command_done
+; Stop both AVMS streams and the synthesis timers.
+audio_shutdown:
     lds  r24, data_audio_fade_volume
     tst  r24
     breq 1f
@@ -15828,9 +15874,7 @@ sys_audio_impl:
     cbi  PORTC, 6
     cbi  PORTC, 7
     sei
-    ; Consume any pending packet and publish silence with the reader stopped.
-    rcall audio_commit
-    rjmp .Laudio_command_done
+    ret
 .Laudio_stop_sfx:
     sts  data_audio_sfx+AUDIO_STATUS, ZERO
     sts  data_audio_sfx+AUDIO_MASK, ZERO
@@ -15862,6 +15906,10 @@ sys_audio_impl:
     ; continues. Publish controls and rephase the timer together under CLI.
     rcall audio_commit_wait
     sts  data_audio_rate, VM_R4L
+    ; Tone mode keeps a voice in the staging records; just remember the rate.
+    lds  r24, data_tones_mode
+    tst  r24
+    brne .Laudio_command_done
     rcall audio_commit_prepare
     cli
     clr  r20 ; rate changes preserve noise state; no transient retrigger command
@@ -15879,7 +15927,13 @@ sys_audio_impl:
     sei
     rjmp .Laudio_command_done
 
+; Starting AVMS output leaves tone mode.
 audio_enable:
+    lds  r24, data_tones_mode
+    tst  r24
+    breq 1f
+    rcall tones_leave
+1:
     lds  r24, TIMSK1
     tst  r24
     brne 1f
@@ -15981,6 +16035,339 @@ audio_queue_fade:
     mov  r26, VM_R5L
     rcall audio_play_music
     rjmp .Laudio_command_commit
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Tone mode
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; A sequence is {period_us:u16, duration_ms:u16} pairs ending in 0x8000 (end) or
+; 0x8001 (repeat). Period 0 rests and duration 0 holds. Voice 2, the effect
+; voice, replaces voice 0 on the Timer4 output while it plays; voice 1 uses
+; Timer3. When only the Timer4 output sounds, a high-volume note drives both
+; speaker pins in antiphase.
+;
+; SYS 0x38 commands, entered after audio_save (other commands are ignored):
+;   17  play: r4:r5 = 24-bit sequence pointer (bit 23 = SRAM), r6 = voice 0..2
+;   18  stop: r4 = voice mask
+;   19  volume mode: r4 = 0 per note, 1 always normal, 2 always high
+tones_commands:
+    cpi  r24, 17
+    brne 1f
+    rjmp tones_cmd_play
+1:
+    cpi  r24, 18
+    brne 1f
+    rjmp tones_cmd_stop
+1:
+    cpi  r24, 19
+    brne 1f
+    sts  data_tones_volume_mode, VM_R4L
+1:
+    rjmp .Laudio_command_done ; reserved commands ignored
+
+; Command 6. Tone output is already enabled, and stays in tone mode.
+audio_enable_output:
+    lds  r24, data_tones_mode
+    tst  r24
+    brne 1f
+    rcall audio_enable
+    ; Publish the desired state, so that idle voices are stopped even before any play.
+    rjmp .Laudio_command_commit
+1:
+    rjmp .Laudio_command_done
+
+tones_cmd_play:
+    rcall tones_enter
+    ldi  r30, lo8(data_tones_voice0)
+    cpi  VM_R6L, 1
+    brlo 1f
+    ldi  r30, lo8(data_tones_voice1)
+    breq 1f
+    ldi  r30, lo8(data_tones_voice2)
+1:
+    ldi  r31, hi8(data_tones_voice0)
+    st   Z, VM_R4L
+    std  Z+1, VM_R4H
+    std  Z+2, VM_R5L
+    std  Z+TONE_START, VM_R4L
+    std  Z+TONE_START+1, VM_R4H
+    std  Z+TONE_START+2, VM_R5L
+    std  Z+TONE_WAIT, ZERO ; due now, so the first note loads below
+    std  Z+TONE_WAIT+1, ZERO
+    std  Z+TONE_STATUS, ONE
+    movw r16, r30
+    clr  r18
+    clr  r19
+    rcall tones_advance
+    rcall tones_output
+    rjmp .Laudio_command_done
+
+tones_cmd_stop:
+    lds  r24, data_tones_mode
+    tst  r24
+    breq 1f
+    mov  r17, VM_R4L
+    ldi  r30, lo8(data_tones_voice0)
+    rcall tones_stop_voice
+    ldi  r30, lo8(data_tones_voice1)
+    rcall tones_stop_voice
+    ldi  r30, lo8(data_tones_voice2)
+    rcall tones_stop_voice
+    rcall tones_output
+1:
+    rjmp .Laudio_command_done
+
+; r30 = record low byte. Stops it if bit 0 of r17 is set, and shifts r17.
+tones_stop_voice:
+    lsr  r17
+    brcc 1f
+tones_clear_voice:
+    ldi  r31, hi8(data_tones_voice0)
+    std  Z+TONE_STATUS, ZERO
+    std  Z+TONE_PERIOD, ZERO
+    std  Z+TONE_PERIOD+1, ZERO
+1:
+    ret
+
+; The first tone command stops AVMS playback and takes over the speaker.
+tones_enter:
+    lds  r24, data_tones_mode
+    tst  r24
+    brne 1f
+    push r16 ; the publish below borrows the command's argument registers
+    push r17
+    push r18
+    push r20
+    rcall audio_shutdown
+    rcall audio_commit ; consume any pending packet and publish silence
+    pop  r20
+    pop  r18
+    pop  r17
+    pop  r16
+    ldi  r30, lo8(data_tones_voice0)
+    rcall tones_clear_voice
+    ldi  r30, lo8(data_tones_voice1)
+    rcall tones_clear_voice
+    ldi  r30, lo8(data_tones_voice2)
+    rcall tones_clear_voice
+    rcall tones_stop_timer3
+    rcall tones_stop_timer4
+    sbi  DDRC, 6
+    sbi  DDRC, 7
+    sts  data_tones_mode, ONE
+1:
+    ret
+
+; Release the timers and restore the Timer4 TOP that synthesis expects.
+tones_leave:
+    sts  data_tones_mode, ZERO
+    rcall tones_stop_timer3
+    rcall tones_stop_timer4
+    ldi  r24, 255
+    sts  OCR4C, r24
+    ret
+
+; A stopped timer keeps a zero counter, so the next note starts at once instead
+; of counting past its new TOP and wrapping.
+tones_stop_timer3:
+    sts  TCCR3B, ZERO
+    sts  TCCR3A, ZERO
+    sts  TCNT3H, ZERO
+    sts  TCNT3L, ZERO
+    ret
+
+tones_stop_timer4:
+    sts  TCCR4A, ZERO
+    sts  TCCR4B, ZERO
+    sts  TC4H, ZERO
+    sts  TCNT4, ZERO
+    ret
+
+; Foreground service: r30 = elapsed 4 ms ticks.
+tones_service:
+    tst  r30
+    breq 1f
+    audio_save
+    mov  r18, r30
+    clr  r19
+    lsl  r18
+    rol  r19
+    lsl  r18
+    rol  r19
+    ldi  r16, lo8(data_tones_voice0)
+    ldi  r17, hi8(data_tones_voice0)
+    rcall tones_advance
+    ldi  r16, lo8(data_tones_voice1)
+    rcall tones_advance
+    ldi  r16, lo8(data_tones_voice2)
+    rcall tones_advance
+    rcall tones_output
+    audio_restore
+1:
+    ret
+
+; r16:r17 = voice record, r18:r19 = elapsed milliseconds (preserved). Time past
+; the end of a note is taken from the next one, so tempo does not drift.
+tones_advance:
+    movw r20, r18
+.Ltones_loop:
+    movw r30, r16
+    ldd  r24, Z+TONE_STATUS
+    cpi  r24, 1
+    brne .Ltones_return
+    ldd  r24, Z+TONE_WAIT
+    ldd  r25, Z+TONE_WAIT+1
+    cp   r20, r24
+    cpc  r21, r25
+    brsh .Ltones_next
+    sub  r24, r20
+    sbc  r25, r21
+    std  Z+TONE_WAIT, r24
+    std  Z+TONE_WAIT+1, r25
+.Ltones_return:
+    ret
+.Ltones_next:
+    sub  r20, r24
+    sbc  r21, r25
+    ld   r24, Z
+    ldd  r25, Z+1
+    ldd  r26, Z+2
+    ldi  r30, lo8(data_audio_event)
+    ldi  r31, hi8(data_audio_event)
+    sbrs r26, 7
+    rjmp .Ltones_flash
+    movw r30, r24
+    ldi  r26, lo8(data_audio_event)
+    ldi  r27, hi8(data_audio_event)
+    ldi  r24, 4
+1:
+    ld   r0, Z+
+    st   X+, r0
+    dec  r24
+    brne 1b
+    rjmp .Ltones_record
+.Ltones_flash:
+    ldi  r27, 4
+    mov  r0, r27
+    mov  r1, ZERO
+    call fx_read_program_bytes_func
+.Ltones_record:
+    movw r30, r16
+    lds  r24, data_audio_event+0
+    lds  r25, data_audio_event+1
+    cpi  r25, 0x80
+    brne .Ltones_note
+    cpi  r24, 2
+    brsh .Ltones_note
+    cpi  r24, 1
+    breq .Ltones_repeat
+    rjmp tones_clear_voice
+.Ltones_repeat:
+    std  Z+TONE_WAIT, ZERO ; already charged: load the first note now
+    std  Z+TONE_WAIT+1, ZERO
+    ldd  r24, Z+TONE_START
+    st   Z, r24
+    ldd  r24, Z+TONE_START+1
+    std  Z+1, r24
+    ldd  r24, Z+TONE_START+2
+    std  Z+2, r24
+    rjmp .Ltones_loop
+.Ltones_note:
+    std  Z+TONE_PERIOD, r24
+    std  Z+TONE_PERIOD+1, r25
+    ld   r24, Z
+    ldd  r25, Z+1
+    ldd  r26, Z+2
+    adiw r24, 4
+    adc  r26, ZERO
+    st   Z, r24
+    std  Z+1, r25
+    std  Z+2, r26
+    lds  r24, data_audio_event+2
+    lds  r25, data_audio_event+3
+    std  Z+TONE_WAIT, r24
+    std  Z+TONE_WAIT+1, r25
+    or   r24, r25
+    breq 1f
+    rjmp .Ltones_loop
+1:
+    ldi  r24, 2 ; duration 0 holds
+    std  Z+TONE_STATUS, r24
+    ret
+
+; Program both timers from the voice periods. Stopped voices have period 0.
+tones_output:
+    ldi  r30, lo8(data_tones_voice0)
+    ldi  r31, hi8(data_tones_voice0)
+    ldd  r24, Z+TONE_PERIOD                 ; Timer4: voice 0 ...
+    ldd  r25, Z+TONE_PERIOD+1
+    ldd  r26, Z+TONE_RECORD+TONE_PERIOD     ; Timer3: voice 1
+    ldd  r27, Z+TONE_RECORD+TONE_PERIOD+1
+    lds  r23, data_tones_voice2+TONE_STATUS
+    tst  r23
+    breq 1f
+    lds  r24, data_tones_voice2+TONE_PERIOD ; ... unless the effect voice plays
+    lds  r25, data_tones_voice2+TONE_PERIOD+1
+1:
+    lds  r23, data_audio_volume             ; master volume 0 mutes
+    tst  r23
+    brne 1f
+    clr  r24
+    clr  r25
+    clr  r26
+    clr  r27
+1:
+    mov  r23, r25 ; bit 7 = high volume requested by the note
+    lds  r30, data_tones_volume_mode
+    cpi  r30, 1
+    brlo 1f       ; 0: per note
+    ldi  r23, 0
+    breq 1f       ; 1: always normal
+    ldi  r23, 0x80
+1:
+    andi r25, 0x7f
+    andi r27, 0x7f
+    mov  r30, r26
+    or   r30, r27
+    brne 1f
+    rcall tones_stop_timer3
+    rjmp 2f
+1:
+    ldi  r23, 0   ; two outputs: no antiphase drive
+    sbiw r26, 1   ; fast PWM toggle at 2 MHz: one output cycle per period_us
+    sts  OCR3AH, r27
+    sts  OCR3AL, r26
+    ldi  r30, (_BV(COM3A0) | _BV(WGM31) | _BV(WGM30))
+    sts  TCCR3A, r30
+    ldi  r30, (_BV(WGM33) | _BV(WGM32) | _BV(CS31))
+    sts  TCCR3B, r30
+2:
+    mov  r30, r24
+    or   r30, r25
+    brne 1f
+    rjmp tones_stop_timer4
+1:
+    sbiw r24, 1
+    ldi  r30, 7   ; 64 MHz / 64: TOP = period_us - 1
+3:
+    cpi  r25, 4   ; halve into the 10-bit range
+    brlo 4f
+    lsr  r25
+    ror  r24
+    inc  r30
+    rjmp 3b
+4:
+    sts  TC4H, r25
+    sts  OCR4C, r24
+    lsr  r25
+    ror  r24
+    sts  TC4H, r25
+    sts  OCR4A, r24
+    sts  TCCR4B, r30
+    ldi  r30, (_BV(COM4A1) | _BV(PWM4A))   ; PC7 only
+    sbrc r23, 7
+    ldi  r30, (_BV(COM4A0) | _BV(PWM4A))   ; PC7 and its complement on PC6
+    sts  TCCR4A, r30
+    ret
 
 ; Timer0 compare-A fires once per millisecond. Preserve the interrupted native
 ; state; the VM register file may be live in any AVR register when this runs.

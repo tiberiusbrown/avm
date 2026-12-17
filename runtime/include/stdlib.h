@@ -89,6 +89,14 @@ double strtod(const char* str, char** endptr);
 long double strtold(const char* str, char** endptr);
 double atof(const char* str);
 
+/* Non-standard avr-libc conversions, as used by Arduino sketches. radix is
+ * 2..36 and digits above 9 are lowercase letters. Only radix 10 is signed;
+ * other radixes write the value's unsigned representation. Any other radix
+ * writes an empty string. str must hold the result and its terminator.
+ * Returns str. */
+char *itoa(int value, char *str, int radix);
+char *ltoa(long value, char *str, int radix);
+
 /* strfrom* behave like snprintf for a format of an optional precision and one
  * of a, A, e, E, f, F, g, or G. Any other format is copied to s without
  * conversion, truncated as snprintf would truncate it. The return value is

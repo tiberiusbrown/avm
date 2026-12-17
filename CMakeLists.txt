@@ -235,6 +235,7 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/cmake/AvmSdk.cmake"
     "${CMAKE_CURRENT_SOURCE_DIR}/cmake/AVMConfig.cmake"
     DESTINATION share/avm/cmake COMPONENT avm-sdk)
 install(PROGRAMS "${CMAKE_CURRENT_SOURCE_DIR}/tools/avm_music.py"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tools/avm_playtune.py"
     DESTINATION bin COMPONENT avm-sdk)
 # Only Clang's target-independent builtin headers belong in the AVM SDK.
 # Get the list and install destination from the Clang header build so they

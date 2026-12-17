@@ -106,6 +106,7 @@ endfunction()
 avm_add_audio_run(avm_audio_core_isa_run core-isa "${AVM_PUSH16_TEST_DIR}/audio.bin")
 avm_add_audio_run(avm_audio_core_audio_run core-audio "${AVM_PUSH16_TEST_DIR}/audio.bin"
     avm_audio_hardware_checks)
+avm_add_audio_run(avm_audio_tones_run tones "${AVM_PUSH16_TEST_DIR}/audio.bin")
 # Compile the demo source as an isolated integration fixture through the same
 # public driver as external applications; no install or package update is needed.
 avm_add_program(avm_audio_demo_fixture
@@ -120,7 +121,7 @@ avm_add_audio_run(avm_audio_formatter_O2_run formatter "${AVM_C_TEST_BINARY_DIR}
 avm_add_audio_run(avm_audio_tilemap_stack_run tilemap-stack "${AVM_C_TEST_BINARY_DIR}/O2/tilemap.bin")
 avm_add_check(avm_audio_tests_run DEPENDS avm_audio_core_isa_run avm_audio_core_audio_run
     avm_audio_demo_integration_run avm_audio_playlist_assets_run avm_audio_formatter_run avm_audio_formatter_O2_run
-    avm_audio_tilemap_stack_run)
+    avm_audio_tilemap_stack_run avm_audio_tones_run)
 if(Python3_Interpreter_FOUND)
     avm_add_audio_run(avm_audio_export_c_run export-c "${audio_large_dir}/C.bin")
     avm_add_audio_run(avm_audio_export_cpp_run export-cpp "${audio_large_dir}/CXX.bin")

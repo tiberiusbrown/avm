@@ -1,3 +1,4 @@
+#include <avm.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -9,25 +10,21 @@
 #define NOINLINE
 #endif
 
-extern void __avm_save(void);
-extern bool __avm_load(void);
-extern bool __avm_save_exists(void);
-
 static uint16_t ordinary_data = 0x1357;
 
 static NOINLINE void call_save(void)
 {
-    __avm_save();
+    avm_save(&ordinary_data, 0);
 }
 
 static NOINLINE bool call_load(void)
 {
-    return __avm_load();
+    return avm_load(&ordinary_data, 0);
 }
 
 static NOINLINE bool call_save_exists(void)
 {
-    return __avm_save_exists();
+    return avm_save_exists(0);
 }
 
 int avm_test_main(void)
@@ -39,7 +36,10 @@ int avm_test_main(void)
     call_save();
     call_save();
 
-    const bool exists_after = call_save_exists();
+    avm_save((const void *)(uintptr_t)0x00ff, 2);
+    avm_save(&ordinary_data, UINT16_MAX);
+    const bool exists_after = call_save_exists() || avm_save_exists(2) ||
+        avm_save_exists(UINT16_MAX);
     const bool load_after = call_load();
     const bool data_unchanged = ordinary_data == 0x2468;
 

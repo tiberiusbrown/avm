@@ -177,7 +177,7 @@ static void player_death(void)
         records.campaign_score = game.total_score;
         records.campaign_time = game.total_time;
         records.campaign_active = records.campaign_lives > 0;
-        avm_save();
+        avm_save(&records, sizeof(records));
     }
     play_sound(SOUND_DEATH);
 }

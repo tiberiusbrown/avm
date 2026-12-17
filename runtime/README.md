@@ -129,7 +129,7 @@ their matching placement `delete` overloads, and the replaceable allocation
 functions described in [C++ allocation](#c-allocation). `<stdlib.h>` provides
 `malloc`, `calloc`, `realloc`, and `free`.
 The first-fit implicit-block allocator uses the unused static RAM after the
-final `.saved` and `.data` storage through `0x04ff`, starting at the linker's
+final `.data` storage through `0x04ff`, starting at the linker's
 `__avm_heap_start`. It requires exactly two persistent bytes and two header bytes
 per block, with no alignment padding or reserved heap array. Adjacent free
 blocks coalesce immediately, free tail space is reclaimed, and `realloc` resizes
@@ -228,7 +228,7 @@ interleaves local and nonlocal destructors in reverse construction order,
 including locals constructed inside global constructors. Use
 `[[clang::no_destroy]]` when teardown is unnecessary.
 
-The loader, not `_start`, initializes `.saved` and `.data`, sets
+The loader, not `_start`, initializes `.data`, sets
 `SP = 0x0A00`, clears `CC`, and selects the linked entry point. AVM has no
 runtime `.bss` clear pass. `_start` must not return because raw image entry has
 no caller return address.
@@ -355,7 +355,11 @@ The equivalent manual commands are:
 
 To create an Arduboy FX package, use `avm-image app.elf -o app.arduboy`.
 It includes the SDK's `bin/avm/interp.hex`, `fxdata.bin`, and an erased
-`fxsave.bin` when the program has saved bytes. Optional `--title`,
+`fxsave.bin` when the linked executable contains a persistence service call.
+Call `avm_save(buffer, size)` to write a RAM buffer and `avm_load(buffer, size)`
+to restore the latest record of that size. `avm_save_exists(size)` checks the
+first record header. Keep the saved layout stable or validate a version field
+before using loaded data. Optional `--title`,
 `--description`, `--author`, `--genre`, and
 `--game-version` flags set the package metadata. Use `--interpreter` to
 override the bundled HEX or `--screenshot path/to/image.png` to embed a PNG

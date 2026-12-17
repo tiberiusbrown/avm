@@ -1,3 +1,4 @@
+#include <avm.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -5,19 +6,13 @@
 
 #if defined(__clang__) || defined(__GNUC__)
 #define NOINLINE __attribute__((noinline))
-#define SAVED __attribute__((section(".saved")))
 #else
 #define NOINLINE
-#define SAVED
 #endif
-
-extern void __avm_save(void);
-extern bool __avm_load(void);
-extern bool __avm_save_exists(void);
 
 enum { SAVED_BYTES = 1024 };
 
-static SAVED uint8_t saved_state[SAVED_BYTES];
+static uint8_t saved_state[SAVED_BYTES];
 
 static void test_line16_chars(char first, char second, uint16_t value)
 {
@@ -49,17 +44,17 @@ static bool check_saved(uint8_t version)
 
 static NOINLINE void call_save(void)
 {
-    __avm_save();
+    avm_save(saved_state, sizeof(saved_state));
 }
 
 static NOINLINE bool call_load(void)
 {
-    return __avm_load();
+    return avm_load(saved_state, sizeof(saved_state));
 }
 
 static NOINLINE bool call_save_exists(void)
 {
-    return __avm_save_exists();
+    return avm_save_exists(sizeof(saved_state));
 }
 
 int avm_test_main(void)

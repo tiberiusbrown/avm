@@ -1,7 +1,7 @@
 #include "game.h"
 
 Game game;
-Records records __attribute__((section(".saved"))) = { .sound_on = true };
+Records records = { .sound_on = true };
 
 static void main_menu(void)
 {
@@ -24,7 +24,7 @@ static void toggle_sound(void)
 {
     records.sound_on = !records.sound_on;
     apply_sound_setting();
-    avm_save();
+    avm_save(&records, sizeof(records));
 }
 
 static void update_menu(void)
@@ -125,7 +125,7 @@ static void update_confirm(void)
             game.screen = LEVEL;
         } else {
             records.campaign_active = false;
-            avm_save();
+            avm_save(&records, sizeof(records));
             main_menu();
         }
     } else if (avm_just_pressed(AVM_BUTTON_B)) {
@@ -159,7 +159,7 @@ void finish_level(void)
         records.campaign_time = game.total_time;
         records.campaign_active = records.campaign_map < NUM_MAPS;
     }
-    avm_save();
+    avm_save(&records, sizeof(records));
     play_sound(SOUND_LEVEL_COMPLETE);
 }
 
@@ -172,7 +172,7 @@ static void finish_campaign(void)
     if (game.new_best_time)
         records.best_time = game.total_time;
     records.campaign_active = false;
-    avm_save();
+    avm_save(&records, sizeof(records));
     game.screen = VICTORY;
 }
 
@@ -250,7 +250,7 @@ static void update(void)
 __attribute__((preserve_none)) void setup(void)
 {
     avm_set_frame_rate(FRAME_RATE);
-    avm_load();
+    avm_load(&records, sizeof(records));
     if (records.campaign_map >= NUM_MAPS || records.campaign_lives == 0)
         records.campaign_active = false;
     apply_sound_setting();

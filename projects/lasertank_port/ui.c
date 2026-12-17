@@ -303,7 +303,7 @@ __attribute__((noinline)) void run_pause(void)
             break;
         case 2:
             game.screen = SELECT_LEVEL;
-            avm_save();
+            avm_save(&save, sizeof(save));
             break;
         case 3:
             if (++save.tile_size == NUM_SIZES)
@@ -320,7 +320,7 @@ __attribute__((noinline)) void run_pause(void)
             break;
         }
         if (game.pause_choice >= 3)
-            avm_save();
+            avm_save(&save, sizeof(save));
         else
             game.pause_choice = 0;
     }

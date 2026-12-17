@@ -92,6 +92,10 @@ including `memcpy` and `memcpy_P`.
 `<avm/audio.h>` (also included by `<avm.h>`) supplies autonomous four-channel
 music, SFX, and direct-tone controls through `SYS 0x38`. See
 [the audio documentation](../docs/audio.md) for APIs and asset generation.
+`<avm/tones.h>` (also included by `<avm.h>`) plays square-wave note sequences on
+the hardware timers with no synthesis interrupt, instead of the above.
+`<ArduboyTones.h>` and `<ArduboyPlaytune.h>` wrap it; see
+[tone mode](../docs/audio.md#tone-mode) for how their data differs.
 `<avm/tilemap.h>` (also included by `<avm.h>`) draws a window of a tile map
 with the sprite selected by `avm_set_sprite()`, using one system call
 ([`draw_tilemap`](../docs/arch.md#49211-tile-map-drawing)). Each function takes
@@ -146,6 +150,9 @@ only when required, adding no code or RAM to programs that do not use allocation
 Custom linker scripts must define the equivalent heap-start symbol.
 `libavm.a` contains weak traps for compiler-generated pure and deleted virtual calls.
 Deleting destructors reach the `operator delete` functions of `<new>`.
+
+`<stdlib.h>` also declares the non-standard `itoa` and `ltoa` from avr-libc, so
+a program that includes it cannot declare those names differently.
 
 `<time.h>` provides `clock_t`, `CLOCKS_PER_SEC` (1000), and `clock()`. The
 32-bit unsigned counter returns elapsed milliseconds since runtime startup,
@@ -318,7 +325,10 @@ EEPROM at the native Arduboy2 offsets. Allocate
 reports the logo flags independently of its startup sequence.
 
 `<avr/eeprom.h>` provides `eeprom_read_byte` and `eeprom_update_byte`.
-Their pointer arguments encode EEPROM byte offsets. Sketch storage starts at
+Their pointer arguments encode EEPROM byte offsets. `<EEPROM.h>`, which
+`<Arduboy2.h>` includes, provides the Arduino `EEPROM` object on top of them:
+`read`, `write`, `update`, `get`, `put`, `operator[]`, `length`, `begin`, and
+`end`. `write` and `put` program only the bytes that change. Sketch storage starts at
 `EEPROM_STORAGE_SPACE_START` and runs through `E2END`. These bytes are shared
 with native sketches and other AVM games on the same device. Per-game save data
 uses the separate FX sector through `avm_save` and `avm_load`. Use an

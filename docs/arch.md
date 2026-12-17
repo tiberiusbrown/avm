@@ -2101,7 +2101,7 @@ have no generic LLVM representation.
 | `0x35` | `draw_textfv` | `r4 = x`, `r5 = baseline y`, `r6 = RAM format`, `r2 = va_list cursor` | `r4 = final x`, `r5 = final baseline y` | Formatted AS0/AS1 reads; selected-text and program-space font reads; framebuffer reads and writes |
 | `0x36` | `draw_textfv_P` | `r4 = x`, `r5 = baseline y`, `q3 = program format`, `r2 = va_list cursor` | `r4 = final x`, `r5 = final baseline y` | Formatted AS0/AS1 reads; selected-text and program-space font reads; framebuffer reads and writes |
 | `0x37` | `debug_printfv_P` | `q3 = program format`, `r2 = va_list cursor` | signed count or `-1` in `r4` | Formatted AS0/AS1 reads; `%n` AS0 writes; observable debug output |
-| `0x38` | `audio` | `low8(r7) = command`; command-specific `r4-r6` | Status command: zero-extended bit mask in `r4`; otherwise none | Program-space song reads; hidden audio state and speaker output |
+| `0x38` | `audio` | `low8(r7) = command`; command-specific `r4-r6` | Status command: zero-extended bit mask in `r4`; otherwise none | Program-space song and tone-sequence reads, data-space tone-sequence reads; hidden audio state and speaker output |
 | `0x39` | `send_display_command` | `low8(r4) = command` | None | Observable display command |
 | `0x3A` | `get_system_width` | None | Width in `r4` | System query |
 | `0x3B` | `get_system_height` | None | Height in `r4` | System query |
@@ -3932,6 +3932,14 @@ or concurrent execution of a text or formatted-output service is unsupported.
 | 13 | Set synthesis rate | `low8(r4) = 0` (7812.5 Hz) or `1` (15625 Hz); other values ignored |
 | 14 | Set music looping | `low8(r4) = 0` disables, nonzero enables; default disabled; persists across playback controls |
 | 16 | Queue music with a fade | `q2[23:0] = program pointer`; a new fade saves the current music attenuation and reduces it by one per 4 ms, then restores it and uses normal music PLAY; an active fade replaces only the queued pointer |
+| 17 | Play tone sequence | `q2[23:0] = sequence pointer`, bit 23 selecting data space; `low8(r6) = voice 0..2`; enters tone mode |
+| 18 | Stop tone voices | `low8(r4) = voice mask`; no effect outside tone mode |
+| 19 | Set tone volume mode | `low8(r4) = 0` per note, 1 always normal, 2 always high |
+
+Commands 17..19 form tone mode, which drives Timer3 and Timer4 from note
+sequences without the synthesis interrupt ([audio.md](audio.md#tone-mode)).
+Entering it stops both streams. Commands 0, 1 and 10 leave it, as does command
+7; command 6 has no effect in it. A zero shared gain mutes tone output.
 
 All inputs and architectural flags are preserved except the status result.
 Reserved commands (including the unassigned 15) have no command effect, but may service pending elapsed time.

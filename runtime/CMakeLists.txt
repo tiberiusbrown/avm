@@ -79,7 +79,7 @@ set(RUNTIME_SOURCES
     font_rainyhearts font_retron2000 font_scimono font_scrawl font_signature
     font_simplipixa font_slabserif font_thirddimension font_tubeofcorn font_uibold
     font_uicondensed font_upheaval font_venice font_volter
-    local_dtor immediate_exit inttypes locale malloc eh_cxa eh_unwind rtti_dynamic dynamic_cast
+    local_dtor immediate_exit inttypes itoa locale malloc eh_cxa eh_unwind rtti_dynamic dynamic_cast
     dynamic_cast_void multibyte math math_standard math_c23 complex_standard pgmspace qsort
     bsearch runtime trap_lookup trap_report signal stdio stdio_control stdio_error stdio_files
     stdio_format stdio_getchar stdio_gets stdio_input stdio_output stdio_perror stdio_position
@@ -87,7 +87,7 @@ set(RUNTIME_SOURCES
     stdio_scan_string stdio_scan_stream stdio_scan_stdin stdio_stderr stdio_stdin stdio_stdout
     stdlib quick_exit strfrom uchar stdbit strtof strtof_internal string time time_calendar
     time_mktime time_gmtime time_localtime time_names time_asctime time_ctime time_strftime
-    time_timespec time_gmtime_r time_localtime_r time_timegm termination
+    time_timespec time_gmtime_r time_localtime_r time_timegm termination tones_state
 )
 
 set(AVM_SYSROOT_DIR
@@ -237,6 +237,8 @@ avm_runtime_cxx(arduboy2_eeprom lib/arduboy2_eeprom.cpp)
 avm_runtime_cxx(arduboy2_font lib/arduboy2_font.cpp)
 avm_runtime_cxx(arduboy2_logo lib/arduboy2_logo.cpp)
 avm_runtime_cxx(arduboy2_text lib/arduboy2_text.cpp)
+avm_runtime_cxx(arduboy_playtune lib/arduboy_playtune.cpp)
+avm_runtime_cxx(arduboy_tones lib/arduboy_tones.cpp)
 avm_runtime_cxx(cxxabi lib/cxxabi.cpp)
 
 avm_runtime_cxx(libcxx_algorithm @libcxx/src/algorithm.cpp -D_LIBCPP_BUILDING_LIBRARY -Wno-unused-parameter)
@@ -322,6 +324,14 @@ set(RUNTIME_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/audio.o")
 avm_add_runtime_object(
     OUTPUT "${RUNTIME_OBJECT}"
     SOURCE "${AVM_RUNTIME_SOURCE_DIR}/lib/audio.asm"
+    LANGUAGE ASM
+    INCLUDE_DIRS "${AVM_RUNTIME_INCLUDE_DIR}")
+list(APPEND AVM_RUNTIME_LIBRARY_OBJECTS "${RUNTIME_OBJECT}")
+
+set(RUNTIME_OBJECT "${AVM_RUNTIME_OBJECT_DIR}/tones.o")
+avm_add_runtime_object(
+    OUTPUT "${RUNTIME_OBJECT}"
+    SOURCE "${AVM_RUNTIME_SOURCE_DIR}/lib/tones.asm"
     LANGUAGE ASM
     INCLUDE_DIRS "${AVM_RUNTIME_INCLUDE_DIR}")
 list(APPEND AVM_RUNTIME_LIBRARY_OBJECTS "${RUNTIME_OBJECT}")

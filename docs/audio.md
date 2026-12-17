@@ -22,6 +22,7 @@ This page documents both the source language and its playback format:
 - [Pulse, triangle, sawtooth, and noise synthesis](#pulse-triangle-sawtooth-and-noise-synthesis)
 - [Binary stream format](#binary-stream-format)
 - [Timers, atomic publication, and memory](#timers-atomic-publication-and-memory)
+- [Tone mode](#tone-mode)
 - [Demo, validation and limits](#demo-validation-and-limits)
 
 For arrangement, mix levels, and composing for the Arduboy speaker, see the
@@ -31,6 +32,10 @@ AVM has three identical pulse/triangle/sawtooth oscillators and one noise
 oscillator. Timer1 synthesizes at 15625 Hz (default) or 7812.5 Hz. Timer4 drives
 the differential PC6/PC7 speaker outputs with a 250 kHz hardware PWM carrier.
 Pulse waveform duty and Timer4's output compare duty are different quantities.
+
+Simple square-wave music and beeps, as ArduboyTones and ArduboyPlaytune play
+them, use the separate [tone mode](#tone-mode) instead. It needs no asset
+compiler and no synthesis interrupt.
 
 ## Getting started with AVMS
 
@@ -1483,7 +1488,8 @@ complete assets. End prevents trailing C-export padding from being used.
 
 Timer1 uses CTC, prescaler 8, TOP 255/127. Timer0 remains an independent 1 kHz
 clock, prescaler 64, TOP 249, and publishes a saturating pending tick every
-4 ms. Timer3 is stopped/masked and releases its speaker pin. Timer4 uses the
+4 ms. AVMS output leaves Timer3 stopped with its speaker pin released; only
+[tone mode](#tone-mode) drives it. Timer4 uses the
 64 MHz PLL clock, TOP 255, and the existing complementary differential outputs.
 Startup clears inherited power gates/interrupts. Sample generation never uses
 SPI or floating point.
@@ -1548,10 +1554,10 @@ defaults noted below.
 | `0A17` | `data_audio_volume` | 1 | Shared post-mix gain 0..255, 32=unity; default 128. |
 | `0A18..0A23` | `data_audio_controls` | 12 | Four live three-byte `(uint16 increment, uint8 control)` records in physical channel order. A control holds amplitude and tonal waveform, or 255 for stopped. All zero at startup. |
 | `0A24..0A26` | `data_audio_duty` | 3 | Live pulse thresholds for channels 0..2, each 0..255; default 128. |
-| `0A27` | `data_audio_duty_spare` | 1 | Reserved, unused; retains all subsequent addresses. |
+| `0A27` | `data_audio_duty_spare` / `data_tones_mode` | 1 | Nonzero while [tone mode](#tone-mode) owns the speaker. |
 | `0A28..0A2D` | `data_audio_phases` | 6 | Three tonal uint16 phases for channels 0..2; advance modulo 65536, initially zero. |
 | `0A2E..0A2F` | `data_audio_noise` | 2 | Little-endian 16-bit LFSR state; startup `0001`. |
-| `0A30` | `data_audio_noise_spare` | 1 | Reserved, unused; retains all subsequent addresses. |
+| `0A30` | `data_audio_noise_spare` / `data_tones_volume_mode` | 1 | Tone volume mode: 0 per note (default), 1 always normal, 2 always high. |
 | `0A31..0A40` | `data_audio_music_notes` | 16 | Four desired four-byte voice records, physical channel order; format below. |
 | `0A41..0A48` | `data_audio_sfx_notes` | 8 | Two desired four-byte voice records: tonal slot then noise slot; direct tonal commands can route the tonal slot to channels 0..2. |
 | `0A49..0A52` | `data_audio_music` | 10 | Music stream record; all fields below. |
@@ -1646,7 +1652,8 @@ case, every pulse voice on a falling edge with a pending packet, is 373 cycles a
 default gain and 393 at gain 255, below the shortest 1024-cycle sample interval. Over
 the seven game songs the interrupt averages 138 to 161 cycles at 15625 Hz.
 PWM writes complete at 18 cycles at both rates. FX, FX-C and Mini
-firmware is 28176 bytes, leaving 1520 bytes below the 29696-byte boundary.
+firmware is 28780 bytes, leaving 916 bytes below the 29696-byte boundary.
+[Tone mode](#tone-mode) accounts for 660 of those bytes.
 Independent attenuation adds 44 flash bytes and two SRAM bytes. Preparing a
 four-active-voice packet adds at most 44 cycles (2.75 us at 16 MHz), with no
 additional sample-interrupt work. At 250 packets/s this adds 0.069 percentage
@@ -1660,6 +1667,118 @@ Long native calls/straight-line bytecode can delay service: the old controls
 remain audible, then catch-up commits only the resulting state. Intermediate
 transitions/reseeds cannot be recovered. Pending time saturates at 255 ticks
 (1020 ms). Audio needs frequent safe points for rapid effects.
+
+## Tone mode
+
+Tone mode plays note sequences as plain square waves, for ArduboyTones and
+ArduboyPlaytune style music. Timer3 and Timer4 toggle the speaker pins in
+hardware, so there is no synthesis interrupt: Timer1 stays off, and the
+interpreter only reprograms the timers from the same 4 ms service that advances
+AVMS streams.
+
+`<avm/tones.h>` (also included by `<avm.h>`) provides:
+
+| Function | SYS 0x38 command | Effect |
+| --- | ---: | --- |
+| `avm_tones_play(voice, sequence)` | 17 | Play a sequence in program storage, replacing what the voice played. |
+| `avm_tones_play_ram(voice, sequence)` | 17 | The same from RAM. The array is read while it plays. |
+| `avm_tones_stop(mask)` | 18 | Stop the voices in the mask; `AVM_TONES_ALL` stops all three. |
+| `avm_tones_volume_mode(mode)` | 19 | Follow each note's loudness (default), or force normal or high volume. |
+| `avm_tones_playing()` | none | Mask of the voices that are playing or holding a note. |
+
+```c
+#include <avm/tones.h>
+
+static const uint16_t AVM_PROGMEM jingle[] = {
+    AVM_TONES_HZ(523), 120,
+    AVM_TONES_HZ(659), 120,
+    AVM_TONES_REST, 40,
+    AVM_TONES_HZ(784) | AVM_TONES_LOUD, 300,
+    AVM_TONES_END,
+};
+
+avm_tones_play(AVM_TONES_MELODY, jingle);
+```
+
+### Voices and output
+
+| Voice | Constant | Output |
+| ---: | --- | --- |
+| 0 | `AVM_TONES_MELODY` | Timer4 on PC7 |
+| 1 | `AVM_TONES_HARMONY` | Timer3 on PC6 |
+| 2 | `AVM_TONES_EFFECT` | Replaces the melody on Timer4 while it plays |
+
+The melody keeps advancing underneath an effect. A high-volume note drives PC6
+and PC7 in antiphase, which only happens while the harmony voice is silent.
+
+### Sequences
+
+A sequence is pairs of little-endian `uint16` values, `{period, duration}`,
+ending with `AVM_TONES_END` (`0x8000`) or `AVM_TONES_REPEAT` (`0x8001`).
+
+- The period is in microseconds, 1..32767; `AVM_TONES_HZ()` converts a
+  frequency. 0 is a rest, and bit 15 (`AVM_TONES_LOUD`) requests high volume.
+- The duration is in milliseconds. 0 holds the note until the voice is stopped
+  or given another sequence.
+- Notes change on 4 ms ticks, so a change can be up to 4 ms late. The excess is
+  taken from the next note, so tempo does not drift. A note shorter than the
+  service interval may not be heard.
+- A repeating sequence needs at least one note before `AVM_TONES_REPEAT`.
+  Malformed sequences are not checked and can hang the interpreter.
+
+Voices started by separate calls can be one tick apart. As with AVMS streams,
+long native calls can delay service. Timer3 follows the period to the
+microsecond; Timer4 rounds it to about one part in 512.
+
+### Ownership and volume
+
+Tone and AVMS playback exclude each other. The first tone played stops music and
+SFX and cancels a queued fade. Playing music, SFX or a direct tone stops all
+tone voices, and so does `avm_audio_disable()`. `avm_audio_enable()` does
+nothing in tone mode. `avm_audio_volume(0)` mutes tones without stopping them;
+any other value leaves them at full level. The music and SFX attenuations and
+the synthesis rate are kept for AVMS and do not affect tones.
+
+### ArduboyTones and ArduboyPlaytune
+
+`<ArduboyTones.h>` provides the `ArduboyTones` class on the effect voice.
+Sequences differ from ArduboyTones: each frequency is a period. The `NOTE_`
+names from `ArduboyTonesPitches.h` are periods of a distinct type, so arrays
+written with them carry over; wrap numeric frequencies in array data in
+`AVM_TONES_HZ()`. The `tone()` arguments accept either hertz or `NOTE_` names,
+but a `NOTE_` value first stored in a plain integer is read as hertz.
+
+`<ArduboyPlaytune.h>` provides `ArduboyPlaytune` with `playScore(melody,
+harmony)` on the melody and harmony voices, and `tone()` on the effect voice.
+A score is two tone sequences instead of Playtune byte code. Convert existing
+scores with:
+
+```sh
+python3 tools/avm_playtune.py score.cpp -o score.h
+```
+
+The header defines `NAME_melody` (Playtune channel 1) and `NAME_harmony`
+(channel 0) for each score array `NAME`. Other channels are dropped with a
+warning. `toneMutesScore(true)` is not supported: `tone()` replaces only the
+melody, and the compiler warns.
+
+In both classes, a sound started while the output callback returns false is not
+played, except that with the master volume at 0, as after `audio.off()` in
+Arduboy2, it advances silently.
+
+### Interpreter state
+
+Tone mode reuses AVMS RAM, which is why the two exclude each other. Each voice
+is an 11-byte record `{cursor:u24, start:u24, wait_ms:u16, status:u8,
+period:u16}` with status 0 stopped, 1 playing or 2 holding. Cursor bit 23
+selects SRAM. Voices 0 and 1 are at `0A31` and `0A3C`, over the desired voice
+banks, and voice 2 is at `0A5A`, over the staging records.
+`runtime/lib/tones_state.c` reads the mode byte and the status bytes at `0A39`,
+`0A44` and `0A62` directly; change it together with the interpreter.
+
+A timer that goes silent is stopped with its counter cleared, so that the next
+note starts at once instead of counting past a smaller TOP and wrapping.
+Leaving tone mode restores Timer4's TOP of 255.
 
 ## Demo, validation and limits
 

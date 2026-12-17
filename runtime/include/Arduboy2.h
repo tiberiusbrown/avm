@@ -1,6 +1,7 @@
 #ifndef AVM_ARDUBOY2_H
 #define AVM_ARDUBOY2_H
 
+#include <EEPROM.h>
 #include <Sprites.h>
 #include <SpritesB.h>
 #include <avm.h>

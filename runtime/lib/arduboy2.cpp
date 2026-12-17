@@ -27,9 +27,26 @@ uint8_t &pixel_byte(uint8_t x, uint8_t y)
     return __avm_framebuffer[(y / 8) * WIDTH + x];
 }
 
-template<bool steep>
+// Dispatch once per shape so its inner loops see a constant color.
+template<uint8_t other_color = INVERT, class Draw>
+void with_shape_color(uint8_t color, Draw draw)
+{
+    if(color == WHITE)
+        draw.template operator()<WHITE>();
+    else if(color == BLACK)
+        draw.template operator()<BLACK>();
+    else if constexpr(other_color != INVERT) {
+        if(color == INVERT)
+            draw.template operator()<INVERT>();
+        else
+            draw.template operator()<other_color>();
+    } else
+        draw.template operator()<INVERT>();
+}
+
+template<bool steep, uint8_t color>
 void draw_line(int16_t x, int16_t y, int16_t end_x, int16_t sx, int16_t sy,
-               uint16_t major, uint16_t minor, uint8_t color)
+               uint16_t major, uint16_t minor)
 {
     constexpr int16_t limit = steep ? HEIGHT : WIDTH;
     const int16_t first = x < 0 ? 0 : (x >= limit ? limit - 1 : x);
@@ -225,24 +242,44 @@ void Arduboy2Base::fillRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
     }
 }
 
+namespace {
+template<uint8_t color>
+void draw_rect(int16_t x, int16_t y, uint8_t w, uint8_t h)
+{
+    Arduboy2Base::drawFastHLine(x, y, w, color);
+    if constexpr(color == INVERT) {
+        if(h > 1)
+            Arduboy2Base::drawFastHLine(x, y + h - 1, w, color);
+        if(h > 2) {
+            Arduboy2Base::drawFastVLine(x, y + 1, h - 2, color);
+            if(w > 1)
+                Arduboy2Base::drawFastVLine(x + w - 1, y + 1, h - 2, color);
+        }
+    } else {
+        Arduboy2Base::drawFastHLine(x, y + h - 1, w, color);
+        Arduboy2Base::drawFastVLine(x, y, h, color);
+        Arduboy2Base::drawFastVLine(x + w - 1, y, h, color);
+    }
+}
+}
+
 void Arduboy2Base::drawRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
                            uint8_t color)
 {
     if(!w || !h || x >= WIDTH || y >= HEIGHT || x <= -int16_t(w) || y <= -int16_t(h))
         return;
 
-    drawFastHLine(x, y, w, color);
-    if(h > 1)
-        drawFastHLine(x, y + h - 1, w, color);
-    if(h > 2) {
-        drawFastVLine(x, y + 1, h - 2, color);
-        if(w > 1)
-            drawFastVLine(x + w - 1, y + 1, h - 2, color);
-    }
+    if(color == WHITE)
+        draw_rect<WHITE>(x, y, w, h);
+    else if(color == BLACK)
+        draw_rect<BLACK>(x, y, w, h);
+    else
+        draw_rect<INVERT>(x, y, w, h);
 }
 
-void Arduboy2Base::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
-                           uint8_t color)
+namespace {
+template<uint8_t color>
+void line(int16_t x0, int16_t y0, int16_t x1, int16_t y1)
 {
     if((x0 < 0 && x1 < 0) || (x0 >= WIDTH && x1 >= WIDTH) ||
        (y0 < 0 && y1 < 0) || (y0 >= HEIGHT && y1 >= HEIGHT))
@@ -252,20 +289,29 @@ void Arduboy2Base::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
     const uint16_t dy = y0 < y1 ? uint16_t(y1) - uint16_t(y0) : uint16_t(y0) - uint16_t(y1);
     const int16_t sx = x0 < x1 ? 1 : -1;
     const int16_t sy = y0 < y1 ? 1 : -1;
-    if(color > INVERT)
-        color = WHITE;
     if(dx >= dy)
-        draw_line<false>(x0, y0, x1, sx, sy, dx, dy, color);
+        draw_line<false, color>(x0, y0, x1, sx, sy, dx, dy);
     else
-        draw_line<true>(y0, x0, y1, sy, sx, dy, dx, color);
+        draw_line<true, color>(y0, x0, y1, sy, sx, dy, dx);
+}
+}
+
+void Arduboy2Base::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
+                           uint8_t color)
+{
+    with_shape_color(color > INVERT ? WHITE : color, [&]<uint8_t ink>() {
+        line<ink>(x0, y0, x1, y1);
+    });
 }
 
 void Arduboy2Base::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
                                int16_t x2, int16_t y2, uint8_t color)
 {
-    drawLine(x0, y0, x1, y1, color);
-    drawLine(x1, y1, x2, y2, color);
-    drawLine(x2, y2, x0, y0, color);
+    with_shape_color(color > INVERT ? WHITE : color, [&]<uint8_t ink>() {
+        line<ink>(x0, y0, x1, y1);
+        line<ink>(x1, y1, x2, y2);
+        line<ink>(x2, y2, x0, y0);
+    });
 }
 
 namespace {
@@ -344,24 +390,26 @@ struct TriangleEdge {
 };
 }
 
-void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
-                                uint8_t radius, uint8_t color)
+namespace {
+template<uint8_t color>
+void drawRoundRect_impl(int16_t x, int16_t y, uint8_t w, uint8_t h,
+                                uint8_t radius)
 {
     const Bounds bounds = clip(x, y, w, h);
     if(bounds.left >= bounds.right || bounds.top >= bounds.bottom)
         return;
     radius = corner_radius(w, h, radius);
     if(!radius || w == 2 || h == 2) {
-        drawRect(x, y, w, h, color);
+        Arduboy2Base::drawRect(x, y, w, h, color);
         return;
     }
 
     const int16_t left = x + radius, right = x + w - radius - 1;
     const int16_t top = y + radius, bottom = y + h - radius - 1;
-    drawFastHLine(left, y, w - 2 * radius, color);
-    drawFastHLine(left, y + h - 1, w - 2 * radius, color);
-    drawFastVLine(x, top, h - 2 * radius, color);
-    drawFastVLine(x + w - 1, top, h - 2 * radius, color);
+    Arduboy2Base::drawFastHLine(left, y, w - 2 * radius, color);
+    Arduboy2Base::drawFastHLine(left, y + h - 1, w - 2 * radius, color);
+    Arduboy2Base::drawFastVLine(x, top, h - 2 * radius, color);
+    Arduboy2Base::drawFastVLine(x + w - 1, top, h - 2 * radius, color);
 
     if(radius == 1)
         return;
@@ -371,10 +419,10 @@ void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
     }
 
     auto corners = [=](int16_t dx, int16_t dy) {
-        drawPixel(left - dx, top - dy, color);
-        drawPixel(right + dx, top - dy, color);
-        drawPixel(left - dx, bottom + dy, color);
-        drawPixel(right + dx, bottom + dy, color);
+        Arduboy2Base::drawPixel(left - dx, top - dy, color);
+        Arduboy2Base::drawPixel(right + dx, top - dy, color);
+        Arduboy2Base::drawPixel(left - dx, bottom + dy, color);
+        Arduboy2Base::drawPixel(right + dx, bottom + dy, color);
     };
     walk_corner(radius, [&](int16_t dx, int16_t dy) {
         corners(dx, dy);
@@ -382,39 +430,61 @@ void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
             corners(dy, dx);
     }, [](int16_t, int16_t) {});
 }
+}
 
-void Arduboy2Base::fillRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
+void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
                                 uint8_t radius, uint8_t color)
+{
+    with_shape_color<INVERT + 1>(color, [&]<uint8_t ink>() {
+        drawRoundRect_impl<ink>(x, y, w, h, radius);
+    });
+}
+
+namespace {
+template<uint8_t color>
+void fillRoundRect_impl(int16_t x, int16_t y, uint8_t w, uint8_t h,
+                                uint8_t radius)
 {
     const Bounds bounds = clip(x, y, w, h);
     if(bounds.left >= bounds.right || bounds.top >= bounds.bottom)
         return;
     radius = corner_radius(w, h, radius);
     if(!radius || w == 2) {
-        fillRect(x, y, w, h, color);
+        Arduboy2Base::fillRect(x, y, w, h, color);
         return;
     }
     const int16_t left = x + radius, right = x + w - radius - 1;
     const int16_t top = y + radius;
     const uint8_t middle = h - 2 * radius;
-    fillRect(left, y, w - 2 * radius, h, color);
+    Arduboy2Base::fillRect(left, y, w - 2 * radius, h, color);
 
     if(color <= WHITE && filled_corner_uses_sprite(radius)) {
-        fillRect(x, top, radius, middle, color);
-        fillRect(x + w - radius, top, radius, middle, color);
+        Arduboy2Base::fillRect(x, top, radius, middle, color);
+        Arduboy2Base::fillRect(x + w - radius, top, radius, middle, color);
         draw_corner_sprites(x, y, w, h, radius, shape_sprite(filled_corners, radius), color);
         return;
     }
 
     auto sides = [=](int16_t dx, int16_t dy) {
-        drawFastVLine(left - dx, top - dy, middle + 2 * dy, color);
-        drawFastVLine(right + dx, top - dy, middle + 2 * dy, color);
+        Arduboy2Base::drawFastVLine(left - dx, top - dy, middle + 2 * dy, color);
+        Arduboy2Base::drawFastVLine(right + dx, top - dy, middle + 2 * dy, color);
     };
     walk_corner(radius, sides, sides);
 }
+}
 
-void Arduboy2Base::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
-                                int16_t x2, int16_t y2, uint8_t color)
+void Arduboy2Base::fillRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
+                                uint8_t radius, uint8_t color)
+{
+    with_shape_color(color, [&]<uint8_t ink>() {
+        fillRoundRect_impl<ink>(x, y, w, h, radius);
+    });
+}
+
+namespace {
+template<uint8_t color>
+void fillTriangle_impl(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
+                                int16_t x2, int16_t y2)
 {
     Point top(x0, y0), middle(x1, y1), bottom(x2, y2);
     auto order = [](Point &a, Point &b) {
@@ -456,42 +526,61 @@ void Arduboy2Base::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
     if(middle.y != bottom.y && lower_start <= last)
         rasterize(middle, bottom, lower_start, last);
 }
+}
 
-void Arduboy2Base::drawCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t color)
+void Arduboy2Base::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
+                                int16_t x2, int16_t y2, uint8_t color)
 {
-    if(cx < -int16_t(radius) || cx >= WIDTH + radius ||
-       cy < -int16_t(radius) || cy >= HEIGHT + radius)
-        return;
+    with_shape_color(color, [&]<uint8_t ink>() {
+        fillTriangle_impl<ink>(x0, y0, x1, y1, x2, y2);
+    });
+}
+
+namespace {
+template<uint8_t color>
+void drawCircle_impl(int16_t cx, int16_t cy, uint8_t radius)
+{
     if(!radius) {
-        drawPixel(cx, cy, color);
-        return;
-    }
-    if(color <= WHITE && radius <= sprite_radius_limit) {
-        draw_shape_sprite(cx - radius, cy - radius, shape_sprite(circle_outlines, radius), 0, color);
+        Arduboy2Base::drawPixel(cx, cy, color);
         return;
     }
 
     int16_t y = radius;
     int16_t error = 1 - y;
     for(int16_t x = 0; x <= y; ++x) {
-        drawPixel(cx + x, cy + y, color);
-        drawPixel(cx + x, cy - y, color);
+        Arduboy2Base::drawPixel(cx + x, cy + y, color);
+        Arduboy2Base::drawPixel(cx + x, cy - y, color);
         if(x) {
-            drawPixel(cx - x, cy + y, color);
-            drawPixel(cx - x, cy - y, color);
+            Arduboy2Base::drawPixel(cx - x, cy + y, color);
+            Arduboy2Base::drawPixel(cx - x, cy - y, color);
         }
         if(x != y) {
-            drawPixel(cx + y, cy + x, color);
-            drawPixel(cx - y, cy + x, color);
+            Arduboy2Base::drawPixel(cx + y, cy + x, color);
+            Arduboy2Base::drawPixel(cx - y, cy + x, color);
             if(x) {
-                drawPixel(cx + y, cy - x, color);
-                drawPixel(cx - y, cy - x, color);
+                Arduboy2Base::drawPixel(cx + y, cy - x, color);
+                Arduboy2Base::drawPixel(cx - y, cy - x, color);
             }
         }
         if(error >= 0)
             error -= 2 * --y;
         error += 2 * x + 3;
     }
+}
+}
+
+void Arduboy2Base::drawCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t color)
+{
+    if(cx < -int16_t(radius) || cx >= WIDTH + radius ||
+       cy < -int16_t(radius) || cy >= HEIGHT + radius)
+        return;
+    if(color <= WHITE && radius && radius <= sprite_radius_limit) {
+        draw_shape_sprite(cx - radius, cy - radius, shape_sprite(circle_outlines, radius), 0, color);
+        return;
+    }
+    with_shape_color(color > INVERT ? WHITE : color, [&]<uint8_t ink>() {
+        drawCircle_impl<ink>(cx, cy, radius);
+    });
 }
 
 void Arduboy2Base::fillCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t color)

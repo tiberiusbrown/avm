@@ -51,6 +51,12 @@ const uint8_t PROGMEM paged_mask[] = {
     CHECK(arduboy.getPixel(0, 7) && arduboy.getPixel(1, 8));
     arduboy.drawRect(5, 5, 1, 3, INVERT);
     CHECK(arduboy.getPixel(5, 5) && arduboy.getPixel(5, 6) && arduboy.getPixel(5, 7));
+    arduboy.drawRect(5, 5, 1, 3, BLACK);
+    CHECK(!arduboy.getPixel(5, 5) && !arduboy.getPixel(5, 6) && !arduboy.getPixel(5, 7));
+    arduboy.drawRect(-1, 12, 4, 1);
+    arduboy.drawRect(4, 12, 0, 2);
+    CHECK(arduboy.getPixel(0, 12) && arduboy.getPixel(2, 12) &&
+          !arduboy.getPixel(3, 12) && !arduboy.getPixel(4, 12));
     arduboy.drawLine(-2, -2, 2, 2);
     CHECK(arduboy.getPixel(0, 0) && arduboy.getPixel(2, 2) && !arduboy.getPixel(1, 2));
     arduboy.drawCircle(16, 16, 3, INVERT);

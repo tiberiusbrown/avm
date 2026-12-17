@@ -273,8 +273,9 @@ Several compatibility methods emit `-Wuser-defined-warnings`:
 - `drawTriangle()` draws its three edges with `drawLine()`.
   `drawRoundRect()` and `fillRoundRect()` clip the shape to the screen and
   clamp the corner radius to half the shorter side. `fillTriangle()` fills
-  clipped scanlines for vertices in any order. These paths warn about guest
-  rasterization.
+  clipped scanlines for vertices in any order. Lines batch adjacent pixels into
+  horizontal or vertical spans. Filled triangles step their two edges
+  incrementally between scanlines.
   `print(long double)` forwards to `print(double)` with the same precision
   on AVM.
 
@@ -295,9 +296,15 @@ interleaved plus-mask assets, each image bit must be covered by its mask.
 `drawBitmap` accepts a page-major bitmap without a dimension header.
 It and `drawExternalMask` blend complete bytes within each framebuffer page.
 `drawSlowXYBitmap` accepts packed, most-significant-bit-first rows.
+Black and white circle outlines and fills use native sprites for radii 1–16.
+Rounded rectangles use native corner sprites for outline radii 2–16 and
+filled radii 3–16. Other radii and inversion use guest rasterization.
+
 The compiler emits `-Wuser-defined-warnings` for guest drawing paths.
-These include per-pixel access, `drawLine`, `drawCircle`, `fillCircle`,
+These include per-pixel access, triangle rasterization,
 `drawExternalMask`, `drawBitmap`, and `drawSlowXYBitmap`. When the arguments
+select guest-rendered lines, circles, or rounded corners, the compiler warns
+for those calls as well. When the arguments
 are known at compile time, it also warns for inverted screen fills, rectangles,
 or fast lines, and for scaled or inverted `drawChar`. Black and white fills
 and size-1 black and white glyphs use native drawing. For frequent sprite

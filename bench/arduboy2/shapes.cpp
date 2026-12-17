@@ -59,3 +59,26 @@ bool outline_rounded_rectangles() { return render_shapes<Shape::rounded_rectangl
 bool filled_rounded_rectangles() { return render_shapes<Shape::rounded_rectangle, true>(); }
 bool outline_rectangles() { return render_shapes<Shape::rectangle, false>(); }
 bool filled_rectangles() { return render_shapes<Shape::rectangle, true>(); }
+
+bool lines()
+{
+    arduboy.clear();
+    benchmark_break();
+    for(uint8_t row = 0; row < 4; ++row) {
+        const int16_t y = row * 16;
+        arduboy.drawLine(3, y + 4, 28, y + 4);
+        arduboy.drawLine(37, y + 2, 37, y + 14);
+        arduboy.drawLine(67, y + 2, 92, y + 13);
+        arduboy.drawLine(104, y + 14, 99, y + 2);
+    }
+    benchmark_break();
+    for(uint8_t row = 0; row < 4; ++row) {
+        const uint8_t y = row * 16;
+        if(!arduboy.getPixel(16, y + 4) || !arduboy.getPixel(37, y + 8) ||
+           !arduboy.getPixel(67, y + 2) || !arduboy.getPixel(92, y + 13) ||
+           !arduboy.getPixel(99, y + 2) || !arduboy.getPixel(104, y + 14) ||
+           arduboy.getPixel(64, y))
+            return false;
+    }
+    return true;
+}

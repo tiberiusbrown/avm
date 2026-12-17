@@ -33,6 +33,22 @@
 #define AVM_ARDUBOY2_WARNING(condition, message) \
     __attribute__((diagnose_if(condition, message, "warning")))
 
+namespace arduboy2_shapes {
+inline constexpr uint8_t sprite_radius_limit = 16;
+inline constexpr uint8_t filled_corner_sprite_min = 3;
+
+constexpr uint8_t corner_radius(uint8_t w, uint8_t h, uint8_t radius)
+{
+    const uint8_t limit = (w < h ? w : h) / 2;
+    return radius < limit ? radius : limit;
+}
+
+constexpr bool filled_corner_uses_sprite(uint8_t radius)
+{
+    return radius >= filled_corner_sprite_min && radius <= sprite_radius_limit;
+}
+}
+
 class String;
 class Printable;
 class __FlashStringHelper;
@@ -163,8 +179,8 @@ public:
     }
     static void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
                          uint8_t color = WHITE)
-        AVM_ARDUBOY2_WARNING(true,
-            "drawLine renders in AVM guest code. Use drawFastHLine or drawFastVLine for solid axis-aligned lines");
+        AVM_ARDUBOY2_WARNING(color == INVERT || (x0 != x1 && y0 != y1),
+            "drawLine computes visible spans in AVM guest code");
     static void drawRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
                          uint8_t color = WHITE)
         AVM_ARDUBOY2_WARNING(color > WHITE, "drawRect with inversion renders in AVM guest code");
@@ -172,11 +188,11 @@ public:
                          uint8_t color = WHITE)
         AVM_ARDUBOY2_WARNING(color > WHITE, "fillRect with inversion renders in AVM guest code");
     static void drawCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE)
-        AVM_ARDUBOY2_WARNING(true,
-            "drawCircle renders in AVM guest code. Use a sprite for frequently drawn circles");
+        AVM_ARDUBOY2_WARNING(color > WHITE || r > arduboy2_shapes::sprite_radius_limit,
+            "drawCircle renders in AVM guest code with these arguments");
     static void fillCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE)
-        AVM_ARDUBOY2_WARNING(true,
-            "fillCircle renders in AVM guest code. Use a sprite for frequently drawn circles");
+        AVM_ARDUBOY2_WARNING(color > WHITE || r > arduboy2_shapes::sprite_radius_limit,
+            "fillCircle renders in AVM guest code with these arguments");
     static void drawBitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
                            uint8_t w, uint8_t h, uint8_t color = WHITE)
         AVM_ARDUBOY2_WARNING(true,
@@ -232,10 +248,14 @@ public:
                                uint8_t color = WHITE);
     static void drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t r,
                               uint8_t color = WHITE)
-        AVM_ARDUBOY2_WARNING(true, "drawRoundRect rasterizes its corners in AVM guest code");
+        AVM_ARDUBOY2_WARNING(color > WHITE ||
+            arduboy2_shapes::corner_radius(w, h, r) > arduboy2_shapes::sprite_radius_limit,
+            "drawRoundRect rasterizes its corners in AVM guest code with these arguments");
     static void fillRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t r,
                               uint8_t color = WHITE)
-        AVM_ARDUBOY2_WARNING(true, "fillRoundRect rasterizes its corners in AVM guest code");
+        AVM_ARDUBOY2_WARNING(color > WHITE || (arduboy2_shapes::corner_radius(w, h, r) &&
+            !arduboy2_shapes::filled_corner_uses_sprite(arduboy2_shapes::corner_radius(w, h, r))),
+            "fillRoundRect rasterizes its corners in AVM guest code with these arguments");
     static void drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
                              int16_t x2, int16_t y2, uint8_t color = WHITE)
         AVM_ARDUBOY2_WARNING(true, "drawTriangle renders with drawLine in AVM guest code");

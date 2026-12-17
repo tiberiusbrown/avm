@@ -24,7 +24,7 @@ Numerical semantics and precision policy are described in the [math runtime guid
 
 ## Arduboy2 AVM and native AVR comparison
 
-`avm_bench_run` builds the same [25 Arduboy2 workloads](arduboy2/workloads.inc)
+`avm_bench_run` builds the same [26 Arduboy2 workloads](arduboy2/workloads.inc)
 against the AVM runtime wrapper and against the native AVR library. The cases
 cover input edges, enemy behavior, physics, particles, tile and sprite
 rendering, fallback bitmap paths, HUD graphics, numeric and scaled text,
@@ -33,6 +33,7 @@ Eight isolated workloads draw triangles, circles, rounded rectangles, and
 rectangles. Each outline and fill pair draws eight shapes at the same
 positions and dimensions. The checks sample an edge, the interior, and the
 background outside each shape.
+A line workload measures horizontal, vertical, shallow, and steep segments.
 
 The native build uses `avr-g++ -O2` for the ATmega32U4 with
 [Arduboy2 6.0.0](https://downloads.arduino.cc/libraries/github.com/MLXXXp/Arduboy2-6.0.0.zip) and

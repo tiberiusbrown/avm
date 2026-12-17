@@ -42,7 +42,7 @@ void test_arduboy2_fallbacks(Arduboy2 &arduboy)
   arduboy.bootLogoText(); // expected-warning {{bootLogoText animates without LED effects}}
   arduboy.bootLogoExtra(); // expected-warning {{bootLogoExtra displays the saved unit name}}
   arduboy.drawTriangle(0, 0, 8, 0, 0, 8); // expected-warning {{drawTriangle renders with drawLine}}
-  arduboy.drawRoundRect(0, 0, 8, 8, 2); // expected-warning {{drawRoundRect rasterizes its corners in AVM guest code}}
+  arduboy.drawRoundRect(0, 0, 8, 8, 2, INVERT); // expected-warning {{drawRoundRect rasterizes its corners in AVM guest code}}
   arduboy.fillRoundRect(0, 0, 8, 8, 2); // expected-warning {{fillRoundRect rasterizes its corners in AVM guest code}}
   arduboy.fillTriangle(0, 0, 8, 0, 0, 8); // expected-warning {{fillTriangle computes its scanlines in AVM guest code}}
   (void)arduboy.print(1.25L, 2); // expected-warning {{print formats long double through the AVM double overload}}
@@ -52,9 +52,9 @@ void test_slow_arduboy2(const uint8_t PROGMEM *bitmap, const uint8_t PROGMEM *ma
 {
   Arduboy2::drawPixel(0, 0); // expected-warning {{drawPixel renders in AVM guest code}}
   (void)Arduboy2::getPixel(0, 0); // expected-warning {{getPixel reads the framebuffer in AVM guest code}}
-  Arduboy2::drawLine(0, 0, 8, 8); // expected-warning {{drawLine renders in AVM guest code}}
-  Arduboy2::drawCircle(8, 8, 4); // expected-warning {{drawCircle renders in AVM guest code}}
-  Arduboy2::fillCircle(8, 8, 4); // expected-warning {{fillCircle renders in AVM guest code}}
+  Arduboy2::drawLine(0, 0, 8, 8); // expected-warning {{drawLine computes visible spans in AVM guest code}}
+  Arduboy2::drawCircle(8, 8, 4, INVERT); // expected-warning {{drawCircle renders in AVM guest code}}
+  Arduboy2::fillCircle(8, 8, 17); // expected-warning {{fillCircle renders in AVM guest code}}
   Arduboy2::drawBitmap(0, 0, bitmap, 8, 8); // expected-warning {{drawBitmap renders in AVM guest code}}
   Arduboy2::drawSlowXYBitmap(0, 0, bitmap, 8, 8); // expected-warning {{drawSlowXYBitmap renders in AVM guest code}}
   Sprites::drawExternalMask(0, 0, bitmap, mask, 0, 0); // expected-warning {{drawExternalMask renders in AVM guest code}}
@@ -76,6 +76,11 @@ void test_accelerated_arduboy2(const uint8_t PROGMEM *bitmap)
   Arduboy2::drawRect(0, 0, 8, 8);
   Arduboy2::drawFastHLine(0, 0, 8);
   Arduboy2::drawFastVLine(0, 0, 8, BLACK);
+  Arduboy2::drawLine(0, 0, 8, 0);
+  Arduboy2::drawCircle(8, 8, 4);
+  Arduboy2::fillCircle(8, 8, 4, BLACK);
+  Arduboy2::drawRoundRect(0, 0, 8, 8, 4);
+  Arduboy2::fillRoundRect(0, 0, 8, 8, 4);
   Arduboy2::drawChar(0, 0, 'A', WHITE, BLACK, 1);
   Arduboy2::setTextRawMode(true);
   (void)Arduboy2::getTextRawMode();

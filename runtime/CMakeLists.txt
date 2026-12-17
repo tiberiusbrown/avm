@@ -232,6 +232,8 @@ function(avm_runtime_cxx stem source)
     set(AVM_RUNTIME_LIBRARY_OBJECTS ${AVM_RUNTIME_LIBRARY_OBJECTS} "${object}" PARENT_SCOPE)
 endfunction()
 
+avm_runtime_cxx(arduboy2 lib/arduboy2.cpp)
+avm_runtime_cxx(arduboy2_text lib/arduboy2_text.cpp)
 avm_runtime_cxx(cxxabi lib/cxxabi.cpp)
 
 avm_runtime_cxx(libcxx_algorithm @libcxx/src/algorithm.cpp -D_LIBCPP_BUILDING_LIBRARY -Wno-unused-parameter)

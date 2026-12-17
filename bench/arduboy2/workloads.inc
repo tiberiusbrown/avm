@@ -1,0 +1,18 @@
+// Function, report label, and button mask applied at the first timing break.
+// Button masks use the normal Arduboy2 bit layout on both targets.
+WORKLOAD(button_press, "Input press and action dispatch", 0x48)
+WORKLOAD(button_release, "Input release and held-state checks", 0x00)
+WORKLOAD(enemy_turn, "Enemy pursuit and hitbox checks", 0x00)
+WORKLOAD(platform_physics, "Fixed-point platform movement", 0x00)
+WORKLOAD(particle_update, "Particle simulation and pixel plotting", 0x00)
+WORKLOAD(tile_background, "Scrolling tile background", 0x00)
+WORKLOAD(animated_actors, "Animated plus-mask actors", 0x00)
+WORKLOAD(sprite_effects, "Self-masked effects and erase", 0x00)
+WORKLOAD(separate_masks, "External-mask actors", 0x00)
+WORKLOAD(raw_bitmaps, "Headerless bitmap icons", 0x00)
+WORKLOAD(vector_hud, "Lines, circles and health bars", 0x00)
+WORKLOAD(score_text, "Score HUD and integer formatting", 0x00)
+WORKLOAD(dialog_text, "Wrapped dialog text", 0x00)
+WORKLOAD(title_text, "Scaled title text", 0x00)
+WORKLOAD(display_transfer, "OLED transfer and framebuffer clear", 0x00)
+WORKLOAD(game_frame, "Complete scrolling game frame", 0x48)

@@ -22,7 +22,7 @@ enum {
     AVM_FONT_5X7_GLYPH_BYTES = 7,
     AVM_FONT_5X7_IMAGE_BYTES = 5,
     AVM_FONT_5X7_IMAGE_BASE =
-        AVM_FONT_5X7_COUNT * AVM_FONT_5X7_GLYPH_BYTES,
+        AVM_FONT_5X7_COUNT * AVM_FONT_5X7_GLYPH_BYTES + 2,
 };
 
 #define AVM_U16_LE(value)                                                     \
@@ -138,6 +138,10 @@ uint8_t const AVM_PROGMEM _avm_font_5x7_storage[] = {
     AVM_FONT_5X7_GLYPH(0x7c), // 0x7c '|'
     AVM_FONT_5X7_GLYPH(0x7d), // 0x7d '}'
     AVM_FONT_5X7_GLYPH(0x7e), // 0x7e '~'
+
+    // Two-byte sprite header followed by one frame per glyph. The font
+    // offsets still point directly at the columns used by AVM text drawing.
+    5, 7,
 
     0x00, 0x00, 0x00, 0x00, 0x00, // 0x20 ' '
     0x00, 0x00, 0x5f, 0x00, 0x00, // 0x21 '!'

@@ -98,6 +98,7 @@ struct options_t {
     fs::path mix_manifest = AVM_BENCH_MIX_MANIFEST;
     fs::path mix_output = AVM_BENCH_MIX_OUTPUT;
     fs::path boundary_metadata = AVM_BENCH_BOUNDARY_METADATA;
+    fs::path arduboy2_avm, arduboy2_avr, arduboy2_output;
     runner_selection selection;
     bool instruction_output_explicit = false, c_output_explicit = false, cxx_output_explicit = false;
 };
@@ -122,6 +123,7 @@ std::string usage_text()
         "--jobs defaults to logical processor count; --jobs 1 runs sequentially.\n"
         "Instruction benchmarks always run sequentially.\n"
         "--instruction-mix profiles the committed representative manifest only.\n"
+        "--arduboy2-comparison AVM_BIN AVR_HEX OUTPUT compares Arduboy2 workloads.\n"
         "Compiled benchmarks use AVM_OPT_LEVEL; --opt is only for avm_tests.";
 }
 
@@ -169,6 +171,11 @@ options_t parse_options(int argc, char** argv)
             options.stack_output = require_value(arg);
         else if(arg == "--trace-output")
             options.trace_output = require_value(arg);
+        else if(arg == "--arduboy2-comparison") {
+            options.arduboy2_avm = require_value(arg);
+            options.arduboy2_avr = require_value(arg);
+            options.arduboy2_output = require_value(arg);
+        }
         else if(arg == "--instruction-mix")
             options.instruction_mix = true;
         else if(arg == "--jobs")
@@ -365,9 +372,10 @@ void suppress_interrupt_noise(absim::arduboy_t& arduboy)
     data[0x72] = 0;
 }
 
-void run_to_debug_break(absim::arduboy_t& arduboy)
+void run_to_debug_break(absim::arduboy_t& arduboy, bool suppress_interrupts = true)
 {
-    suppress_interrupt_noise(arduboy);
+    if(suppress_interrupts)
+        suppress_interrupt_noise(arduboy);
     arduboy.debugger_state.allow_nonstep_breakpoints = true;
     arduboy.core_state.cpu.enabled_autobreaks.set(absim::AB_BREAK);
     arduboy.debugger_state.paused = false;
@@ -378,6 +386,100 @@ void run_to_debug_break(absim::arduboy_t& arduboy)
         throw std::runtime_error(
             "The emulator did not reach SYS DEBUG_BREAK before the cycle limit");
     }
+}
+
+// Both firmware builds receive the same physical button states. The manifest
+// records the Arduboy2 logical bits, which match PF7..PF4 for direction and
+// are translated to PE6 and PB4 for A and B on the original hardware.
+void set_arduboy2_buttons(absim::arduboy_t& device, std::uint8_t buttons)
+{
+    using namespace absim::reg;
+    auto& data = device.core_state.cpu.data;
+    data[addr::PINF] = (data[addr::PINF] & 0x0f) | ((~buttons) & 0xf0);
+    data[addr::PINE] = (data[addr::PINE] & ~0x40) | (buttons & 0x08 ? 0 : 0x40);
+    data[addr::PINB] = (data[addr::PINB] & ~0x10) | (buttons & 0x04 ? 0 : 0x10);
+}
+
+std::uint64_t arduboy2_break(absim::arduboy_t& device, std::string_view target,
+                             std::string_view stage, bool suppress_interrupts = true)
+{
+    try {
+        run_to_debug_break(device, suppress_interrupts);
+        if(!device.core_state.cpu.autobreaks.test(absim::AB_BREAK))
+            throw std::runtime_error("emulator stopped for a reason other than DEBUG_BREAK");
+    } catch(std::exception const& error) {
+        throw std::runtime_error(std::string(target) + " " + std::string(stage) + ": " + error.what());
+    }
+    return device.core_state.cpu.cycle_count;
+}
+
+void run_arduboy2_comparison(options_t const& options)
+{
+    constexpr struct {
+        std::string_view label;
+        std::uint8_t buttons;
+    } workloads[] = {
+#define WORKLOAD(function, label, buttons) {label, buttons},
+#include "arduboy2/workloads.inc"
+#undef WORKLOAD
+    };
+    auto avm = std::make_unique<absim::arduboy_t>();
+    auto avr = std::make_unique<absim::arduboy_t>();
+    load_file(*avm, options.interpreter, "interpreter.hex");
+    load_file(*avm, options.arduboy2_avm, "fxdata.bin");
+    load_file(*avr, options.arduboy2_avr, "arduboy2.hex");
+
+    set_arduboy2_buttons(*avm, 0);
+    set_arduboy2_buttons(*avr, 0);
+    // Native Arduboy2 boot uses Arduino timers for OLED reset delays. Start
+    // suppressing interrupts only after boot on both machines.
+    const auto avm_first = arduboy2_break(*avm, "AVM", "startup", false);
+    const auto avr_first = arduboy2_break(*avr, "AVR", "startup", false);
+    const auto avm_baseline = arduboy2_break(*avm, "AVM", "baseline") - avm_first;
+    const auto avr_baseline = arduboy2_break(*avr, "AVR", "baseline") - avr_first;
+    if(!avm_baseline || !avr_baseline)
+        throw std::runtime_error("Arduboy2 baseline must be nonzero on both platforms");
+
+    std::ostringstream report;
+    report << "# Arduboy2 cycle comparison\n\n"
+           << "Elapsed ATmega32U4 cycles in Ardens after subtracting adjacent-break overhead. "
+           << "AVM uses the SDK wrapper (" AVM_BENCH_OPT_LEVEL "), and native AVR uses "
+           << "Arduboy2 6.0.0 with Arduino AVR Core 1.8.6 (avr-g++ -O2). "
+           << "Boot, workload setup, and result checks are outside the timed intervals. "
+           << "Interrupts are disabled after boot.\n\n"
+           << "Break overhead was " << avm_baseline << " AVM cycles and " << avr_baseline
+           << " native AVR cycles.\n\n"
+           << "| Workload | Native AVR cycles | AVM cycles | AVM / AVR |\n"
+           << "| --- | ---: | ---: | ---: |\n" << std::fixed << std::setprecision(2);
+
+    auto measure = [](absim::arduboy_t& device, std::string_view target,
+                      std::string_view workload, std::uint8_t buttons,
+                      std::uint64_t baseline) {
+        const auto begin = arduboy2_break(device, target, "before " + std::string(workload));
+        set_arduboy2_buttons(device, buttons);
+        const auto end = arduboy2_break(device, target, workload);
+        set_arduboy2_buttons(device, 0);
+        if(end <= begin || end - begin <= baseline)
+            throw std::runtime_error(std::string(target) + " invalid interval for " + std::string(workload));
+        return end - begin - baseline;
+    };
+
+    for(auto const& workload : workloads) {
+        const auto native = measure(*avr, "AVR", workload.label, workload.buttons, avr_baseline);
+        const auto interpreted = measure(*avm, "AVM", workload.label, workload.buttons, avm_baseline);
+        report << "| " << workload.label << " | " << native << " | " << interpreted
+               << " | " << double(interpreted) / double(native) << "x |\n";
+    }
+    arduboy2_break(*avm, "AVM", "final workload validation");
+    arduboy2_break(*avr, "AVR", "final workload validation");
+
+    auto output = open_output(options.arduboy2_output);
+    output << report.str();
+    output.flush();
+    if(!output)
+        throw std::runtime_error("Failed while writing " + options.arduboy2_output.string());
+    std::cout << "Compared " << std::size(workloads) << " Arduboy2 workloads. Wrote "
+              << options.arduboy2_output << '\n';
 }
 
 std::uint64_t measure_next_interval(absim::arduboy_t& arduboy)
@@ -736,6 +838,10 @@ int main(int argc, char** argv)
     try
     {
         options_t options = parse_options(argc, argv);
+        if(!options.arduboy2_avm.empty()) {
+            run_arduboy2_comparison(options);
+            return 0;
+        }
         if(options.instruction_mix) {
             runner_elapsed elapsed;
             require_file(options.interpreter, "interpreter image");

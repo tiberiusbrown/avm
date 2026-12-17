@@ -209,6 +209,97 @@ code points above 255 fail with `EILSEQ`. `mbstate_t` is one byte and holds only
 a pending unit of a partial sequence: the second UTF-8 unit of U+0080 through
 U+00FF, the lead byte of `c8rtomb`, or a pending high surrogate for `c16rtomb`.
 
+## Arduboy2 compatibility
+
+Include `<Arduboy2.h>` in an AVM C++ sketch. The SDK ships the headers and
+links the implementation through `libavm.a`. The wrapper follows the common
+[Arduboy2 sketch APIs](https://mlxxxp.github.io/documents/Arduino/libraries/Arduboy2/Doxygen/html/classArduboy2.html).
+
+```cpp
+#include <Arduboy2.h>
+
+Arduboy2 arduboy;
+
+extern "C" void setup()
+{
+    arduboy.begin();
+    arduboy.setFrameRate(60);
+}
+
+extern "C" void loop()
+{
+    if(!arduboy.nextFrame())
+        return;
+
+    arduboy.pollButtons();
+    arduboy.clear();
+    arduboy.setCursor(0, 0);
+    arduboy.print(F("Frame "));
+    arduboy.print(arduboy.frameCount);
+    arduboy.display();
+}
+```
+
+Save the sketch as `game.cpp` and compile it with the AVM sketch startup.
+
+```sh
+<sdk>/bin/avm-clang --avm-startup=crt0_sketch.o game.cpp -o game.elf
+<sdk>/bin/avm-image game.elf -o game.arduboy
+```
+
+`Arduboy2Base` supplies frame timing, button polling, display, audio mute,
+collision tests, and basic drawing. `Arduboy2` adds a text cursor and
+`write`, `print`, and `println`. `getBuffer()` and `sBuffer` expose the
+same 1,024-byte, page-major framebuffer used by `avm_display()`. Display
+memory, the frame counter, and text settings are shared across instances.
+`begin()` clears the framebuffer and starts with a 16 ms frame duration.
+Frame rates below 4 Hz clamp to 4 Hz.
+
+The display helpers send OLED commands for inversion, all-pixels-on,
+horizontal and vertical flips, and display on/off. These commands leave
+the guest framebuffer intact. Display on/off toggles the panel without the
+Arduino library's charge-pump or reinitialization sequence. Use
+`sendLCDCommand(byte)` for an individual controller byte and
+`avm_send_display_command(bytes, size)` for a command sequence. Preserve
+the addressing settings needed by `display()` when sending raw commands.
+
+Declare bitmap, mask, and sprite arrays with `PROGMEM` and keep that
+qualification on any pointers passed through helper functions. `Sprites`
+and `SpritesB` share the AVM sprite implementation, using the
+[Arduboy2 sprite layout](https://mlxxxp.github.io/documents/Arduino/libraries/Arduboy2/Doxygen/html/classSprites.html).
+Keep unused bits in the final page of masked or erase sprites zero. For
+interleaved plus-mask assets, each image bit must be covered by its mask.
+`drawBitmap` accepts a page-major bitmap without a dimension header.
+`drawSlowXYBitmap` accepts packed, most-significant-bit-first rows.
+The compiler warns for `drawExternalMask`, `drawBitmap`, and
+`drawSlowXYBitmap` because these methods render in guest code. For frequent
+draws, use the native sprite modes and convert separate masks to interleaved
+image/mask bytes for `drawPlusMask`. The warnings use
+`-Wuser-defined-warnings`. Scaled text also runs in guest code, using native
+rectangle drawing for its bitmap spans.
+
+### Arduboy2 limitations
+
+- Text uses AVM's printable ASCII 5×7 bitmap with a 6×8 character cell.
+  Other bytes use `?`, apart from the normal newline and carriage-return
+  handling. Size-1 glyphs use native sprites for black or white text.
+  Larger and inverted glyphs draw scaled bitmap runs into the framebuffer.
+- `print` accepts RAM C strings, `F()` strings, characters, integers,
+  and `double`. AVM's formatter handles bases 2, 8, 10, and 16 and
+  fixed-point floating output. Floating precision is clamped to 0–9 places
+  and rounding and special values follow AVM's formatter. Other bases from
+  2 through 36 use guest integer conversion.
+- AVM supplies its own startup, storage, and audio. `begin()` omits the
+  native logo and hardware setup sequence. `audio.off()` mutes the AVM
+  mixer and `audio.on()` restores its gain. Use `avm_save` and `avm_load`
+  for persistent settings.
+- Unsupported wrapper methods produce compiler errors with porting guidance.
+  These include system EEPROM, bootloader and logo functions, direct SPI and
+  display painting, RGB LEDs, CPU load reporting, raw text, compressed
+  bitmaps, rounded rectangles, and triangles. The SDK supplies no Arduino
+  core, `Print` inheritance, or AVR hardware libraries. Port calls to
+  Arduino libraries and direct hardware registers separately.
+
 ## Startup variants
 
 - `crt0.o` runs `.init_array`, calls `int main(void)`, runs `.fini_array` in

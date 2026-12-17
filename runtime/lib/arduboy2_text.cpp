@@ -164,9 +164,24 @@ size_t Arduboy2::print(const char *str)
 
 size_t Arduboy2::print(const char PROGMEM *str)
 {
-    size_t count = 0;
-    while(*str)
-        count += write(*str++);
+    size_t remaining = strlen_P(str);
+    size_t count = remaining;
+    uint8_t buffer[16];
+    while(remaining >= sizeof(buffer)) {
+        memcpy_P(buffer, str, sizeof(buffer));
+        write(buffer, sizeof(buffer));
+        str += sizeof(buffer);
+        remaining -= sizeof(buffer);
+    }
+    // Include the terminator in the final copy. If strlen_P wrapped its
+    // 16-bit count, this byte is nonzero and printing continues from it.
+    memcpy_P(buffer, str, remaining + 1);
+    write(buffer, remaining);
+    if(buffer[remaining]) {
+        str += remaining;
+        for(char c; (c = *str++);)
+            count += write(c);
+    }
     return count;
 }
 

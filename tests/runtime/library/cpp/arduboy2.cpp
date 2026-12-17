@@ -1,5 +1,9 @@
 #include <Arduboy2.h>
 #include <limits.h>
+#include <string.h>
+
+// This fixture exercises guest rendering as well as native drawing.
+#pragma clang diagnostic ignored "-Wuser-defined-warnings"
 
 namespace {
 Arduboy2 arduboy;
@@ -8,11 +12,20 @@ const uint8_t PROGMEM xy_bitmap[] = {0x80, 0x40};
 const uint8_t PROGMEM sprite[] = {2, 3, 0x00, 0x00, 0x01, 0x02};
 const uint8_t PROGMEM plus_mask[] = {2, 3, 0x01, 0x07, 0x02, 0x07};
 const uint8_t PROGMEM mask[] = {0x00, 0x00, 0x07, 0x07};
+const uint8_t PROGMEM paged_sprite[] = {
+    3, 19,
+    0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0x01, 0x88, 0x54, 0x81, 0x02, 0x71, 0xff, 0xf8, 0xfd,
+};
+const uint8_t PROGMEM paged_mask[] = {
+    0x18, 0xf0, 0x42, 0xa0, 0x08, 0xff, 0xf8, 0xfc, 0xfa,
+};
 }
 
 #define CHECK(condition) do { if(!(condition)) return __LINE__; } while(0)
 
-static int check_graphics()
+// Keep unrelated fixture calls in separate stack frames on AVM.
+[[gnu::noinline]] static int check_graphics()
 {
     static_assert(Arduboy2::width() == 128 && Arduboy2::height() == 64);
     static_assert(sizeof(Arduboy2::sBuffer) == 1024);
@@ -48,12 +61,9 @@ static int check_graphics()
     CHECK(!arduboy.collide(Rect(0, 0, 5, 5), Rect(5, 0, 4, 4)));
 
     arduboy.clear();
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wuser-defined-warnings"
     arduboy.drawBitmap(-1, 6, bitmap, 2, 3);
     CHECK(arduboy.getPixel(0, 7) && !arduboy.getPixel(0, 6));
     arduboy.drawSlowXYBitmap(10, 10, xy_bitmap, 2, 2);
-#pragma clang diagnostic pop
     CHECK(arduboy.getPixel(10, 10) && arduboy.getPixel(11, 11));
     CHECK(!arduboy.getPixel(11, 10));
 
@@ -69,17 +79,87 @@ static int check_graphics()
     Sprites::drawPlusMask(24, 7, plus_mask, 0);
     CHECK(!arduboy.getPixel(25, 7) && arduboy.getPixel(25, 8));
     arduboy.fillRect(24, 7, 2, 4);
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wuser-defined-warnings"
     Sprites::drawExternalMask(24, 7, sprite, mask, 1, 1);
-#pragma clang diagnostic pop
     CHECK(arduboy.getPixel(24, 7) && !arduboy.getPixel(25, 7));
     CHECK(arduboy.getPixel(25, 8) && arduboy.getPixel(25, 10));
 
     return 0;
 }
 
-static int check_text_and_display()
+[[gnu::noinline]] static int check_shape_edges()
+{
+    CHECK(arduboy.collide(Point(INT16_MAX, INT16_MAX), Rect(INT16_MAX - 1, INT16_MAX, 2, 1)));
+    CHECK(!arduboy.collide(Point(INT16_MAX, 0), Rect(INT16_MIN, 0, 255, 1)));
+    CHECK(arduboy.collide(Rect(INT16_MAX, 0, 2, 1), Rect(INT16_MAX - 1, 0, 2, 1)));
+    CHECK(!arduboy.collide(Rect(INT16_MAX, 0, 2, 1), Rect(INT16_MIN, 0, 255, 1)));
+    CHECK(!arduboy.collide(Rect(5, 0, 0, 1), Rect(4, 0, 2, 1)));
+
+    arduboy.fillScreen(WHITE);
+    for(auto byte : Arduboy2::sBuffer)
+        CHECK(byte == 0xff);
+    arduboy.drawPixel(4, 4, BLACK);
+    arduboy.fillScreen(INVERT);
+    CHECK(Arduboy2::sBuffer[4] == 0x10);
+    arduboy.fillScreen(BLACK);
+    for(auto byte : Arduboy2::sBuffer)
+        CHECK(byte == 0);
+    arduboy.drawLine(10, 10, 12, 14);
+    CHECK(arduboy.getPixel(11, 11) && arduboy.getPixel(11, 12) &&
+          arduboy.getPixel(12, 13) && !arduboy.getPixel(10, 11));
+    arduboy.drawLine(12, 14, 10, 10, INVERT);
+    CHECK(arduboy.getPixel(11, 11) && arduboy.getPixel(10, 11) &&
+          !arduboy.getPixel(11, 12) && !arduboy.getPixel(12, 14));
+    arduboy.fillCircle(-253, 30, 255);
+    CHECK(arduboy.getPixel(2, 30) && !arduboy.getPixel(2, 31) && arduboy.getPixel(1, 31));
+    return 0;
+}
+
+[[gnu::noinline]] static int check_bitmap_pages()
+{
+    const uint8_t PROGMEM *image = paged_sprite + 11;
+    static const Point origins[] = {{-1, -11}, {27, 7}, {33, 24}, {127, 59}};
+    static const uint8_t colors[] = {BLACK, WHITE, INVERT};
+    for(auto origin : origins) {
+        for(uint8_t mode = 0; mode < 4; ++mode) {
+            memset(arduboy.getBuffer(), 0x55, sizeof(Arduboy2::sBuffer));
+            if(mode == 3)
+                Sprites::drawExternalMask(origin.x, origin.y, paged_sprite, paged_mask, 1, 0);
+            else
+                arduboy.drawBitmap(origin.x, origin.y, image, 3, 19, colors[mode]);
+            for(int16_t y = origin.y - 1; y <= origin.y + 19; ++y) {
+                if(y < 0 || y >= HEIGHT)
+                    continue;
+                for(int16_t x = origin.x - 1; x <= origin.x + 3; ++x) {
+                    if(x < 0 || x >= WIDTH)
+                        continue;
+                    const int16_t sx = x - origin.x, sy = y - origin.y;
+                    bool expected = !(y & 1);
+                    if(sx >= 0 && sx < 3 && sy >= 0 && sy < 19) {
+                        const uint8_t index = 3 * (sy / 8) + sx;
+                        const uint8_t bit = 1u << (sy & 7);
+                        if(mode == 3 && (paged_mask[index] & bit))
+                            expected = false;
+                        if(image[index] & bit)
+                            expected = mode == INVERT ? !expected : mode != BLACK;
+                    }
+                    CHECK(arduboy.getPixel(x, y) == expected);
+                }
+            }
+        }
+    }
+
+    static const uint8_t PROGMEM wide[] = {
+        1, 2, 4, 8, 16, 32, 64, 128, 128, 64, 32, 16, 8, 4, 2, 1, 0x81, 0xff,
+    };
+    arduboy.clear();
+    arduboy.drawBitmap(7, 4, wide, sizeof(wide), 8);
+    CHECK(arduboy.getBuffer()[23] == 0x10 && arduboy.getBuffer()[128 + 23] == 0x08);
+    CHECK(arduboy.getBuffer()[24] == 0xf0 && arduboy.getBuffer()[128 + 24] == 0x0f);
+    CHECK(!arduboy.getBuffer()[25] && !arduboy.getBuffer()[128 + 25]);
+    return 0;
+}
+
+[[gnu::noinline]] static int check_text_and_display()
 {
     arduboy.clear();
     arduboy.fillRect(0, 0, 6, 8);
@@ -91,6 +171,13 @@ static int check_text_and_display()
     arduboy.drawChar(8, 1, 'L', INVERT, INVERT, 2);
     CHECK(!arduboy.getPixel(9, 1) && !arduboy.getPixel(8, 14));
     CHECK(!arduboy.getPixel(10, 1));
+    arduboy.drawChar(-254, -254, 'L', WHITE, BLACK, 255);
+    CHECK(arduboy.getPixel(0, 0) && arduboy.getPixel(0, 63) && !arduboy.getPixel(1, 0));
+    arduboy.fillScreen(WHITE);
+    arduboy.drawChar(8, 1, 'L', WHITE, INVERT, 2);
+    CHECK(arduboy.getPixel(7, 1) && arduboy.getPixel(8, 1) && !arduboy.getPixel(10, 1));
+    arduboy.clear();
+    arduboy.drawPixel(0, 0);
     arduboy.setCursor(123, 16);
     arduboy.setTextWrap(true);
     CHECK(arduboy.print('L') == 1 && arduboy.getCursorX() == 129);
@@ -133,7 +220,7 @@ static int check_text_and_display()
 
 extern "C" int avm_test_main()
 {
-    if(check_graphics() || check_text_and_display())
+    if(check_graphics() || check_shape_edges() || check_bitmap_pages() || check_text_and_display())
         return 1;
 
     arduboy.setFrameRate(100);

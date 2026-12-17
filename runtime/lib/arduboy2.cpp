@@ -1,5 +1,7 @@
 #include <Arduboy2.h>
-#include <string.h>
+
+// The compatibility renderers deliberately call the guest pixel primitive.
+#pragma clang diagnostic ignored "-Wuser-defined-warnings"
 
 namespace {
 constexpr uint8_t default_audio_gain = 128;
@@ -22,6 +24,29 @@ Bounds clip(int16_t x, int16_t y, uint8_t w, uint8_t h)
 uint8_t &pixel_byte(uint8_t x, uint8_t y)
 {
     return __avm_framebuffer[(y / 8) * WIDTH + x];
+}
+
+template<bool steep>
+void draw_line(int16_t x, int16_t y, int16_t sx, int16_t sy,
+               uint16_t major, uint16_t minor, uint8_t color)
+{
+    // This bias advances the minor axis on a tie, in either direction.
+    uint16_t error = uint16_t(major - 1u) / 2u;
+    for(uint16_t remaining = major;; --remaining) {
+        if constexpr(steep)
+            Arduboy2Base::drawPixel(y, x, color);
+        else
+            Arduboy2Base::drawPixel(x, y, color);
+        if(!remaining)
+            return;
+        x += sx;
+        if(error < minor) {
+            y += sy;
+            error = major - (minor - error);
+        } else {
+            error -= minor;
+        }
+    }
 }
 }
 
@@ -74,12 +99,25 @@ void Arduboy2Base::waitNoButtons()
 
 void Arduboy2Base::clear()
 {
-    memset(__avm_framebuffer, 0, sizeof(__avm_framebuffer));
+    // The native rectangle service unrolls stores across full pages.
+    avm_draw_filled_rect_black(0, 0, WIDTH, HEIGHT);
 }
 
 void Arduboy2Base::fillScreen(uint8_t color)
 {
-    fillRect(0, 0, WIDTH, HEIGHT, color);
+    if(color == WHITE) {
+        avm_draw_filled_rect_white(0, 0, WIDTH, HEIGHT);
+    } else if(color == BLACK) {
+        clear();
+    } else {
+        // Work a word at a time without aliasing the byte array.
+        for(size_t i = 0; i < sizeof(__avm_framebuffer); i += sizeof(uint32_t)) {
+            uint32_t word;
+            __builtin_memcpy(&word, __avm_framebuffer + i, sizeof(word));
+            word = ~word;
+            __builtin_memcpy(__avm_framebuffer + i, &word, sizeof(word));
+        }
+    }
 }
 
 void Arduboy2Base::drawPixel(int16_t x, int16_t y, uint8_t color)
@@ -151,25 +189,14 @@ void Arduboy2Base::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
        (y0 < 0 && y1 < 0) || (y0 >= HEIGHT && y1 >= HEIGHT))
         return;
 
-    const int32_t dx = x0 < x1 ? int32_t(x1) - x0 : int32_t(x0) - x1;
-    const int32_t dy = y0 < y1 ? int32_t(y0) - y1 : int32_t(y1) - y0;
+    const uint16_t dx = x0 < x1 ? uint16_t(x1) - uint16_t(x0) : uint16_t(x0) - uint16_t(x1);
+    const uint16_t dy = y0 < y1 ? uint16_t(y1) - uint16_t(y0) : uint16_t(y0) - uint16_t(y1);
     const int16_t sx = x0 < x1 ? 1 : -1;
     const int16_t sy = y0 < y1 ? 1 : -1;
-    int32_t error = dx + dy;
-    for(;;) {
-        drawPixel(x0, y0, color);
-        if(x0 == x1 && y0 == y1)
-            return;
-        const int32_t twice = 2 * error;
-        if(twice >= dy) {
-            error += dy;
-            x0 += sx;
-        }
-        if(twice <= dx) {
-            error += dx;
-            y0 += sy;
-        }
-    }
+    if(dx >= dy)
+        draw_line<false>(x0, y0, sx, sy, dx, dy, color);
+    else
+        draw_line<true>(y0, x0, sy, sx, dy, dx, color);
 }
 
 void Arduboy2Base::drawCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t color)
@@ -211,11 +238,14 @@ void Arduboy2Base::fillCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t co
        cy < -int16_t(radius) || cy >= HEIGHT + radius)
         return;
 
-    const int32_t squared_radius = int32_t(radius) * radius;
+    uint16_t x_squared = uint16_t(radius) * radius;
+    uint16_t remaining = x_squared;
     int16_t x = radius;
-    for(int16_t y = 0; y <= radius; ++y) {
-        while(int32_t(x) * x + int32_t(y) * y > squared_radius)
+    for(int16_t y = 0;; ++y) {
+        while(x_squared > remaining) {
+            x_squared -= 2 * x - 1;
             --x;
+        }
         const int16_t left = cx - x < 0 ? 0 : cx - x;
         const int16_t right = cx + x >= WIDTH ? WIDTH - 1 : cx + x;
         if(left <= right) {
@@ -223,27 +253,80 @@ void Arduboy2Base::fillCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t co
             if(y)
                 drawFastHLine(left, cy - y, right - left + 1, color);
         }
+        if(y == radius)
+            break;
+        // Subtract the change in y squared to keep r squared minus y squared.
+        remaining -= 2 * y + 1;
     }
 }
 
 namespace {
+template<bool masked>
+void blend_bitmap_byte(uint8_t &dst, uint8_t image, uint8_t coverage, uint8_t color)
+{
+    if constexpr(masked)
+        dst = (dst & ~coverage) | image;
+    else if(color == BLACK)
+        dst &= ~image;
+    else if(color == INVERT)
+        dst ^= image;
+    else
+        dst |= image;
+}
+
+template<bool masked>
 void draw_bitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
-                 uint8_t w, uint8_t h, uint8_t color)
+                 uint8_t w, uint8_t h, uint8_t color, const uint8_t PROGMEM *mask)
 {
     const Bounds b = clip(x, y, w, h);
-    for(int16_t col = b.left; col < b.right; ++col) {
-        const auto *column = bitmap + (col - x);
-        for(int16_t row = b.top; row < b.bottom;) {
-            const uint16_t source_y = row - y;
-            uint8_t bits = column[(source_y / 8) * w] >> (source_y & 7);
-            const int16_t next = row + (8 - (source_y & 7));
-            do {
-                if(bits & 1)
-                    Arduboy2Base::drawPixel(col, row, color);
-                bits >>= 1;
-            } while(++row < b.bottom && row < next);
+    if(b.left >= b.right || b.top >= b.bottom)
+        return;
+
+    const uint8_t shift = uint16_t(y) & 7u;
+    const uint8_t scale = 1u << shift;
+    const uint8_t width = b.right - b.left;
+    const uint8_t first_row = (b.top - y) & ~7;
+    const uint8_t first_col = b.left - x;
+
+    // A source page maps to one or two framebuffer pages. Mask padding in the
+    // last source page before shifting, and skip destination pages offscreen.
+    // Read groups of columns with one flash transaction while keeping stack
+    // use independent of the size of the bitmap.
+    constexpr uint8_t chunk_size = 8;
+    uint8_t pixels[chunk_size];
+    uint8_t coverage[chunk_size];
+    for(uint16_t row = first_row; y + int16_t(row) < b.bottom; row += 8) {
+        const int16_t page_y = y + int16_t(row) - shift;
+        const uint8_t valid = h - row >= 8 ? 0xff : (1u << (h - row)) - 1u;
+        auto *low = page_y >= 0 ? &pixel_byte(b.left, page_y) : nullptr;
+        auto *high = shift && page_y + 8 < HEIGHT ? &pixel_byte(b.left, page_y + 8) : nullptr;
+
+        const uint16_t offset = (row / 8) * w + first_col;
+        for(uint8_t start = 0; start < width; start += chunk_size) {
+            const uint8_t count = width - start < chunk_size ? width - start : chunk_size;
+            memcpy_P(pixels, bitmap + (offset + start), count);
+            if constexpr(masked)
+                memcpy_P(coverage, mask + (offset + start), count);
+
+            for(uint8_t col = 0; col < count; ++col) {
+                const uint16_t image = uint16_t(uint8_t(pixels[col] & valid)) * scale;
+                uint16_t bits = 0;
+                if constexpr(masked)
+                    bits = uint16_t(uint8_t(coverage[col] & valid)) * scale;
+                if(low)
+                    blend_bitmap_byte<masked>(low[start + col], image, bits, color);
+                if(high)
+                    blend_bitmap_byte<masked>(high[start + col], image >> 8, bits >> 8, color);
+            }
         }
     }
+}
+
+bool overlaps(int16_t a, uint8_t a_size, int16_t b, uint8_t b_size)
+{
+    if(a < b)
+        return uint16_t(uint16_t(b) - uint16_t(a)) < a_size;
+    return uint16_t(uint16_t(a) - uint16_t(b)) < b_size;
 }
 
 } // namespace
@@ -251,7 +334,7 @@ void draw_bitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
 void Arduboy2Base::drawBitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
                              uint8_t w, uint8_t h, uint8_t color)
 {
-    draw_bitmap(x, y, bitmap, w, h, color);
+    draw_bitmap<false>(x, y, bitmap, w, h, color, nullptr);
 }
 
 void Arduboy2Base::drawSlowXYBitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
@@ -275,19 +358,18 @@ void Sprites::drawExternalMask(int16_t x, int16_t y, const uint8_t PROGMEM *bitm
 {
     const uint8_t w = bitmap[0], h = bitmap[1];
     const uint32_t stride = uint16_t(w) * ((h + 7u) / 8);
-    draw_bitmap(x, y, mask + stride * mask_frame, w, h, BLACK);
-    draw_bitmap(x, y, bitmap + 2 + stride * frame, w, h, WHITE);
+    draw_bitmap<true>(x, y, bitmap + 2 + stride * frame, w, h, WHITE,
+                      mask + stride * mask_frame);
 }
 
 bool Arduboy2Base::collide(Point point, Rect rect)
 {
-    return point.x >= rect.x && point.x < int32_t(rect.x) + rect.width &&
-           point.y >= rect.y && point.y < int32_t(rect.y) + rect.height;
+    return point.x >= rect.x && uint16_t(uint16_t(point.x) - uint16_t(rect.x)) < rect.width &&
+           point.y >= rect.y && uint16_t(uint16_t(point.y) - uint16_t(rect.y)) < rect.height;
 }
 
 bool Arduboy2Base::collide(Rect a, Rect b)
 {
     return a.width && a.height && b.width && b.height &&
-           a.x < int32_t(b.x) + b.width && b.x < int32_t(a.x) + a.width &&
-           a.y < int32_t(b.y) + b.height && b.y < int32_t(a.y) + a.height;
+           overlaps(a.x, a.width, b.x, b.width) && overlaps(a.y, a.height, b.y, b.height);
 }

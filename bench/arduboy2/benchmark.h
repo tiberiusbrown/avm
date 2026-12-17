@@ -5,6 +5,8 @@
 
 #ifdef __AVM__
 #include <avm.h>
+// Benchmarks deliberately exercise the unaccelerated drawing paths.
+#pragma clang diagnostic ignored "-Wuser-defined-warnings"
 #endif
 
 extern Arduboy2 arduboy;

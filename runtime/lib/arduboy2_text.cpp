@@ -29,7 +29,7 @@ void Arduboy2::drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t 
     const auto *font = AVM_FONT_5X7;
     if(c < ' ' || c > '~')
         c = '?';
-    const uint8_t frame = c - font->glyph_first;
+    const uint8_t frame = c - ' ';
     // The first glyph's offset points just past the shared sprite header.
     const uint16_t first = font->data[4] | (uint16_t(font->data[5]) << 8);
     const auto *sprite = font->data + first - 2;
@@ -43,25 +43,49 @@ void Arduboy2::drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t 
         return;
     }
 
+    // Solid black and white can paint the background in one native call.
+    // Inverted colors must still paint each pixel at most once.
+    bool draw_background = bg != color;
+    if(draw_background && color <= WHITE && bg <= WHITE) {
+        const int16_t left = x < 0 ? 0 : x;
+        const int16_t top = y < 0 ? 0 : y;
+        const int16_t right = x + 6 * size;
+        const int16_t bottom = y + 8 * size;
+        fillRect(left, top, (right > WIDTH ? WIDTH : right) - left,
+                 (bottom > HEIGHT ? HEIGHT : bottom) - top, bg);
+        draw_background = false;
+    }
+
     // Draw the scaled sprite in vertical runs of the same color. Clip each
     // run to fit the byte-sized dimensions of the native rectangle services.
     const auto *image = sprite + 2 + 5 * frame;
-    for(uint8_t col = 0; col < 6; ++col) {
-        const uint8_t bits = col < 5 ? image[col] : 0;
-        uint8_t row = 0;
-        while(row < 8) {
-            const bool foreground = (bits >> row) & 1u;
-            const int16_t top = y + row * size;
+    const uint8_t columns = draw_background ? 6 : 5;
+    for(uint8_t col = 0; col < columns; ++col) {
+        const int16_t column_x = x + col * size;
+        if(column_x >= WIDTH)
+            break;
+        if(column_x <= -int16_t(size))
+            continue;
+
+        uint8_t bits = col < 5 ? image[col] : 0;
+        uint8_t rows = 8;
+        int16_t bottom = y;
+        while(rows && bottom < HEIGHT) {
+            const bool foreground = bits & 1u;
+            if(!bits && !draw_background)
+                break;
+            const int16_t top = bottom;
             do {
-                ++row;
-            } while(row < 8 && bool((bits >> row) & 1u) == foreground);
-            if(!foreground && bg == color)
+                bits >>= 1;
+                bottom += size;
+            } while(--rows && bool(bits & 1u) == foreground);
+            if(!foreground && !draw_background)
                 continue;
-            const int16_t bottom = y + row * size;
+
             const int16_t clipped_top = top < 0 ? 0 : top;
             const int16_t clipped_bottom = bottom > HEIGHT ? HEIGHT : bottom;
             if(clipped_top < clipped_bottom)
-                fillRect(x + col * size, clipped_top, size, clipped_bottom - clipped_top,
+                fillRect(column_x, clipped_top, size, clipped_bottom - clipped_top,
                          foreground ? color : bg);
         }
     }

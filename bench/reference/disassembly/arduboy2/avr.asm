@@ -28,7 +28,7 @@ Disassembly of section .text:
       50:	0c 94 70 03 	jmp	0x6e0	; 0x6e0 <__bad_interrupt>
       54:	0c 94 70 03 	jmp	0x6e0	; 0x6e0 <__bad_interrupt>
       58:	0c 94 70 03 	jmp	0x6e0	; 0x6e0 <__bad_interrupt>
-      5c:	0c 94 94 18 	jmp	0x3128	; 0x3128 <__vector_23>
+      5c:	0c 94 bd 18 	jmp	0x317a	; 0x317a <__vector_23>
       60:	0c 94 70 03 	jmp	0x6e0	; 0x6e0 <__bad_interrupt>
       64:	0c 94 70 03 	jmp	0x6e0	; 0x6e0 <__bad_interrupt>
       68:	0c 94 70 03 	jmp	0x6e0	; 0x6e0 <__bad_interrupt>
@@ -190,7 +190,7 @@ Disassembly of section .text:
      67e:	1e 00 19 1d 17 12 00 3c 3c 3c 3c 00 00 00 00 00     .......<<<<.....
 
 0000068e <__ctors_start>:
-     68e:	bf 03       	fmulsu	r19, r23
+     68e:	c4 03       	fmuls	r20, r20
 
 00000690 <__ctors_end>:
      690:	11 24       	eor	r1, r1
@@ -204,8 +204,8 @@ Disassembly of section .text:
      69c:	11 e0       	ldi	r17, 0x01	; 1
      69e:	a0 e0       	ldi	r26, 0x00	; 0
      6a0:	b1 e0       	ldi	r27, 0x01	; 1
-     6a2:	e6 eb       	ldi	r30, 0xB6	; 182
-     6a4:	f3 e3       	ldi	r31, 0x33	; 51
+     6a2:	e8 e0       	ldi	r30, 0x08	; 8
+     6a4:	f4 e3       	ldi	r31, 0x34	; 52
      6a6:	02 c0       	rjmp	.+4      	; 0x6ac <__do_copy_data+0x10>
      6a8:	05 90       	lpm	r0, Z+
      6aa:	0d 92       	st	X+, r0
@@ -234,5605 +234,5646 @@ Disassembly of section .text:
      6c8:	04 c0       	rjmp	.+8      	; 0x6d2 <__do_global_ctors+0x10>
      6ca:	21 97       	sbiw	r28, 0x01	; 1
      6cc:	fe 01       	movw	r30, r28
-     6ce:	0e 94 d3 19 	call	0x33a6	; 0x33a6 <__tablejump2__>
+     6ce:	0e 94 fc 19 	call	0x33f8	; 0x33f8 <__tablejump2__>
      6d2:	c7 34       	cpi	r28, 0x47	; 71
      6d4:	d1 07       	cpc	r29, r17
      6d6:	c9 f7       	brne	.-14     	; 0x6ca <__do_global_ctors+0x8>
      6d8:	0e 94 72 03 	call	0x6e4	; 0x6e4 <main>
-     6dc:	0c 94 d9 19 	jmp	0x33b2	; 0x33b2 <_exit>
+     6dc:	0c 94 02 1a 	jmp	0x3404	; 0x3404 <_exit>
 
 000006e0 <__bad_interrupt>:
      6e0:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
 
 000006e4 <main>:
-     6e4:	0e 94 5a 19 	call	0x32b4	; 0x32b4 <init>
-     6e8:	0e 94 ed 11 	call	0x23da	; 0x23da <Arduboy2Core::boot()>
+     6e4:	0e 94 83 19 	call	0x3306	; 0x3306 <init>
+     6e8:	0e 94 16 12 	call	0x242c	; 0x242c <Arduboy2Core::boot()>
      6ec:	98 95       	break
      6ee:	98 95       	break
-     6f0:	0e 94 c8 03 	call	0x790	; 0x790 <button_press()>
+     6f0:	0e 94 cd 03 	call	0x79a	; 0x79a <button_press()>
      6f4:	81 11       	cpse	r24, r1
      6f6:	03 c0       	rjmp	.+6      	; 0x6fe <main+0x1a>
      6f8:	81 e0       	ldi	r24, 0x01	; 1
      6fa:	90 e0       	ldi	r25, 0x00	; 0
      6fc:	08 95       	ret
-     6fe:	0e 94 fd 03 	call	0x7fa	; 0x7fa <button_release()>
+     6fe:	0e 94 02 04 	call	0x804	; 0x804 <button_release()>
      702:	88 23       	and	r24, r24
      704:	c9 f3       	breq	.-14     	; 0x6f8 <main+0x14>
-     706:	0e 94 1a 04 	call	0x834	; 0x834 <enemy_turn()>
+     706:	0e 94 1f 04 	call	0x83e	; 0x83e <enemy_turn()>
      70a:	88 23       	and	r24, r24
      70c:	a9 f3       	breq	.-22     	; 0x6f8 <main+0x14>
-     70e:	0e 94 f6 04 	call	0x9ec	; 0x9ec <platform_physics()>
+     70e:	0e 94 fb 04 	call	0x9f6	; 0x9f6 <platform_physics()>
      712:	88 23       	and	r24, r24
      714:	89 f3       	breq	.-30     	; 0x6f8 <main+0x14>
-     716:	0e 94 aa 05 	call	0xb54	; 0xb54 <particle_update()>
+     716:	0e 94 af 05 	call	0xb5e	; 0xb5e <particle_update()>
      71a:	88 23       	and	r24, r24
      71c:	69 f3       	breq	.-38     	; 0x6f8 <main+0x14>
-     71e:	0e 94 39 06 	call	0xc72	; 0xc72 <tile_background()>
+     71e:	0e 94 3e 06 	call	0xc7c	; 0xc7c <tile_background()>
      722:	88 23       	and	r24, r24
      724:	49 f3       	breq	.-46     	; 0x6f8 <main+0x14>
-     726:	0e 94 86 06 	call	0xd0c	; 0xd0c <animated_actors()>
+     726:	0e 94 8b 06 	call	0xd16	; 0xd16 <animated_actors()>
      72a:	88 23       	and	r24, r24
      72c:	29 f3       	breq	.-54     	; 0x6f8 <main+0x14>
-     72e:	0e 94 bd 06 	call	0xd7a	; 0xd7a <sprite_effects()>
+     72e:	0e 94 c2 06 	call	0xd84	; 0xd84 <sprite_effects()>
      732:	88 23       	and	r24, r24
      734:	09 f3       	breq	.-62     	; 0x6f8 <main+0x14>
-     736:	0e 94 07 07 	call	0xe0e	; 0xe0e <separate_masks()>
+     736:	0e 94 0c 07 	call	0xe18	; 0xe18 <separate_masks()>
      73a:	88 23       	and	r24, r24
      73c:	e9 f2       	breq	.-70     	; 0x6f8 <main+0x14>
-     73e:	0e 94 46 07 	call	0xe8c	; 0xe8c <raw_bitmaps()>
+     73e:	0e 94 4b 07 	call	0xe96	; 0xe96 <raw_bitmaps()>
      742:	88 23       	and	r24, r24
      744:	c9 f2       	breq	.-78     	; 0x6f8 <main+0x14>
-     746:	0e 94 95 07 	call	0xf2a	; 0xf2a <vector_hud()>
+     746:	0e 94 9a 07 	call	0xf34	; 0xf34 <vector_hud()>
      74a:	88 23       	and	r24, r24
      74c:	a9 f2       	breq	.-86     	; 0x6f8 <main+0x14>
-     74e:	0e 94 fb 07 	call	0xff6	; 0xff6 <score_text()>
+     74e:	0e 94 00 08 	call	0x1000	; 0x1000 <score_text()>
      752:	88 23       	and	r24, r24
      754:	89 f2       	breq	.-94     	; 0x6f8 <main+0x14>
-     756:	0e 94 98 08 	call	0x1130	; 0x1130 <dialog_text()>
+     756:	0e 94 9d 08 	call	0x113a	; 0x113a <dialog_text()>
      75a:	88 23       	and	r24, r24
      75c:	69 f2       	breq	.-102    	; 0x6f8 <main+0x14>
-     75e:	0e 94 be 08 	call	0x117c	; 0x117c <title_text()>
+     75e:	0e 94 c3 08 	call	0x1186	; 0x1186 <title_text()>
      762:	88 23       	and	r24, r24
      764:	49 f2       	breq	.-110    	; 0x6f8 <main+0x14>
-     766:	0e 94 fe 08 	call	0x11fc	; 0x11fc <display_transfer()>
+     766:	0e 94 03 09 	call	0x1206	; 0x1206 <display_transfer()>
      76a:	88 23       	and	r24, r24
      76c:	29 f2       	breq	.-118    	; 0x6f8 <main+0x14>
-     76e:	0e 94 24 09 	call	0x1248	; 0x1248 <game_frame()>
+     76e:	0e 94 29 09 	call	0x1252	; 0x1252 <game_frame()>
      772:	88 23       	and	r24, r24
      774:	09 f2       	breq	.-126    	; 0x6f8 <main+0x14>
-     776:	98 95       	break
-     778:	90 e0       	ldi	r25, 0x00	; 0
-     77a:	80 e0       	ldi	r24, 0x00	; 0
-     77c:	08 95       	ret
+     776:	0e 94 f9 09 	call	0x13f2	; 0x13f2 <framebuffer_fill()>
+     77a:	88 23       	and	r24, r24
+     77c:	09 f4       	brne	.+2      	; 0x780 <main+0x9c>
+     77e:	bc cf       	rjmp	.-136    	; 0x6f8 <main+0x14>
+     780:	98 95       	break
+     782:	90 e0       	ldi	r25, 0x00	; 0
+     784:	80 e0       	ldi	r24, 0x00	; 0
+     786:	08 95       	ret
 
-0000077e <_GLOBAL__sub_I_arduboy>:
-     77e:	e8 e2       	ldi	r30, 0x28	; 40
-     780:	f1 e0       	ldi	r31, 0x01	; 1
-     782:	13 82       	std	Z+3, r1	; 0x03
-     784:	12 82       	std	Z+2, r1	; 0x02
-     786:	8f e1       	ldi	r24, 0x1F	; 31
-     788:	91 e0       	ldi	r25, 0x01	; 1
-     78a:	91 83       	std	Z+1, r25	; 0x01
-     78c:	80 83       	st	Z, r24
-     78e:	08 95       	ret
+00000788 <_GLOBAL__sub_I_arduboy>:
+     788:	e8 e2       	ldi	r30, 0x28	; 40
+     78a:	f1 e0       	ldi	r31, 0x01	; 1
+     78c:	13 82       	std	Z+3, r1	; 0x03
+     78e:	12 82       	std	Z+2, r1	; 0x02
+     790:	8f e1       	ldi	r24, 0x1F	; 31
+     792:	91 e0       	ldi	r25, 0x01	; 1
+     794:	91 83       	std	Z+1, r25	; 0x01
+     796:	80 83       	st	Z, r24
+     798:	08 95       	ret
 
-00000790 <button_press()>:
-     790:	cf 93       	push	r28
-     792:	0e 94 d0 0f 	call	0x1fa0	; 0x1fa0 <Arduboy2Base::pollButtons()>
-     796:	98 95       	break
-     798:	0e 94 d0 0f 	call	0x1fa0	; 0x1fa0 <Arduboy2Base::pollButtons()>
-     79c:	80 e4       	ldi	r24, 0x40	; 64
-     79e:	0e 94 b1 0f 	call	0x1f62	; 0x1f62 <Arduboy2Base::pressed(unsigned char)>
-     7a2:	c0 e0       	ldi	r28, 0x00	; 0
-     7a4:	81 11       	cpse	r24, r1
-     7a6:	14 c0       	rjmp	.+40     	; 0x7d0 <button_press()+0x40>
-     7a8:	88 e0       	ldi	r24, 0x08	; 8
-     7aa:	0e 94 d9 0f 	call	0x1fb2	; 0x1fb2 <Arduboy2Base::justPressed(unsigned char)>
+0000079a <button_press()>:
+     79a:	cf 93       	push	r28
+     79c:	0e 94 f9 0f 	call	0x1ff2	; 0x1ff2 <Arduboy2Base::pollButtons()>
+     7a0:	98 95       	break
+     7a2:	0e 94 f9 0f 	call	0x1ff2	; 0x1ff2 <Arduboy2Base::pollButtons()>
+     7a6:	80 e4       	ldi	r24, 0x40	; 64
+     7a8:	0e 94 da 0f 	call	0x1fb4	; 0x1fb4 <Arduboy2Base::pressed(unsigned char)>
+     7ac:	c0 e0       	ldi	r28, 0x00	; 0
      7ae:	81 11       	cpse	r24, r1
-     7b0:	18 c0       	rjmp	.+48     	; 0x7e2 <button_press()+0x52>
-     7b2:	0e 94 c6 11 	call	0x238c	; 0x238c <Arduboy2Core::buttonsState()>
-     7b6:	88 34       	cpi	r24, 0x48	; 72
-     7b8:	f1 f0       	breq	.+60     	; 0x7f6 <button_press()+0x66>
-     7ba:	c0 93 2e 01 	sts	0x012E, r28	; 0x80012e <(anonymous namespace)::input_result>
-     7be:	98 95       	break
-     7c0:	90 91 2e 01 	lds	r25, 0x012E	; 0x80012e <(anonymous namespace)::input_result>
-     7c4:	81 e0       	ldi	r24, 0x01	; 1
-     7c6:	97 30       	cpi	r25, 0x07	; 7
-     7c8:	09 f0       	breq	.+2      	; 0x7cc <button_press()+0x3c>
-     7ca:	80 e0       	ldi	r24, 0x00	; 0
-     7cc:	cf 91       	pop	r28
-     7ce:	08 95       	ret
-     7d0:	80 e2       	ldi	r24, 0x20	; 32
-     7d2:	0e 94 c6 0f 	call	0x1f8c	; 0x1f8c <Arduboy2Base::notPressed(unsigned char)>
-     7d6:	c8 2f       	mov	r28, r24
-     7d8:	88 e0       	ldi	r24, 0x08	; 8
-     7da:	0e 94 d9 0f 	call	0x1fb2	; 0x1fb2 <Arduboy2Base::justPressed(unsigned char)>
-     7de:	88 23       	and	r24, r24
-     7e0:	41 f3       	breq	.-48     	; 0x7b2 <button_press()+0x22>
-     7e2:	8c e0       	ldi	r24, 0x0C	; 12
-     7e4:	0e 94 bc 0f 	call	0x1f78	; 0x1f78 <Arduboy2Base::anyPressed(unsigned char)>
+     7b0:	14 c0       	rjmp	.+40     	; 0x7da <button_press()+0x40>
+     7b2:	88 e0       	ldi	r24, 0x08	; 8
+     7b4:	0e 94 02 10 	call	0x2004	; 0x2004 <Arduboy2Base::justPressed(unsigned char)>
+     7b8:	81 11       	cpse	r24, r1
+     7ba:	18 c0       	rjmp	.+48     	; 0x7ec <button_press()+0x52>
+     7bc:	0e 94 ef 11 	call	0x23de	; 0x23de <Arduboy2Core::buttonsState()>
+     7c0:	88 34       	cpi	r24, 0x48	; 72
+     7c2:	f1 f0       	breq	.+60     	; 0x800 <button_press()+0x66>
+     7c4:	c0 93 2e 01 	sts	0x012E, r28	; 0x80012e <(anonymous namespace)::input_result>
+     7c8:	98 95       	break
+     7ca:	90 91 2e 01 	lds	r25, 0x012E	; 0x80012e <(anonymous namespace)::input_result>
+     7ce:	81 e0       	ldi	r24, 0x01	; 1
+     7d0:	97 30       	cpi	r25, 0x07	; 7
+     7d2:	09 f0       	breq	.+2      	; 0x7d6 <button_press()+0x3c>
+     7d4:	80 e0       	ldi	r24, 0x00	; 0
+     7d6:	cf 91       	pop	r28
+     7d8:	08 95       	ret
+     7da:	80 e2       	ldi	r24, 0x20	; 32
+     7dc:	0e 94 ef 0f 	call	0x1fde	; 0x1fde <Arduboy2Base::notPressed(unsigned char)>
+     7e0:	c8 2f       	mov	r28, r24
+     7e2:	88 e0       	ldi	r24, 0x08	; 8
+     7e4:	0e 94 02 10 	call	0x2004	; 0x2004 <Arduboy2Base::justPressed(unsigned char)>
      7e8:	88 23       	and	r24, r24
-     7ea:	19 f3       	breq	.-58     	; 0x7b2 <button_press()+0x22>
-     7ec:	c2 60       	ori	r28, 0x02	; 2
-     7ee:	0e 94 c6 11 	call	0x238c	; 0x238c <Arduboy2Core::buttonsState()>
-     7f2:	88 34       	cpi	r24, 0x48	; 72
-     7f4:	11 f7       	brne	.-60     	; 0x7ba <button_press()+0x2a>
-     7f6:	c4 60       	ori	r28, 0x04	; 4
-     7f8:	e0 cf       	rjmp	.-64     	; 0x7ba <button_press()+0x2a>
+     7ea:	41 f3       	breq	.-48     	; 0x7bc <button_press()+0x22>
+     7ec:	8c e0       	ldi	r24, 0x0C	; 12
+     7ee:	0e 94 e5 0f 	call	0x1fca	; 0x1fca <Arduboy2Base::anyPressed(unsigned char)>
+     7f2:	88 23       	and	r24, r24
+     7f4:	19 f3       	breq	.-58     	; 0x7bc <button_press()+0x22>
+     7f6:	c2 60       	ori	r28, 0x02	; 2
+     7f8:	0e 94 ef 11 	call	0x23de	; 0x23de <Arduboy2Core::buttonsState()>
+     7fc:	88 34       	cpi	r24, 0x48	; 72
+     7fe:	11 f7       	brne	.-60     	; 0x7c4 <button_press()+0x2a>
+     800:	c4 60       	ori	r28, 0x04	; 4
+     802:	e0 cf       	rjmp	.-64     	; 0x7c4 <button_press()+0x2a>
 
-000007fa <button_release()>:
-     7fa:	cf 93       	push	r28
-     7fc:	98 95       	break
-     7fe:	0e 94 d0 0f 	call	0x1fa0	; 0x1fa0 <Arduboy2Base::pollButtons()>
-     802:	88 e0       	ldi	r24, 0x08	; 8
-     804:	0e 94 e5 0f 	call	0x1fca	; 0x1fca <Arduboy2Base::justReleased(unsigned char)>
-     808:	c8 2f       	mov	r28, r24
-     80a:	80 e4       	ldi	r24, 0x40	; 64
-     80c:	0e 94 e5 0f 	call	0x1fca	; 0x1fca <Arduboy2Base::justReleased(unsigned char)>
-     810:	81 11       	cpse	r24, r1
-     812:	c2 60       	ori	r28, 0x02	; 2
-     814:	88 e4       	ldi	r24, 0x48	; 72
-     816:	0e 94 c6 0f 	call	0x1f8c	; 0x1f8c <Arduboy2Base::notPressed(unsigned char)>
+00000804 <button_release()>:
+     804:	cf 93       	push	r28
+     806:	98 95       	break
+     808:	0e 94 f9 0f 	call	0x1ff2	; 0x1ff2 <Arduboy2Base::pollButtons()>
+     80c:	88 e0       	ldi	r24, 0x08	; 8
+     80e:	0e 94 0e 10 	call	0x201c	; 0x201c <Arduboy2Base::justReleased(unsigned char)>
+     812:	c8 2f       	mov	r28, r24
+     814:	80 e4       	ldi	r24, 0x40	; 64
+     816:	0e 94 0e 10 	call	0x201c	; 0x201c <Arduboy2Base::justReleased(unsigned char)>
      81a:	81 11       	cpse	r24, r1
-     81c:	c4 60       	ori	r28, 0x04	; 4
-     81e:	c0 93 2e 01 	sts	0x012E, r28	; 0x80012e <(anonymous namespace)::input_result>
-     822:	98 95       	break
-     824:	90 91 2e 01 	lds	r25, 0x012E	; 0x80012e <(anonymous namespace)::input_result>
-     828:	81 e0       	ldi	r24, 0x01	; 1
-     82a:	97 30       	cpi	r25, 0x07	; 7
-     82c:	09 f0       	breq	.+2      	; 0x830 <button_release()+0x36>
-     82e:	80 e0       	ldi	r24, 0x00	; 0
-     830:	cf 91       	pop	r28
-     832:	08 95       	ret
+     81c:	c2 60       	ori	r28, 0x02	; 2
+     81e:	88 e4       	ldi	r24, 0x48	; 72
+     820:	0e 94 ef 0f 	call	0x1fde	; 0x1fde <Arduboy2Base::notPressed(unsigned char)>
+     824:	81 11       	cpse	r24, r1
+     826:	c4 60       	ori	r28, 0x04	; 4
+     828:	c0 93 2e 01 	sts	0x012E, r28	; 0x80012e <(anonymous namespace)::input_result>
+     82c:	98 95       	break
+     82e:	90 91 2e 01 	lds	r25, 0x012E	; 0x80012e <(anonymous namespace)::input_result>
+     832:	81 e0       	ldi	r24, 0x01	; 1
+     834:	97 30       	cpi	r25, 0x07	; 7
+     836:	09 f0       	breq	.+2      	; 0x83a <button_release()+0x36>
+     838:	80 e0       	ldi	r24, 0x00	; 0
+     83a:	cf 91       	pop	r28
+     83c:	08 95       	ret
 
-00000834 <enemy_turn()>:
-     834:	2f 92       	push	r2
-     836:	3f 92       	push	r3
-     838:	4f 92       	push	r4
-     83a:	5f 92       	push	r5
-     83c:	6f 92       	push	r6
-     83e:	7f 92       	push	r7
-     840:	8f 92       	push	r8
-     842:	9f 92       	push	r9
-     844:	af 92       	push	r10
-     846:	bf 92       	push	r11
-     848:	cf 92       	push	r12
-     84a:	df 92       	push	r13
-     84c:	ef 92       	push	r14
-     84e:	ff 92       	push	r15
-     850:	0f 93       	push	r16
-     852:	1f 93       	push	r17
-     854:	cf 93       	push	r28
-     856:	df 93       	push	r29
-     858:	cd b7       	in	r28, 0x3d	; 61
-     85a:	de b7       	in	r29, 0x3e	; 62
-     85c:	c8 54       	subi	r28, 0x48	; 72
-     85e:	d1 09       	sbc	r29, r1
-     860:	0f b6       	in	r0, 0x3f	; 63
-     862:	f8 94       	cli
-     864:	de bf       	out	0x3e, r29	; 62
-     866:	0f be       	out	0x3f, r0	; 63
-     868:	cd bf       	out	0x3d, r28	; 61
-     86a:	fe 01       	movw	r30, r28
-     86c:	31 96       	adiw	r30, 0x01	; 1
-     86e:	50 e0       	ldi	r21, 0x00	; 0
-     870:	40 e0       	ldi	r20, 0x00	; 0
-     872:	20 e0       	ldi	r18, 0x00	; 0
-     874:	35 e0       	ldi	r19, 0x05	; 5
-     876:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
-     87a:	84 0f       	add	r24, r20
-     87c:	95 2f       	mov	r25, r21
-     87e:	91 1d       	adc	r25, r1
-     880:	91 83       	std	Z+1, r25	; 0x01
-     882:	80 83       	st	Z, r24
-     884:	82 2f       	mov	r24, r18
-     886:	83 70       	andi	r24, 0x03	; 3
-     888:	83 9f       	mul	r24, r19
-     88a:	c0 01       	movw	r24, r0
-     88c:	11 24       	eor	r1, r1
-     88e:	45 96       	adiw	r24, 0x15	; 21
-     890:	93 83       	std	Z+3, r25	; 0x03
-     892:	82 83       	std	Z+2, r24	; 0x02
-     894:	14 82       	std	Z+4, r1	; 0x04
-     896:	15 82       	std	Z+5, r1	; 0x05
-     898:	2f 5f       	subi	r18, 0xFF	; 255
-     89a:	4c 5f       	subi	r20, 0xFC	; 252
-     89c:	5f 4f       	sbci	r21, 0xFF	; 255
-     89e:	36 96       	adiw	r30, 0x06	; 6
-     8a0:	2a 30       	cpi	r18, 0x0A	; 10
-     8a2:	49 f7       	brne	.-46     	; 0x876 <enemy_turn()+0x42>
-     8a4:	86 e0       	ldi	r24, 0x06	; 6
-     8a6:	e9 e0       	ldi	r30, 0x09	; 9
-     8a8:	f1 e0       	ldi	r31, 0x01	; 1
-     8aa:	de 01       	movw	r26, r28
-     8ac:	ad 5b       	subi	r26, 0xBD	; 189
-     8ae:	bf 4f       	sbci	r27, 0xFF	; 255
-     8b0:	01 90       	ld	r0, Z+
-     8b2:	0d 92       	st	X+, r0
-     8b4:	8a 95       	dec	r24
-     8b6:	e1 f7       	brne	.-8      	; 0x8b0 <enemy_turn()+0x7c>
-     8b8:	98 95       	break
-     8ba:	86 e0       	ldi	r24, 0x06	; 6
-     8bc:	28 2e       	mov	r2, r24
-     8be:	91 2c       	mov	r9, r1
-     8c0:	81 2c       	mov	r8, r1
-     8c2:	81 e0       	ldi	r24, 0x01	; 1
-     8c4:	90 e0       	ldi	r25, 0x00	; 0
-     8c6:	8c 0f       	add	r24, r28
-     8c8:	9d 1f       	adc	r25, r29
-     8ca:	cc 96       	adiw	r24, 0x3c	; 60
-     8cc:	3c 01       	movw	r6, r24
-     8ce:	95 e0       	ldi	r25, 0x05	; 5
-     8d0:	59 2e       	mov	r5, r25
-     8d2:	22 e3       	ldi	r18, 0x32	; 50
-     8d4:	a2 2e       	mov	r10, r18
-     8d6:	31 2c       	mov	r3, r1
-     8d8:	3e e1       	ldi	r19, 0x1E	; 30
-     8da:	b3 2e       	mov	r11, r19
-     8dc:	41 2c       	mov	r4, r1
-     8de:	fe 01       	movw	r30, r28
-     8e0:	31 96       	adiw	r30, 0x01	; 1
-     8e2:	6f 01       	movw	r12, r30
-     8e4:	f6 01       	movw	r30, r12
-     8e6:	20 81       	ld	r18, Z
-     8e8:	31 81       	ldd	r19, Z+1	; 0x01
-     8ea:	8f ef       	ldi	r24, 0xFF	; 255
-     8ec:	9f ef       	ldi	r25, 0xFF	; 255
-     8ee:	22 33       	cpi	r18, 0x32	; 50
-     8f0:	31 05       	cpc	r19, r1
-     8f2:	14 f4       	brge	.+4      	; 0x8f8 <enemy_turn()+0xc4>
-     8f4:	81 e0       	ldi	r24, 0x01	; 1
-     8f6:	90 e0       	ldi	r25, 0x00	; 0
-     8f8:	28 0f       	add	r18, r24
-     8fa:	39 1f       	adc	r19, r25
-     8fc:	f6 01       	movw	r30, r12
-     8fe:	31 83       	std	Z+1, r19	; 0x01
-     900:	20 83       	st	Z, r18
-     902:	82 81       	ldd	r24, Z+2	; 0x02
-     904:	93 81       	ldd	r25, Z+3	; 0x03
-     906:	4f ef       	ldi	r20, 0xFF	; 255
-     908:	5f ef       	ldi	r21, 0xFF	; 255
-     90a:	8e 31       	cpi	r24, 0x1E	; 30
-     90c:	91 05       	cpc	r25, r1
-     90e:	14 f4       	brge	.+4      	; 0x914 <enemy_turn()+0xe0>
-     910:	41 e0       	ldi	r20, 0x01	; 1
-     912:	50 e0       	ldi	r21, 0x00	; 0
-     914:	84 0f       	add	r24, r20
-     916:	95 1f       	adc	r25, r21
-     918:	f6 01       	movw	r30, r12
-     91a:	93 83       	std	Z+3, r25	; 0x03
-     91c:	82 83       	std	Z+2, r24	; 0x02
-     91e:	42 2f       	mov	r20, r18
-     920:	3e af       	std	Y+62, r19	; 0x3e
-     922:	2d af       	std	Y+61, r18	; 0x3d
-     924:	68 2f       	mov	r22, r24
-     926:	21 96       	adiw	r28, 0x01	; 1
-     928:	9f af       	std	Y+63, r25	; 0x3f
-     92a:	8e af       	std	Y+62, r24	; 0x3e
-     92c:	21 97       	sbiw	r28, 0x01	; 1
-     92e:	22 96       	adiw	r28, 0x02	; 2
-     930:	5f ae       	std	Y+63, r5	; 0x3f
-     932:	22 97       	sbiw	r28, 0x02	; 2
-     934:	23 96       	adiw	r28, 0x03	; 3
-     936:	5f ae       	std	Y+63, r5	; 0x3f
-     938:	23 97       	sbiw	r28, 0x03	; 3
-     93a:	ea 2c       	mov	r14, r10
-     93c:	24 96       	adiw	r28, 0x04	; 4
-     93e:	af ae       	std	Y+63, r10	; 0x3f
-     940:	24 97       	sbiw	r28, 0x04	; 4
-     942:	25 96       	adiw	r28, 0x05	; 5
-     944:	3f ae       	std	Y+63, r3	; 0x3f
-     946:	25 97       	sbiw	r28, 0x05	; 5
-     948:	0b 2d       	mov	r16, r11
-     94a:	26 96       	adiw	r28, 0x06	; 6
-     94c:	bf ae       	std	Y+63, r11	; 0x3f
-     94e:	26 97       	sbiw	r28, 0x06	; 6
-     950:	27 96       	adiw	r28, 0x07	; 7
-     952:	4f ae       	std	Y+63, r4	; 0x3f
-     954:	27 97       	sbiw	r28, 0x07	; 7
-     956:	f3 2c       	mov	r15, r3
-     958:	14 2d       	mov	r17, r4
-     95a:	28 96       	adiw	r28, 0x08	; 8
-     95c:	2f ad       	ldd	r18, Y+63	; 0x3f
-     95e:	28 97       	sbiw	r28, 0x08	; 8
-     960:	29 96       	adiw	r28, 0x09	; 9
-     962:	3f ad       	ldd	r19, Y+63	; 0x3f
-     964:	29 97       	sbiw	r28, 0x09	; 9
-     966:	5e ad       	ldd	r21, Y+62	; 0x3e
-     968:	21 96       	adiw	r28, 0x01	; 1
-     96a:	7f ad       	ldd	r23, Y+63	; 0x3f
-     96c:	21 97       	sbiw	r28, 0x01	; 1
-     96e:	85 e0       	ldi	r24, 0x05	; 5
-     970:	95 e0       	ldi	r25, 0x05	; 5
-     972:	0e 94 f1 0f 	call	0x1fe2	; 0x1fe2 <Arduboy2Base::collide(Rect, Rect)>
-     976:	88 23       	and	r24, r24
-     978:	19 f0       	breq	.+6      	; 0x980 <enemy_turn()+0x14c>
-     97a:	ff ef       	ldi	r31, 0xFF	; 255
-     97c:	8f 1a       	sub	r8, r31
-     97e:	9f 0a       	sbc	r9, r31
-     980:	86 e0       	ldi	r24, 0x06	; 6
-     982:	c8 0e       	add	r12, r24
-     984:	d1 1c       	adc	r13, r1
-     986:	c6 14       	cp	r12, r6
-     988:	d7 04       	cpc	r13, r7
-     98a:	09 f0       	breq	.+2      	; 0x98e <enemy_turn()+0x15a>
-     98c:	ab cf       	rjmp	.-170    	; 0x8e4 <enemy_turn()+0xb0>
-     98e:	2a 94       	dec	r2
-     990:	21 10       	cpse	r2, r1
-     992:	a5 cf       	rjmp	.-182    	; 0x8de <enemy_turn()+0xaa>
-     994:	89 81       	ldd	r24, Y+1	; 0x01
-     996:	9a 81       	ldd	r25, Y+2	; 0x02
-     998:	88 0e       	add	r8, r24
-     99a:	99 1e       	adc	r9, r25
-     99c:	90 92 2d 01 	sts	0x012D, r9	; 0x80012d <(anonymous namespace)::logic_result+0x1>
-     9a0:	80 92 2c 01 	sts	0x012C, r8	; 0x80012c <(anonymous namespace)::logic_result>
-     9a4:	98 95       	break
-     9a6:	20 91 2c 01 	lds	r18, 0x012C	; 0x80012c <(anonymous namespace)::logic_result>
-     9aa:	30 91 2d 01 	lds	r19, 0x012D	; 0x80012d <(anonymous namespace)::logic_result+0x1>
-     9ae:	81 e0       	ldi	r24, 0x01	; 1
-     9b0:	2d 33       	cpi	r18, 0x3D	; 61
-     9b2:	31 05       	cpc	r19, r1
-     9b4:	09 f0       	breq	.+2      	; 0x9b8 <enemy_turn()+0x184>
-     9b6:	80 e0       	ldi	r24, 0x00	; 0
-     9b8:	c8 5b       	subi	r28, 0xB8	; 184
-     9ba:	df 4f       	sbci	r29, 0xFF	; 255
-     9bc:	0f b6       	in	r0, 0x3f	; 63
-     9be:	f8 94       	cli
-     9c0:	de bf       	out	0x3e, r29	; 62
-     9c2:	0f be       	out	0x3f, r0	; 63
-     9c4:	cd bf       	out	0x3d, r28	; 61
-     9c6:	df 91       	pop	r29
-     9c8:	cf 91       	pop	r28
-     9ca:	1f 91       	pop	r17
-     9cc:	0f 91       	pop	r16
-     9ce:	ff 90       	pop	r15
-     9d0:	ef 90       	pop	r14
-     9d2:	df 90       	pop	r13
-     9d4:	cf 90       	pop	r12
-     9d6:	bf 90       	pop	r11
-     9d8:	af 90       	pop	r10
-     9da:	9f 90       	pop	r9
-     9dc:	8f 90       	pop	r8
-     9de:	7f 90       	pop	r7
-     9e0:	6f 90       	pop	r6
-     9e2:	5f 90       	pop	r5
-     9e4:	4f 90       	pop	r4
-     9e6:	3f 90       	pop	r3
-     9e8:	2f 90       	pop	r2
-     9ea:	08 95       	ret
+0000083e <enemy_turn()>:
+     83e:	2f 92       	push	r2
+     840:	3f 92       	push	r3
+     842:	4f 92       	push	r4
+     844:	5f 92       	push	r5
+     846:	6f 92       	push	r6
+     848:	7f 92       	push	r7
+     84a:	8f 92       	push	r8
+     84c:	9f 92       	push	r9
+     84e:	af 92       	push	r10
+     850:	bf 92       	push	r11
+     852:	cf 92       	push	r12
+     854:	df 92       	push	r13
+     856:	ef 92       	push	r14
+     858:	ff 92       	push	r15
+     85a:	0f 93       	push	r16
+     85c:	1f 93       	push	r17
+     85e:	cf 93       	push	r28
+     860:	df 93       	push	r29
+     862:	cd b7       	in	r28, 0x3d	; 61
+     864:	de b7       	in	r29, 0x3e	; 62
+     866:	c8 54       	subi	r28, 0x48	; 72
+     868:	d1 09       	sbc	r29, r1
+     86a:	0f b6       	in	r0, 0x3f	; 63
+     86c:	f8 94       	cli
+     86e:	de bf       	out	0x3e, r29	; 62
+     870:	0f be       	out	0x3f, r0	; 63
+     872:	cd bf       	out	0x3d, r28	; 61
+     874:	fe 01       	movw	r30, r28
+     876:	31 96       	adiw	r30, 0x01	; 1
+     878:	50 e0       	ldi	r21, 0x00	; 0
+     87a:	40 e0       	ldi	r20, 0x00	; 0
+     87c:	20 e0       	ldi	r18, 0x00	; 0
+     87e:	35 e0       	ldi	r19, 0x05	; 5
+     880:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+     884:	84 0f       	add	r24, r20
+     886:	95 2f       	mov	r25, r21
+     888:	91 1d       	adc	r25, r1
+     88a:	91 83       	std	Z+1, r25	; 0x01
+     88c:	80 83       	st	Z, r24
+     88e:	82 2f       	mov	r24, r18
+     890:	83 70       	andi	r24, 0x03	; 3
+     892:	83 9f       	mul	r24, r19
+     894:	c0 01       	movw	r24, r0
+     896:	11 24       	eor	r1, r1
+     898:	45 96       	adiw	r24, 0x15	; 21
+     89a:	93 83       	std	Z+3, r25	; 0x03
+     89c:	82 83       	std	Z+2, r24	; 0x02
+     89e:	14 82       	std	Z+4, r1	; 0x04
+     8a0:	15 82       	std	Z+5, r1	; 0x05
+     8a2:	2f 5f       	subi	r18, 0xFF	; 255
+     8a4:	4c 5f       	subi	r20, 0xFC	; 252
+     8a6:	5f 4f       	sbci	r21, 0xFF	; 255
+     8a8:	36 96       	adiw	r30, 0x06	; 6
+     8aa:	2a 30       	cpi	r18, 0x0A	; 10
+     8ac:	49 f7       	brne	.-46     	; 0x880 <enemy_turn()+0x42>
+     8ae:	86 e0       	ldi	r24, 0x06	; 6
+     8b0:	e9 e0       	ldi	r30, 0x09	; 9
+     8b2:	f1 e0       	ldi	r31, 0x01	; 1
+     8b4:	de 01       	movw	r26, r28
+     8b6:	ad 5b       	subi	r26, 0xBD	; 189
+     8b8:	bf 4f       	sbci	r27, 0xFF	; 255
+     8ba:	01 90       	ld	r0, Z+
+     8bc:	0d 92       	st	X+, r0
+     8be:	8a 95       	dec	r24
+     8c0:	e1 f7       	brne	.-8      	; 0x8ba <enemy_turn()+0x7c>
+     8c2:	98 95       	break
+     8c4:	86 e0       	ldi	r24, 0x06	; 6
+     8c6:	28 2e       	mov	r2, r24
+     8c8:	91 2c       	mov	r9, r1
+     8ca:	81 2c       	mov	r8, r1
+     8cc:	81 e0       	ldi	r24, 0x01	; 1
+     8ce:	90 e0       	ldi	r25, 0x00	; 0
+     8d0:	8c 0f       	add	r24, r28
+     8d2:	9d 1f       	adc	r25, r29
+     8d4:	cc 96       	adiw	r24, 0x3c	; 60
+     8d6:	3c 01       	movw	r6, r24
+     8d8:	95 e0       	ldi	r25, 0x05	; 5
+     8da:	59 2e       	mov	r5, r25
+     8dc:	22 e3       	ldi	r18, 0x32	; 50
+     8de:	a2 2e       	mov	r10, r18
+     8e0:	31 2c       	mov	r3, r1
+     8e2:	3e e1       	ldi	r19, 0x1E	; 30
+     8e4:	b3 2e       	mov	r11, r19
+     8e6:	41 2c       	mov	r4, r1
+     8e8:	fe 01       	movw	r30, r28
+     8ea:	31 96       	adiw	r30, 0x01	; 1
+     8ec:	6f 01       	movw	r12, r30
+     8ee:	f6 01       	movw	r30, r12
+     8f0:	20 81       	ld	r18, Z
+     8f2:	31 81       	ldd	r19, Z+1	; 0x01
+     8f4:	8f ef       	ldi	r24, 0xFF	; 255
+     8f6:	9f ef       	ldi	r25, 0xFF	; 255
+     8f8:	22 33       	cpi	r18, 0x32	; 50
+     8fa:	31 05       	cpc	r19, r1
+     8fc:	14 f4       	brge	.+4      	; 0x902 <enemy_turn()+0xc4>
+     8fe:	81 e0       	ldi	r24, 0x01	; 1
+     900:	90 e0       	ldi	r25, 0x00	; 0
+     902:	28 0f       	add	r18, r24
+     904:	39 1f       	adc	r19, r25
+     906:	f6 01       	movw	r30, r12
+     908:	31 83       	std	Z+1, r19	; 0x01
+     90a:	20 83       	st	Z, r18
+     90c:	82 81       	ldd	r24, Z+2	; 0x02
+     90e:	93 81       	ldd	r25, Z+3	; 0x03
+     910:	4f ef       	ldi	r20, 0xFF	; 255
+     912:	5f ef       	ldi	r21, 0xFF	; 255
+     914:	8e 31       	cpi	r24, 0x1E	; 30
+     916:	91 05       	cpc	r25, r1
+     918:	14 f4       	brge	.+4      	; 0x91e <enemy_turn()+0xe0>
+     91a:	41 e0       	ldi	r20, 0x01	; 1
+     91c:	50 e0       	ldi	r21, 0x00	; 0
+     91e:	84 0f       	add	r24, r20
+     920:	95 1f       	adc	r25, r21
+     922:	f6 01       	movw	r30, r12
+     924:	93 83       	std	Z+3, r25	; 0x03
+     926:	82 83       	std	Z+2, r24	; 0x02
+     928:	42 2f       	mov	r20, r18
+     92a:	3e af       	std	Y+62, r19	; 0x3e
+     92c:	2d af       	std	Y+61, r18	; 0x3d
+     92e:	68 2f       	mov	r22, r24
+     930:	21 96       	adiw	r28, 0x01	; 1
+     932:	9f af       	std	Y+63, r25	; 0x3f
+     934:	8e af       	std	Y+62, r24	; 0x3e
+     936:	21 97       	sbiw	r28, 0x01	; 1
+     938:	22 96       	adiw	r28, 0x02	; 2
+     93a:	5f ae       	std	Y+63, r5	; 0x3f
+     93c:	22 97       	sbiw	r28, 0x02	; 2
+     93e:	23 96       	adiw	r28, 0x03	; 3
+     940:	5f ae       	std	Y+63, r5	; 0x3f
+     942:	23 97       	sbiw	r28, 0x03	; 3
+     944:	ea 2c       	mov	r14, r10
+     946:	24 96       	adiw	r28, 0x04	; 4
+     948:	af ae       	std	Y+63, r10	; 0x3f
+     94a:	24 97       	sbiw	r28, 0x04	; 4
+     94c:	25 96       	adiw	r28, 0x05	; 5
+     94e:	3f ae       	std	Y+63, r3	; 0x3f
+     950:	25 97       	sbiw	r28, 0x05	; 5
+     952:	0b 2d       	mov	r16, r11
+     954:	26 96       	adiw	r28, 0x06	; 6
+     956:	bf ae       	std	Y+63, r11	; 0x3f
+     958:	26 97       	sbiw	r28, 0x06	; 6
+     95a:	27 96       	adiw	r28, 0x07	; 7
+     95c:	4f ae       	std	Y+63, r4	; 0x3f
+     95e:	27 97       	sbiw	r28, 0x07	; 7
+     960:	f3 2c       	mov	r15, r3
+     962:	14 2d       	mov	r17, r4
+     964:	28 96       	adiw	r28, 0x08	; 8
+     966:	2f ad       	ldd	r18, Y+63	; 0x3f
+     968:	28 97       	sbiw	r28, 0x08	; 8
+     96a:	29 96       	adiw	r28, 0x09	; 9
+     96c:	3f ad       	ldd	r19, Y+63	; 0x3f
+     96e:	29 97       	sbiw	r28, 0x09	; 9
+     970:	5e ad       	ldd	r21, Y+62	; 0x3e
+     972:	21 96       	adiw	r28, 0x01	; 1
+     974:	7f ad       	ldd	r23, Y+63	; 0x3f
+     976:	21 97       	sbiw	r28, 0x01	; 1
+     978:	85 e0       	ldi	r24, 0x05	; 5
+     97a:	95 e0       	ldi	r25, 0x05	; 5
+     97c:	0e 94 1a 10 	call	0x2034	; 0x2034 <Arduboy2Base::collide(Rect, Rect)>
+     980:	88 23       	and	r24, r24
+     982:	19 f0       	breq	.+6      	; 0x98a <enemy_turn()+0x14c>
+     984:	ff ef       	ldi	r31, 0xFF	; 255
+     986:	8f 1a       	sub	r8, r31
+     988:	9f 0a       	sbc	r9, r31
+     98a:	86 e0       	ldi	r24, 0x06	; 6
+     98c:	c8 0e       	add	r12, r24
+     98e:	d1 1c       	adc	r13, r1
+     990:	c6 14       	cp	r12, r6
+     992:	d7 04       	cpc	r13, r7
+     994:	09 f0       	breq	.+2      	; 0x998 <enemy_turn()+0x15a>
+     996:	ab cf       	rjmp	.-170    	; 0x8ee <enemy_turn()+0xb0>
+     998:	2a 94       	dec	r2
+     99a:	21 10       	cpse	r2, r1
+     99c:	a5 cf       	rjmp	.-182    	; 0x8e8 <enemy_turn()+0xaa>
+     99e:	89 81       	ldd	r24, Y+1	; 0x01
+     9a0:	9a 81       	ldd	r25, Y+2	; 0x02
+     9a2:	88 0e       	add	r8, r24
+     9a4:	99 1e       	adc	r9, r25
+     9a6:	90 92 2d 01 	sts	0x012D, r9	; 0x80012d <(anonymous namespace)::logic_result+0x1>
+     9aa:	80 92 2c 01 	sts	0x012C, r8	; 0x80012c <(anonymous namespace)::logic_result>
+     9ae:	98 95       	break
+     9b0:	20 91 2c 01 	lds	r18, 0x012C	; 0x80012c <(anonymous namespace)::logic_result>
+     9b4:	30 91 2d 01 	lds	r19, 0x012D	; 0x80012d <(anonymous namespace)::logic_result+0x1>
+     9b8:	81 e0       	ldi	r24, 0x01	; 1
+     9ba:	2d 33       	cpi	r18, 0x3D	; 61
+     9bc:	31 05       	cpc	r19, r1
+     9be:	09 f0       	breq	.+2      	; 0x9c2 <enemy_turn()+0x184>
+     9c0:	80 e0       	ldi	r24, 0x00	; 0
+     9c2:	c8 5b       	subi	r28, 0xB8	; 184
+     9c4:	df 4f       	sbci	r29, 0xFF	; 255
+     9c6:	0f b6       	in	r0, 0x3f	; 63
+     9c8:	f8 94       	cli
+     9ca:	de bf       	out	0x3e, r29	; 62
+     9cc:	0f be       	out	0x3f, r0	; 63
+     9ce:	cd bf       	out	0x3d, r28	; 61
+     9d0:	df 91       	pop	r29
+     9d2:	cf 91       	pop	r28
+     9d4:	1f 91       	pop	r17
+     9d6:	0f 91       	pop	r16
+     9d8:	ff 90       	pop	r15
+     9da:	ef 90       	pop	r14
+     9dc:	df 90       	pop	r13
+     9de:	cf 90       	pop	r12
+     9e0:	bf 90       	pop	r11
+     9e2:	af 90       	pop	r10
+     9e4:	9f 90       	pop	r9
+     9e6:	8f 90       	pop	r8
+     9e8:	7f 90       	pop	r7
+     9ea:	6f 90       	pop	r6
+     9ec:	5f 90       	pop	r5
+     9ee:	4f 90       	pop	r4
+     9f0:	3f 90       	pop	r3
+     9f2:	2f 90       	pop	r2
+     9f4:	08 95       	ret
 
-000009ec <platform_physics()>:
-     9ec:	2f 92       	push	r2
-     9ee:	3f 92       	push	r3
-     9f0:	4f 92       	push	r4
-     9f2:	5f 92       	push	r5
-     9f4:	6f 92       	push	r6
-     9f6:	7f 92       	push	r7
-     9f8:	8f 92       	push	r8
-     9fa:	9f 92       	push	r9
-     9fc:	af 92       	push	r10
-     9fe:	bf 92       	push	r11
-     a00:	cf 92       	push	r12
-     a02:	df 92       	push	r13
-     a04:	ef 92       	push	r14
-     a06:	ff 92       	push	r15
-     a08:	0f 93       	push	r16
-     a0a:	1f 93       	push	r17
-     a0c:	cf 93       	push	r28
-     a0e:	df 93       	push	r29
-     a10:	cd b7       	in	r28, 0x3d	; 61
-     a12:	de b7       	in	r29, 0x3e	; 62
-     a14:	2c 97       	sbiw	r28, 0x0c	; 12
-     a16:	0f b6       	in	r0, 0x3f	; 63
-     a18:	f8 94       	cli
-     a1a:	de bf       	out	0x3e, r29	; 62
-     a1c:	0f be       	out	0x3f, r0	; 63
-     a1e:	cd bf       	out	0x3d, r28	; 61
-     a20:	80 90 00 01 	lds	r8, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
-     a24:	80 e4       	ldi	r24, 0x40	; 64
-     a26:	88 9e       	mul	r8, r24
-     a28:	40 01       	movw	r8, r0
-     a2a:	11 24       	eor	r1, r1
-     a2c:	86 e0       	ldi	r24, 0x06	; 6
-     a2e:	ef e0       	ldi	r30, 0x0F	; 15
-     a30:	f1 e0       	ldi	r31, 0x01	; 1
-     a32:	de 01       	movw	r26, r28
-     a34:	17 96       	adiw	r26, 0x07	; 7
-     a36:	01 90       	ld	r0, Z+
-     a38:	0d 92       	st	X+, r0
-     a3a:	8a 95       	dec	r24
-     a3c:	e1 f7       	brne	.-8      	; 0xa36 <__DATA_REGION_LENGTH__+0x36>
-     a3e:	98 95       	break
-     a40:	48 e1       	ldi	r20, 0x18	; 24
-     a42:	54 2e       	mov	r5, r20
-     a44:	56 e0       	ldi	r21, 0x06	; 6
-     a46:	c5 2e       	mov	r12, r21
-     a48:	dd 24       	eor	r13, r13
-     a4a:	da 94       	dec	r13
-     a4c:	6c e6       	ldi	r22, 0x6C	; 108
-     a4e:	66 2e       	mov	r6, r22
-     a50:	71 2c       	mov	r7, r1
-     a52:	70 e8       	ldi	r23, 0x80	; 128
-     a54:	a7 2e       	mov	r10, r23
-     a56:	7a e0       	ldi	r23, 0x0A	; 10
-     a58:	b7 2e       	mov	r11, r23
-     a5a:	e6 e0       	ldi	r30, 0x06	; 6
-     a5c:	2e 2e       	mov	r2, r30
-     a5e:	f1 e3       	ldi	r31, 0x31	; 49
-     a60:	4f 2e       	mov	r4, r31
-     a62:	31 2c       	mov	r3, r1
-     a64:	04 c0       	rjmp	.+8      	; 0xa6e <__DATA_REGION_LENGTH__+0x6e>
-     a66:	5a 94       	dec	r5
-     a68:	55 20       	and	r5, r5
-     a6a:	09 f4       	brne	.+2      	; 0xa6e <__DATA_REGION_LENGTH__+0x6e>
-     a6c:	4a c0       	rjmp	.+148    	; 0xb02 <__stack+0x3>
-     a6e:	86 0c       	add	r8, r6
-     a70:	97 1c       	adc	r9, r7
-     a72:	ac 0c       	add	r10, r12
-     a74:	bd 1c       	adc	r11, r13
-     a76:	92 e2       	ldi	r25, 0x22	; 34
-     a78:	c9 0e       	add	r12, r25
-     a7a:	d1 1c       	adc	r13, r1
-     a7c:	89 e1       	ldi	r24, 0x19	; 25
-     a7e:	68 16       	cp	r6, r24
-     a80:	71 04       	cpc	r7, r1
-     a82:	1c f0       	brlt	.+6      	; 0xa8a <__DATA_REGION_LENGTH__+0x8a>
-     a84:	93 e0       	ldi	r25, 0x03	; 3
-     a86:	69 1a       	sub	r6, r25
-     a88:	71 08       	sbc	r7, r1
-     a8a:	1c 14       	cp	r1, r12
-     a8c:	1d 04       	cpc	r1, r13
-     a8e:	5c f7       	brge	.-42     	; 0xa66 <__DATA_REGION_LENGTH__+0x66>
-     a90:	c4 01       	movw	r24, r8
-     a92:	97 fc       	sbrc	r9, 7
-     a94:	cf 96       	adiw	r24, 0x3f	; 63
-     a96:	08 2e       	mov	r0, r24
-     a98:	89 2f       	mov	r24, r25
-     a9a:	00 0c       	add	r0, r0
-     a9c:	88 1f       	adc	r24, r24
-     a9e:	99 0b       	sbc	r25, r25
-     aa0:	00 0c       	add	r0, r0
-     aa2:	88 1f       	adc	r24, r24
-     aa4:	99 1f       	adc	r25, r25
-     aa6:	9a 83       	std	Y+2, r25	; 0x02
-     aa8:	89 83       	std	Y+1, r24	; 0x01
-     aaa:	c5 01       	movw	r24, r10
-     aac:	b7 fc       	sbrc	r11, 7
-     aae:	cf 96       	adiw	r24, 0x3f	; 63
-     ab0:	08 2e       	mov	r0, r24
-     ab2:	89 2f       	mov	r24, r25
-     ab4:	00 0c       	add	r0, r0
-     ab6:	88 1f       	adc	r24, r24
-     ab8:	99 0b       	sbc	r25, r25
-     aba:	00 0c       	add	r0, r0
-     abc:	88 1f       	adc	r24, r24
-     abe:	99 1f       	adc	r25, r25
-     ac0:	68 2f       	mov	r22, r24
-     ac2:	9c 83       	std	Y+4, r25	; 0x04
-     ac4:	8b 83       	std	Y+3, r24	; 0x03
-     ac6:	2d 82       	std	Y+5, r2	; 0x05
-     ac8:	87 e0       	ldi	r24, 0x07	; 7
-     aca:	8e 83       	std	Y+6, r24	; 0x06
-     acc:	04 2d       	mov	r16, r4
-     ace:	49 86       	std	Y+9, r4	; 0x09
-     ad0:	3a 86       	std	Y+10, r3	; 0x0a
-     ad2:	ef 80       	ldd	r14, Y+7	; 0x07
-     ad4:	f8 84       	ldd	r15, Y+8	; 0x08
-     ad6:	13 2d       	mov	r17, r3
-     ad8:	2b 85       	ldd	r18, Y+11	; 0x0b
-     ada:	3c 85       	ldd	r19, Y+12	; 0x0c
-     adc:	49 81       	ldd	r20, Y+1	; 0x01
-     ade:	5a 81       	ldd	r21, Y+2	; 0x02
-     ae0:	7c 81       	ldd	r23, Y+4	; 0x04
-     ae2:	86 e0       	ldi	r24, 0x06	; 6
-     ae4:	97 e0       	ldi	r25, 0x07	; 7
-     ae6:	0e 94 f1 0f 	call	0x1fe2	; 0x1fe2 <Arduboy2Base::collide(Rect, Rect)>
-     aea:	88 23       	and	r24, r24
-     aec:	09 f4       	brne	.+2      	; 0xaf0 <__DATA_REGION_LENGTH__+0xf0>
-     aee:	bb cf       	rjmp	.-138    	; 0xa66 <__DATA_REGION_LENGTH__+0x66>
-     af0:	d1 2c       	mov	r13, r1
-     af2:	c1 2c       	mov	r12, r1
-     af4:	80 e8       	ldi	r24, 0x80	; 128
-     af6:	a8 2e       	mov	r10, r24
-     af8:	8a e0       	ldi	r24, 0x0A	; 10
-     afa:	b8 2e       	mov	r11, r24
-     afc:	5a 94       	dec	r5
-     afe:	51 10       	cpse	r5, r1
-     b00:	b6 cf       	rjmp	.-148    	; 0xa6e <__DATA_REGION_LENGTH__+0x6e>
-     b02:	a8 0c       	add	r10, r8
-     b04:	b9 1c       	adc	r11, r9
-     b06:	b0 92 2d 01 	sts	0x012D, r11	; 0x80012d <(anonymous namespace)::logic_result+0x1>
-     b0a:	a0 92 2c 01 	sts	0x012C, r10	; 0x80012c <(anonymous namespace)::logic_result>
-     b0e:	98 95       	break
-     b10:	20 91 2c 01 	lds	r18, 0x012C	; 0x80012c <(anonymous namespace)::logic_result>
-     b14:	30 91 2d 01 	lds	r19, 0x012D	; 0x80012d <(anonymous namespace)::logic_result+0x1>
-     b18:	81 e0       	ldi	r24, 0x01	; 1
-     b1a:	26 30       	cpi	r18, 0x06	; 6
-     b1c:	39 41       	sbci	r19, 0x19	; 25
-     b1e:	09 f0       	breq	.+2      	; 0xb22 <__stack+0x23>
-     b20:	80 e0       	ldi	r24, 0x00	; 0
-     b22:	2c 96       	adiw	r28, 0x0c	; 12
-     b24:	0f b6       	in	r0, 0x3f	; 63
-     b26:	f8 94       	cli
-     b28:	de bf       	out	0x3e, r29	; 62
-     b2a:	0f be       	out	0x3f, r0	; 63
-     b2c:	cd bf       	out	0x3d, r28	; 61
-     b2e:	df 91       	pop	r29
-     b30:	cf 91       	pop	r28
-     b32:	1f 91       	pop	r17
-     b34:	0f 91       	pop	r16
-     b36:	ff 90       	pop	r15
-     b38:	ef 90       	pop	r14
-     b3a:	df 90       	pop	r13
-     b3c:	cf 90       	pop	r12
-     b3e:	bf 90       	pop	r11
-     b40:	af 90       	pop	r10
-     b42:	9f 90       	pop	r9
-     b44:	8f 90       	pop	r8
-     b46:	7f 90       	pop	r7
-     b48:	6f 90       	pop	r6
-     b4a:	5f 90       	pop	r5
-     b4c:	4f 90       	pop	r4
-     b4e:	3f 90       	pop	r3
-     b50:	2f 90       	pop	r2
-     b52:	08 95       	ret
+000009f6 <platform_physics()>:
+     9f6:	2f 92       	push	r2
+     9f8:	3f 92       	push	r3
+     9fa:	4f 92       	push	r4
+     9fc:	5f 92       	push	r5
+     9fe:	6f 92       	push	r6
+     a00:	7f 92       	push	r7
+     a02:	8f 92       	push	r8
+     a04:	9f 92       	push	r9
+     a06:	af 92       	push	r10
+     a08:	bf 92       	push	r11
+     a0a:	cf 92       	push	r12
+     a0c:	df 92       	push	r13
+     a0e:	ef 92       	push	r14
+     a10:	ff 92       	push	r15
+     a12:	0f 93       	push	r16
+     a14:	1f 93       	push	r17
+     a16:	cf 93       	push	r28
+     a18:	df 93       	push	r29
+     a1a:	cd b7       	in	r28, 0x3d	; 61
+     a1c:	de b7       	in	r29, 0x3e	; 62
+     a1e:	2c 97       	sbiw	r28, 0x0c	; 12
+     a20:	0f b6       	in	r0, 0x3f	; 63
+     a22:	f8 94       	cli
+     a24:	de bf       	out	0x3e, r29	; 62
+     a26:	0f be       	out	0x3f, r0	; 63
+     a28:	cd bf       	out	0x3d, r28	; 61
+     a2a:	80 90 00 01 	lds	r8, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+     a2e:	80 e4       	ldi	r24, 0x40	; 64
+     a30:	88 9e       	mul	r8, r24
+     a32:	40 01       	movw	r8, r0
+     a34:	11 24       	eor	r1, r1
+     a36:	86 e0       	ldi	r24, 0x06	; 6
+     a38:	ef e0       	ldi	r30, 0x0F	; 15
+     a3a:	f1 e0       	ldi	r31, 0x01	; 1
+     a3c:	de 01       	movw	r26, r28
+     a3e:	17 96       	adiw	r26, 0x07	; 7
+     a40:	01 90       	ld	r0, Z+
+     a42:	0d 92       	st	X+, r0
+     a44:	8a 95       	dec	r24
+     a46:	e1 f7       	brne	.-8      	; 0xa40 <__DATA_REGION_LENGTH__+0x40>
+     a48:	98 95       	break
+     a4a:	48 e1       	ldi	r20, 0x18	; 24
+     a4c:	54 2e       	mov	r5, r20
+     a4e:	56 e0       	ldi	r21, 0x06	; 6
+     a50:	c5 2e       	mov	r12, r21
+     a52:	dd 24       	eor	r13, r13
+     a54:	da 94       	dec	r13
+     a56:	6c e6       	ldi	r22, 0x6C	; 108
+     a58:	66 2e       	mov	r6, r22
+     a5a:	71 2c       	mov	r7, r1
+     a5c:	70 e8       	ldi	r23, 0x80	; 128
+     a5e:	a7 2e       	mov	r10, r23
+     a60:	7a e0       	ldi	r23, 0x0A	; 10
+     a62:	b7 2e       	mov	r11, r23
+     a64:	e6 e0       	ldi	r30, 0x06	; 6
+     a66:	2e 2e       	mov	r2, r30
+     a68:	f1 e3       	ldi	r31, 0x31	; 49
+     a6a:	4f 2e       	mov	r4, r31
+     a6c:	31 2c       	mov	r3, r1
+     a6e:	04 c0       	rjmp	.+8      	; 0xa78 <__DATA_REGION_LENGTH__+0x78>
+     a70:	5a 94       	dec	r5
+     a72:	55 20       	and	r5, r5
+     a74:	09 f4       	brne	.+2      	; 0xa78 <__DATA_REGION_LENGTH__+0x78>
+     a76:	4a c0       	rjmp	.+148    	; 0xb0c <__stack+0xd>
+     a78:	86 0c       	add	r8, r6
+     a7a:	97 1c       	adc	r9, r7
+     a7c:	ac 0c       	add	r10, r12
+     a7e:	bd 1c       	adc	r11, r13
+     a80:	92 e2       	ldi	r25, 0x22	; 34
+     a82:	c9 0e       	add	r12, r25
+     a84:	d1 1c       	adc	r13, r1
+     a86:	89 e1       	ldi	r24, 0x19	; 25
+     a88:	68 16       	cp	r6, r24
+     a8a:	71 04       	cpc	r7, r1
+     a8c:	1c f0       	brlt	.+6      	; 0xa94 <__DATA_REGION_LENGTH__+0x94>
+     a8e:	93 e0       	ldi	r25, 0x03	; 3
+     a90:	69 1a       	sub	r6, r25
+     a92:	71 08       	sbc	r7, r1
+     a94:	1c 14       	cp	r1, r12
+     a96:	1d 04       	cpc	r1, r13
+     a98:	5c f7       	brge	.-42     	; 0xa70 <__DATA_REGION_LENGTH__+0x70>
+     a9a:	c4 01       	movw	r24, r8
+     a9c:	97 fc       	sbrc	r9, 7
+     a9e:	cf 96       	adiw	r24, 0x3f	; 63
+     aa0:	08 2e       	mov	r0, r24
+     aa2:	89 2f       	mov	r24, r25
+     aa4:	00 0c       	add	r0, r0
+     aa6:	88 1f       	adc	r24, r24
+     aa8:	99 0b       	sbc	r25, r25
+     aaa:	00 0c       	add	r0, r0
+     aac:	88 1f       	adc	r24, r24
+     aae:	99 1f       	adc	r25, r25
+     ab0:	9a 83       	std	Y+2, r25	; 0x02
+     ab2:	89 83       	std	Y+1, r24	; 0x01
+     ab4:	c5 01       	movw	r24, r10
+     ab6:	b7 fc       	sbrc	r11, 7
+     ab8:	cf 96       	adiw	r24, 0x3f	; 63
+     aba:	08 2e       	mov	r0, r24
+     abc:	89 2f       	mov	r24, r25
+     abe:	00 0c       	add	r0, r0
+     ac0:	88 1f       	adc	r24, r24
+     ac2:	99 0b       	sbc	r25, r25
+     ac4:	00 0c       	add	r0, r0
+     ac6:	88 1f       	adc	r24, r24
+     ac8:	99 1f       	adc	r25, r25
+     aca:	68 2f       	mov	r22, r24
+     acc:	9c 83       	std	Y+4, r25	; 0x04
+     ace:	8b 83       	std	Y+3, r24	; 0x03
+     ad0:	2d 82       	std	Y+5, r2	; 0x05
+     ad2:	87 e0       	ldi	r24, 0x07	; 7
+     ad4:	8e 83       	std	Y+6, r24	; 0x06
+     ad6:	04 2d       	mov	r16, r4
+     ad8:	49 86       	std	Y+9, r4	; 0x09
+     ada:	3a 86       	std	Y+10, r3	; 0x0a
+     adc:	ef 80       	ldd	r14, Y+7	; 0x07
+     ade:	f8 84       	ldd	r15, Y+8	; 0x08
+     ae0:	13 2d       	mov	r17, r3
+     ae2:	2b 85       	ldd	r18, Y+11	; 0x0b
+     ae4:	3c 85       	ldd	r19, Y+12	; 0x0c
+     ae6:	49 81       	ldd	r20, Y+1	; 0x01
+     ae8:	5a 81       	ldd	r21, Y+2	; 0x02
+     aea:	7c 81       	ldd	r23, Y+4	; 0x04
+     aec:	86 e0       	ldi	r24, 0x06	; 6
+     aee:	97 e0       	ldi	r25, 0x07	; 7
+     af0:	0e 94 1a 10 	call	0x2034	; 0x2034 <Arduboy2Base::collide(Rect, Rect)>
+     af4:	88 23       	and	r24, r24
+     af6:	09 f4       	brne	.+2      	; 0xafa <__DATA_REGION_LENGTH__+0xfa>
+     af8:	bb cf       	rjmp	.-138    	; 0xa70 <__DATA_REGION_LENGTH__+0x70>
+     afa:	d1 2c       	mov	r13, r1
+     afc:	c1 2c       	mov	r12, r1
+     afe:	80 e8       	ldi	r24, 0x80	; 128
+     b00:	a8 2e       	mov	r10, r24
+     b02:	8a e0       	ldi	r24, 0x0A	; 10
+     b04:	b8 2e       	mov	r11, r24
+     b06:	5a 94       	dec	r5
+     b08:	51 10       	cpse	r5, r1
+     b0a:	b6 cf       	rjmp	.-148    	; 0xa78 <__DATA_REGION_LENGTH__+0x78>
+     b0c:	a8 0c       	add	r10, r8
+     b0e:	b9 1c       	adc	r11, r9
+     b10:	b0 92 2d 01 	sts	0x012D, r11	; 0x80012d <(anonymous namespace)::logic_result+0x1>
+     b14:	a0 92 2c 01 	sts	0x012C, r10	; 0x80012c <(anonymous namespace)::logic_result>
+     b18:	98 95       	break
+     b1a:	20 91 2c 01 	lds	r18, 0x012C	; 0x80012c <(anonymous namespace)::logic_result>
+     b1e:	30 91 2d 01 	lds	r19, 0x012D	; 0x80012d <(anonymous namespace)::logic_result+0x1>
+     b22:	81 e0       	ldi	r24, 0x01	; 1
+     b24:	26 30       	cpi	r18, 0x06	; 6
+     b26:	39 41       	sbci	r19, 0x19	; 25
+     b28:	09 f0       	breq	.+2      	; 0xb2c <__stack+0x2d>
+     b2a:	80 e0       	ldi	r24, 0x00	; 0
+     b2c:	2c 96       	adiw	r28, 0x0c	; 12
+     b2e:	0f b6       	in	r0, 0x3f	; 63
+     b30:	f8 94       	cli
+     b32:	de bf       	out	0x3e, r29	; 62
+     b34:	0f be       	out	0x3f, r0	; 63
+     b36:	cd bf       	out	0x3d, r28	; 61
+     b38:	df 91       	pop	r29
+     b3a:	cf 91       	pop	r28
+     b3c:	1f 91       	pop	r17
+     b3e:	0f 91       	pop	r16
+     b40:	ff 90       	pop	r15
+     b42:	ef 90       	pop	r14
+     b44:	df 90       	pop	r13
+     b46:	cf 90       	pop	r12
+     b48:	bf 90       	pop	r11
+     b4a:	af 90       	pop	r10
+     b4c:	9f 90       	pop	r9
+     b4e:	8f 90       	pop	r8
+     b50:	7f 90       	pop	r7
+     b52:	6f 90       	pop	r6
+     b54:	5f 90       	pop	r5
+     b56:	4f 90       	pop	r4
+     b58:	3f 90       	pop	r3
+     b5a:	2f 90       	pop	r2
+     b5c:	08 95       	ret
 
-00000b54 <particle_update()>:
-     b54:	ef 92       	push	r14
-     b56:	ff 92       	push	r15
-     b58:	0f 93       	push	r16
-     b5a:	1f 93       	push	r17
-     b5c:	cf 93       	push	r28
-     b5e:	df 93       	push	r29
-     b60:	cd b7       	in	r28, 0x3d	; 61
-     b62:	de b7       	in	r29, 0x3e	; 62
-     b64:	c0 59       	subi	r28, 0x90	; 144
-     b66:	d1 09       	sbc	r29, r1
-     b68:	0f b6       	in	r0, 0x3f	; 63
-     b6a:	f8 94       	cli
-     b6c:	de bf       	out	0x3e, r29	; 62
-     b6e:	0f be       	out	0x3f, r0	; 63
-     b70:	cd bf       	out	0x3d, r28	; 61
-     b72:	8e 01       	movw	r16, r28
-     b74:	0f 5f       	subi	r16, 0xFF	; 255
-     b76:	1f 4f       	sbci	r17, 0xFF	; 255
-     b78:	f8 01       	movw	r30, r16
-     b7a:	90 e0       	ldi	r25, 0x00	; 0
-     b7c:	5d ec       	ldi	r21, 0xCD	; 205
-     b7e:	45 e2       	ldi	r20, 0x25	; 37
-     b80:	30 91 00 01 	lds	r19, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
-     b84:	95 9f       	mul	r25, r21
-     b86:	81 2d       	mov	r24, r1
-     b88:	11 24       	eor	r1, r1
-     b8a:	86 95       	lsr	r24
-     b8c:	86 95       	lsr	r24
-     b8e:	28 2f       	mov	r18, r24
-     b90:	22 0f       	add	r18, r18
-     b92:	22 0f       	add	r18, r18
-     b94:	82 0f       	add	r24, r18
-     b96:	29 2f       	mov	r18, r25
-     b98:	28 1b       	sub	r18, r24
-     b9a:	82 2f       	mov	r24, r18
-     b9c:	29 2f       	mov	r18, r25
-     b9e:	26 95       	lsr	r18
-     ba0:	26 95       	lsr	r18
-     ba2:	23 0f       	add	r18, r19
-     ba4:	33 27       	eor	r19, r19
-     ba6:	33 1f       	adc	r19, r19
-     ba8:	31 83       	std	Z+1, r19	; 0x01
-     baa:	20 83       	st	Z, r18
-     bac:	28 2f       	mov	r18, r24
-     bae:	30 e0       	ldi	r19, 0x00	; 0
-     bb0:	2c 5e       	subi	r18, 0xEC	; 236
-     bb2:	3f 4f       	sbci	r19, 0xFF	; 255
-     bb4:	33 83       	std	Z+3, r19	; 0x03
-     bb6:	22 83       	std	Z+2, r18	; 0x02
-     bb8:	94 9f       	mul	r25, r20
-     bba:	21 2d       	mov	r18, r1
-     bbc:	11 24       	eor	r1, r1
-     bbe:	39 2f       	mov	r19, r25
-     bc0:	32 1b       	sub	r19, r18
-     bc2:	36 95       	lsr	r19
-     bc4:	23 0f       	add	r18, r19
-     bc6:	26 95       	lsr	r18
-     bc8:	26 95       	lsr	r18
-     bca:	32 2f       	mov	r19, r18
-     bcc:	33 0f       	add	r19, r19
-     bce:	33 0f       	add	r19, r19
-     bd0:	33 0f       	add	r19, r19
-     bd2:	32 1b       	sub	r19, r18
-     bd4:	23 2f       	mov	r18, r19
-     bd6:	39 2f       	mov	r19, r25
-     bd8:	32 1b       	sub	r19, r18
-     bda:	23 2f       	mov	r18, r19
-     bdc:	23 50       	subi	r18, 0x03	; 3
-     bde:	24 83       	std	Z+4, r18	; 0x04
-     be0:	84 50       	subi	r24, 0x04	; 4
-     be2:	85 83       	std	Z+5, r24	; 0x05
-     be4:	9f 5f       	subi	r25, 0xFF	; 255
-     be6:	36 96       	adiw	r30, 0x06	; 6
-     be8:	98 31       	cpi	r25, 0x18	; 24
-     bea:	51 f6       	brne	.-108    	; 0xb80 <particle_update()+0x2c>
-     bec:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-     bf0:	98 95       	break
-     bf2:	78 01       	movw	r14, r16
-     bf4:	80 e9       	ldi	r24, 0x90	; 144
-     bf6:	e8 0e       	add	r14, r24
-     bf8:	f1 1c       	adc	r15, r1
-     bfa:	f8 01       	movw	r30, r16
-     bfc:	24 81       	ldd	r18, Z+4	; 0x04
-     bfe:	80 81       	ld	r24, Z
-     c00:	91 81       	ldd	r25, Z+1	; 0x01
-     c02:	82 0f       	add	r24, r18
-     c04:	91 1d       	adc	r25, r1
-     c06:	27 fd       	sbrc	r18, 7
-     c08:	9a 95       	dec	r25
-     c0a:	91 83       	std	Z+1, r25	; 0x01
-     c0c:	80 83       	st	Z, r24
-     c0e:	25 81       	ldd	r18, Z+5	; 0x05
-     c10:	2f 5f       	subi	r18, 0xFF	; 255
-     c12:	25 83       	std	Z+5, r18	; 0x05
-     c14:	62 81       	ldd	r22, Z+2	; 0x02
-     c16:	73 81       	ldd	r23, Z+3	; 0x03
-     c18:	62 0f       	add	r22, r18
-     c1a:	71 1d       	adc	r23, r1
-     c1c:	27 fd       	sbrc	r18, 7
-     c1e:	7a 95       	dec	r23
-     c20:	73 83       	std	Z+3, r23	; 0x03
-     c22:	62 83       	std	Z+2, r22	; 0x02
-     c24:	41 e0       	ldi	r20, 0x01	; 1
-     c26:	0e 94 6a 0a 	call	0x14d4	; 0x14d4 <Arduboy2Base::drawPixel(int, int, unsigned char)>
-     c2a:	0a 5f       	subi	r16, 0xFA	; 250
-     c2c:	1f 4f       	sbci	r17, 0xFF	; 255
-     c2e:	e0 16       	cp	r14, r16
-     c30:	f1 06       	cpc	r15, r17
-     c32:	19 f7       	brne	.-58     	; 0xbfa <particle_update()+0xa6>
-     c34:	98 95       	break
-     c36:	61 e1       	ldi	r22, 0x11	; 17
-     c38:	8b e1       	ldi	r24, 0x1B	; 27
-     c3a:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     c3e:	81 11       	cpse	r24, r1
-     c40:	10 c0       	rjmp	.+32     	; 0xc62 <particle_update()+0x10e>
-     c42:	90 e0       	ldi	r25, 0x00	; 0
-     c44:	89 2f       	mov	r24, r25
-     c46:	c0 57       	subi	r28, 0x70	; 112
-     c48:	df 4f       	sbci	r29, 0xFF	; 255
-     c4a:	0f b6       	in	r0, 0x3f	; 63
-     c4c:	f8 94       	cli
-     c4e:	de bf       	out	0x3e, r29	; 62
-     c50:	0f be       	out	0x3f, r0	; 63
-     c52:	cd bf       	out	0x3d, r28	; 61
-     c54:	df 91       	pop	r29
-     c56:	cf 91       	pop	r28
-     c58:	1f 91       	pop	r17
-     c5a:	0f 91       	pop	r16
-     c5c:	ff 90       	pop	r15
-     c5e:	ef 90       	pop	r14
-     c60:	08 95       	ret
-     c62:	60 e0       	ldi	r22, 0x00	; 0
-     c64:	80 e0       	ldi	r24, 0x00	; 0
-     c66:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     c6a:	91 e0       	ldi	r25, 0x01	; 1
-     c6c:	88 23       	and	r24, r24
-     c6e:	51 f3       	breq	.-44     	; 0xc44 <particle_update()+0xf0>
-     c70:	e8 cf       	rjmp	.-48     	; 0xc42 <particle_update()+0xee>
+00000b5e <particle_update()>:
+     b5e:	ef 92       	push	r14
+     b60:	ff 92       	push	r15
+     b62:	0f 93       	push	r16
+     b64:	1f 93       	push	r17
+     b66:	cf 93       	push	r28
+     b68:	df 93       	push	r29
+     b6a:	cd b7       	in	r28, 0x3d	; 61
+     b6c:	de b7       	in	r29, 0x3e	; 62
+     b6e:	c0 59       	subi	r28, 0x90	; 144
+     b70:	d1 09       	sbc	r29, r1
+     b72:	0f b6       	in	r0, 0x3f	; 63
+     b74:	f8 94       	cli
+     b76:	de bf       	out	0x3e, r29	; 62
+     b78:	0f be       	out	0x3f, r0	; 63
+     b7a:	cd bf       	out	0x3d, r28	; 61
+     b7c:	8e 01       	movw	r16, r28
+     b7e:	0f 5f       	subi	r16, 0xFF	; 255
+     b80:	1f 4f       	sbci	r17, 0xFF	; 255
+     b82:	f8 01       	movw	r30, r16
+     b84:	90 e0       	ldi	r25, 0x00	; 0
+     b86:	5d ec       	ldi	r21, 0xCD	; 205
+     b88:	45 e2       	ldi	r20, 0x25	; 37
+     b8a:	30 91 00 01 	lds	r19, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+     b8e:	95 9f       	mul	r25, r21
+     b90:	81 2d       	mov	r24, r1
+     b92:	11 24       	eor	r1, r1
+     b94:	86 95       	lsr	r24
+     b96:	86 95       	lsr	r24
+     b98:	28 2f       	mov	r18, r24
+     b9a:	22 0f       	add	r18, r18
+     b9c:	22 0f       	add	r18, r18
+     b9e:	82 0f       	add	r24, r18
+     ba0:	29 2f       	mov	r18, r25
+     ba2:	28 1b       	sub	r18, r24
+     ba4:	82 2f       	mov	r24, r18
+     ba6:	29 2f       	mov	r18, r25
+     ba8:	26 95       	lsr	r18
+     baa:	26 95       	lsr	r18
+     bac:	23 0f       	add	r18, r19
+     bae:	33 27       	eor	r19, r19
+     bb0:	33 1f       	adc	r19, r19
+     bb2:	31 83       	std	Z+1, r19	; 0x01
+     bb4:	20 83       	st	Z, r18
+     bb6:	28 2f       	mov	r18, r24
+     bb8:	30 e0       	ldi	r19, 0x00	; 0
+     bba:	2c 5e       	subi	r18, 0xEC	; 236
+     bbc:	3f 4f       	sbci	r19, 0xFF	; 255
+     bbe:	33 83       	std	Z+3, r19	; 0x03
+     bc0:	22 83       	std	Z+2, r18	; 0x02
+     bc2:	94 9f       	mul	r25, r20
+     bc4:	21 2d       	mov	r18, r1
+     bc6:	11 24       	eor	r1, r1
+     bc8:	39 2f       	mov	r19, r25
+     bca:	32 1b       	sub	r19, r18
+     bcc:	36 95       	lsr	r19
+     bce:	23 0f       	add	r18, r19
+     bd0:	26 95       	lsr	r18
+     bd2:	26 95       	lsr	r18
+     bd4:	32 2f       	mov	r19, r18
+     bd6:	33 0f       	add	r19, r19
+     bd8:	33 0f       	add	r19, r19
+     bda:	33 0f       	add	r19, r19
+     bdc:	32 1b       	sub	r19, r18
+     bde:	23 2f       	mov	r18, r19
+     be0:	39 2f       	mov	r19, r25
+     be2:	32 1b       	sub	r19, r18
+     be4:	23 2f       	mov	r18, r19
+     be6:	23 50       	subi	r18, 0x03	; 3
+     be8:	24 83       	std	Z+4, r18	; 0x04
+     bea:	84 50       	subi	r24, 0x04	; 4
+     bec:	85 83       	std	Z+5, r24	; 0x05
+     bee:	9f 5f       	subi	r25, 0xFF	; 255
+     bf0:	36 96       	adiw	r30, 0x06	; 6
+     bf2:	98 31       	cpi	r25, 0x18	; 24
+     bf4:	51 f6       	brne	.-108    	; 0xb8a <particle_update()+0x2c>
+     bf6:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+     bfa:	98 95       	break
+     bfc:	78 01       	movw	r14, r16
+     bfe:	80 e9       	ldi	r24, 0x90	; 144
+     c00:	e8 0e       	add	r14, r24
+     c02:	f1 1c       	adc	r15, r1
+     c04:	f8 01       	movw	r30, r16
+     c06:	24 81       	ldd	r18, Z+4	; 0x04
+     c08:	80 81       	ld	r24, Z
+     c0a:	91 81       	ldd	r25, Z+1	; 0x01
+     c0c:	82 0f       	add	r24, r18
+     c0e:	91 1d       	adc	r25, r1
+     c10:	27 fd       	sbrc	r18, 7
+     c12:	9a 95       	dec	r25
+     c14:	91 83       	std	Z+1, r25	; 0x01
+     c16:	80 83       	st	Z, r24
+     c18:	25 81       	ldd	r18, Z+5	; 0x05
+     c1a:	2f 5f       	subi	r18, 0xFF	; 255
+     c1c:	25 83       	std	Z+5, r18	; 0x05
+     c1e:	62 81       	ldd	r22, Z+2	; 0x02
+     c20:	73 81       	ldd	r23, Z+3	; 0x03
+     c22:	62 0f       	add	r22, r18
+     c24:	71 1d       	adc	r23, r1
+     c26:	27 fd       	sbrc	r18, 7
+     c28:	7a 95       	dec	r23
+     c2a:	73 83       	std	Z+3, r23	; 0x03
+     c2c:	62 83       	std	Z+2, r22	; 0x02
+     c2e:	41 e0       	ldi	r20, 0x01	; 1
+     c30:	0e 94 90 0a 	call	0x1520	; 0x1520 <Arduboy2Base::drawPixel(int, int, unsigned char)>
+     c34:	0a 5f       	subi	r16, 0xFA	; 250
+     c36:	1f 4f       	sbci	r17, 0xFF	; 255
+     c38:	e0 16       	cp	r14, r16
+     c3a:	f1 06       	cpc	r15, r17
+     c3c:	19 f7       	brne	.-58     	; 0xc04 <particle_update()+0xa6>
+     c3e:	98 95       	break
+     c40:	61 e1       	ldi	r22, 0x11	; 17
+     c42:	8b e1       	ldi	r24, 0x1B	; 27
+     c44:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     c48:	81 11       	cpse	r24, r1
+     c4a:	10 c0       	rjmp	.+32     	; 0xc6c <particle_update()+0x10e>
+     c4c:	90 e0       	ldi	r25, 0x00	; 0
+     c4e:	89 2f       	mov	r24, r25
+     c50:	c0 57       	subi	r28, 0x70	; 112
+     c52:	df 4f       	sbci	r29, 0xFF	; 255
+     c54:	0f b6       	in	r0, 0x3f	; 63
+     c56:	f8 94       	cli
+     c58:	de bf       	out	0x3e, r29	; 62
+     c5a:	0f be       	out	0x3f, r0	; 63
+     c5c:	cd bf       	out	0x3d, r28	; 61
+     c5e:	df 91       	pop	r29
+     c60:	cf 91       	pop	r28
+     c62:	1f 91       	pop	r17
+     c64:	0f 91       	pop	r16
+     c66:	ff 90       	pop	r15
+     c68:	ef 90       	pop	r14
+     c6a:	08 95       	ret
+     c6c:	60 e0       	ldi	r22, 0x00	; 0
+     c6e:	80 e0       	ldi	r24, 0x00	; 0
+     c70:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     c74:	91 e0       	ldi	r25, 0x01	; 1
+     c76:	88 23       	and	r24, r24
+     c78:	51 f3       	breq	.-44     	; 0xc4e <particle_update()+0xf0>
+     c7a:	e8 cf       	rjmp	.-48     	; 0xc4c <particle_update()+0xee>
 
-00000c72 <tile_background()>:
-     c72:	af 92       	push	r10
-     c74:	bf 92       	push	r11
-     c76:	cf 92       	push	r12
-     c78:	df 92       	push	r13
-     c7a:	ef 92       	push	r14
-     c7c:	ff 92       	push	r15
-     c7e:	0f 93       	push	r16
-     c80:	1f 93       	push	r17
-     c82:	cf 93       	push	r28
-     c84:	df 93       	push	r29
-     c86:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-     c8a:	98 95       	break
-     c8c:	20 91 01 01 	lds	r18, 0x0101	; 0x800101 <(anonymous namespace)::scroll>
-     c90:	30 e0       	ldi	r19, 0x00	; 0
-     c92:	f1 2c       	mov	r15, r1
-     c94:	e1 2c       	mov	r14, r1
-     c96:	00 e0       	ldi	r16, 0x00	; 0
-     c98:	aa 24       	eor	r10, r10
-     c9a:	bb 24       	eor	r11, r11
-     c9c:	a2 1a       	sub	r10, r18
-     c9e:	b3 0a       	sbc	r11, r19
-     ca0:	88 e8       	ldi	r24, 0x88	; 136
-     ca2:	90 e0       	ldi	r25, 0x00	; 0
-     ca4:	6c 01       	movw	r12, r24
-     ca6:	c2 1a       	sub	r12, r18
-     ca8:	d3 0a       	sbc	r13, r19
-     caa:	e5 01       	movw	r28, r10
-     cac:	10 2f       	mov	r17, r16
-     cae:	21 2f       	mov	r18, r17
-     cb0:	23 70       	andi	r18, 0x03	; 3
-     cb2:	42 ef       	ldi	r20, 0xF2	; 242
-     cb4:	50 e0       	ldi	r21, 0x00	; 0
-     cb6:	b7 01       	movw	r22, r14
-     cb8:	ce 01       	movw	r24, r28
-     cba:	0e 94 11 15 	call	0x2a22	; 0x2a22 <Sprites::drawOverwrite(int, int, unsigned char const*, unsigned char)>
-     cbe:	1f 5f       	subi	r17, 0xFF	; 255
-     cc0:	28 96       	adiw	r28, 0x08	; 8
-     cc2:	cc 15       	cp	r28, r12
-     cc4:	dd 05       	cpc	r29, r13
-     cc6:	99 f7       	brne	.-26     	; 0xcae <tile_background()+0x3c>
-     cc8:	0f 5f       	subi	r16, 0xFF	; 255
-     cca:	88 e0       	ldi	r24, 0x08	; 8
-     ccc:	e8 0e       	add	r14, r24
-     cce:	f1 1c       	adc	r15, r1
-     cd0:	08 30       	cpi	r16, 0x08	; 8
-     cd2:	59 f7       	brne	.-42     	; 0xcaa <tile_background()+0x38>
-     cd4:	98 95       	break
-     cd6:	60 e0       	ldi	r22, 0x00	; 0
-     cd8:	80 e0       	ldi	r24, 0x00	; 0
-     cda:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     cde:	88 23       	and	r24, r24
-     ce0:	69 f0       	breq	.+26     	; 0xcfc <tile_background()+0x8a>
-     ce2:	90 e0       	ldi	r25, 0x00	; 0
-     ce4:	89 2f       	mov	r24, r25
-     ce6:	df 91       	pop	r29
-     ce8:	cf 91       	pop	r28
-     cea:	1f 91       	pop	r17
-     cec:	0f 91       	pop	r16
-     cee:	ff 90       	pop	r15
-     cf0:	ef 90       	pop	r14
-     cf2:	df 90       	pop	r13
-     cf4:	cf 90       	pop	r12
-     cf6:	bf 90       	pop	r11
-     cf8:	af 90       	pop	r10
-     cfa:	08 95       	ret
-     cfc:	60 e0       	ldi	r22, 0x00	; 0
-     cfe:	85 e0       	ldi	r24, 0x05	; 5
-     d00:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     d04:	91 e0       	ldi	r25, 0x01	; 1
-     d06:	81 11       	cpse	r24, r1
-     d08:	ed cf       	rjmp	.-38     	; 0xce4 <tile_background()+0x72>
-     d0a:	eb cf       	rjmp	.-42     	; 0xce2 <tile_background()+0x70>
+00000c7c <tile_background()>:
+     c7c:	af 92       	push	r10
+     c7e:	bf 92       	push	r11
+     c80:	cf 92       	push	r12
+     c82:	df 92       	push	r13
+     c84:	ef 92       	push	r14
+     c86:	ff 92       	push	r15
+     c88:	0f 93       	push	r16
+     c8a:	1f 93       	push	r17
+     c8c:	cf 93       	push	r28
+     c8e:	df 93       	push	r29
+     c90:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+     c94:	98 95       	break
+     c96:	20 91 01 01 	lds	r18, 0x0101	; 0x800101 <(anonymous namespace)::scroll>
+     c9a:	30 e0       	ldi	r19, 0x00	; 0
+     c9c:	f1 2c       	mov	r15, r1
+     c9e:	e1 2c       	mov	r14, r1
+     ca0:	00 e0       	ldi	r16, 0x00	; 0
+     ca2:	aa 24       	eor	r10, r10
+     ca4:	bb 24       	eor	r11, r11
+     ca6:	a2 1a       	sub	r10, r18
+     ca8:	b3 0a       	sbc	r11, r19
+     caa:	88 e8       	ldi	r24, 0x88	; 136
+     cac:	90 e0       	ldi	r25, 0x00	; 0
+     cae:	6c 01       	movw	r12, r24
+     cb0:	c2 1a       	sub	r12, r18
+     cb2:	d3 0a       	sbc	r13, r19
+     cb4:	e5 01       	movw	r28, r10
+     cb6:	10 2f       	mov	r17, r16
+     cb8:	21 2f       	mov	r18, r17
+     cba:	23 70       	andi	r18, 0x03	; 3
+     cbc:	42 ef       	ldi	r20, 0xF2	; 242
+     cbe:	50 e0       	ldi	r21, 0x00	; 0
+     cc0:	b7 01       	movw	r22, r14
+     cc2:	ce 01       	movw	r24, r28
+     cc4:	0e 94 3a 15 	call	0x2a74	; 0x2a74 <Sprites::drawOverwrite(int, int, unsigned char const*, unsigned char)>
+     cc8:	1f 5f       	subi	r17, 0xFF	; 255
+     cca:	28 96       	adiw	r28, 0x08	; 8
+     ccc:	cc 15       	cp	r28, r12
+     cce:	dd 05       	cpc	r29, r13
+     cd0:	99 f7       	brne	.-26     	; 0xcb8 <tile_background()+0x3c>
+     cd2:	0f 5f       	subi	r16, 0xFF	; 255
+     cd4:	88 e0       	ldi	r24, 0x08	; 8
+     cd6:	e8 0e       	add	r14, r24
+     cd8:	f1 1c       	adc	r15, r1
+     cda:	08 30       	cpi	r16, 0x08	; 8
+     cdc:	59 f7       	brne	.-42     	; 0xcb4 <tile_background()+0x38>
+     cde:	98 95       	break
+     ce0:	60 e0       	ldi	r22, 0x00	; 0
+     ce2:	80 e0       	ldi	r24, 0x00	; 0
+     ce4:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     ce8:	88 23       	and	r24, r24
+     cea:	69 f0       	breq	.+26     	; 0xd06 <tile_background()+0x8a>
+     cec:	90 e0       	ldi	r25, 0x00	; 0
+     cee:	89 2f       	mov	r24, r25
+     cf0:	df 91       	pop	r29
+     cf2:	cf 91       	pop	r28
+     cf4:	1f 91       	pop	r17
+     cf6:	0f 91       	pop	r16
+     cf8:	ff 90       	pop	r15
+     cfa:	ef 90       	pop	r14
+     cfc:	df 90       	pop	r13
+     cfe:	cf 90       	pop	r12
+     d00:	bf 90       	pop	r11
+     d02:	af 90       	pop	r10
+     d04:	08 95       	ret
+     d06:	60 e0       	ldi	r22, 0x00	; 0
+     d08:	85 e0       	ldi	r24, 0x05	; 5
+     d0a:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     d0e:	91 e0       	ldi	r25, 0x01	; 1
+     d10:	81 11       	cpse	r24, r1
+     d12:	ed cf       	rjmp	.-38     	; 0xcee <tile_background()+0x72>
+     d14:	eb cf       	rjmp	.-42     	; 0xcec <tile_background()+0x70>
 
-00000d0c <animated_actors()>:
-     d0c:	cf 93       	push	r28
-     d0e:	df 93       	push	r29
-     d10:	81 e0       	ldi	r24, 0x01	; 1
-     d12:	0e 94 7a 0e 	call	0x1cf4	; 0x1cf4 <Arduboy2Base::fillScreen(unsigned char)>
-     d16:	98 95       	break
-     d18:	c0 e0       	ldi	r28, 0x00	; 0
-     d1a:	d1 e1       	ldi	r29, 0x11	; 17
-     d1c:	2c 2f       	mov	r18, r28
-     d1e:	21 70       	andi	r18, 0x01	; 1
-     d20:	6c 2f       	mov	r22, r28
-     d22:	66 95       	lsr	r22
-     d24:	66 95       	lsr	r22
-     d26:	66 95       	lsr	r22
-     d28:	80 e1       	ldi	r24, 0x10	; 16
-     d2a:	68 9f       	mul	r22, r24
-     d2c:	b0 01       	movw	r22, r0
-     d2e:	11 24       	eor	r1, r1
-     d30:	6d 5f       	subi	r22, 0xFD	; 253
-     d32:	7f 4f       	sbci	r23, 0xFF	; 255
-     d34:	8c 2f       	mov	r24, r28
-     d36:	87 70       	andi	r24, 0x07	; 7
-     d38:	8d 9f       	mul	r24, r29
-     d3a:	c0 01       	movw	r24, r0
-     d3c:	11 24       	eor	r1, r1
-     d3e:	40 ed       	ldi	r20, 0xD0	; 208
-     d40:	50 e0       	ldi	r21, 0x00	; 0
-     d42:	03 97       	sbiw	r24, 0x03	; 3
-     d44:	0e 94 31 15 	call	0x2a62	; 0x2a62 <Sprites::drawPlusMask(int, int, unsigned char const*, unsigned char)>
-     d48:	cf 5f       	subi	r28, 0xFF	; 255
-     d4a:	c0 32       	cpi	r28, 0x20	; 32
-     d4c:	39 f7       	brne	.-50     	; 0xd1c <animated_actors()+0x10>
-     d4e:	98 95       	break
-     d50:	63 e0       	ldi	r22, 0x03	; 3
-     d52:	80 e0       	ldi	r24, 0x00	; 0
-     d54:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     d58:	88 23       	and	r24, r24
-     d5a:	29 f0       	breq	.+10     	; 0xd66 <animated_actors()+0x5a>
-     d5c:	90 e0       	ldi	r25, 0x00	; 0
-     d5e:	89 2f       	mov	r24, r25
-     d60:	df 91       	pop	r29
-     d62:	cf 91       	pop	r28
-     d64:	08 95       	ret
-     d66:	64 e0       	ldi	r22, 0x04	; 4
-     d68:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     d6c:	91 e0       	ldi	r25, 0x01	; 1
-     d6e:	88 23       	and	r24, r24
-     d70:	a9 f3       	breq	.-22     	; 0xd5c <animated_actors()+0x50>
-     d72:	89 2f       	mov	r24, r25
-     d74:	df 91       	pop	r29
-     d76:	cf 91       	pop	r28
-     d78:	08 95       	ret
+00000d16 <animated_actors()>:
+     d16:	cf 93       	push	r28
+     d18:	df 93       	push	r29
+     d1a:	81 e0       	ldi	r24, 0x01	; 1
+     d1c:	0e 94 a0 0e 	call	0x1d40	; 0x1d40 <Arduboy2Base::fillScreen(unsigned char)>
+     d20:	98 95       	break
+     d22:	c0 e0       	ldi	r28, 0x00	; 0
+     d24:	d1 e1       	ldi	r29, 0x11	; 17
+     d26:	2c 2f       	mov	r18, r28
+     d28:	21 70       	andi	r18, 0x01	; 1
+     d2a:	6c 2f       	mov	r22, r28
+     d2c:	66 95       	lsr	r22
+     d2e:	66 95       	lsr	r22
+     d30:	66 95       	lsr	r22
+     d32:	80 e1       	ldi	r24, 0x10	; 16
+     d34:	68 9f       	mul	r22, r24
+     d36:	b0 01       	movw	r22, r0
+     d38:	11 24       	eor	r1, r1
+     d3a:	6d 5f       	subi	r22, 0xFD	; 253
+     d3c:	7f 4f       	sbci	r23, 0xFF	; 255
+     d3e:	8c 2f       	mov	r24, r28
+     d40:	87 70       	andi	r24, 0x07	; 7
+     d42:	8d 9f       	mul	r24, r29
+     d44:	c0 01       	movw	r24, r0
+     d46:	11 24       	eor	r1, r1
+     d48:	40 ed       	ldi	r20, 0xD0	; 208
+     d4a:	50 e0       	ldi	r21, 0x00	; 0
+     d4c:	03 97       	sbiw	r24, 0x03	; 3
+     d4e:	0e 94 5a 15 	call	0x2ab4	; 0x2ab4 <Sprites::drawPlusMask(int, int, unsigned char const*, unsigned char)>
+     d52:	cf 5f       	subi	r28, 0xFF	; 255
+     d54:	c0 32       	cpi	r28, 0x20	; 32
+     d56:	39 f7       	brne	.-50     	; 0xd26 <animated_actors()+0x10>
+     d58:	98 95       	break
+     d5a:	63 e0       	ldi	r22, 0x03	; 3
+     d5c:	80 e0       	ldi	r24, 0x00	; 0
+     d5e:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     d62:	88 23       	and	r24, r24
+     d64:	29 f0       	breq	.+10     	; 0xd70 <animated_actors()+0x5a>
+     d66:	90 e0       	ldi	r25, 0x00	; 0
+     d68:	89 2f       	mov	r24, r25
+     d6a:	df 91       	pop	r29
+     d6c:	cf 91       	pop	r28
+     d6e:	08 95       	ret
+     d70:	64 e0       	ldi	r22, 0x04	; 4
+     d72:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     d76:	91 e0       	ldi	r25, 0x01	; 1
+     d78:	88 23       	and	r24, r24
+     d7a:	a9 f3       	breq	.-22     	; 0xd66 <animated_actors()+0x50>
+     d7c:	89 2f       	mov	r24, r25
+     d7e:	df 91       	pop	r29
+     d80:	cf 91       	pop	r28
+     d82:	08 95       	ret
 
-00000d7a <sprite_effects()>:
-     d7a:	ef 92       	push	r14
-     d7c:	ff 92       	push	r15
-     d7e:	0f 93       	push	r16
-     d80:	1f 93       	push	r17
-     d82:	cf 93       	push	r28
-     d84:	df 93       	push	r29
-     d86:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-     d8a:	98 95       	break
-     d8c:	10 e0       	ldi	r17, 0x00	; 0
-     d8e:	05 e1       	ldi	r16, 0x15	; 21
-     d90:	81 2f       	mov	r24, r17
-     d92:	87 70       	andi	r24, 0x07	; 7
-     d94:	90 e1       	ldi	r25, 0x10	; 16
-     d96:	89 9f       	mul	r24, r25
-     d98:	70 01       	movw	r14, r0
-     d9a:	11 24       	eor	r1, r1
-     d9c:	c1 2f       	mov	r28, r17
-     d9e:	c6 95       	lsr	r28
-     da0:	c6 95       	lsr	r28
-     da2:	c6 95       	lsr	r28
-     da4:	c0 9f       	mul	r28, r16
-     da6:	e0 01       	movw	r28, r0
-     da8:	11 24       	eor	r1, r1
-     daa:	23 96       	adiw	r28, 0x03	; 3
-     dac:	20 e0       	ldi	r18, 0x00	; 0
-     dae:	46 ec       	ldi	r20, 0xC6	; 198
-     db0:	50 e0       	ldi	r21, 0x00	; 0
-     db2:	be 01       	movw	r22, r28
-     db4:	c7 01       	movw	r24, r14
-     db6:	0e 94 5d 17 	call	0x2eba	; 0x2eba <SpritesB::drawSelfMasked(int, int, unsigned char const*, unsigned char)>
-     dba:	20 e0       	ldi	r18, 0x00	; 0
-     dbc:	46 ec       	ldi	r20, 0xC6	; 198
-     dbe:	50 e0       	ldi	r21, 0x00	; 0
-     dc0:	be 01       	movw	r22, r28
-     dc2:	c7 01       	movw	r24, r14
-     dc4:	02 96       	adiw	r24, 0x02	; 2
-     dc6:	0e 94 4d 17 	call	0x2e9a	; 0x2e9a <SpritesB::drawErase(int, int, unsigned char const*, unsigned char)>
-     dca:	1f 5f       	subi	r17, 0xFF	; 255
-     dcc:	10 31       	cpi	r17, 0x10	; 16
-     dce:	01 f7       	brne	.-64     	; 0xd90 <sprite_effects()+0x16>
-     dd0:	98 95       	break
-     dd2:	64 e0       	ldi	r22, 0x04	; 4
-     dd4:	81 e0       	ldi	r24, 0x01	; 1
-     dd6:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     dda:	81 11       	cpse	r24, r1
-     ddc:	09 c0       	rjmp	.+18     	; 0xdf0 <sprite_effects()+0x76>
-     dde:	90 e0       	ldi	r25, 0x00	; 0
-     de0:	89 2f       	mov	r24, r25
-     de2:	df 91       	pop	r29
-     de4:	cf 91       	pop	r28
-     de6:	1f 91       	pop	r17
-     de8:	0f 91       	pop	r16
-     dea:	ff 90       	pop	r15
-     dec:	ef 90       	pop	r14
-     dee:	08 95       	ret
-     df0:	63 e0       	ldi	r22, 0x03	; 3
-     df2:	80 e0       	ldi	r24, 0x00	; 0
-     df4:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     df8:	91 e0       	ldi	r25, 0x01	; 1
-     dfa:	81 11       	cpse	r24, r1
-     dfc:	f0 cf       	rjmp	.-32     	; 0xdde <sprite_effects()+0x64>
-     dfe:	89 2f       	mov	r24, r25
-     e00:	df 91       	pop	r29
-     e02:	cf 91       	pop	r28
-     e04:	1f 91       	pop	r17
-     e06:	0f 91       	pop	r16
-     e08:	ff 90       	pop	r15
-     e0a:	ef 90       	pop	r14
-     e0c:	08 95       	ret
+00000d84 <sprite_effects()>:
+     d84:	ef 92       	push	r14
+     d86:	ff 92       	push	r15
+     d88:	0f 93       	push	r16
+     d8a:	1f 93       	push	r17
+     d8c:	cf 93       	push	r28
+     d8e:	df 93       	push	r29
+     d90:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+     d94:	98 95       	break
+     d96:	10 e0       	ldi	r17, 0x00	; 0
+     d98:	05 e1       	ldi	r16, 0x15	; 21
+     d9a:	81 2f       	mov	r24, r17
+     d9c:	87 70       	andi	r24, 0x07	; 7
+     d9e:	90 e1       	ldi	r25, 0x10	; 16
+     da0:	89 9f       	mul	r24, r25
+     da2:	70 01       	movw	r14, r0
+     da4:	11 24       	eor	r1, r1
+     da6:	c1 2f       	mov	r28, r17
+     da8:	c6 95       	lsr	r28
+     daa:	c6 95       	lsr	r28
+     dac:	c6 95       	lsr	r28
+     dae:	c0 9f       	mul	r28, r16
+     db0:	e0 01       	movw	r28, r0
+     db2:	11 24       	eor	r1, r1
+     db4:	23 96       	adiw	r28, 0x03	; 3
+     db6:	20 e0       	ldi	r18, 0x00	; 0
+     db8:	46 ec       	ldi	r20, 0xC6	; 198
+     dba:	50 e0       	ldi	r21, 0x00	; 0
+     dbc:	be 01       	movw	r22, r28
+     dbe:	c7 01       	movw	r24, r14
+     dc0:	0e 94 86 17 	call	0x2f0c	; 0x2f0c <SpritesB::drawSelfMasked(int, int, unsigned char const*, unsigned char)>
+     dc4:	20 e0       	ldi	r18, 0x00	; 0
+     dc6:	46 ec       	ldi	r20, 0xC6	; 198
+     dc8:	50 e0       	ldi	r21, 0x00	; 0
+     dca:	be 01       	movw	r22, r28
+     dcc:	c7 01       	movw	r24, r14
+     dce:	02 96       	adiw	r24, 0x02	; 2
+     dd0:	0e 94 76 17 	call	0x2eec	; 0x2eec <SpritesB::drawErase(int, int, unsigned char const*, unsigned char)>
+     dd4:	1f 5f       	subi	r17, 0xFF	; 255
+     dd6:	10 31       	cpi	r17, 0x10	; 16
+     dd8:	01 f7       	brne	.-64     	; 0xd9a <sprite_effects()+0x16>
+     dda:	98 95       	break
+     ddc:	64 e0       	ldi	r22, 0x04	; 4
+     dde:	81 e0       	ldi	r24, 0x01	; 1
+     de0:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     de4:	81 11       	cpse	r24, r1
+     de6:	09 c0       	rjmp	.+18     	; 0xdfa <sprite_effects()+0x76>
+     de8:	90 e0       	ldi	r25, 0x00	; 0
+     dea:	89 2f       	mov	r24, r25
+     dec:	df 91       	pop	r29
+     dee:	cf 91       	pop	r28
+     df0:	1f 91       	pop	r17
+     df2:	0f 91       	pop	r16
+     df4:	ff 90       	pop	r15
+     df6:	ef 90       	pop	r14
+     df8:	08 95       	ret
+     dfa:	63 e0       	ldi	r22, 0x03	; 3
+     dfc:	80 e0       	ldi	r24, 0x00	; 0
+     dfe:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     e02:	91 e0       	ldi	r25, 0x01	; 1
+     e04:	81 11       	cpse	r24, r1
+     e06:	f0 cf       	rjmp	.-32     	; 0xde8 <sprite_effects()+0x64>
+     e08:	89 2f       	mov	r24, r25
+     e0a:	df 91       	pop	r29
+     e0c:	cf 91       	pop	r28
+     e0e:	1f 91       	pop	r17
+     e10:	0f 91       	pop	r16
+     e12:	ff 90       	pop	r15
+     e14:	ef 90       	pop	r14
+     e16:	08 95       	ret
 
-00000e0e <separate_masks()>:
-     e0e:	ef 92       	push	r14
-     e10:	0f 93       	push	r16
-     e12:	cf 93       	push	r28
-     e14:	df 93       	push	r29
-     e16:	81 e0       	ldi	r24, 0x01	; 1
-     e18:	0e 94 7a 0e 	call	0x1cf4	; 0x1cf4 <Arduboy2Base::fillScreen(unsigned char)>
-     e1c:	98 95       	break
-     e1e:	c0 e0       	ldi	r28, 0x00	; 0
-     e20:	d1 e1       	ldi	r29, 0x11	; 17
-     e22:	6c 2f       	mov	r22, r28
-     e24:	66 95       	lsr	r22
-     e26:	66 95       	lsr	r22
-     e28:	66 95       	lsr	r22
-     e2a:	6d 9f       	mul	r22, r29
-     e2c:	b0 01       	movw	r22, r0
-     e2e:	11 24       	eor	r1, r1
-     e30:	6b 5f       	subi	r22, 0xFB	; 251
-     e32:	7f 4f       	sbci	r23, 0xFF	; 255
-     e34:	8c 2f       	mov	r24, r28
-     e36:	87 70       	andi	r24, 0x07	; 7
-     e38:	e1 2c       	mov	r14, r1
-     e3a:	00 e0       	ldi	r16, 0x00	; 0
-     e3c:	24 eb       	ldi	r18, 0xB4	; 180
-     e3e:	30 e0       	ldi	r19, 0x00	; 0
-     e40:	4c eb       	ldi	r20, 0xBC	; 188
-     e42:	50 e0       	ldi	r21, 0x00	; 0
-     e44:	e0 e1       	ldi	r30, 0x10	; 16
-     e46:	8e 9f       	mul	r24, r30
-     e48:	c0 01       	movw	r24, r0
-     e4a:	11 24       	eor	r1, r1
-     e4c:	0e 94 01 15 	call	0x2a02	; 0x2a02 <Sprites::drawExternalMask(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char)>
-     e50:	cf 5f       	subi	r28, 0xFF	; 255
-     e52:	c0 31       	cpi	r28, 0x10	; 16
-     e54:	31 f7       	brne	.-52     	; 0xe22 <separate_masks()+0x14>
-     e56:	98 95       	break
-     e58:	65 e0       	ldi	r22, 0x05	; 5
-     e5a:	83 e0       	ldi	r24, 0x03	; 3
-     e5c:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     e60:	88 23       	and	r24, r24
-     e62:	39 f0       	breq	.+14     	; 0xe72 <separate_masks()+0x64>
-     e64:	90 e0       	ldi	r25, 0x00	; 0
-     e66:	89 2f       	mov	r24, r25
-     e68:	df 91       	pop	r29
-     e6a:	cf 91       	pop	r28
-     e6c:	0f 91       	pop	r16
-     e6e:	ef 90       	pop	r14
-     e70:	08 95       	ret
-     e72:	66 e0       	ldi	r22, 0x06	; 6
-     e74:	83 e0       	ldi	r24, 0x03	; 3
-     e76:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     e7a:	91 e0       	ldi	r25, 0x01	; 1
-     e7c:	88 23       	and	r24, r24
-     e7e:	91 f3       	breq	.-28     	; 0xe64 <separate_masks()+0x56>
-     e80:	89 2f       	mov	r24, r25
-     e82:	df 91       	pop	r29
-     e84:	cf 91       	pop	r28
-     e86:	0f 91       	pop	r16
-     e88:	ef 90       	pop	r14
-     e8a:	08 95       	ret
+00000e18 <separate_masks()>:
+     e18:	ef 92       	push	r14
+     e1a:	0f 93       	push	r16
+     e1c:	cf 93       	push	r28
+     e1e:	df 93       	push	r29
+     e20:	81 e0       	ldi	r24, 0x01	; 1
+     e22:	0e 94 a0 0e 	call	0x1d40	; 0x1d40 <Arduboy2Base::fillScreen(unsigned char)>
+     e26:	98 95       	break
+     e28:	c0 e0       	ldi	r28, 0x00	; 0
+     e2a:	d1 e1       	ldi	r29, 0x11	; 17
+     e2c:	6c 2f       	mov	r22, r28
+     e2e:	66 95       	lsr	r22
+     e30:	66 95       	lsr	r22
+     e32:	66 95       	lsr	r22
+     e34:	6d 9f       	mul	r22, r29
+     e36:	b0 01       	movw	r22, r0
+     e38:	11 24       	eor	r1, r1
+     e3a:	6b 5f       	subi	r22, 0xFB	; 251
+     e3c:	7f 4f       	sbci	r23, 0xFF	; 255
+     e3e:	8c 2f       	mov	r24, r28
+     e40:	87 70       	andi	r24, 0x07	; 7
+     e42:	e1 2c       	mov	r14, r1
+     e44:	00 e0       	ldi	r16, 0x00	; 0
+     e46:	24 eb       	ldi	r18, 0xB4	; 180
+     e48:	30 e0       	ldi	r19, 0x00	; 0
+     e4a:	4c eb       	ldi	r20, 0xBC	; 188
+     e4c:	50 e0       	ldi	r21, 0x00	; 0
+     e4e:	e0 e1       	ldi	r30, 0x10	; 16
+     e50:	8e 9f       	mul	r24, r30
+     e52:	c0 01       	movw	r24, r0
+     e54:	11 24       	eor	r1, r1
+     e56:	0e 94 2a 15 	call	0x2a54	; 0x2a54 <Sprites::drawExternalMask(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char)>
+     e5a:	cf 5f       	subi	r28, 0xFF	; 255
+     e5c:	c0 31       	cpi	r28, 0x10	; 16
+     e5e:	31 f7       	brne	.-52     	; 0xe2c <separate_masks()+0x14>
+     e60:	98 95       	break
+     e62:	65 e0       	ldi	r22, 0x05	; 5
+     e64:	83 e0       	ldi	r24, 0x03	; 3
+     e66:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     e6a:	88 23       	and	r24, r24
+     e6c:	39 f0       	breq	.+14     	; 0xe7c <separate_masks()+0x64>
+     e6e:	90 e0       	ldi	r25, 0x00	; 0
+     e70:	89 2f       	mov	r24, r25
+     e72:	df 91       	pop	r29
+     e74:	cf 91       	pop	r28
+     e76:	0f 91       	pop	r16
+     e78:	ef 90       	pop	r14
+     e7a:	08 95       	ret
+     e7c:	66 e0       	ldi	r22, 0x06	; 6
+     e7e:	83 e0       	ldi	r24, 0x03	; 3
+     e80:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     e84:	91 e0       	ldi	r25, 0x01	; 1
+     e86:	88 23       	and	r24, r24
+     e88:	91 f3       	breq	.-28     	; 0xe6e <separate_masks()+0x56>
+     e8a:	89 2f       	mov	r24, r25
+     e8c:	df 91       	pop	r29
+     e8e:	cf 91       	pop	r28
+     e90:	0f 91       	pop	r16
+     e92:	ef 90       	pop	r14
+     e94:	08 95       	ret
 
-00000e8c <raw_bitmaps()>:
-     e8c:	ef 92       	push	r14
-     e8e:	ff 92       	push	r15
-     e90:	0f 93       	push	r16
-     e92:	1f 93       	push	r17
-     e94:	cf 93       	push	r28
-     e96:	df 93       	push	r29
-     e98:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-     e9c:	98 95       	break
-     e9e:	c0 e0       	ldi	r28, 0x00	; 0
-     ea0:	8d ec       	ldi	r24, 0xCD	; 205
-     ea2:	f8 2e       	mov	r15, r24
-     ea4:	1d e0       	ldi	r17, 0x0D	; 13
-     ea6:	db e0       	ldi	r29, 0x0B	; 11
-     ea8:	cf 9d       	mul	r28, r15
-     eaa:	81 2d       	mov	r24, r1
-     eac:	11 24       	eor	r1, r1
-     eae:	98 2f       	mov	r25, r24
-     eb0:	96 95       	lsr	r25
-     eb2:	96 95       	lsr	r25
-     eb4:	96 95       	lsr	r25
-     eb6:	91 9f       	mul	r25, r17
-     eb8:	b0 01       	movw	r22, r0
-     eba:	11 24       	eor	r1, r1
-     ebc:	6e 5f       	subi	r22, 0xFE	; 254
-     ebe:	7f 4f       	sbci	r23, 0xFF	; 255
-     ec0:	89 2f       	mov	r24, r25
-     ec2:	88 0f       	add	r24, r24
-     ec4:	88 0f       	add	r24, r24
-     ec6:	89 0f       	add	r24, r25
-     ec8:	88 0f       	add	r24, r24
-     eca:	9c 2f       	mov	r25, r28
-     ecc:	98 1b       	sub	r25, r24
-     ece:	9d 9f       	mul	r25, r29
-     ed0:	c0 01       	movw	r24, r0
-     ed2:	11 24       	eor	r1, r1
-     ed4:	ee 24       	eor	r14, r14
-     ed6:	e3 94       	inc	r14
-     ed8:	08 e0       	ldi	r16, 0x08	; 8
-     eda:	28 e0       	ldi	r18, 0x08	; 8
-     edc:	4c ea       	ldi	r20, 0xAC	; 172
-     ede:	50 e0       	ldi	r21, 0x00	; 0
-     ee0:	03 97       	sbiw	r24, 0x03	; 3
-     ee2:	0e 94 86 0e 	call	0x1d0c	; 0x1d0c <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)>
-     ee6:	cf 5f       	subi	r28, 0xFF	; 255
-     ee8:	c4 31       	cpi	r28, 0x14	; 20
-     eea:	f1 f6       	brne	.-68     	; 0xea8 <raw_bitmaps()+0x1c>
-     eec:	98 95       	break
-     eee:	67 e0       	ldi	r22, 0x07	; 7
-     ef0:	80 e0       	ldi	r24, 0x00	; 0
-     ef2:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     ef6:	81 11       	cpse	r24, r1
-     ef8:	09 c0       	rjmp	.+18     	; 0xf0c <raw_bitmaps()+0x80>
-     efa:	90 e0       	ldi	r25, 0x00	; 0
-     efc:	89 2f       	mov	r24, r25
-     efe:	df 91       	pop	r29
-     f00:	cf 91       	pop	r28
-     f02:	1f 91       	pop	r17
-     f04:	0f 91       	pop	r16
-     f06:	ff 90       	pop	r15
-     f08:	ef 90       	pop	r14
-     f0a:	08 95       	ret
-     f0c:	67 e0       	ldi	r22, 0x07	; 7
-     f0e:	86 e0       	ldi	r24, 0x06	; 6
-     f10:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     f14:	91 e0       	ldi	r25, 0x01	; 1
-     f16:	81 11       	cpse	r24, r1
-     f18:	f0 cf       	rjmp	.-32     	; 0xefa <raw_bitmaps()+0x6e>
-     f1a:	89 2f       	mov	r24, r25
-     f1c:	df 91       	pop	r29
-     f1e:	cf 91       	pop	r28
-     f20:	1f 91       	pop	r17
-     f22:	0f 91       	pop	r16
-     f24:	ff 90       	pop	r15
-     f26:	ef 90       	pop	r14
-     f28:	08 95       	ret
+00000e96 <raw_bitmaps()>:
+     e96:	ef 92       	push	r14
+     e98:	ff 92       	push	r15
+     e9a:	0f 93       	push	r16
+     e9c:	1f 93       	push	r17
+     e9e:	cf 93       	push	r28
+     ea0:	df 93       	push	r29
+     ea2:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+     ea6:	98 95       	break
+     ea8:	c0 e0       	ldi	r28, 0x00	; 0
+     eaa:	8d ec       	ldi	r24, 0xCD	; 205
+     eac:	f8 2e       	mov	r15, r24
+     eae:	1d e0       	ldi	r17, 0x0D	; 13
+     eb0:	db e0       	ldi	r29, 0x0B	; 11
+     eb2:	cf 9d       	mul	r28, r15
+     eb4:	81 2d       	mov	r24, r1
+     eb6:	11 24       	eor	r1, r1
+     eb8:	98 2f       	mov	r25, r24
+     eba:	96 95       	lsr	r25
+     ebc:	96 95       	lsr	r25
+     ebe:	96 95       	lsr	r25
+     ec0:	91 9f       	mul	r25, r17
+     ec2:	b0 01       	movw	r22, r0
+     ec4:	11 24       	eor	r1, r1
+     ec6:	6e 5f       	subi	r22, 0xFE	; 254
+     ec8:	7f 4f       	sbci	r23, 0xFF	; 255
+     eca:	89 2f       	mov	r24, r25
+     ecc:	88 0f       	add	r24, r24
+     ece:	88 0f       	add	r24, r24
+     ed0:	89 0f       	add	r24, r25
+     ed2:	88 0f       	add	r24, r24
+     ed4:	9c 2f       	mov	r25, r28
+     ed6:	98 1b       	sub	r25, r24
+     ed8:	9d 9f       	mul	r25, r29
+     eda:	c0 01       	movw	r24, r0
+     edc:	11 24       	eor	r1, r1
+     ede:	ee 24       	eor	r14, r14
+     ee0:	e3 94       	inc	r14
+     ee2:	08 e0       	ldi	r16, 0x08	; 8
+     ee4:	28 e0       	ldi	r18, 0x08	; 8
+     ee6:	4c ea       	ldi	r20, 0xAC	; 172
+     ee8:	50 e0       	ldi	r21, 0x00	; 0
+     eea:	03 97       	sbiw	r24, 0x03	; 3
+     eec:	0e 94 ac 0e 	call	0x1d58	; 0x1d58 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)>
+     ef0:	cf 5f       	subi	r28, 0xFF	; 255
+     ef2:	c4 31       	cpi	r28, 0x14	; 20
+     ef4:	f1 f6       	brne	.-68     	; 0xeb2 <raw_bitmaps()+0x1c>
+     ef6:	98 95       	break
+     ef8:	67 e0       	ldi	r22, 0x07	; 7
+     efa:	80 e0       	ldi	r24, 0x00	; 0
+     efc:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     f00:	81 11       	cpse	r24, r1
+     f02:	09 c0       	rjmp	.+18     	; 0xf16 <raw_bitmaps()+0x80>
+     f04:	90 e0       	ldi	r25, 0x00	; 0
+     f06:	89 2f       	mov	r24, r25
+     f08:	df 91       	pop	r29
+     f0a:	cf 91       	pop	r28
+     f0c:	1f 91       	pop	r17
+     f0e:	0f 91       	pop	r16
+     f10:	ff 90       	pop	r15
+     f12:	ef 90       	pop	r14
+     f14:	08 95       	ret
+     f16:	67 e0       	ldi	r22, 0x07	; 7
+     f18:	86 e0       	ldi	r24, 0x06	; 6
+     f1a:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     f1e:	91 e0       	ldi	r25, 0x01	; 1
+     f20:	81 11       	cpse	r24, r1
+     f22:	f0 cf       	rjmp	.-32     	; 0xf04 <raw_bitmaps()+0x6e>
+     f24:	89 2f       	mov	r24, r25
+     f26:	df 91       	pop	r29
+     f28:	cf 91       	pop	r28
+     f2a:	1f 91       	pop	r17
+     f2c:	0f 91       	pop	r16
+     f2e:	ff 90       	pop	r15
+     f30:	ef 90       	pop	r14
+     f32:	08 95       	ret
 
-00000f2a <vector_hud()>:
-     f2a:	0f 93       	push	r16
-     f2c:	1f 93       	push	r17
-     f2e:	cf 93       	push	r28
-     f30:	df 93       	push	r29
-     f32:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-     f36:	98 95       	break
-     f38:	18 e2       	ldi	r17, 0x28	; 40
-     f3a:	c2 e0       	ldi	r28, 0x02	; 2
-     f3c:	d0 e0       	ldi	r29, 0x00	; 0
-     f3e:	01 e0       	ldi	r16, 0x01	; 1
-     f40:	26 e0       	ldi	r18, 0x06	; 6
-     f42:	4d e2       	ldi	r20, 0x2D	; 45
-     f44:	be 01       	movw	r22, r28
-     f46:	81 e0       	ldi	r24, 0x01	; 1
-     f48:	90 e0       	ldi	r25, 0x00	; 0
-     f4a:	0e 94 1b 0e 	call	0x1c36	; 0x1c36 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)>
+00000f34 <vector_hud()>:
+     f34:	0f 93       	push	r16
+     f36:	1f 93       	push	r17
+     f38:	cf 93       	push	r28
+     f3a:	df 93       	push	r29
+     f3c:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+     f40:	98 95       	break
+     f42:	18 e2       	ldi	r17, 0x28	; 40
+     f44:	c2 e0       	ldi	r28, 0x02	; 2
+     f46:	d0 e0       	ldi	r29, 0x00	; 0
+     f48:	01 e0       	ldi	r16, 0x01	; 1
+     f4a:	26 e0       	ldi	r18, 0x06	; 6
+     f4c:	4d e2       	ldi	r20, 0x2D	; 45
      f4e:	be 01       	movw	r22, r28
-     f50:	6f 5f       	subi	r22, 0xFF	; 255
-     f52:	7f 4f       	sbci	r23, 0xFF	; 255
-     f54:	24 e0       	ldi	r18, 0x04	; 4
-     f56:	41 2f       	mov	r20, r17
-     f58:	82 e0       	ldi	r24, 0x02	; 2
-     f5a:	90 e0       	ldi	r25, 0x00	; 0
-     f5c:	0e 94 56 0e 	call	0x1cac	; 0x1cac <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>
-     f60:	2a 96       	adiw	r28, 0x0a	; 10
-     f62:	18 50       	subi	r17, 0x08	; 8
-     f64:	ca 32       	cpi	r28, 0x2A	; 42
-     f66:	d1 05       	cpc	r29, r1
-     f68:	51 f7       	brne	.-44     	; 0xf3e <vector_hud()+0x14>
-     f6a:	29 e2       	ldi	r18, 0x29	; 41
-     f6c:	30 e0       	ldi	r19, 0x00	; 0
-     f6e:	49 e7       	ldi	r20, 0x79	; 121
-     f70:	50 e0       	ldi	r21, 0x00	; 0
-     f72:	65 e0       	ldi	r22, 0x05	; 5
-     f74:	70 e0       	ldi	r23, 0x00	; 0
-     f76:	88 e3       	ldi	r24, 0x38	; 56
-     f78:	90 e0       	ldi	r25, 0x00	; 0
-     f7a:	0e 94 4e 0c 	call	0x189c	; 0x189c <Arduboy2Base::drawLine(int, int, int, int, unsigned char)>
-     f7e:	28 e3       	ldi	r18, 0x38	; 56
-     f80:	30 e0       	ldi	r19, 0x00	; 0
-     f82:	43 e5       	ldi	r20, 0x53	; 83
-     f84:	50 e0       	ldi	r21, 0x00	; 0
-     f86:	69 e2       	ldi	r22, 0x29	; 41
-     f88:	70 e0       	ldi	r23, 0x00	; 0
-     f8a:	89 e7       	ldi	r24, 0x79	; 121
-     f8c:	90 e0       	ldi	r25, 0x00	; 0
-     f8e:	0e 94 4e 0c 	call	0x189c	; 0x189c <Arduboy2Base::drawLine(int, int, int, int, unsigned char)>
-     f92:	21 e0       	ldi	r18, 0x01	; 1
-     f94:	4c e0       	ldi	r20, 0x0C	; 12
-     f96:	63 e1       	ldi	r22, 0x13	; 19
-     f98:	70 e0       	ldi	r23, 0x00	; 0
-     f9a:	86 e5       	ldi	r24, 0x56	; 86
-     f9c:	90 e0       	ldi	r25, 0x00	; 0
-     f9e:	0e 94 94 0a 	call	0x1528	; 0x1528 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)>
-     fa2:	21 e0       	ldi	r18, 0x01	; 1
-     fa4:	47 e0       	ldi	r20, 0x07	; 7
-     fa6:	64 e1       	ldi	r22, 0x14	; 20
-     fa8:	70 e0       	ldi	r23, 0x00	; 0
-     faa:	80 e7       	ldi	r24, 0x70	; 112
-     fac:	90 e0       	ldi	r25, 0x00	; 0
-     fae:	0e 94 f8 0d 	call	0x1bf0	; 0x1bf0 <Arduboy2Base::fillCircle(int, int, unsigned char, unsigned char)>
-     fb2:	98 95       	break
-     fb4:	63 e0       	ldi	r22, 0x03	; 3
-     fb6:	89 e1       	ldi	r24, 0x19	; 25
-     fb8:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     fbc:	81 11       	cpse	r24, r1
-     fbe:	07 c0       	rjmp	.+14     	; 0xfce <vector_hud()+0xa4>
-     fc0:	90 e0       	ldi	r25, 0x00	; 0
-     fc2:	89 2f       	mov	r24, r25
-     fc4:	df 91       	pop	r29
-     fc6:	cf 91       	pop	r28
-     fc8:	1f 91       	pop	r17
-     fca:	0f 91       	pop	r16
-     fcc:	08 95       	ret
-     fce:	61 e2       	ldi	r22, 0x21	; 33
-     fd0:	8c e2       	ldi	r24, 0x2C	; 44
-     fd2:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     fd6:	81 11       	cpse	r24, r1
-     fd8:	f3 cf       	rjmp	.-26     	; 0xfc0 <vector_hud()+0x96>
-     fda:	67 e0       	ldi	r22, 0x07	; 7
-     fdc:	86 e5       	ldi	r24, 0x56	; 86
-     fde:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     fe2:	88 23       	and	r24, r24
-     fe4:	69 f3       	breq	.-38     	; 0xfc0 <vector_hud()+0x96>
-     fe6:	64 e1       	ldi	r22, 0x14	; 20
-     fe8:	80 e7       	ldi	r24, 0x70	; 112
-     fea:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-     fee:	91 e0       	ldi	r25, 0x01	; 1
-     ff0:	81 11       	cpse	r24, r1
-     ff2:	e7 cf       	rjmp	.-50     	; 0xfc2 <vector_hud()+0x98>
-     ff4:	e5 cf       	rjmp	.-54     	; 0xfc0 <vector_hud()+0x96>
+     f50:	81 e0       	ldi	r24, 0x01	; 1
+     f52:	90 e0       	ldi	r25, 0x00	; 0
+     f54:	0e 94 41 0e 	call	0x1c82	; 0x1c82 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)>
+     f58:	be 01       	movw	r22, r28
+     f5a:	6f 5f       	subi	r22, 0xFF	; 255
+     f5c:	7f 4f       	sbci	r23, 0xFF	; 255
+     f5e:	24 e0       	ldi	r18, 0x04	; 4
+     f60:	41 2f       	mov	r20, r17
+     f62:	82 e0       	ldi	r24, 0x02	; 2
+     f64:	90 e0       	ldi	r25, 0x00	; 0
+     f66:	0e 94 7c 0e 	call	0x1cf8	; 0x1cf8 <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>
+     f6a:	2a 96       	adiw	r28, 0x0a	; 10
+     f6c:	18 50       	subi	r17, 0x08	; 8
+     f6e:	ca 32       	cpi	r28, 0x2A	; 42
+     f70:	d1 05       	cpc	r29, r1
+     f72:	51 f7       	brne	.-44     	; 0xf48 <vector_hud()+0x14>
+     f74:	29 e2       	ldi	r18, 0x29	; 41
+     f76:	30 e0       	ldi	r19, 0x00	; 0
+     f78:	49 e7       	ldi	r20, 0x79	; 121
+     f7a:	50 e0       	ldi	r21, 0x00	; 0
+     f7c:	65 e0       	ldi	r22, 0x05	; 5
+     f7e:	70 e0       	ldi	r23, 0x00	; 0
+     f80:	88 e3       	ldi	r24, 0x38	; 56
+     f82:	90 e0       	ldi	r25, 0x00	; 0
+     f84:	0e 94 74 0c 	call	0x18e8	; 0x18e8 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)>
+     f88:	28 e3       	ldi	r18, 0x38	; 56
+     f8a:	30 e0       	ldi	r19, 0x00	; 0
+     f8c:	43 e5       	ldi	r20, 0x53	; 83
+     f8e:	50 e0       	ldi	r21, 0x00	; 0
+     f90:	69 e2       	ldi	r22, 0x29	; 41
+     f92:	70 e0       	ldi	r23, 0x00	; 0
+     f94:	89 e7       	ldi	r24, 0x79	; 121
+     f96:	90 e0       	ldi	r25, 0x00	; 0
+     f98:	0e 94 74 0c 	call	0x18e8	; 0x18e8 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)>
+     f9c:	21 e0       	ldi	r18, 0x01	; 1
+     f9e:	4c e0       	ldi	r20, 0x0C	; 12
+     fa0:	63 e1       	ldi	r22, 0x13	; 19
+     fa2:	70 e0       	ldi	r23, 0x00	; 0
+     fa4:	86 e5       	ldi	r24, 0x56	; 86
+     fa6:	90 e0       	ldi	r25, 0x00	; 0
+     fa8:	0e 94 ba 0a 	call	0x1574	; 0x1574 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)>
+     fac:	21 e0       	ldi	r18, 0x01	; 1
+     fae:	47 e0       	ldi	r20, 0x07	; 7
+     fb0:	64 e1       	ldi	r22, 0x14	; 20
+     fb2:	70 e0       	ldi	r23, 0x00	; 0
+     fb4:	80 e7       	ldi	r24, 0x70	; 112
+     fb6:	90 e0       	ldi	r25, 0x00	; 0
+     fb8:	0e 94 1e 0e 	call	0x1c3c	; 0x1c3c <Arduboy2Base::fillCircle(int, int, unsigned char, unsigned char)>
+     fbc:	98 95       	break
+     fbe:	63 e0       	ldi	r22, 0x03	; 3
+     fc0:	89 e1       	ldi	r24, 0x19	; 25
+     fc2:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     fc6:	81 11       	cpse	r24, r1
+     fc8:	07 c0       	rjmp	.+14     	; 0xfd8 <vector_hud()+0xa4>
+     fca:	90 e0       	ldi	r25, 0x00	; 0
+     fcc:	89 2f       	mov	r24, r25
+     fce:	df 91       	pop	r29
+     fd0:	cf 91       	pop	r28
+     fd2:	1f 91       	pop	r17
+     fd4:	0f 91       	pop	r16
+     fd6:	08 95       	ret
+     fd8:	61 e2       	ldi	r22, 0x21	; 33
+     fda:	8c e2       	ldi	r24, 0x2C	; 44
+     fdc:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     fe0:	81 11       	cpse	r24, r1
+     fe2:	f3 cf       	rjmp	.-26     	; 0xfca <vector_hud()+0x96>
+     fe4:	67 e0       	ldi	r22, 0x07	; 7
+     fe6:	86 e5       	ldi	r24, 0x56	; 86
+     fe8:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     fec:	88 23       	and	r24, r24
+     fee:	69 f3       	breq	.-38     	; 0xfca <vector_hud()+0x96>
+     ff0:	64 e1       	ldi	r22, 0x14	; 20
+     ff2:	80 e7       	ldi	r24, 0x70	; 112
+     ff4:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+     ff8:	91 e0       	ldi	r25, 0x01	; 1
+     ffa:	81 11       	cpse	r24, r1
+     ffc:	e7 cf       	rjmp	.-50     	; 0xfcc <vector_hud()+0x98>
+     ffe:	e5 cf       	rjmp	.-54     	; 0xfca <vector_hud()+0x96>
 
-00000ff6 <score_text()>:
-     ff6:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-     ffa:	81 e0       	ldi	r24, 0x01	; 1
-     ffc:	0e 94 82 11 	call	0x2304	; 0x2304 <Arduboy2::setTextSize(unsigned char)>
-    1000:	80 e0       	ldi	r24, 0x00	; 0
-    1002:	0e 94 88 11 	call	0x2310	; 0x2310 <Arduboy2::setTextWrap(bool)>
-    1006:	98 95       	break
-    1008:	70 e0       	ldi	r23, 0x00	; 0
-    100a:	60 e0       	ldi	r22, 0x00	; 0
-    100c:	90 e0       	ldi	r25, 0x00	; 0
-    100e:	80 e0       	ldi	r24, 0x00	; 0
-    1010:	0e 94 6f 11 	call	0x22de	; 0x22de <Arduboy2::setCursor(int, int)>
-    1014:	69 e6       	ldi	r22, 0x69	; 105
-    1016:	71 e0       	ldi	r23, 0x01	; 1
-    1018:	88 e2       	ldi	r24, 0x28	; 40
-    101a:	91 e0       	ldi	r25, 0x01	; 1
-    101c:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    1020:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    1024:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    1028:	60 91 02 01 	lds	r22, 0x0102	; 0x800102 <(anonymous namespace)::score>
-    102c:	70 91 03 01 	lds	r23, 0x0103	; 0x800103 <(anonymous namespace)::score+0x1>
-    1030:	4a e0       	ldi	r20, 0x0A	; 10
-    1032:	50 e0       	ldi	r21, 0x00	; 0
-    1034:	88 e2       	ldi	r24, 0x28	; 40
-    1036:	91 e0       	ldi	r25, 0x01	; 1
-    1038:	0e 94 8e 18 	call	0x311c	; 0x311c <Print::print(unsigned int, int)>
-    103c:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    1040:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    1044:	82 0f       	add	r24, r18
-    1046:	93 1f       	adc	r25, r19
-    1048:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    104c:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    1050:	6b e0       	ldi	r22, 0x0B	; 11
-    1052:	70 e0       	ldi	r23, 0x00	; 0
-    1054:	90 e0       	ldi	r25, 0x00	; 0
-    1056:	80 e0       	ldi	r24, 0x00	; 0
-    1058:	0e 94 6f 11 	call	0x22de	; 0x22de <Arduboy2::setCursor(int, int)>
-    105c:	63 e6       	ldi	r22, 0x63	; 99
-    105e:	71 e0       	ldi	r23, 0x01	; 1
-    1060:	88 e2       	ldi	r24, 0x28	; 40
-    1062:	91 e0       	ldi	r25, 0x01	; 1
-    1064:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    1068:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    106c:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    1070:	82 0f       	add	r24, r18
-    1072:	93 1f       	adc	r25, r19
-    1074:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    1078:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    107c:	40 e1       	ldi	r20, 0x10	; 16
-    107e:	50 e0       	ldi	r21, 0x00	; 0
-    1080:	6e e2       	ldi	r22, 0x2E	; 46
-    1082:	70 e0       	ldi	r23, 0x00	; 0
-    1084:	88 e2       	ldi	r24, 0x28	; 40
-    1086:	91 e0       	ldi	r25, 0x01	; 1
-    1088:	0e 94 73 18 	call	0x30e6	; 0x30e6 <Print::print(int, int)>
-    108c:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    1090:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    1094:	82 0f       	add	r24, r18
-    1096:	93 1f       	adc	r25, r19
-    1098:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    109c:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    10a0:	66 e1       	ldi	r22, 0x16	; 22
-    10a2:	70 e0       	ldi	r23, 0x00	; 0
-    10a4:	90 e0       	ldi	r25, 0x00	; 0
-    10a6:	80 e0       	ldi	r24, 0x00	; 0
-    10a8:	0e 94 6f 11 	call	0x22de	; 0x22de <Arduboy2::setCursor(int, int)>
-    10ac:	6f e5       	ldi	r22, 0x5F	; 95
-    10ae:	71 e0       	ldi	r23, 0x01	; 1
-    10b0:	88 e2       	ldi	r24, 0x28	; 40
-    10b2:	91 e0       	ldi	r25, 0x01	; 1
-    10b4:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    10b8:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    10bc:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    10c0:	82 0f       	add	r24, r18
-    10c2:	93 1f       	adc	r25, r19
-    10c4:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    10c8:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    10cc:	4a e0       	ldi	r20, 0x0A	; 10
-    10ce:	50 e0       	ldi	r21, 0x00	; 0
-    10d0:	61 e1       	ldi	r22, 0x11	; 17
-    10d2:	70 e0       	ldi	r23, 0x00	; 0
-    10d4:	88 e2       	ldi	r24, 0x28	; 40
-    10d6:	91 e0       	ldi	r25, 0x01	; 1
-    10d8:	0e 94 73 18 	call	0x30e6	; 0x30e6 <Print::print(int, int)>
-    10dc:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    10e0:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    10e4:	82 0f       	add	r24, r18
-    10e6:	93 1f       	adc	r25, r19
-    10e8:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    10ec:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    10f0:	6b e5       	ldi	r22, 0x5B	; 91
-    10f2:	71 e0       	ldi	r23, 0x01	; 1
-    10f4:	88 e2       	ldi	r24, 0x28	; 40
-    10f6:	91 e0       	ldi	r25, 0x01	; 1
-    10f8:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    10fc:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    1100:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    1104:	82 0f       	add	r24, r18
-    1106:	93 1f       	adc	r25, r19
-    1108:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    110c:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    1110:	98 95       	break
-    1112:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    1116:	90 91 30 01 	lds	r25, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    111a:	49 97       	sbiw	r24, 0x19	; 25
-    111c:	19 f0       	breq	.+6      	; 0x1124 <score_text()+0x12e>
-    111e:	20 e0       	ldi	r18, 0x00	; 0
-    1120:	82 2f       	mov	r24, r18
-    1122:	08 95       	ret
-    1124:	0e 94 78 11 	call	0x22f0	; 0x22f0 <Arduboy2::getCursorX()>
-    1128:	21 e0       	ldi	r18, 0x01	; 1
-    112a:	c0 97       	sbiw	r24, 0x30	; 48
-    112c:	c1 f7       	brne	.-16     	; 0x111e <score_text()+0x128>
-    112e:	f8 cf       	rjmp	.-16     	; 0x1120 <score_text()+0x12a>
+00001000 <score_text()>:
+    1000:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+    1004:	81 e0       	ldi	r24, 0x01	; 1
+    1006:	0e 94 ab 11 	call	0x2356	; 0x2356 <Arduboy2::setTextSize(unsigned char)>
+    100a:	80 e0       	ldi	r24, 0x00	; 0
+    100c:	0e 94 b1 11 	call	0x2362	; 0x2362 <Arduboy2::setTextWrap(bool)>
+    1010:	98 95       	break
+    1012:	70 e0       	ldi	r23, 0x00	; 0
+    1014:	60 e0       	ldi	r22, 0x00	; 0
+    1016:	90 e0       	ldi	r25, 0x00	; 0
+    1018:	80 e0       	ldi	r24, 0x00	; 0
+    101a:	0e 94 98 11 	call	0x2330	; 0x2330 <Arduboy2::setCursor(int, int)>
+    101e:	69 e6       	ldi	r22, 0x69	; 105
+    1020:	71 e0       	ldi	r23, 0x01	; 1
+    1022:	88 e2       	ldi	r24, 0x28	; 40
+    1024:	91 e0       	ldi	r25, 0x01	; 1
+    1026:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    102a:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    102e:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    1032:	60 91 02 01 	lds	r22, 0x0102	; 0x800102 <(anonymous namespace)::score>
+    1036:	70 91 03 01 	lds	r23, 0x0103	; 0x800103 <(anonymous namespace)::score+0x1>
+    103a:	4a e0       	ldi	r20, 0x0A	; 10
+    103c:	50 e0       	ldi	r21, 0x00	; 0
+    103e:	88 e2       	ldi	r24, 0x28	; 40
+    1040:	91 e0       	ldi	r25, 0x01	; 1
+    1042:	0e 94 b7 18 	call	0x316e	; 0x316e <Print::print(unsigned int, int)>
+    1046:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    104a:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    104e:	82 0f       	add	r24, r18
+    1050:	93 1f       	adc	r25, r19
+    1052:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    1056:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    105a:	6b e0       	ldi	r22, 0x0B	; 11
+    105c:	70 e0       	ldi	r23, 0x00	; 0
+    105e:	90 e0       	ldi	r25, 0x00	; 0
+    1060:	80 e0       	ldi	r24, 0x00	; 0
+    1062:	0e 94 98 11 	call	0x2330	; 0x2330 <Arduboy2::setCursor(int, int)>
+    1066:	63 e6       	ldi	r22, 0x63	; 99
+    1068:	71 e0       	ldi	r23, 0x01	; 1
+    106a:	88 e2       	ldi	r24, 0x28	; 40
+    106c:	91 e0       	ldi	r25, 0x01	; 1
+    106e:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    1072:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    1076:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    107a:	82 0f       	add	r24, r18
+    107c:	93 1f       	adc	r25, r19
+    107e:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    1082:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    1086:	40 e1       	ldi	r20, 0x10	; 16
+    1088:	50 e0       	ldi	r21, 0x00	; 0
+    108a:	6e e2       	ldi	r22, 0x2E	; 46
+    108c:	70 e0       	ldi	r23, 0x00	; 0
+    108e:	88 e2       	ldi	r24, 0x28	; 40
+    1090:	91 e0       	ldi	r25, 0x01	; 1
+    1092:	0e 94 9c 18 	call	0x3138	; 0x3138 <Print::print(int, int)>
+    1096:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    109a:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    109e:	82 0f       	add	r24, r18
+    10a0:	93 1f       	adc	r25, r19
+    10a2:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    10a6:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    10aa:	66 e1       	ldi	r22, 0x16	; 22
+    10ac:	70 e0       	ldi	r23, 0x00	; 0
+    10ae:	90 e0       	ldi	r25, 0x00	; 0
+    10b0:	80 e0       	ldi	r24, 0x00	; 0
+    10b2:	0e 94 98 11 	call	0x2330	; 0x2330 <Arduboy2::setCursor(int, int)>
+    10b6:	6f e5       	ldi	r22, 0x5F	; 95
+    10b8:	71 e0       	ldi	r23, 0x01	; 1
+    10ba:	88 e2       	ldi	r24, 0x28	; 40
+    10bc:	91 e0       	ldi	r25, 0x01	; 1
+    10be:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    10c2:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    10c6:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    10ca:	82 0f       	add	r24, r18
+    10cc:	93 1f       	adc	r25, r19
+    10ce:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    10d2:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    10d6:	4a e0       	ldi	r20, 0x0A	; 10
+    10d8:	50 e0       	ldi	r21, 0x00	; 0
+    10da:	61 e1       	ldi	r22, 0x11	; 17
+    10dc:	70 e0       	ldi	r23, 0x00	; 0
+    10de:	88 e2       	ldi	r24, 0x28	; 40
+    10e0:	91 e0       	ldi	r25, 0x01	; 1
+    10e2:	0e 94 9c 18 	call	0x3138	; 0x3138 <Print::print(int, int)>
+    10e6:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    10ea:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    10ee:	82 0f       	add	r24, r18
+    10f0:	93 1f       	adc	r25, r19
+    10f2:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    10f6:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    10fa:	6b e5       	ldi	r22, 0x5B	; 91
+    10fc:	71 e0       	ldi	r23, 0x01	; 1
+    10fe:	88 e2       	ldi	r24, 0x28	; 40
+    1100:	91 e0       	ldi	r25, 0x01	; 1
+    1102:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    1106:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    110a:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    110e:	82 0f       	add	r24, r18
+    1110:	93 1f       	adc	r25, r19
+    1112:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    1116:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    111a:	98 95       	break
+    111c:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    1120:	90 91 30 01 	lds	r25, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    1124:	49 97       	sbiw	r24, 0x19	; 25
+    1126:	19 f0       	breq	.+6      	; 0x112e <score_text()+0x12e>
+    1128:	20 e0       	ldi	r18, 0x00	; 0
+    112a:	82 2f       	mov	r24, r18
+    112c:	08 95       	ret
+    112e:	0e 94 a1 11 	call	0x2342	; 0x2342 <Arduboy2::getCursorX()>
+    1132:	21 e0       	ldi	r18, 0x01	; 1
+    1134:	c0 97       	sbiw	r24, 0x30	; 48
+    1136:	c1 f7       	brne	.-16     	; 0x1128 <score_text()+0x128>
+    1138:	f8 cf       	rjmp	.-16     	; 0x112a <score_text()+0x12a>
 
-00001130 <dialog_text()>:
-    1130:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-    1134:	81 e0       	ldi	r24, 0x01	; 1
-    1136:	0e 94 82 11 	call	0x2304	; 0x2304 <Arduboy2::setTextSize(unsigned char)>
-    113a:	81 e0       	ldi	r24, 0x01	; 1
-    113c:	0e 94 88 11 	call	0x2310	; 0x2310 <Arduboy2::setTextWrap(bool)>
-    1140:	98 95       	break
-    1142:	66 e2       	ldi	r22, 0x26	; 38
-    1144:	71 e0       	ldi	r23, 0x01	; 1
-    1146:	88 e2       	ldi	r24, 0x28	; 40
-    1148:	91 e0       	ldi	r25, 0x01	; 1
-    114a:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    114e:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    1152:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    1156:	98 95       	break
-    1158:	80 e0       	ldi	r24, 0x00	; 0
-    115a:	0e 94 88 11 	call	0x2310	; 0x2310 <Arduboy2::setTextWrap(bool)>
-    115e:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    1162:	90 91 30 01 	lds	r25, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    1166:	c4 97       	sbiw	r24, 0x34	; 52
-    1168:	19 f0       	breq	.+6      	; 0x1170 <dialog_text()+0x40>
-    116a:	20 e0       	ldi	r18, 0x00	; 0
-    116c:	82 2f       	mov	r24, r18
-    116e:	08 95       	ret
-    1170:	0e 94 7d 11 	call	0x22fa	; 0x22fa <Arduboy2::getCursorY()>
-    1174:	21 e0       	ldi	r18, 0x01	; 1
-    1176:	40 97       	sbiw	r24, 0x10	; 16
-    1178:	c1 f7       	brne	.-16     	; 0x116a <dialog_text()+0x3a>
-    117a:	f8 cf       	rjmp	.-16     	; 0x116c <dialog_text()+0x3c>
+0000113a <dialog_text()>:
+    113a:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+    113e:	81 e0       	ldi	r24, 0x01	; 1
+    1140:	0e 94 ab 11 	call	0x2356	; 0x2356 <Arduboy2::setTextSize(unsigned char)>
+    1144:	81 e0       	ldi	r24, 0x01	; 1
+    1146:	0e 94 b1 11 	call	0x2362	; 0x2362 <Arduboy2::setTextWrap(bool)>
+    114a:	98 95       	break
+    114c:	66 e2       	ldi	r22, 0x26	; 38
+    114e:	71 e0       	ldi	r23, 0x01	; 1
+    1150:	88 e2       	ldi	r24, 0x28	; 40
+    1152:	91 e0       	ldi	r25, 0x01	; 1
+    1154:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    1158:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    115c:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    1160:	98 95       	break
+    1162:	80 e0       	ldi	r24, 0x00	; 0
+    1164:	0e 94 b1 11 	call	0x2362	; 0x2362 <Arduboy2::setTextWrap(bool)>
+    1168:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    116c:	90 91 30 01 	lds	r25, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    1170:	c4 97       	sbiw	r24, 0x34	; 52
+    1172:	19 f0       	breq	.+6      	; 0x117a <dialog_text()+0x40>
+    1174:	20 e0       	ldi	r18, 0x00	; 0
+    1176:	82 2f       	mov	r24, r18
+    1178:	08 95       	ret
+    117a:	0e 94 a6 11 	call	0x234c	; 0x234c <Arduboy2::getCursorY()>
+    117e:	21 e0       	ldi	r18, 0x01	; 1
+    1180:	40 97       	sbiw	r24, 0x10	; 16
+    1182:	c1 f7       	brne	.-16     	; 0x1174 <dialog_text()+0x3a>
+    1184:	f8 cf       	rjmp	.-16     	; 0x1176 <dialog_text()+0x3c>
 
-0000117c <title_text()>:
-    117c:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-    1180:	82 e0       	ldi	r24, 0x02	; 2
-    1182:	0e 94 82 11 	call	0x2304	; 0x2304 <Arduboy2::setTextSize(unsigned char)>
-    1186:	6c e0       	ldi	r22, 0x0C	; 12
-    1188:	70 e0       	ldi	r23, 0x00	; 0
-    118a:	89 e0       	ldi	r24, 0x09	; 9
-    118c:	90 e0       	ldi	r25, 0x00	; 0
-    118e:	0e 94 6f 11 	call	0x22de	; 0x22de <Arduboy2::setCursor(int, int)>
-    1192:	98 95       	break
-    1194:	6c e1       	ldi	r22, 0x1C	; 28
-    1196:	71 e0       	ldi	r23, 0x01	; 1
-    1198:	88 e2       	ldi	r24, 0x28	; 40
-    119a:	91 e0       	ldi	r25, 0x01	; 1
-    119c:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    11a0:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    11a4:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    11a8:	81 e0       	ldi	r24, 0x01	; 1
-    11aa:	0e 94 82 11 	call	0x2304	; 0x2304 <Arduboy2::setTextSize(unsigned char)>
-    11ae:	6a e2       	ldi	r22, 0x2A	; 42
-    11b0:	70 e0       	ldi	r23, 0x00	; 0
-    11b2:	87 e2       	ldi	r24, 0x27	; 39
-    11b4:	90 e0       	ldi	r25, 0x00	; 0
-    11b6:	0e 94 6f 11 	call	0x22de	; 0x22de <Arduboy2::setCursor(int, int)>
-    11ba:	64 e1       	ldi	r22, 0x14	; 20
-    11bc:	71 e0       	ldi	r23, 0x01	; 1
-    11be:	88 e2       	ldi	r24, 0x28	; 40
-    11c0:	91 e0       	ldi	r25, 0x01	; 1
-    11c2:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    11c6:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    11ca:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    11ce:	82 0f       	add	r24, r18
-    11d0:	93 1f       	adc	r25, r19
-    11d2:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
-    11d6:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
-    11da:	98 95       	break
-    11dc:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <(anonymous namespace)::written>
-    11e0:	90 91 30 01 	lds	r25, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
-    11e4:	40 97       	sbiw	r24, 0x10	; 16
-    11e6:	19 f0       	breq	.+6      	; 0x11ee <title_text()+0x72>
-    11e8:	20 e0       	ldi	r18, 0x00	; 0
-    11ea:	82 2f       	mov	r24, r18
-    11ec:	08 95       	ret
-    11ee:	0e 94 78 11 	call	0x22f0	; 0x22f0 <Arduboy2::getCursorX()>
-    11f2:	21 e0       	ldi	r18, 0x01	; 1
-    11f4:	81 35       	cpi	r24, 0x51	; 81
-    11f6:	91 05       	cpc	r25, r1
-    11f8:	b9 f7       	brne	.-18     	; 0x11e8 <title_text()+0x6c>
-    11fa:	f7 cf       	rjmp	.-18     	; 0x11ea <title_text()+0x6e>
+00001186 <title_text()>:
+    1186:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+    118a:	82 e0       	ldi	r24, 0x02	; 2
+    118c:	0e 94 ab 11 	call	0x2356	; 0x2356 <Arduboy2::setTextSize(unsigned char)>
+    1190:	6c e0       	ldi	r22, 0x0C	; 12
+    1192:	70 e0       	ldi	r23, 0x00	; 0
+    1194:	89 e0       	ldi	r24, 0x09	; 9
+    1196:	90 e0       	ldi	r25, 0x00	; 0
+    1198:	0e 94 98 11 	call	0x2330	; 0x2330 <Arduboy2::setCursor(int, int)>
+    119c:	98 95       	break
+    119e:	6c e1       	ldi	r22, 0x1C	; 28
+    11a0:	71 e0       	ldi	r23, 0x01	; 1
+    11a2:	88 e2       	ldi	r24, 0x28	; 40
+    11a4:	91 e0       	ldi	r25, 0x01	; 1
+    11a6:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    11aa:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    11ae:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    11b2:	81 e0       	ldi	r24, 0x01	; 1
+    11b4:	0e 94 ab 11 	call	0x2356	; 0x2356 <Arduboy2::setTextSize(unsigned char)>
+    11b8:	6a e2       	ldi	r22, 0x2A	; 42
+    11ba:	70 e0       	ldi	r23, 0x00	; 0
+    11bc:	87 e2       	ldi	r24, 0x27	; 39
+    11be:	90 e0       	ldi	r25, 0x00	; 0
+    11c0:	0e 94 98 11 	call	0x2330	; 0x2330 <Arduboy2::setCursor(int, int)>
+    11c4:	64 e1       	ldi	r22, 0x14	; 20
+    11c6:	71 e0       	ldi	r23, 0x01	; 1
+    11c8:	88 e2       	ldi	r24, 0x28	; 40
+    11ca:	91 e0       	ldi	r25, 0x01	; 1
+    11cc:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    11d0:	20 91 2f 01 	lds	r18, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    11d4:	30 91 30 01 	lds	r19, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    11d8:	82 0f       	add	r24, r18
+    11da:	93 1f       	adc	r25, r19
+    11dc:	90 93 30 01 	sts	0x0130, r25	; 0x800130 <(anonymous namespace)::written+0x1>
+    11e0:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <(anonymous namespace)::written>
+    11e4:	98 95       	break
+    11e6:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <(anonymous namespace)::written>
+    11ea:	90 91 30 01 	lds	r25, 0x0130	; 0x800130 <(anonymous namespace)::written+0x1>
+    11ee:	40 97       	sbiw	r24, 0x10	; 16
+    11f0:	19 f0       	breq	.+6      	; 0x11f8 <title_text()+0x72>
+    11f2:	20 e0       	ldi	r18, 0x00	; 0
+    11f4:	82 2f       	mov	r24, r18
+    11f6:	08 95       	ret
+    11f8:	0e 94 a1 11 	call	0x2342	; 0x2342 <Arduboy2::getCursorX()>
+    11fc:	21 e0       	ldi	r18, 0x01	; 1
+    11fe:	81 35       	cpi	r24, 0x51	; 81
+    1200:	91 05       	cpc	r25, r1
+    1202:	b9 f7       	brne	.-18     	; 0x11f2 <title_text()+0x6c>
+    1204:	f7 cf       	rjmp	.-18     	; 0x11f4 <title_text()+0x6e>
 
-000011fc <display_transfer()>:
-    11fc:	0f 93       	push	r16
-    11fe:	81 e0       	ldi	r24, 0x01	; 1
-    1200:	0e 94 7a 0e 	call	0x1cf4	; 0x1cf4 <Arduboy2Base::fillScreen(unsigned char)>
-    1204:	00 e0       	ldi	r16, 0x00	; 0
-    1206:	2d e0       	ldi	r18, 0x0D	; 13
-    1208:	4b e2       	ldi	r20, 0x2B	; 43
-    120a:	62 e1       	ldi	r22, 0x12	; 18
-    120c:	70 e0       	ldi	r23, 0x00	; 0
-    120e:	8c e0       	ldi	r24, 0x0C	; 12
-    1210:	90 e0       	ldi	r25, 0x00	; 0
-    1212:	0e 94 56 0e 	call	0x1cac	; 0x1cac <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>
-    1216:	98 95       	break
-    1218:	81 e0       	ldi	r24, 0x01	; 1
-    121a:	0e 94 ac 0f 	call	0x1f58	; 0x1f58 <Arduboy2Base::display(bool)>
-    121e:	98 95       	break
-    1220:	60 e0       	ldi	r22, 0x00	; 0
-    1222:	80 e0       	ldi	r24, 0x00	; 0
-    1224:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-    1228:	88 23       	and	r24, r24
-    122a:	21 f0       	breq	.+8      	; 0x1234 <display_transfer()+0x38>
-    122c:	90 e0       	ldi	r25, 0x00	; 0
-    122e:	89 2f       	mov	r24, r25
-    1230:	0f 91       	pop	r16
-    1232:	08 95       	ret
-    1234:	6f e3       	ldi	r22, 0x3F	; 63
-    1236:	8f e7       	ldi	r24, 0x7F	; 127
-    1238:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-    123c:	91 e0       	ldi	r25, 0x01	; 1
-    123e:	81 11       	cpse	r24, r1
-    1240:	f5 cf       	rjmp	.-22     	; 0x122c <display_transfer()+0x30>
-    1242:	89 2f       	mov	r24, r25
-    1244:	0f 91       	pop	r16
-    1246:	08 95       	ret
+00001206 <display_transfer()>:
+    1206:	0f 93       	push	r16
+    1208:	81 e0       	ldi	r24, 0x01	; 1
+    120a:	0e 94 a0 0e 	call	0x1d40	; 0x1d40 <Arduboy2Base::fillScreen(unsigned char)>
+    120e:	00 e0       	ldi	r16, 0x00	; 0
+    1210:	2d e0       	ldi	r18, 0x0D	; 13
+    1212:	4b e2       	ldi	r20, 0x2B	; 43
+    1214:	62 e1       	ldi	r22, 0x12	; 18
+    1216:	70 e0       	ldi	r23, 0x00	; 0
+    1218:	8c e0       	ldi	r24, 0x0C	; 12
+    121a:	90 e0       	ldi	r25, 0x00	; 0
+    121c:	0e 94 7c 0e 	call	0x1cf8	; 0x1cf8 <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>
+    1220:	98 95       	break
+    1222:	81 e0       	ldi	r24, 0x01	; 1
+    1224:	0e 94 d2 0f 	call	0x1fa4	; 0x1fa4 <Arduboy2Base::display(bool)>
+    1228:	98 95       	break
+    122a:	60 e0       	ldi	r22, 0x00	; 0
+    122c:	80 e0       	ldi	r24, 0x00	; 0
+    122e:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+    1232:	88 23       	and	r24, r24
+    1234:	21 f0       	breq	.+8      	; 0x123e <display_transfer()+0x38>
+    1236:	90 e0       	ldi	r25, 0x00	; 0
+    1238:	89 2f       	mov	r24, r25
+    123a:	0f 91       	pop	r16
+    123c:	08 95       	ret
+    123e:	6f e3       	ldi	r22, 0x3F	; 63
+    1240:	8f e7       	ldi	r24, 0x7F	; 127
+    1242:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+    1246:	91 e0       	ldi	r25, 0x01	; 1
+    1248:	81 11       	cpse	r24, r1
+    124a:	f5 cf       	rjmp	.-22     	; 0x1236 <display_transfer()+0x30>
+    124c:	89 2f       	mov	r24, r25
+    124e:	0f 91       	pop	r16
+    1250:	08 95       	ret
 
-00001248 <game_frame()>:
-    1248:	9f 92       	push	r9
-    124a:	af 92       	push	r10
-    124c:	bf 92       	push	r11
-    124e:	cf 92       	push	r12
-    1250:	df 92       	push	r13
-    1252:	ef 92       	push	r14
-    1254:	ff 92       	push	r15
-    1256:	0f 93       	push	r16
-    1258:	1f 93       	push	r17
-    125a:	cf 93       	push	r28
-    125c:	df 93       	push	r29
-    125e:	cd b7       	in	r28, 0x3d	; 61
-    1260:	de b7       	in	r29, 0x3e	; 62
-    1262:	2c 97       	sbiw	r28, 0x0c	; 12
-    1264:	0f b6       	in	r0, 0x3f	; 63
-    1266:	f8 94       	cli
-    1268:	de bf       	out	0x3e, r29	; 62
-    126a:	0f be       	out	0x3f, r0	; 63
-    126c:	cd bf       	out	0x3d, r28	; 61
-    126e:	c0 90 05 01 	lds	r12, 0x0105	; 0x800105 <(anonymous namespace)::player_x>
-    1272:	d0 90 06 01 	lds	r13, 0x0106	; 0x800106 <(anonymous namespace)::player_x+0x1>
-    1276:	b0 90 04 01 	lds	r11, 0x0104	; 0x800104 <(anonymous namespace)::points>
-    127a:	0e 94 d0 0f 	call	0x1fa0	; 0x1fa0 <Arduboy2Base::pollButtons()>
-    127e:	86 e0       	ldi	r24, 0x06	; 6
-    1280:	e5 e1       	ldi	r30, 0x15	; 21
-    1282:	f1 e0       	ldi	r31, 0x01	; 1
-    1284:	de 01       	movw	r26, r28
-    1286:	17 96       	adiw	r26, 0x07	; 7
-    1288:	01 90       	ld	r0, Z+
-    128a:	0d 92       	st	X+, r0
-    128c:	8a 95       	dec	r24
-    128e:	e1 f7       	brne	.-8      	; 0x1288 <game_frame()+0x40>
-    1290:	98 95       	break
-    1292:	0e 94 d0 0f 	call	0x1fa0	; 0x1fa0 <Arduboy2Base::pollButtons()>
-    1296:	80 e4       	ldi	r24, 0x40	; 64
-    1298:	0e 94 b1 0f 	call	0x1f62	; 0x1f62 <Arduboy2Base::pressed(unsigned char)>
-    129c:	88 23       	and	r24, r24
-    129e:	19 f0       	breq	.+6      	; 0x12a6 <game_frame()+0x5e>
-    12a0:	83 e0       	ldi	r24, 0x03	; 3
-    12a2:	c8 0e       	add	r12, r24
-    12a4:	d1 1c       	adc	r13, r1
-    12a6:	88 e0       	ldi	r24, 0x08	; 8
-    12a8:	0e 94 d9 0f 	call	0x1fb2	; 0x1fb2 <Arduboy2Base::justPressed(unsigned char)>
-    12ac:	24 e2       	ldi	r18, 0x24	; 36
-    12ae:	a2 2e       	mov	r10, r18
-    12b0:	91 2c       	mov	r9, r1
-    12b2:	81 11       	cpse	r24, r1
-    12b4:	03 c0       	rjmp	.+6      	; 0x12bc <game_frame()+0x74>
-    12b6:	98 e2       	ldi	r25, 0x28	; 40
-    12b8:	a9 2e       	mov	r10, r25
+00001252 <game_frame()>:
+    1252:	9f 92       	push	r9
+    1254:	af 92       	push	r10
+    1256:	bf 92       	push	r11
+    1258:	cf 92       	push	r12
+    125a:	df 92       	push	r13
+    125c:	ef 92       	push	r14
+    125e:	ff 92       	push	r15
+    1260:	0f 93       	push	r16
+    1262:	1f 93       	push	r17
+    1264:	cf 93       	push	r28
+    1266:	df 93       	push	r29
+    1268:	cd b7       	in	r28, 0x3d	; 61
+    126a:	de b7       	in	r29, 0x3e	; 62
+    126c:	2c 97       	sbiw	r28, 0x0c	; 12
+    126e:	0f b6       	in	r0, 0x3f	; 63
+    1270:	f8 94       	cli
+    1272:	de bf       	out	0x3e, r29	; 62
+    1274:	0f be       	out	0x3f, r0	; 63
+    1276:	cd bf       	out	0x3d, r28	; 61
+    1278:	c0 90 05 01 	lds	r12, 0x0105	; 0x800105 <(anonymous namespace)::player_x>
+    127c:	d0 90 06 01 	lds	r13, 0x0106	; 0x800106 <(anonymous namespace)::player_x+0x1>
+    1280:	b0 90 04 01 	lds	r11, 0x0104	; 0x800104 <(anonymous namespace)::points>
+    1284:	0e 94 f9 0f 	call	0x1ff2	; 0x1ff2 <Arduboy2Base::pollButtons()>
+    1288:	86 e0       	ldi	r24, 0x06	; 6
+    128a:	e5 e1       	ldi	r30, 0x15	; 21
+    128c:	f1 e0       	ldi	r31, 0x01	; 1
+    128e:	de 01       	movw	r26, r28
+    1290:	17 96       	adiw	r26, 0x07	; 7
+    1292:	01 90       	ld	r0, Z+
+    1294:	0d 92       	st	X+, r0
+    1296:	8a 95       	dec	r24
+    1298:	e1 f7       	brne	.-8      	; 0x1292 <game_frame()+0x40>
+    129a:	98 95       	break
+    129c:	0e 94 f9 0f 	call	0x1ff2	; 0x1ff2 <Arduboy2Base::pollButtons()>
+    12a0:	80 e4       	ldi	r24, 0x40	; 64
+    12a2:	0e 94 da 0f 	call	0x1fb4	; 0x1fb4 <Arduboy2Base::pressed(unsigned char)>
+    12a6:	88 23       	and	r24, r24
+    12a8:	19 f0       	breq	.+6      	; 0x12b0 <game_frame()+0x5e>
+    12aa:	83 e0       	ldi	r24, 0x03	; 3
+    12ac:	c8 0e       	add	r12, r24
+    12ae:	d1 1c       	adc	r13, r1
+    12b0:	88 e0       	ldi	r24, 0x08	; 8
+    12b2:	0e 94 02 10 	call	0x2004	; 0x2004 <Arduboy2Base::justPressed(unsigned char)>
+    12b6:	24 e2       	ldi	r18, 0x24	; 36
+    12b8:	a2 2e       	mov	r10, r18
     12ba:	91 2c       	mov	r9, r1
-    12bc:	4c 2d       	mov	r20, r12
-    12be:	da 82       	std	Y+2, r13	; 0x02
-    12c0:	c9 82       	std	Y+1, r12	; 0x01
-    12c2:	6a 2d       	mov	r22, r10
-    12c4:	ab 82       	std	Y+3, r10	; 0x03
-    12c6:	9c 82       	std	Y+4, r9	; 0x04
-    12c8:	88 e0       	ldi	r24, 0x08	; 8
-    12ca:	8d 83       	std	Y+5, r24	; 0x05
-    12cc:	8e 83       	std	Y+6, r24	; 0x06
-    12ce:	ef 80       	ldd	r14, Y+7	; 0x07
-    12d0:	f8 84       	ldd	r15, Y+8	; 0x08
-    12d2:	09 85       	ldd	r16, Y+9	; 0x09
-    12d4:	1a 85       	ldd	r17, Y+10	; 0x0a
-    12d6:	2b 85       	ldd	r18, Y+11	; 0x0b
-    12d8:	3c 85       	ldd	r19, Y+12	; 0x0c
-    12da:	5a 81       	ldd	r21, Y+2	; 0x02
-    12dc:	79 2d       	mov	r23, r9
-    12de:	98 e0       	ldi	r25, 0x08	; 8
-    12e0:	0e 94 f1 0f 	call	0x1fe2	; 0x1fe2 <Arduboy2Base::collide(Rect, Rect)>
-    12e4:	81 11       	cpse	r24, r1
-    12e6:	b3 94       	inc	r11
-    12e8:	d0 92 06 01 	sts	0x0106, r13	; 0x800106 <(anonymous namespace)::player_x+0x1>
-    12ec:	c0 92 05 01 	sts	0x0105, r12	; 0x800105 <(anonymous namespace)::player_x>
-    12f0:	b0 92 04 01 	sts	0x0104, r11	; 0x800104 <(anonymous namespace)::points>
-    12f4:	0e 94 8b 11 	call	0x2316	; 0x2316 <Arduboy2::clear()>
-    12f8:	01 e0       	ldi	r16, 0x01	; 1
-    12fa:	20 e1       	ldi	r18, 0x10	; 16
-    12fc:	40 e8       	ldi	r20, 0x80	; 128
-    12fe:	60 e3       	ldi	r22, 0x30	; 48
-    1300:	70 e0       	ldi	r23, 0x00	; 0
-    1302:	90 e0       	ldi	r25, 0x00	; 0
-    1304:	80 e0       	ldi	r24, 0x00	; 0
-    1306:	0e 94 56 0e 	call	0x1cac	; 0x1cac <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>
-    130a:	10 e0       	ldi	r17, 0x00	; 0
-    130c:	00 e0       	ldi	r16, 0x00	; 0
-    130e:	f1 2c       	mov	r15, r1
-    1310:	6f 2d       	mov	r22, r15
-    1312:	63 70       	andi	r22, 0x03	; 3
-    1314:	70 e0       	ldi	r23, 0x00	; 0
-    1316:	6d 5c       	subi	r22, 0xCD	; 205
-    1318:	7f 4f       	sbci	r23, 0xFF	; 255
-    131a:	20 e0       	ldi	r18, 0x00	; 0
-    131c:	48 e0       	ldi	r20, 0x08	; 8
-    131e:	c8 01       	movw	r24, r16
-    1320:	0e 94 50 0e 	call	0x1ca0	; 0x1ca0 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char)>
-    1324:	f3 94       	inc	r15
-    1326:	03 5f       	subi	r16, 0xF3	; 243
-    1328:	1f 4f       	sbci	r17, 0xFF	; 255
-    132a:	8a e0       	ldi	r24, 0x0A	; 10
-    132c:	f8 12       	cpse	r15, r24
-    132e:	f0 cf       	rjmp	.-32     	; 0x1310 <game_frame()+0xc8>
-    1330:	20 e0       	ldi	r18, 0x00	; 0
-    1332:	47 e7       	ldi	r20, 0x77	; 119
-    1334:	51 e0       	ldi	r21, 0x01	; 1
-    1336:	6a 2d       	mov	r22, r10
-    1338:	79 2d       	mov	r23, r9
-    133a:	c6 01       	movw	r24, r12
-    133c:	0e 94 21 15 	call	0x2a42	; 0x2a42 <Sprites::drawSelfMasked(int, int, unsigned char const*, unsigned char)>
-    1340:	8c e0       	ldi	r24, 0x0C	; 12
-    1342:	c8 2e       	mov	r12, r24
-    1344:	d1 2c       	mov	r13, r1
-    1346:	10 e0       	ldi	r17, 0x00	; 0
-    1348:	09 e0       	ldi	r16, 0x09	; 9
-    134a:	61 2f       	mov	r22, r17
-    134c:	61 70       	andi	r22, 0x01	; 1
-    134e:	60 9f       	mul	r22, r16
-    1350:	b0 01       	movw	r22, r0
-    1352:	11 24       	eor	r1, r1
-    1354:	6e 5e       	subi	r22, 0xEE	; 238
-    1356:	7f 4f       	sbci	r23, 0xFF	; 255
-    1358:	20 e0       	ldi	r18, 0x00	; 0
-    135a:	47 e7       	ldi	r20, 0x77	; 119
-    135c:	51 e0       	ldi	r21, 0x01	; 1
-    135e:	c6 01       	movw	r24, r12
-    1360:	0e 94 21 15 	call	0x2a42	; 0x2a42 <Sprites::drawSelfMasked(int, int, unsigned char const*, unsigned char)>
-    1364:	1f 5f       	subi	r17, 0xFF	; 255
-    1366:	8c e1       	ldi	r24, 0x1C	; 28
-    1368:	c8 0e       	add	r12, r24
-    136a:	d1 1c       	adc	r13, r1
-    136c:	14 30       	cpi	r17, 0x04	; 4
-    136e:	69 f7       	brne	.-38     	; 0x134a <game_frame()+0x102>
-    1370:	70 e0       	ldi	r23, 0x00	; 0
-    1372:	60 e0       	ldi	r22, 0x00	; 0
-    1374:	90 e0       	ldi	r25, 0x00	; 0
-    1376:	80 e0       	ldi	r24, 0x00	; 0
-    1378:	0e 94 6f 11 	call	0x22de	; 0x22de <Arduboy2::setCursor(int, int)>
-    137c:	60 e7       	ldi	r22, 0x70	; 112
-    137e:	71 e0       	ldi	r23, 0x01	; 1
-    1380:	88 e2       	ldi	r24, 0x28	; 40
-    1382:	91 e0       	ldi	r25, 0x01	; 1
-    1384:	0e 94 9c 17 	call	0x2f38	; 0x2f38 <Print::print(__FlashStringHelper const*)>
-    1388:	4a e0       	ldi	r20, 0x0A	; 10
-    138a:	50 e0       	ldi	r21, 0x00	; 0
-    138c:	6b 2d       	mov	r22, r11
-    138e:	88 e2       	ldi	r24, 0x28	; 40
-    1390:	91 e0       	ldi	r25, 0x01	; 1
-    1392:	0e 94 87 18 	call	0x310e	; 0x310e <Print::print(unsigned char, int)>
-    1396:	0e 94 a7 0f 	call	0x1f4e	; 0x1f4e <Arduboy2Base::display()>
-    139a:	98 95       	break
-    139c:	80 91 05 01 	lds	r24, 0x0105	; 0x800105 <(anonymous namespace)::player_x>
-    13a0:	90 91 06 01 	lds	r25, 0x0106	; 0x800106 <(anonymous namespace)::player_x+0x1>
-    13a4:	c3 97       	sbiw	r24, 0x33	; 51
-    13a6:	a1 f0       	breq	.+40     	; 0x13d0 <game_frame()+0x188>
-    13a8:	90 e0       	ldi	r25, 0x00	; 0
-    13aa:	89 2f       	mov	r24, r25
-    13ac:	2c 96       	adiw	r28, 0x0c	; 12
-    13ae:	0f b6       	in	r0, 0x3f	; 63
-    13b0:	f8 94       	cli
-    13b2:	de bf       	out	0x3e, r29	; 62
-    13b4:	0f be       	out	0x3f, r0	; 63
-    13b6:	cd bf       	out	0x3d, r28	; 61
-    13b8:	df 91       	pop	r29
-    13ba:	cf 91       	pop	r28
-    13bc:	1f 91       	pop	r17
-    13be:	0f 91       	pop	r16
-    13c0:	ff 90       	pop	r15
-    13c2:	ef 90       	pop	r14
-    13c4:	df 90       	pop	r13
-    13c6:	cf 90       	pop	r12
-    13c8:	bf 90       	pop	r11
-    13ca:	af 90       	pop	r10
-    13cc:	9f 90       	pop	r9
-    13ce:	08 95       	ret
-    13d0:	80 91 04 01 	lds	r24, 0x0104	; 0x800104 <(anonymous namespace)::points>
-    13d4:	83 30       	cpi	r24, 0x03	; 3
-    13d6:	41 f7       	brne	.-48     	; 0x13a8 <game_frame()+0x160>
-    13d8:	68 e2       	ldi	r22, 0x28	; 40
-    13da:	83 e3       	ldi	r24, 0x33	; 51
-    13dc:	0e 94 73 0a 	call	0x14e6	; 0x14e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-    13e0:	91 e0       	ldi	r25, 0x01	; 1
-    13e2:	81 11       	cpse	r24, r1
-    13e4:	e2 cf       	rjmp	.-60     	; 0x13aa <game_frame()+0x162>
-    13e6:	e0 cf       	rjmp	.-64     	; 0x13a8 <game_frame()+0x160>
+    12bc:	81 11       	cpse	r24, r1
+    12be:	03 c0       	rjmp	.+6      	; 0x12c6 <game_frame()+0x74>
+    12c0:	98 e2       	ldi	r25, 0x28	; 40
+    12c2:	a9 2e       	mov	r10, r25
+    12c4:	91 2c       	mov	r9, r1
+    12c6:	4c 2d       	mov	r20, r12
+    12c8:	da 82       	std	Y+2, r13	; 0x02
+    12ca:	c9 82       	std	Y+1, r12	; 0x01
+    12cc:	6a 2d       	mov	r22, r10
+    12ce:	ab 82       	std	Y+3, r10	; 0x03
+    12d0:	9c 82       	std	Y+4, r9	; 0x04
+    12d2:	88 e0       	ldi	r24, 0x08	; 8
+    12d4:	8d 83       	std	Y+5, r24	; 0x05
+    12d6:	8e 83       	std	Y+6, r24	; 0x06
+    12d8:	ef 80       	ldd	r14, Y+7	; 0x07
+    12da:	f8 84       	ldd	r15, Y+8	; 0x08
+    12dc:	09 85       	ldd	r16, Y+9	; 0x09
+    12de:	1a 85       	ldd	r17, Y+10	; 0x0a
+    12e0:	2b 85       	ldd	r18, Y+11	; 0x0b
+    12e2:	3c 85       	ldd	r19, Y+12	; 0x0c
+    12e4:	5a 81       	ldd	r21, Y+2	; 0x02
+    12e6:	79 2d       	mov	r23, r9
+    12e8:	98 e0       	ldi	r25, 0x08	; 8
+    12ea:	0e 94 1a 10 	call	0x2034	; 0x2034 <Arduboy2Base::collide(Rect, Rect)>
+    12ee:	81 11       	cpse	r24, r1
+    12f0:	b3 94       	inc	r11
+    12f2:	d0 92 06 01 	sts	0x0106, r13	; 0x800106 <(anonymous namespace)::player_x+0x1>
+    12f6:	c0 92 05 01 	sts	0x0105, r12	; 0x800105 <(anonymous namespace)::player_x>
+    12fa:	b0 92 04 01 	sts	0x0104, r11	; 0x800104 <(anonymous namespace)::points>
+    12fe:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+    1302:	01 e0       	ldi	r16, 0x01	; 1
+    1304:	20 e1       	ldi	r18, 0x10	; 16
+    1306:	40 e8       	ldi	r20, 0x80	; 128
+    1308:	60 e3       	ldi	r22, 0x30	; 48
+    130a:	70 e0       	ldi	r23, 0x00	; 0
+    130c:	90 e0       	ldi	r25, 0x00	; 0
+    130e:	80 e0       	ldi	r24, 0x00	; 0
+    1310:	0e 94 7c 0e 	call	0x1cf8	; 0x1cf8 <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>
+    1314:	10 e0       	ldi	r17, 0x00	; 0
+    1316:	00 e0       	ldi	r16, 0x00	; 0
+    1318:	f1 2c       	mov	r15, r1
+    131a:	6f 2d       	mov	r22, r15
+    131c:	63 70       	andi	r22, 0x03	; 3
+    131e:	70 e0       	ldi	r23, 0x00	; 0
+    1320:	6d 5c       	subi	r22, 0xCD	; 205
+    1322:	7f 4f       	sbci	r23, 0xFF	; 255
+    1324:	20 e0       	ldi	r18, 0x00	; 0
+    1326:	48 e0       	ldi	r20, 0x08	; 8
+    1328:	c8 01       	movw	r24, r16
+    132a:	0e 94 76 0e 	call	0x1cec	; 0x1cec <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char)>
+    132e:	f3 94       	inc	r15
+    1330:	03 5f       	subi	r16, 0xF3	; 243
+    1332:	1f 4f       	sbci	r17, 0xFF	; 255
+    1334:	8a e0       	ldi	r24, 0x0A	; 10
+    1336:	f8 12       	cpse	r15, r24
+    1338:	f0 cf       	rjmp	.-32     	; 0x131a <game_frame()+0xc8>
+    133a:	20 e0       	ldi	r18, 0x00	; 0
+    133c:	47 e7       	ldi	r20, 0x77	; 119
+    133e:	51 e0       	ldi	r21, 0x01	; 1
+    1340:	6a 2d       	mov	r22, r10
+    1342:	79 2d       	mov	r23, r9
+    1344:	c6 01       	movw	r24, r12
+    1346:	0e 94 4a 15 	call	0x2a94	; 0x2a94 <Sprites::drawSelfMasked(int, int, unsigned char const*, unsigned char)>
+    134a:	8c e0       	ldi	r24, 0x0C	; 12
+    134c:	c8 2e       	mov	r12, r24
+    134e:	d1 2c       	mov	r13, r1
+    1350:	10 e0       	ldi	r17, 0x00	; 0
+    1352:	09 e0       	ldi	r16, 0x09	; 9
+    1354:	61 2f       	mov	r22, r17
+    1356:	61 70       	andi	r22, 0x01	; 1
+    1358:	60 9f       	mul	r22, r16
+    135a:	b0 01       	movw	r22, r0
+    135c:	11 24       	eor	r1, r1
+    135e:	6e 5e       	subi	r22, 0xEE	; 238
+    1360:	7f 4f       	sbci	r23, 0xFF	; 255
+    1362:	20 e0       	ldi	r18, 0x00	; 0
+    1364:	47 e7       	ldi	r20, 0x77	; 119
+    1366:	51 e0       	ldi	r21, 0x01	; 1
+    1368:	c6 01       	movw	r24, r12
+    136a:	0e 94 4a 15 	call	0x2a94	; 0x2a94 <Sprites::drawSelfMasked(int, int, unsigned char const*, unsigned char)>
+    136e:	1f 5f       	subi	r17, 0xFF	; 255
+    1370:	8c e1       	ldi	r24, 0x1C	; 28
+    1372:	c8 0e       	add	r12, r24
+    1374:	d1 1c       	adc	r13, r1
+    1376:	14 30       	cpi	r17, 0x04	; 4
+    1378:	69 f7       	brne	.-38     	; 0x1354 <game_frame()+0x102>
+    137a:	70 e0       	ldi	r23, 0x00	; 0
+    137c:	60 e0       	ldi	r22, 0x00	; 0
+    137e:	90 e0       	ldi	r25, 0x00	; 0
+    1380:	80 e0       	ldi	r24, 0x00	; 0
+    1382:	0e 94 98 11 	call	0x2330	; 0x2330 <Arduboy2::setCursor(int, int)>
+    1386:	60 e7       	ldi	r22, 0x70	; 112
+    1388:	71 e0       	ldi	r23, 0x01	; 1
+    138a:	88 e2       	ldi	r24, 0x28	; 40
+    138c:	91 e0       	ldi	r25, 0x01	; 1
+    138e:	0e 94 c5 17 	call	0x2f8a	; 0x2f8a <Print::print(__FlashStringHelper const*)>
+    1392:	4a e0       	ldi	r20, 0x0A	; 10
+    1394:	50 e0       	ldi	r21, 0x00	; 0
+    1396:	6b 2d       	mov	r22, r11
+    1398:	88 e2       	ldi	r24, 0x28	; 40
+    139a:	91 e0       	ldi	r25, 0x01	; 1
+    139c:	0e 94 b0 18 	call	0x3160	; 0x3160 <Print::print(unsigned char, int)>
+    13a0:	0e 94 cd 0f 	call	0x1f9a	; 0x1f9a <Arduboy2Base::display()>
+    13a4:	98 95       	break
+    13a6:	80 91 05 01 	lds	r24, 0x0105	; 0x800105 <(anonymous namespace)::player_x>
+    13aa:	90 91 06 01 	lds	r25, 0x0106	; 0x800106 <(anonymous namespace)::player_x+0x1>
+    13ae:	c3 97       	sbiw	r24, 0x33	; 51
+    13b0:	a1 f0       	breq	.+40     	; 0x13da <game_frame()+0x188>
+    13b2:	90 e0       	ldi	r25, 0x00	; 0
+    13b4:	89 2f       	mov	r24, r25
+    13b6:	2c 96       	adiw	r28, 0x0c	; 12
+    13b8:	0f b6       	in	r0, 0x3f	; 63
+    13ba:	f8 94       	cli
+    13bc:	de bf       	out	0x3e, r29	; 62
+    13be:	0f be       	out	0x3f, r0	; 63
+    13c0:	cd bf       	out	0x3d, r28	; 61
+    13c2:	df 91       	pop	r29
+    13c4:	cf 91       	pop	r28
+    13c6:	1f 91       	pop	r17
+    13c8:	0f 91       	pop	r16
+    13ca:	ff 90       	pop	r15
+    13cc:	ef 90       	pop	r14
+    13ce:	df 90       	pop	r13
+    13d0:	cf 90       	pop	r12
+    13d2:	bf 90       	pop	r11
+    13d4:	af 90       	pop	r10
+    13d6:	9f 90       	pop	r9
+    13d8:	08 95       	ret
+    13da:	80 91 04 01 	lds	r24, 0x0104	; 0x800104 <(anonymous namespace)::points>
+    13de:	83 30       	cpi	r24, 0x03	; 3
+    13e0:	41 f7       	brne	.-48     	; 0x13b2 <game_frame()+0x160>
+    13e2:	68 e2       	ldi	r22, 0x28	; 40
+    13e4:	83 e3       	ldi	r24, 0x33	; 51
+    13e6:	0e 94 99 0a 	call	0x1532	; 0x1532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
+    13ea:	91 e0       	ldi	r25, 0x01	; 1
+    13ec:	81 11       	cpse	r24, r1
+    13ee:	e2 cf       	rjmp	.-60     	; 0x13b4 <game_frame()+0x162>
+    13f0:	e0 cf       	rjmp	.-64     	; 0x13b2 <game_frame()+0x160>
 
-000013e8 <Print::availableForWrite()>:
-    13e8:	90 e0       	ldi	r25, 0x00	; 0
-    13ea:	80 e0       	ldi	r24, 0x00	; 0
-    13ec:	08 95       	ret
+000013f2 <framebuffer_fill()>:
+    13f2:	cf 93       	push	r28
+    13f4:	df 93       	push	r29
+    13f6:	0e 94 b4 11 	call	0x2368	; 0x2368 <Arduboy2::clear()>
+    13fa:	98 95       	break
+    13fc:	81 e0       	ldi	r24, 0x01	; 1
+    13fe:	0e 94 a0 0e 	call	0x1d40	; 0x1d40 <Arduboy2Base::fillScreen(unsigned char)>
+    1402:	98 95       	break
+    1404:	d0 e0       	ldi	r29, 0x00	; 0
+    1406:	c0 e0       	ldi	r28, 0x00	; 0
+    1408:	05 c0       	rjmp	.+10     	; 0x1414 <framebuffer_fill()+0x22>
+    140a:	21 96       	adiw	r28, 0x01	; 1
+    140c:	c1 15       	cp	r28, r1
+    140e:	f4 e0       	ldi	r31, 0x04	; 4
+    1410:	df 07       	cpc	r29, r31
+    1412:	61 f0       	breq	.+24     	; 0x142c <framebuffer_fill()+0x3a>
+    1414:	0e 94 d7 0f 	call	0x1fae	; 0x1fae <Arduboy2Base::getBuffer()>
+    1418:	8c 0f       	add	r24, r28
+    141a:	9d 1f       	adc	r25, r29
+    141c:	fc 01       	movw	r30, r24
+    141e:	80 81       	ld	r24, Z
+    1420:	8f 3f       	cpi	r24, 0xFF	; 255
+    1422:	99 f3       	breq	.-26     	; 0x140a <framebuffer_fill()+0x18>
+    1424:	80 e0       	ldi	r24, 0x00	; 0
+    1426:	df 91       	pop	r29
+    1428:	cf 91       	pop	r28
+    142a:	08 95       	ret
+    142c:	81 e0       	ldi	r24, 0x01	; 1
+    142e:	df 91       	pop	r29
+    1430:	cf 91       	pop	r28
+    1432:	08 95       	ret
 
-000013ee <Print::flush()>:
-    13ee:	08 95       	ret
+00001434 <Print::availableForWrite()>:
+    1434:	90 e0       	ldi	r25, 0x00	; 0
+    1436:	80 e0       	ldi	r24, 0x00	; 0
+    1438:	08 95       	ret
 
-000013f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>:
-    13f0:	90 e1       	ldi	r25, 0x10	; 16
-    13f2:	21 e0       	ldi	r18, 0x01	; 1
-    13f4:	61 fd       	sbrc	r22, 1
-    13f6:	24 e0       	ldi	r18, 0x04	; 4
-    13f8:	60 fd       	sbrc	r22, 0
-    13fa:	22 0f       	add	r18, r18
-    13fc:	62 fd       	sbrc	r22, 2
-    13fe:	22 95       	swap	r18
-    1400:	68 7f       	andi	r22, 0xF8	; 248
-    1402:	96 9f       	mul	r25, r22
-    1404:	d0 01       	movw	r26, r0
-    1406:	11 24       	eor	r1, r1
-    1408:	a8 0f       	add	r26, r24
-    140a:	a6 5c       	subi	r26, 0xC6	; 198
-    140c:	be 4f       	sbci	r27, 0xFE	; 254
-    140e:	8c 91       	ld	r24, X
-    1410:	40 ff       	sbrs	r20, 0
-    1412:	03 c0       	rjmp	.+6      	; 0x141a <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]+0x2a>
-    1414:	82 2b       	or	r24, r18
-    1416:	8c 93       	st	X, r24
-    1418:	08 95       	ret
-    141a:	20 95       	com	r18
-    141c:	82 23       	and	r24, r18
-    141e:	8c 93       	st	X, r24
-    1420:	08 95       	ret
+0000143a <Print::flush()>:
+    143a:	08 95       	ret
 
-00001422 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>:
-    1422:	48 0f       	add	r20, r24
-    1424:	59 2f       	mov	r21, r25
-    1426:	51 1d       	adc	r21, r1
-    1428:	14 16       	cp	r1, r20
-    142a:	15 06       	cpc	r1, r21
-    142c:	0c f0       	brlt	.+2      	; 0x1430 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xe>
-    142e:	4e c0       	rjmp	.+156    	; 0x14cc <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
-    1430:	80 38       	cpi	r24, 0x80	; 128
-    1432:	91 05       	cpc	r25, r1
-    1434:	0c f0       	brlt	.+2      	; 0x1438 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x16>
-    1436:	4a c0       	rjmp	.+148    	; 0x14cc <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
-    1438:	97 ff       	sbrs	r25, 7
-    143a:	02 c0       	rjmp	.+4      	; 0x1440 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x1e>
-    143c:	90 e0       	ldi	r25, 0x00	; 0
-    143e:	80 e0       	ldi	r24, 0x00	; 0
-    1440:	41 38       	cpi	r20, 0x81	; 129
-    1442:	51 05       	cpc	r21, r1
-    1444:	0c f0       	brlt	.+2      	; 0x1448 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x26>
-    1446:	43 c0       	rjmp	.+134    	; 0x14ce <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xac>
-    1448:	48 1b       	sub	r20, r24
-    144a:	fb 01       	movw	r30, r22
-    144c:	77 fd       	sbrc	r23, 7
-    144e:	37 96       	adiw	r30, 0x07	; 7
-    1450:	f5 95       	asr	r31
-    1452:	e7 95       	ror	r30
-    1454:	f5 95       	asr	r31
-    1456:	e7 95       	ror	r30
-    1458:	f5 95       	asr	r31
-    145a:	e7 95       	ror	r30
-    145c:	f6 95       	lsr	r31
-    145e:	fe 2f       	mov	r31, r30
-    1460:	ee 27       	eor	r30, r30
-    1462:	f7 95       	ror	r31
-    1464:	e7 95       	ror	r30
-    1466:	e8 0f       	add	r30, r24
-    1468:	f9 1f       	adc	r31, r25
-    146a:	e6 5c       	subi	r30, 0xC6	; 198
-    146c:	fe 4f       	sbci	r31, 0xFE	; 254
-    146e:	67 70       	andi	r22, 0x07	; 7
-    1470:	77 27       	eor	r23, r23
-    1472:	81 e0       	ldi	r24, 0x01	; 1
-    1474:	90 e0       	ldi	r25, 0x00	; 0
-    1476:	01 c0       	rjmp	.+2      	; 0x147a <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x58>
-    1478:	88 0f       	add	r24, r24
-    147a:	6a 95       	dec	r22
-    147c:	ea f7       	brpl	.-6      	; 0x1478 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x56>
-    147e:	38 2f       	mov	r19, r24
-    1480:	22 23       	and	r18, r18
-    1482:	91 f0       	breq	.+36     	; 0x14a8 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x86>
-    1484:	21 30       	cpi	r18, 0x01	; 1
-    1486:	11 f5       	brne	.+68     	; 0x14cc <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
-    1488:	8f ef       	ldi	r24, 0xFF	; 255
-    148a:	84 0f       	add	r24, r20
-    148c:	44 23       	and	r20, r20
-    148e:	f1 f0       	breq	.+60     	; 0x14cc <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
-    1490:	af 01       	movw	r20, r30
-    1492:	4f 5f       	subi	r20, 0xFF	; 255
-    1494:	5f 4f       	sbci	r21, 0xFF	; 255
-    1496:	48 0f       	add	r20, r24
-    1498:	51 1d       	adc	r21, r1
-    149a:	80 81       	ld	r24, Z
-    149c:	83 2b       	or	r24, r19
-    149e:	81 93       	st	Z+, r24
-    14a0:	e4 17       	cp	r30, r20
-    14a2:	f5 07       	cpc	r31, r21
-    14a4:	d1 f7       	brne	.-12     	; 0x149a <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x78>
-    14a6:	08 95       	ret
-    14a8:	98 2f       	mov	r25, r24
-    14aa:	90 95       	com	r25
-    14ac:	2f ef       	ldi	r18, 0xFF	; 255
-    14ae:	24 0f       	add	r18, r20
-    14b0:	44 23       	and	r20, r20
-    14b2:	61 f0       	breq	.+24     	; 0x14cc <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
-    14b4:	af 01       	movw	r20, r30
-    14b6:	4f 5f       	subi	r20, 0xFF	; 255
-    14b8:	5f 4f       	sbci	r21, 0xFF	; 255
-    14ba:	24 0f       	add	r18, r20
-    14bc:	35 2f       	mov	r19, r21
-    14be:	31 1d       	adc	r19, r1
-    14c0:	80 81       	ld	r24, Z
-    14c2:	89 23       	and	r24, r25
-    14c4:	81 93       	st	Z+, r24
-    14c6:	2e 17       	cp	r18, r30
-    14c8:	3f 07       	cpc	r19, r31
-    14ca:	d1 f7       	brne	.-12     	; 0x14c0 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x9e>
-    14cc:	08 95       	ret
-    14ce:	40 e8       	ldi	r20, 0x80	; 128
-    14d0:	50 e0       	ldi	r21, 0x00	; 0
-    14d2:	ba cf       	rjmp	.-140    	; 0x1448 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x26>
+0000143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>:
+    143c:	90 e1       	ldi	r25, 0x10	; 16
+    143e:	21 e0       	ldi	r18, 0x01	; 1
+    1440:	61 fd       	sbrc	r22, 1
+    1442:	24 e0       	ldi	r18, 0x04	; 4
+    1444:	60 fd       	sbrc	r22, 0
+    1446:	22 0f       	add	r18, r18
+    1448:	62 fd       	sbrc	r22, 2
+    144a:	22 95       	swap	r18
+    144c:	68 7f       	andi	r22, 0xF8	; 248
+    144e:	96 9f       	mul	r25, r22
+    1450:	d0 01       	movw	r26, r0
+    1452:	11 24       	eor	r1, r1
+    1454:	a8 0f       	add	r26, r24
+    1456:	a6 5c       	subi	r26, 0xC6	; 198
+    1458:	be 4f       	sbci	r27, 0xFE	; 254
+    145a:	8c 91       	ld	r24, X
+    145c:	40 ff       	sbrs	r20, 0
+    145e:	03 c0       	rjmp	.+6      	; 0x1466 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]+0x2a>
+    1460:	82 2b       	or	r24, r18
+    1462:	8c 93       	st	X, r24
+    1464:	08 95       	ret
+    1466:	20 95       	com	r18
+    1468:	82 23       	and	r24, r18
+    146a:	8c 93       	st	X, r24
+    146c:	08 95       	ret
 
-000014d4 <Arduboy2Base::drawPixel(int, int, unsigned char)>:
-    14d4:	80 38       	cpi	r24, 0x80	; 128
-    14d6:	91 05       	cpc	r25, r1
-    14d8:	28 f4       	brcc	.+10     	; 0x14e4 <Arduboy2Base::drawPixel(int, int, unsigned char)+0x10>
-    14da:	60 34       	cpi	r22, 0x40	; 64
-    14dc:	71 05       	cpc	r23, r1
-    14de:	10 f4       	brcc	.+4      	; 0x14e4 <Arduboy2Base::drawPixel(int, int, unsigned char)+0x10>
-    14e0:	0c 94 f8 09 	jmp	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    14e4:	08 95       	ret
+0000146e <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>:
+    146e:	48 0f       	add	r20, r24
+    1470:	59 2f       	mov	r21, r25
+    1472:	51 1d       	adc	r21, r1
+    1474:	14 16       	cp	r1, r20
+    1476:	15 06       	cpc	r1, r21
+    1478:	0c f0       	brlt	.+2      	; 0x147c <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xe>
+    147a:	4e c0       	rjmp	.+156    	; 0x1518 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
+    147c:	80 38       	cpi	r24, 0x80	; 128
+    147e:	91 05       	cpc	r25, r1
+    1480:	0c f0       	brlt	.+2      	; 0x1484 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x16>
+    1482:	4a c0       	rjmp	.+148    	; 0x1518 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
+    1484:	97 ff       	sbrs	r25, 7
+    1486:	02 c0       	rjmp	.+4      	; 0x148c <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x1e>
+    1488:	90 e0       	ldi	r25, 0x00	; 0
+    148a:	80 e0       	ldi	r24, 0x00	; 0
+    148c:	41 38       	cpi	r20, 0x81	; 129
+    148e:	51 05       	cpc	r21, r1
+    1490:	0c f0       	brlt	.+2      	; 0x1494 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x26>
+    1492:	43 c0       	rjmp	.+134    	; 0x151a <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xac>
+    1494:	48 1b       	sub	r20, r24
+    1496:	fb 01       	movw	r30, r22
+    1498:	77 fd       	sbrc	r23, 7
+    149a:	37 96       	adiw	r30, 0x07	; 7
+    149c:	f5 95       	asr	r31
+    149e:	e7 95       	ror	r30
+    14a0:	f5 95       	asr	r31
+    14a2:	e7 95       	ror	r30
+    14a4:	f5 95       	asr	r31
+    14a6:	e7 95       	ror	r30
+    14a8:	f6 95       	lsr	r31
+    14aa:	fe 2f       	mov	r31, r30
+    14ac:	ee 27       	eor	r30, r30
+    14ae:	f7 95       	ror	r31
+    14b0:	e7 95       	ror	r30
+    14b2:	e8 0f       	add	r30, r24
+    14b4:	f9 1f       	adc	r31, r25
+    14b6:	e6 5c       	subi	r30, 0xC6	; 198
+    14b8:	fe 4f       	sbci	r31, 0xFE	; 254
+    14ba:	67 70       	andi	r22, 0x07	; 7
+    14bc:	77 27       	eor	r23, r23
+    14be:	81 e0       	ldi	r24, 0x01	; 1
+    14c0:	90 e0       	ldi	r25, 0x00	; 0
+    14c2:	01 c0       	rjmp	.+2      	; 0x14c6 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x58>
+    14c4:	88 0f       	add	r24, r24
+    14c6:	6a 95       	dec	r22
+    14c8:	ea f7       	brpl	.-6      	; 0x14c4 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x56>
+    14ca:	38 2f       	mov	r19, r24
+    14cc:	22 23       	and	r18, r18
+    14ce:	91 f0       	breq	.+36     	; 0x14f4 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x86>
+    14d0:	21 30       	cpi	r18, 0x01	; 1
+    14d2:	11 f5       	brne	.+68     	; 0x1518 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
+    14d4:	8f ef       	ldi	r24, 0xFF	; 255
+    14d6:	84 0f       	add	r24, r20
+    14d8:	44 23       	and	r20, r20
+    14da:	f1 f0       	breq	.+60     	; 0x1518 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
+    14dc:	af 01       	movw	r20, r30
+    14de:	4f 5f       	subi	r20, 0xFF	; 255
+    14e0:	5f 4f       	sbci	r21, 0xFF	; 255
+    14e2:	48 0f       	add	r20, r24
+    14e4:	51 1d       	adc	r21, r1
+    14e6:	80 81       	ld	r24, Z
+    14e8:	83 2b       	or	r24, r19
+    14ea:	81 93       	st	Z+, r24
+    14ec:	e4 17       	cp	r30, r20
+    14ee:	f5 07       	cpc	r31, r21
+    14f0:	d1 f7       	brne	.-12     	; 0x14e6 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x78>
+    14f2:	08 95       	ret
+    14f4:	98 2f       	mov	r25, r24
+    14f6:	90 95       	com	r25
+    14f8:	2f ef       	ldi	r18, 0xFF	; 255
+    14fa:	24 0f       	add	r18, r20
+    14fc:	44 23       	and	r20, r20
+    14fe:	61 f0       	breq	.+24     	; 0x1518 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0xaa>
+    1500:	af 01       	movw	r20, r30
+    1502:	4f 5f       	subi	r20, 0xFF	; 255
+    1504:	5f 4f       	sbci	r21, 0xFF	; 255
+    1506:	24 0f       	add	r18, r20
+    1508:	35 2f       	mov	r19, r21
+    150a:	31 1d       	adc	r19, r1
+    150c:	80 81       	ld	r24, Z
+    150e:	89 23       	and	r24, r25
+    1510:	81 93       	st	Z+, r24
+    1512:	2e 17       	cp	r18, r30
+    1514:	3f 07       	cpc	r19, r31
+    1516:	d1 f7       	brne	.-12     	; 0x150c <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x9e>
+    1518:	08 95       	ret
+    151a:	40 e8       	ldi	r20, 0x80	; 128
+    151c:	50 e0       	ldi	r21, 0x00	; 0
+    151e:	ba cf       	rjmp	.-140    	; 0x1494 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]+0x26>
 
-000014e6 <Arduboy2Base::getPixel(unsigned char, unsigned char)>:
-    14e6:	46 2f       	mov	r20, r22
-    14e8:	47 70       	andi	r20, 0x07	; 7
-    14ea:	66 95       	lsr	r22
-    14ec:	66 95       	lsr	r22
-    14ee:	66 95       	lsr	r22
-    14f0:	90 e8       	ldi	r25, 0x80	; 128
-    14f2:	69 9f       	mul	r22, r25
-    14f4:	b0 01       	movw	r22, r0
-    14f6:	11 24       	eor	r1, r1
-    14f8:	66 5c       	subi	r22, 0xC6	; 198
-    14fa:	7e 4f       	sbci	r23, 0xFE	; 254
-    14fc:	86 0f       	add	r24, r22
-    14fe:	97 2f       	mov	r25, r23
-    1500:	91 1d       	adc	r25, r1
-    1502:	fc 01       	movw	r30, r24
-    1504:	80 81       	ld	r24, Z
-    1506:	90 e0       	ldi	r25, 0x00	; 0
-    1508:	21 e0       	ldi	r18, 0x01	; 1
-    150a:	30 e0       	ldi	r19, 0x00	; 0
-    150c:	04 2e       	mov	r0, r20
-    150e:	02 c0       	rjmp	.+4      	; 0x1514 <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x2e>
-    1510:	22 0f       	add	r18, r18
-    1512:	33 1f       	adc	r19, r19
-    1514:	0a 94       	dec	r0
-    1516:	e2 f7       	brpl	.-8      	; 0x1510 <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x2a>
-    1518:	82 23       	and	r24, r18
-    151a:	93 23       	and	r25, r19
-    151c:	02 c0       	rjmp	.+4      	; 0x1522 <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x3c>
-    151e:	95 95       	asr	r25
-    1520:	87 95       	ror	r24
-    1522:	4a 95       	dec	r20
-    1524:	e2 f7       	brpl	.-8      	; 0x151e <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x38>
-    1526:	08 95       	ret
+00001520 <Arduboy2Base::drawPixel(int, int, unsigned char)>:
+    1520:	80 38       	cpi	r24, 0x80	; 128
+    1522:	91 05       	cpc	r25, r1
+    1524:	28 f4       	brcc	.+10     	; 0x1530 <Arduboy2Base::drawPixel(int, int, unsigned char)+0x10>
+    1526:	60 34       	cpi	r22, 0x40	; 64
+    1528:	71 05       	cpc	r23, r1
+    152a:	10 f4       	brcc	.+4      	; 0x1530 <Arduboy2Base::drawPixel(int, int, unsigned char)+0x10>
+    152c:	0c 94 1e 0a 	jmp	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1530:	08 95       	ret
 
-00001528 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)>:
-    1528:	2f 92       	push	r2
-    152a:	3f 92       	push	r3
-    152c:	4f 92       	push	r4
-    152e:	5f 92       	push	r5
-    1530:	6f 92       	push	r6
-    1532:	7f 92       	push	r7
-    1534:	8f 92       	push	r8
-    1536:	9f 92       	push	r9
-    1538:	af 92       	push	r10
-    153a:	bf 92       	push	r11
-    153c:	cf 92       	push	r12
-    153e:	df 92       	push	r13
-    1540:	ef 92       	push	r14
-    1542:	ff 92       	push	r15
-    1544:	0f 93       	push	r16
-    1546:	1f 93       	push	r17
-    1548:	cf 93       	push	r28
-    154a:	df 93       	push	r29
-    154c:	cd b7       	in	r28, 0x3d	; 61
-    154e:	de b7       	in	r29, 0x3e	; 62
-    1550:	2b 97       	sbiw	r28, 0x0b	; 11
-    1552:	0f b6       	in	r0, 0x3f	; 63
-    1554:	f8 94       	cli
-    1556:	de bf       	out	0x3e, r29	; 62
-    1558:	0f be       	out	0x3f, r0	; 63
-    155a:	cd bf       	out	0x3d, r28	; 61
-    155c:	6c 01       	movw	r12, r24
-    155e:	7b 01       	movw	r14, r22
-    1560:	29 87       	std	Y+9, r18	; 0x09
-    1562:	24 2f       	mov	r18, r20
-    1564:	30 e0       	ldi	r19, 0x00	; 0
-    1566:	3b 87       	std	Y+11, r19	; 0x0b
-    1568:	2a 87       	std	Y+10, r18	; 0x0a
-    156a:	01 e0       	ldi	r16, 0x01	; 1
-    156c:	10 e0       	ldi	r17, 0x00	; 0
-    156e:	02 1b       	sub	r16, r18
-    1570:	13 0b       	sbc	r17, r19
-    1572:	c9 01       	movw	r24, r18
-    1574:	91 95       	neg	r25
-    1576:	81 95       	neg	r24
-    1578:	91 09       	sbc	r25, r1
-    157a:	9c 01       	movw	r18, r24
-    157c:	22 0f       	add	r18, r18
-    157e:	33 1f       	adc	r19, r19
-    1580:	38 87       	std	Y+8, r19	; 0x08
-    1582:	2f 83       	std	Y+7, r18	; 0x07
-    1584:	30 e8       	ldi	r19, 0x80	; 128
-    1586:	c3 16       	cp	r12, r19
-    1588:	d1 04       	cpc	r13, r1
-    158a:	88 f4       	brcc	.+34     	; 0x15ae <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x86>
-    158c:	6a 85       	ldd	r22, Y+10	; 0x0a
-    158e:	7b 85       	ldd	r23, Y+11	; 0x0b
-    1590:	6e 0d       	add	r22, r14
-    1592:	7f 1d       	adc	r23, r15
-    1594:	60 34       	cpi	r22, 0x40	; 64
-    1596:	71 05       	cpc	r23, r1
-    1598:	08 f4       	brcc	.+2      	; 0x159c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x74>
-    159a:	7b c1       	rjmp	.+758    	; 0x1892 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x36a>
-    159c:	b7 01       	movw	r22, r14
-    159e:	8a 85       	ldd	r24, Y+10	; 0x0a
-    15a0:	9b 85       	ldd	r25, Y+11	; 0x0b
-    15a2:	68 1b       	sub	r22, r24
-    15a4:	79 0b       	sbc	r23, r25
-    15a6:	60 34       	cpi	r22, 0x40	; 64
-    15a8:	71 05       	cpc	r23, r1
-    15aa:	08 f4       	brcc	.+2      	; 0x15ae <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x86>
-    15ac:	64 c1       	rjmp	.+712    	; 0x1876 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x34e>
-    15ae:	8a 85       	ldd	r24, Y+10	; 0x0a
-    15b0:	9b 85       	ldd	r25, Y+11	; 0x0b
-    15b2:	8c 0d       	add	r24, r12
-    15b4:	9d 1d       	adc	r25, r13
-    15b6:	9e 83       	std	Y+6, r25	; 0x06
-    15b8:	8d 83       	std	Y+5, r24	; 0x05
-    15ba:	80 38       	cpi	r24, 0x80	; 128
-    15bc:	91 05       	cpc	r25, r1
-    15be:	08 f0       	brcs	.+2      	; 0x15c2 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x9a>
-    15c0:	43 c1       	rjmp	.+646    	; 0x1848 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x320>
-    15c2:	f7 fc       	sbrc	r15, 7
-    15c4:	0a c0       	rjmp	.+20     	; 0x15da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
-    15c6:	56 01       	movw	r10, r12
-    15c8:	2a 85       	ldd	r18, Y+10	; 0x0a
-    15ca:	3b 85       	ldd	r19, Y+11	; 0x0b
-    15cc:	a2 1a       	sub	r10, r18
-    15ce:	b3 0a       	sbc	r11, r19
-    15d0:	30 e4       	ldi	r19, 0x40	; 64
-    15d2:	e3 16       	cp	r14, r19
-    15d4:	f1 04       	cpc	r15, r1
-    15d6:	0c f4       	brge	.+2      	; 0x15da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
-    15d8:	53 c1       	rjmp	.+678    	; 0x1880 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x358>
-    15da:	2a 85       	ldd	r18, Y+10	; 0x0a
-    15dc:	3b 85       	ldd	r19, Y+11	; 0x0b
-    15de:	23 2b       	or	r18, r19
-    15e0:	09 f4       	brne	.+2      	; 0x15e4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xbc>
-    15e2:	c2 c0       	rjmp	.+388    	; 0x1768 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x240>
-    15e4:	c6 01       	movw	r24, r12
-    15e6:	01 97       	sbiw	r24, 0x01	; 1
-    15e8:	9c 83       	std	Y+4, r25	; 0x04
-    15ea:	8b 83       	std	Y+3, r24	; 0x03
-    15ec:	96 01       	movw	r18, r12
-    15ee:	2f 5f       	subi	r18, 0xFF	; 255
-    15f0:	3f 4f       	sbci	r19, 0xFF	; 255
-    15f2:	3a 83       	std	Y+2, r19	; 0x02
-    15f4:	29 83       	std	Y+1, r18	; 0x01
-    15f6:	17 01       	movw	r2, r14
-    15f8:	3f ef       	ldi	r19, 0xFF	; 255
-    15fa:	23 1a       	sub	r2, r19
-    15fc:	33 0a       	sbc	r3, r19
-    15fe:	71 2c       	mov	r7, r1
-    1600:	61 2c       	mov	r6, r1
-    1602:	44 24       	eor	r4, r4
-    1604:	43 94       	inc	r4
-    1606:	51 2c       	mov	r5, r1
-    1608:	43 c0       	rjmp	.+134    	; 0x1690 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x168>
-    160a:	47 01       	movw	r8, r14
-    160c:	2a 85       	ldd	r18, Y+10	; 0x0a
-    160e:	3b 85       	ldd	r19, Y+11	; 0x0b
-    1610:	82 1a       	sub	r8, r18
-    1612:	93 0a       	sbc	r9, r19
-    1614:	b7 fc       	sbrc	r11, 7
-    1616:	05 c0       	rjmp	.+10     	; 0x1622 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
-    1618:	30 e4       	ldi	r19, 0x40	; 64
-    161a:	a3 16       	cp	r10, r19
-    161c:	b1 04       	cpc	r11, r1
-    161e:	0c f4       	brge	.+2      	; 0x1622 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
-    1620:	bc c0       	rjmp	.+376    	; 0x179a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x272>
-    1622:	97 fc       	sbrc	r9, 7
-    1624:	05 c0       	rjmp	.+10     	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    1626:	90 e4       	ldi	r25, 0x40	; 64
-    1628:	89 16       	cp	r8, r25
-    162a:	91 04       	cpc	r9, r1
-    162c:	0c f4       	brge	.+2      	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    162e:	df c0       	rjmp	.+446    	; 0x17ee <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2c6>
-    1630:	46 01       	movw	r8, r12
-    1632:	8a 85       	ldd	r24, Y+10	; 0x0a
-    1634:	9b 85       	ldd	r25, Y+11	; 0x0b
-    1636:	88 1a       	sub	r8, r24
-    1638:	99 0a       	sbc	r9, r25
-    163a:	2d 81       	ldd	r18, Y+5	; 0x05
-    163c:	3e 81       	ldd	r19, Y+6	; 0x06
-    163e:	20 38       	cpi	r18, 0x80	; 128
-    1640:	31 05       	cpc	r19, r1
-    1642:	08 f0       	brcs	.+2      	; 0x1646 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x11e>
-    1644:	71 c0       	rjmp	.+226    	; 0x1728 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x200>
-    1646:	57 01       	movw	r10, r14
-    1648:	a6 18       	sub	r10, r6
-    164a:	b7 08       	sbc	r11, r7
-    164c:	37 fc       	sbrc	r3, 7
-    164e:	05 c0       	rjmp	.+10     	; 0x165a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
-    1650:	30 e4       	ldi	r19, 0x40	; 64
-    1652:	23 16       	cp	r2, r19
-    1654:	31 04       	cpc	r3, r1
-    1656:	0c f4       	brge	.+2      	; 0x165a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
-    1658:	de c0       	rjmp	.+444    	; 0x1816 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2ee>
-    165a:	b7 fc       	sbrc	r11, 7
-    165c:	05 c0       	rjmp	.+10     	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    165e:	90 e4       	ldi	r25, 0x40	; 64
-    1660:	a9 16       	cp	r10, r25
-    1662:	b1 04       	cpc	r11, r1
-    1664:	0c f4       	brge	.+2      	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    1666:	b2 c0       	rjmp	.+356    	; 0x17cc <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2a4>
-    1668:	8b 81       	ldd	r24, Y+3	; 0x03
-    166a:	9c 81       	ldd	r25, Y+4	; 0x04
-    166c:	01 97       	sbiw	r24, 0x01	; 1
-    166e:	9c 83       	std	Y+4, r25	; 0x04
-    1670:	8b 83       	std	Y+3, r24	; 0x03
-    1672:	29 81       	ldd	r18, Y+1	; 0x01
-    1674:	3a 81       	ldd	r19, Y+2	; 0x02
-    1676:	2f 5f       	subi	r18, 0xFF	; 255
-    1678:	3f 4f       	sbci	r19, 0xFF	; 255
-    167a:	3a 83       	std	Y+2, r19	; 0x02
-    167c:	29 83       	std	Y+1, r18	; 0x01
-    167e:	3f ef       	ldi	r19, 0xFF	; 255
-    1680:	23 1a       	sub	r2, r19
-    1682:	33 0a       	sbc	r3, r19
-    1684:	8a 85       	ldd	r24, Y+10	; 0x0a
-    1686:	9b 85       	ldd	r25, Y+11	; 0x0b
-    1688:	68 16       	cp	r6, r24
-    168a:	79 06       	cpc	r7, r25
-    168c:	0c f0       	brlt	.+2      	; 0x1690 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x168>
-    168e:	6c c0       	rjmp	.+216    	; 0x1768 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x240>
-    1690:	17 fd       	sbrc	r17, 7
-    1692:	11 c0       	rjmp	.+34     	; 0x16b6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x18e>
-    1694:	2a 85       	ldd	r18, Y+10	; 0x0a
-    1696:	3b 85       	ldd	r19, Y+11	; 0x0b
-    1698:	21 50       	subi	r18, 0x01	; 1
-    169a:	31 09       	sbc	r19, r1
-    169c:	3b 87       	std	Y+11, r19	; 0x0b
-    169e:	2a 87       	std	Y+10, r18	; 0x0a
-    16a0:	8f 81       	ldd	r24, Y+7	; 0x07
-    16a2:	98 85       	ldd	r25, Y+8	; 0x08
-    16a4:	02 96       	adiw	r24, 0x02	; 2
-    16a6:	98 87       	std	Y+8, r25	; 0x08
-    16a8:	8f 83       	std	Y+7, r24	; 0x07
-    16aa:	08 0f       	add	r16, r24
-    16ac:	19 1f       	adc	r17, r25
-    16ae:	2c 0d       	add	r18, r12
-    16b0:	3d 1d       	adc	r19, r13
-    16b2:	3e 83       	std	Y+6, r19	; 0x06
-    16b4:	2d 83       	std	Y+5, r18	; 0x05
-    16b6:	9f ef       	ldi	r25, 0xFF	; 255
-    16b8:	69 1a       	sub	r6, r25
-    16ba:	79 0a       	sbc	r7, r25
-    16bc:	22 e0       	ldi	r18, 0x02	; 2
-    16be:	42 0e       	add	r4, r18
-    16c0:	51 1c       	adc	r5, r1
-    16c2:	04 0d       	add	r16, r4
-    16c4:	15 1d       	adc	r17, r5
-    16c6:	aa 84       	ldd	r10, Y+10	; 0x0a
-    16c8:	bb 84       	ldd	r11, Y+11	; 0x0b
-    16ca:	ae 0c       	add	r10, r14
-    16cc:	bf 1c       	adc	r11, r15
-    16ce:	89 81       	ldd	r24, Y+1	; 0x01
-    16d0:	9a 81       	ldd	r25, Y+2	; 0x02
-    16d2:	80 38       	cpi	r24, 0x80	; 128
-    16d4:	91 05       	cpc	r25, r1
-    16d6:	08 f4       	brcc	.+2      	; 0x16da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1b2>
-    16d8:	98 cf       	rjmp	.-208    	; 0x160a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xe2>
-    16da:	2b 81       	ldd	r18, Y+3	; 0x03
-    16dc:	3c 81       	ldd	r19, Y+4	; 0x04
-    16de:	20 38       	cpi	r18, 0x80	; 128
-    16e0:	31 05       	cpc	r19, r1
-    16e2:	08 f0       	brcs	.+2      	; 0x16e6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1be>
-    16e4:	a5 cf       	rjmp	.-182    	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    16e6:	47 01       	movw	r8, r14
-    16e8:	8a 85       	ldd	r24, Y+10	; 0x0a
-    16ea:	9b 85       	ldd	r25, Y+11	; 0x0b
-    16ec:	88 1a       	sub	r8, r24
-    16ee:	99 0a       	sbc	r9, r25
-    16f0:	b7 fc       	sbrc	r11, 7
-    16f2:	a2 c0       	rjmp	.+324    	; 0x1838 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x310>
-    16f4:	80 e4       	ldi	r24, 0x40	; 64
-    16f6:	a8 16       	cp	r10, r24
-    16f8:	b1 04       	cpc	r11, r1
-    16fa:	0c f4       	brge	.+2      	; 0x16fe <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1d6>
-    16fc:	59 c0       	rjmp	.+178    	; 0x17b0 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x288>
-    16fe:	c6 01       	movw	r24, r12
-    1700:	86 19       	sub	r24, r6
-    1702:	97 09       	sbc	r25, r7
-    1704:	80 38       	cpi	r24, 0x80	; 128
-    1706:	91 05       	cpc	r25, r1
-    1708:	08 f0       	brcs	.+2      	; 0x170c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1e4>
-    170a:	92 cf       	rjmp	.-220    	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    170c:	97 fc       	sbrc	r9, 7
-    170e:	90 cf       	rjmp	.-224    	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    1710:	20 e4       	ldi	r18, 0x40	; 64
-    1712:	82 16       	cp	r8, r18
-    1714:	91 04       	cpc	r9, r1
-    1716:	0c f0       	brlt	.+2      	; 0x171a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1f2>
-    1718:	8b cf       	rjmp	.-234    	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    171a:	49 85       	ldd	r20, Y+9	; 0x09
-    171c:	b4 01       	movw	r22, r8
-    171e:	8b 81       	ldd	r24, Y+3	; 0x03
-    1720:	9c 81       	ldd	r25, Y+4	; 0x04
-    1722:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1726:	84 cf       	rjmp	.-248    	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    1728:	90 e8       	ldi	r25, 0x80	; 128
-    172a:	89 16       	cp	r8, r25
-    172c:	91 04       	cpc	r9, r1
-    172e:	08 f0       	brcs	.+2      	; 0x1732 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x20a>
-    1730:	9b cf       	rjmp	.-202    	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    1732:	57 01       	movw	r10, r14
-    1734:	a6 18       	sub	r10, r6
-    1736:	b7 08       	sbc	r11, r7
-    1738:	37 fc       	sbrc	r3, 7
-    173a:	09 c0       	rjmp	.+18     	; 0x174e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x226>
-    173c:	20 e4       	ldi	r18, 0x40	; 64
-    173e:	22 16       	cp	r2, r18
-    1740:	31 04       	cpc	r3, r1
-    1742:	2c f4       	brge	.+10     	; 0x174e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x226>
-    1744:	49 85       	ldd	r20, Y+9	; 0x09
-    1746:	b1 01       	movw	r22, r2
-    1748:	c4 01       	movw	r24, r8
-    174a:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    174e:	b7 fc       	sbrc	r11, 7
-    1750:	8b cf       	rjmp	.-234    	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    1752:	30 e4       	ldi	r19, 0x40	; 64
-    1754:	a3 16       	cp	r10, r19
-    1756:	b1 04       	cpc	r11, r1
-    1758:	0c f0       	brlt	.+2      	; 0x175c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x234>
-    175a:	86 cf       	rjmp	.-244    	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    175c:	49 85       	ldd	r20, Y+9	; 0x09
-    175e:	b5 01       	movw	r22, r10
-    1760:	c4 01       	movw	r24, r8
-    1762:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1766:	80 cf       	rjmp	.-256    	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    1768:	2b 96       	adiw	r28, 0x0b	; 11
-    176a:	0f b6       	in	r0, 0x3f	; 63
-    176c:	f8 94       	cli
-    176e:	de bf       	out	0x3e, r29	; 62
-    1770:	0f be       	out	0x3f, r0	; 63
-    1772:	cd bf       	out	0x3d, r28	; 61
-    1774:	df 91       	pop	r29
-    1776:	cf 91       	pop	r28
-    1778:	1f 91       	pop	r17
-    177a:	0f 91       	pop	r16
-    177c:	ff 90       	pop	r15
-    177e:	ef 90       	pop	r14
-    1780:	df 90       	pop	r13
-    1782:	cf 90       	pop	r12
-    1784:	bf 90       	pop	r11
-    1786:	af 90       	pop	r10
-    1788:	9f 90       	pop	r9
-    178a:	8f 90       	pop	r8
-    178c:	7f 90       	pop	r7
-    178e:	6f 90       	pop	r6
-    1790:	5f 90       	pop	r5
-    1792:	4f 90       	pop	r4
-    1794:	3f 90       	pop	r3
-    1796:	2f 90       	pop	r2
-    1798:	08 95       	ret
-    179a:	49 85       	ldd	r20, Y+9	; 0x09
-    179c:	b5 01       	movw	r22, r10
-    179e:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    17a2:	c6 01       	movw	r24, r12
-    17a4:	86 19       	sub	r24, r6
-    17a6:	97 09       	sbc	r25, r7
-    17a8:	80 38       	cpi	r24, 0x80	; 128
-    17aa:	91 05       	cpc	r25, r1
-    17ac:	08 f0       	brcs	.+2      	; 0x17b0 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x288>
-    17ae:	39 cf       	rjmp	.-398    	; 0x1622 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
-    17b0:	49 85       	ldd	r20, Y+9	; 0x09
-    17b2:	b5 01       	movw	r22, r10
-    17b4:	8b 81       	ldd	r24, Y+3	; 0x03
-    17b6:	9c 81       	ldd	r25, Y+4	; 0x04
-    17b8:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    17bc:	c3 01       	movw	r24, r6
-    17be:	8c 0d       	add	r24, r12
-    17c0:	9d 1d       	adc	r25, r13
-    17c2:	80 38       	cpi	r24, 0x80	; 128
-    17c4:	91 05       	cpc	r25, r1
-    17c6:	08 f0       	brcs	.+2      	; 0x17ca <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2a2>
-    17c8:	a1 cf       	rjmp	.-190    	; 0x170c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1e4>
-    17ca:	2b cf       	rjmp	.-426    	; 0x1622 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
-    17cc:	49 85       	ldd	r20, Y+9	; 0x09
-    17ce:	b5 01       	movw	r22, r10
-    17d0:	8d 81       	ldd	r24, Y+5	; 0x05
-    17d2:	9e 81       	ldd	r25, Y+6	; 0x06
-    17d4:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    17d8:	20 e8       	ldi	r18, 0x80	; 128
-    17da:	82 16       	cp	r8, r18
-    17dc:	91 04       	cpc	r9, r1
-    17de:	08 f0       	brcs	.+2      	; 0x17e2 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2ba>
-    17e0:	43 cf       	rjmp	.-378    	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    17e2:	49 85       	ldd	r20, Y+9	; 0x09
-    17e4:	b5 01       	movw	r22, r10
-    17e6:	c4 01       	movw	r24, r8
-    17e8:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    17ec:	3d cf       	rjmp	.-390    	; 0x1668 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
-    17ee:	49 85       	ldd	r20, Y+9	; 0x09
-    17f0:	b4 01       	movw	r22, r8
-    17f2:	89 81       	ldd	r24, Y+1	; 0x01
-    17f4:	9a 81       	ldd	r25, Y+2	; 0x02
-    17f6:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    17fa:	c6 01       	movw	r24, r12
-    17fc:	86 19       	sub	r24, r6
-    17fe:	97 09       	sbc	r25, r7
-    1800:	80 38       	cpi	r24, 0x80	; 128
-    1802:	91 05       	cpc	r25, r1
-    1804:	08 f0       	brcs	.+2      	; 0x1808 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2e0>
-    1806:	14 cf       	rjmp	.-472    	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    1808:	49 85       	ldd	r20, Y+9	; 0x09
-    180a:	b4 01       	movw	r22, r8
-    180c:	8b 81       	ldd	r24, Y+3	; 0x03
-    180e:	9c 81       	ldd	r25, Y+4	; 0x04
-    1810:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1814:	0d cf       	rjmp	.-486    	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
-    1816:	49 85       	ldd	r20, Y+9	; 0x09
-    1818:	b1 01       	movw	r22, r2
-    181a:	8d 81       	ldd	r24, Y+5	; 0x05
-    181c:	9e 81       	ldd	r25, Y+6	; 0x06
-    181e:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1822:	80 e8       	ldi	r24, 0x80	; 128
-    1824:	88 16       	cp	r8, r24
-    1826:	91 04       	cpc	r9, r1
-    1828:	08 f0       	brcs	.+2      	; 0x182c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x304>
-    182a:	17 cf       	rjmp	.-466    	; 0x165a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
-    182c:	49 85       	ldd	r20, Y+9	; 0x09
-    182e:	b1 01       	movw	r22, r2
-    1830:	c4 01       	movw	r24, r8
-    1832:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1836:	11 cf       	rjmp	.-478    	; 0x165a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
-    1838:	c3 01       	movw	r24, r6
-    183a:	8c 0d       	add	r24, r12
-    183c:	9d 1d       	adc	r25, r13
-    183e:	80 38       	cpi	r24, 0x80	; 128
-    1840:	91 05       	cpc	r25, r1
-    1842:	08 f4       	brcc	.+2      	; 0x1846 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x31e>
-    1844:	ee ce       	rjmp	.-548    	; 0x1622 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
-    1846:	62 cf       	rjmp	.-316    	; 0x170c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1e4>
-    1848:	56 01       	movw	r10, r12
-    184a:	2a 85       	ldd	r18, Y+10	; 0x0a
-    184c:	3b 85       	ldd	r19, Y+11	; 0x0b
-    184e:	a2 1a       	sub	r10, r18
-    1850:	b3 0a       	sbc	r11, r19
-    1852:	30 e8       	ldi	r19, 0x80	; 128
-    1854:	a3 16       	cp	r10, r19
-    1856:	b1 04       	cpc	r11, r1
-    1858:	08 f0       	brcs	.+2      	; 0x185c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x334>
-    185a:	bf ce       	rjmp	.-642    	; 0x15da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
-    185c:	f7 fc       	sbrc	r15, 7
-    185e:	bd ce       	rjmp	.-646    	; 0x15da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
-    1860:	80 e4       	ldi	r24, 0x40	; 64
-    1862:	e8 16       	cp	r14, r24
-    1864:	f1 04       	cpc	r15, r1
-    1866:	0c f0       	brlt	.+2      	; 0x186a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x342>
-    1868:	b8 ce       	rjmp	.-656    	; 0x15da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
-    186a:	49 85       	ldd	r20, Y+9	; 0x09
-    186c:	b7 01       	movw	r22, r14
-    186e:	c5 01       	movw	r24, r10
-    1870:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1874:	b2 ce       	rjmp	.-668    	; 0x15da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
-    1876:	49 85       	ldd	r20, Y+9	; 0x09
-    1878:	c6 01       	movw	r24, r12
-    187a:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    187e:	97 ce       	rjmp	.-722    	; 0x15ae <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x86>
-    1880:	49 85       	ldd	r20, Y+9	; 0x09
-    1882:	b7 01       	movw	r22, r14
-    1884:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1888:	80 e8       	ldi	r24, 0x80	; 128
-    188a:	a8 16       	cp	r10, r24
-    188c:	b1 04       	cpc	r11, r1
-    188e:	68 f3       	brcs	.-38     	; 0x186a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x342>
-    1890:	a4 ce       	rjmp	.-696    	; 0x15da <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
-    1892:	49 85       	ldd	r20, Y+9	; 0x09
-    1894:	c6 01       	movw	r24, r12
-    1896:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    189a:	80 ce       	rjmp	.-768    	; 0x159c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x74>
+00001532 <Arduboy2Base::getPixel(unsigned char, unsigned char)>:
+    1532:	46 2f       	mov	r20, r22
+    1534:	47 70       	andi	r20, 0x07	; 7
+    1536:	66 95       	lsr	r22
+    1538:	66 95       	lsr	r22
+    153a:	66 95       	lsr	r22
+    153c:	90 e8       	ldi	r25, 0x80	; 128
+    153e:	69 9f       	mul	r22, r25
+    1540:	b0 01       	movw	r22, r0
+    1542:	11 24       	eor	r1, r1
+    1544:	66 5c       	subi	r22, 0xC6	; 198
+    1546:	7e 4f       	sbci	r23, 0xFE	; 254
+    1548:	86 0f       	add	r24, r22
+    154a:	97 2f       	mov	r25, r23
+    154c:	91 1d       	adc	r25, r1
+    154e:	fc 01       	movw	r30, r24
+    1550:	80 81       	ld	r24, Z
+    1552:	90 e0       	ldi	r25, 0x00	; 0
+    1554:	21 e0       	ldi	r18, 0x01	; 1
+    1556:	30 e0       	ldi	r19, 0x00	; 0
+    1558:	04 2e       	mov	r0, r20
+    155a:	02 c0       	rjmp	.+4      	; 0x1560 <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x2e>
+    155c:	22 0f       	add	r18, r18
+    155e:	33 1f       	adc	r19, r19
+    1560:	0a 94       	dec	r0
+    1562:	e2 f7       	brpl	.-8      	; 0x155c <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x2a>
+    1564:	82 23       	and	r24, r18
+    1566:	93 23       	and	r25, r19
+    1568:	02 c0       	rjmp	.+4      	; 0x156e <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x3c>
+    156a:	95 95       	asr	r25
+    156c:	87 95       	ror	r24
+    156e:	4a 95       	dec	r20
+    1570:	e2 f7       	brpl	.-8      	; 0x156a <Arduboy2Base::getPixel(unsigned char, unsigned char)+0x38>
+    1572:	08 95       	ret
 
-0000189c <Arduboy2Base::drawLine(int, int, int, int, unsigned char)>:
-    189c:	2f 92       	push	r2
-    189e:	3f 92       	push	r3
-    18a0:	4f 92       	push	r4
-    18a2:	5f 92       	push	r5
-    18a4:	6f 92       	push	r6
-    18a6:	7f 92       	push	r7
-    18a8:	8f 92       	push	r8
-    18aa:	9f 92       	push	r9
-    18ac:	af 92       	push	r10
-    18ae:	bf 92       	push	r11
-    18b0:	cf 92       	push	r12
-    18b2:	df 92       	push	r13
-    18b4:	ef 92       	push	r14
-    18b6:	ff 92       	push	r15
-    18b8:	0f 93       	push	r16
-    18ba:	1f 93       	push	r17
-    18bc:	cf 93       	push	r28
-    18be:	df 93       	push	r29
-    18c0:	00 d0       	rcall	.+0      	; 0x18c2 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x26>
-    18c2:	1f 92       	push	r1
-    18c4:	cd b7       	in	r28, 0x3d	; 61
-    18c6:	de b7       	in	r29, 0x3e	; 62
-    18c8:	9b 83       	std	Y+3, r25	; 0x03
-    18ca:	8a 83       	std	Y+2, r24	; 0x02
-    18cc:	7b 01       	movw	r14, r22
-    18ce:	6a 01       	movw	r12, r20
-    18d0:	09 83       	std	Y+1, r16	; 0x01
-    18d2:	39 01       	movw	r6, r18
-    18d4:	66 1a       	sub	r6, r22
-    18d6:	77 0a       	sbc	r7, r23
-    18d8:	77 fe       	sbrs	r7, 7
-    18da:	03 c0       	rjmp	.+6      	; 0x18e2 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x46>
-    18dc:	71 94       	neg	r7
-    18de:	61 94       	neg	r6
-    18e0:	71 08       	sbc	r7, r1
-    18e2:	56 01       	movw	r10, r12
-    18e4:	8a 81       	ldd	r24, Y+2	; 0x02
-    18e6:	9b 81       	ldd	r25, Y+3	; 0x03
-    18e8:	a8 1a       	sub	r10, r24
-    18ea:	b9 0a       	sbc	r11, r25
-    18ec:	b7 fe       	sbrs	r11, 7
-    18ee:	03 c0       	rjmp	.+6      	; 0x18f6 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x5a>
-    18f0:	b1 94       	neg	r11
-    18f2:	a1 94       	neg	r10
-    18f4:	b1 08       	sbc	r11, r1
-    18f6:	a6 14       	cp	r10, r6
-    18f8:	b7 04       	cpc	r11, r7
-    18fa:	5c f4       	brge	.+22     	; 0x1912 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x76>
-    18fc:	9c 2d       	mov	r25, r12
-    18fe:	8d 2d       	mov	r24, r13
-    1900:	69 01       	movw	r12, r18
-    1902:	29 2f       	mov	r18, r25
-    1904:	38 2f       	mov	r19, r24
-    1906:	9a 81       	ldd	r25, Y+2	; 0x02
-    1908:	8b 81       	ldd	r24, Y+3	; 0x03
-    190a:	fb 82       	std	Y+3, r15	; 0x03
-    190c:	ea 82       	std	Y+2, r14	; 0x02
-    190e:	e9 2e       	mov	r14, r25
-    1910:	f8 2e       	mov	r15, r24
-    1912:	8a 81       	ldd	r24, Y+2	; 0x02
-    1914:	9b 81       	ldd	r25, Y+3	; 0x03
-    1916:	c8 16       	cp	r12, r24
-    1918:	d9 06       	cpc	r13, r25
-    191a:	0c f0       	brlt	.+2      	; 0x191e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x82>
-    191c:	5e c0       	rjmp	.+188    	; 0x19da <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x13e>
-    191e:	1c 01       	movw	r2, r24
-    1920:	2c 18       	sub	r2, r12
-    1922:	3d 08       	sbc	r3, r13
-    1924:	27 01       	movw	r4, r14
-    1926:	42 1a       	sub	r4, r18
-    1928:	53 0a       	sbc	r5, r19
-    192a:	57 fc       	sbrc	r5, 7
-    192c:	7e c0       	rjmp	.+252    	; 0x1a2a <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x18e>
-    192e:	81 01       	movw	r16, r2
-    1930:	15 95       	asr	r17
-    1932:	07 95       	ror	r16
-    1934:	81 e0       	ldi	r24, 0x01	; 1
-    1936:	2e 15       	cp	r18, r14
-    1938:	3f 05       	cpc	r19, r15
-    193a:	0c f0       	brlt	.+2      	; 0x193e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xa2>
-    193c:	62 c0       	rjmp	.+196    	; 0x1a02 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x166>
-    193e:	79 01       	movw	r14, r18
-    1940:	2a 81       	ldd	r18, Y+2	; 0x02
-    1942:	9b 81       	ldd	r25, Y+3	; 0x03
-    1944:	db 82       	std	Y+3, r13	; 0x03
-    1946:	ca 82       	std	Y+2, r12	; 0x02
-    1948:	c2 2e       	mov	r12, r18
-    194a:	d9 2e       	mov	r13, r25
-    194c:	88 2e       	mov	r8, r24
-    194e:	88 0f       	add	r24, r24
-    1950:	99 08       	sbc	r9, r9
-    1952:	1a c0       	rjmp	.+52     	; 0x1988 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xec>
-    1954:	90 e8       	ldi	r25, 0x80	; 128
-    1956:	e9 16       	cp	r14, r25
-    1958:	f1 04       	cpc	r15, r1
-    195a:	30 f4       	brcc	.+12     	; 0x1968 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
-    195c:	8a 81       	ldd	r24, Y+2	; 0x02
-    195e:	9b 81       	ldd	r25, Y+3	; 0x03
-    1960:	80 34       	cpi	r24, 0x40	; 64
-    1962:	91 05       	cpc	r25, r1
-    1964:	08 f4       	brcc	.+2      	; 0x1968 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
-    1966:	4f c0       	rjmp	.+158    	; 0x1a06 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x16a>
-    1968:	04 19       	sub	r16, r4
-    196a:	15 09       	sbc	r17, r5
-    196c:	17 ff       	sbrs	r17, 7
-    196e:	04 c0       	rjmp	.+8      	; 0x1978 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xdc>
-    1970:	e8 0c       	add	r14, r8
-    1972:	f9 1c       	adc	r15, r9
-    1974:	02 0d       	add	r16, r2
-    1976:	13 1d       	adc	r17, r3
-    1978:	8a 81       	ldd	r24, Y+2	; 0x02
-    197a:	9b 81       	ldd	r25, Y+3	; 0x03
-    197c:	01 96       	adiw	r24, 0x01	; 1
-    197e:	9b 83       	std	Y+3, r25	; 0x03
-    1980:	8a 83       	std	Y+2, r24	; 0x02
-    1982:	c8 16       	cp	r12, r24
-    1984:	d9 06       	cpc	r13, r25
-    1986:	9c f0       	brlt	.+38     	; 0x19ae <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x112>
-    1988:	a6 14       	cp	r10, r6
-    198a:	b7 04       	cpc	r11, r7
-    198c:	1c f3       	brlt	.-58     	; 0x1954 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb8>
-    198e:	8a 81       	ldd	r24, Y+2	; 0x02
-    1990:	9b 81       	ldd	r25, Y+3	; 0x03
-    1992:	80 38       	cpi	r24, 0x80	; 128
-    1994:	91 05       	cpc	r25, r1
-    1996:	40 f7       	brcc	.-48     	; 0x1968 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
-    1998:	90 e4       	ldi	r25, 0x40	; 64
-    199a:	e9 16       	cp	r14, r25
-    199c:	f1 04       	cpc	r15, r1
-    199e:	20 f7       	brcc	.-56     	; 0x1968 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
-    19a0:	49 81       	ldd	r20, Y+1	; 0x01
-    19a2:	b7 01       	movw	r22, r14
-    19a4:	8a 81       	ldd	r24, Y+2	; 0x02
-    19a6:	9b 81       	ldd	r25, Y+3	; 0x03
-    19a8:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    19ac:	dd cf       	rjmp	.-70     	; 0x1968 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
-    19ae:	0f 90       	pop	r0
-    19b0:	0f 90       	pop	r0
-    19b2:	0f 90       	pop	r0
-    19b4:	df 91       	pop	r29
-    19b6:	cf 91       	pop	r28
-    19b8:	1f 91       	pop	r17
-    19ba:	0f 91       	pop	r16
-    19bc:	ff 90       	pop	r15
-    19be:	ef 90       	pop	r14
-    19c0:	df 90       	pop	r13
-    19c2:	cf 90       	pop	r12
-    19c4:	bf 90       	pop	r11
-    19c6:	af 90       	pop	r10
-    19c8:	9f 90       	pop	r9
-    19ca:	8f 90       	pop	r8
-    19cc:	7f 90       	pop	r7
-    19ce:	6f 90       	pop	r6
-    19d0:	5f 90       	pop	r5
-    19d2:	4f 90       	pop	r4
-    19d4:	3f 90       	pop	r3
-    19d6:	2f 90       	pop	r2
-    19d8:	08 95       	ret
-    19da:	16 01       	movw	r2, r12
-    19dc:	8a 81       	ldd	r24, Y+2	; 0x02
-    19de:	9b 81       	ldd	r25, Y+3	; 0x03
-    19e0:	28 1a       	sub	r2, r24
-    19e2:	39 0a       	sbc	r3, r25
-    19e4:	29 01       	movw	r4, r18
-    19e6:	4e 18       	sub	r4, r14
-    19e8:	5f 08       	sbc	r5, r15
-    19ea:	57 fc       	sbrc	r5, 7
-    19ec:	12 c0       	rjmp	.+36     	; 0x1a12 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x176>
-    19ee:	81 01       	movw	r16, r2
-    19f0:	15 95       	asr	r17
-    19f2:	07 95       	ror	r16
-    19f4:	8f ef       	ldi	r24, 0xFF	; 255
-    19f6:	e2 16       	cp	r14, r18
-    19f8:	f3 06       	cpc	r15, r19
-    19fa:	0c f0       	brlt	.+2      	; 0x19fe <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x162>
-    19fc:	a7 cf       	rjmp	.-178    	; 0x194c <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb0>
-    19fe:	81 e0       	ldi	r24, 0x01	; 1
-    1a00:	a5 cf       	rjmp	.-182    	; 0x194c <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb0>
-    1a02:	8f ef       	ldi	r24, 0xFF	; 255
-    1a04:	9c cf       	rjmp	.-200    	; 0x193e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xa2>
-    1a06:	49 81       	ldd	r20, Y+1	; 0x01
-    1a08:	bc 01       	movw	r22, r24
-    1a0a:	c7 01       	movw	r24, r14
-    1a0c:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1a10:	ab cf       	rjmp	.-170    	; 0x1968 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
-    1a12:	51 94       	neg	r5
-    1a14:	41 94       	neg	r4
-    1a16:	51 08       	sbc	r5, r1
-    1a18:	81 01       	movw	r16, r2
-    1a1a:	15 95       	asr	r17
-    1a1c:	07 95       	ror	r16
-    1a1e:	8f ef       	ldi	r24, 0xFF	; 255
-    1a20:	e2 16       	cp	r14, r18
-    1a22:	f3 06       	cpc	r15, r19
-    1a24:	0c f0       	brlt	.+2      	; 0x1a28 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x18c>
-    1a26:	92 cf       	rjmp	.-220    	; 0x194c <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb0>
-    1a28:	ea cf       	rjmp	.-44     	; 0x19fe <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x162>
-    1a2a:	51 94       	neg	r5
-    1a2c:	41 94       	neg	r4
-    1a2e:	51 08       	sbc	r5, r1
-    1a30:	81 01       	movw	r16, r2
-    1a32:	15 95       	asr	r17
-    1a34:	07 95       	ror	r16
-    1a36:	81 e0       	ldi	r24, 0x01	; 1
-    1a38:	2e 15       	cp	r18, r14
-    1a3a:	3f 05       	cpc	r19, r15
-    1a3c:	0c f4       	brge	.+2      	; 0x1a40 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x1a4>
-    1a3e:	7f cf       	rjmp	.-258    	; 0x193e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xa2>
-    1a40:	e0 cf       	rjmp	.-64     	; 0x1a02 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x166>
+00001574 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)>:
+    1574:	2f 92       	push	r2
+    1576:	3f 92       	push	r3
+    1578:	4f 92       	push	r4
+    157a:	5f 92       	push	r5
+    157c:	6f 92       	push	r6
+    157e:	7f 92       	push	r7
+    1580:	8f 92       	push	r8
+    1582:	9f 92       	push	r9
+    1584:	af 92       	push	r10
+    1586:	bf 92       	push	r11
+    1588:	cf 92       	push	r12
+    158a:	df 92       	push	r13
+    158c:	ef 92       	push	r14
+    158e:	ff 92       	push	r15
+    1590:	0f 93       	push	r16
+    1592:	1f 93       	push	r17
+    1594:	cf 93       	push	r28
+    1596:	df 93       	push	r29
+    1598:	cd b7       	in	r28, 0x3d	; 61
+    159a:	de b7       	in	r29, 0x3e	; 62
+    159c:	2b 97       	sbiw	r28, 0x0b	; 11
+    159e:	0f b6       	in	r0, 0x3f	; 63
+    15a0:	f8 94       	cli
+    15a2:	de bf       	out	0x3e, r29	; 62
+    15a4:	0f be       	out	0x3f, r0	; 63
+    15a6:	cd bf       	out	0x3d, r28	; 61
+    15a8:	6c 01       	movw	r12, r24
+    15aa:	7b 01       	movw	r14, r22
+    15ac:	29 87       	std	Y+9, r18	; 0x09
+    15ae:	24 2f       	mov	r18, r20
+    15b0:	30 e0       	ldi	r19, 0x00	; 0
+    15b2:	3b 87       	std	Y+11, r19	; 0x0b
+    15b4:	2a 87       	std	Y+10, r18	; 0x0a
+    15b6:	01 e0       	ldi	r16, 0x01	; 1
+    15b8:	10 e0       	ldi	r17, 0x00	; 0
+    15ba:	02 1b       	sub	r16, r18
+    15bc:	13 0b       	sbc	r17, r19
+    15be:	c9 01       	movw	r24, r18
+    15c0:	91 95       	neg	r25
+    15c2:	81 95       	neg	r24
+    15c4:	91 09       	sbc	r25, r1
+    15c6:	9c 01       	movw	r18, r24
+    15c8:	22 0f       	add	r18, r18
+    15ca:	33 1f       	adc	r19, r19
+    15cc:	38 87       	std	Y+8, r19	; 0x08
+    15ce:	2f 83       	std	Y+7, r18	; 0x07
+    15d0:	30 e8       	ldi	r19, 0x80	; 128
+    15d2:	c3 16       	cp	r12, r19
+    15d4:	d1 04       	cpc	r13, r1
+    15d6:	88 f4       	brcc	.+34     	; 0x15fa <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x86>
+    15d8:	6a 85       	ldd	r22, Y+10	; 0x0a
+    15da:	7b 85       	ldd	r23, Y+11	; 0x0b
+    15dc:	6e 0d       	add	r22, r14
+    15de:	7f 1d       	adc	r23, r15
+    15e0:	60 34       	cpi	r22, 0x40	; 64
+    15e2:	71 05       	cpc	r23, r1
+    15e4:	08 f4       	brcc	.+2      	; 0x15e8 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x74>
+    15e6:	7b c1       	rjmp	.+758    	; 0x18de <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x36a>
+    15e8:	b7 01       	movw	r22, r14
+    15ea:	8a 85       	ldd	r24, Y+10	; 0x0a
+    15ec:	9b 85       	ldd	r25, Y+11	; 0x0b
+    15ee:	68 1b       	sub	r22, r24
+    15f0:	79 0b       	sbc	r23, r25
+    15f2:	60 34       	cpi	r22, 0x40	; 64
+    15f4:	71 05       	cpc	r23, r1
+    15f6:	08 f4       	brcc	.+2      	; 0x15fa <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x86>
+    15f8:	64 c1       	rjmp	.+712    	; 0x18c2 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x34e>
+    15fa:	8a 85       	ldd	r24, Y+10	; 0x0a
+    15fc:	9b 85       	ldd	r25, Y+11	; 0x0b
+    15fe:	8c 0d       	add	r24, r12
+    1600:	9d 1d       	adc	r25, r13
+    1602:	9e 83       	std	Y+6, r25	; 0x06
+    1604:	8d 83       	std	Y+5, r24	; 0x05
+    1606:	80 38       	cpi	r24, 0x80	; 128
+    1608:	91 05       	cpc	r25, r1
+    160a:	08 f0       	brcs	.+2      	; 0x160e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x9a>
+    160c:	43 c1       	rjmp	.+646    	; 0x1894 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x320>
+    160e:	f7 fc       	sbrc	r15, 7
+    1610:	0a c0       	rjmp	.+20     	; 0x1626 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
+    1612:	56 01       	movw	r10, r12
+    1614:	2a 85       	ldd	r18, Y+10	; 0x0a
+    1616:	3b 85       	ldd	r19, Y+11	; 0x0b
+    1618:	a2 1a       	sub	r10, r18
+    161a:	b3 0a       	sbc	r11, r19
+    161c:	30 e4       	ldi	r19, 0x40	; 64
+    161e:	e3 16       	cp	r14, r19
+    1620:	f1 04       	cpc	r15, r1
+    1622:	0c f4       	brge	.+2      	; 0x1626 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
+    1624:	53 c1       	rjmp	.+678    	; 0x18cc <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x358>
+    1626:	2a 85       	ldd	r18, Y+10	; 0x0a
+    1628:	3b 85       	ldd	r19, Y+11	; 0x0b
+    162a:	23 2b       	or	r18, r19
+    162c:	09 f4       	brne	.+2      	; 0x1630 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xbc>
+    162e:	c2 c0       	rjmp	.+388    	; 0x17b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x240>
+    1630:	c6 01       	movw	r24, r12
+    1632:	01 97       	sbiw	r24, 0x01	; 1
+    1634:	9c 83       	std	Y+4, r25	; 0x04
+    1636:	8b 83       	std	Y+3, r24	; 0x03
+    1638:	96 01       	movw	r18, r12
+    163a:	2f 5f       	subi	r18, 0xFF	; 255
+    163c:	3f 4f       	sbci	r19, 0xFF	; 255
+    163e:	3a 83       	std	Y+2, r19	; 0x02
+    1640:	29 83       	std	Y+1, r18	; 0x01
+    1642:	17 01       	movw	r2, r14
+    1644:	3f ef       	ldi	r19, 0xFF	; 255
+    1646:	23 1a       	sub	r2, r19
+    1648:	33 0a       	sbc	r3, r19
+    164a:	71 2c       	mov	r7, r1
+    164c:	61 2c       	mov	r6, r1
+    164e:	44 24       	eor	r4, r4
+    1650:	43 94       	inc	r4
+    1652:	51 2c       	mov	r5, r1
+    1654:	43 c0       	rjmp	.+134    	; 0x16dc <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x168>
+    1656:	47 01       	movw	r8, r14
+    1658:	2a 85       	ldd	r18, Y+10	; 0x0a
+    165a:	3b 85       	ldd	r19, Y+11	; 0x0b
+    165c:	82 1a       	sub	r8, r18
+    165e:	93 0a       	sbc	r9, r19
+    1660:	b7 fc       	sbrc	r11, 7
+    1662:	05 c0       	rjmp	.+10     	; 0x166e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
+    1664:	30 e4       	ldi	r19, 0x40	; 64
+    1666:	a3 16       	cp	r10, r19
+    1668:	b1 04       	cpc	r11, r1
+    166a:	0c f4       	brge	.+2      	; 0x166e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
+    166c:	bc c0       	rjmp	.+376    	; 0x17e6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x272>
+    166e:	97 fc       	sbrc	r9, 7
+    1670:	05 c0       	rjmp	.+10     	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    1672:	90 e4       	ldi	r25, 0x40	; 64
+    1674:	89 16       	cp	r8, r25
+    1676:	91 04       	cpc	r9, r1
+    1678:	0c f4       	brge	.+2      	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    167a:	df c0       	rjmp	.+446    	; 0x183a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2c6>
+    167c:	46 01       	movw	r8, r12
+    167e:	8a 85       	ldd	r24, Y+10	; 0x0a
+    1680:	9b 85       	ldd	r25, Y+11	; 0x0b
+    1682:	88 1a       	sub	r8, r24
+    1684:	99 0a       	sbc	r9, r25
+    1686:	2d 81       	ldd	r18, Y+5	; 0x05
+    1688:	3e 81       	ldd	r19, Y+6	; 0x06
+    168a:	20 38       	cpi	r18, 0x80	; 128
+    168c:	31 05       	cpc	r19, r1
+    168e:	08 f0       	brcs	.+2      	; 0x1692 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x11e>
+    1690:	71 c0       	rjmp	.+226    	; 0x1774 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x200>
+    1692:	57 01       	movw	r10, r14
+    1694:	a6 18       	sub	r10, r6
+    1696:	b7 08       	sbc	r11, r7
+    1698:	37 fc       	sbrc	r3, 7
+    169a:	05 c0       	rjmp	.+10     	; 0x16a6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
+    169c:	30 e4       	ldi	r19, 0x40	; 64
+    169e:	23 16       	cp	r2, r19
+    16a0:	31 04       	cpc	r3, r1
+    16a2:	0c f4       	brge	.+2      	; 0x16a6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
+    16a4:	de c0       	rjmp	.+444    	; 0x1862 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2ee>
+    16a6:	b7 fc       	sbrc	r11, 7
+    16a8:	05 c0       	rjmp	.+10     	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    16aa:	90 e4       	ldi	r25, 0x40	; 64
+    16ac:	a9 16       	cp	r10, r25
+    16ae:	b1 04       	cpc	r11, r1
+    16b0:	0c f4       	brge	.+2      	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    16b2:	b2 c0       	rjmp	.+356    	; 0x1818 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2a4>
+    16b4:	8b 81       	ldd	r24, Y+3	; 0x03
+    16b6:	9c 81       	ldd	r25, Y+4	; 0x04
+    16b8:	01 97       	sbiw	r24, 0x01	; 1
+    16ba:	9c 83       	std	Y+4, r25	; 0x04
+    16bc:	8b 83       	std	Y+3, r24	; 0x03
+    16be:	29 81       	ldd	r18, Y+1	; 0x01
+    16c0:	3a 81       	ldd	r19, Y+2	; 0x02
+    16c2:	2f 5f       	subi	r18, 0xFF	; 255
+    16c4:	3f 4f       	sbci	r19, 0xFF	; 255
+    16c6:	3a 83       	std	Y+2, r19	; 0x02
+    16c8:	29 83       	std	Y+1, r18	; 0x01
+    16ca:	3f ef       	ldi	r19, 0xFF	; 255
+    16cc:	23 1a       	sub	r2, r19
+    16ce:	33 0a       	sbc	r3, r19
+    16d0:	8a 85       	ldd	r24, Y+10	; 0x0a
+    16d2:	9b 85       	ldd	r25, Y+11	; 0x0b
+    16d4:	68 16       	cp	r6, r24
+    16d6:	79 06       	cpc	r7, r25
+    16d8:	0c f0       	brlt	.+2      	; 0x16dc <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x168>
+    16da:	6c c0       	rjmp	.+216    	; 0x17b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x240>
+    16dc:	17 fd       	sbrc	r17, 7
+    16de:	11 c0       	rjmp	.+34     	; 0x1702 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x18e>
+    16e0:	2a 85       	ldd	r18, Y+10	; 0x0a
+    16e2:	3b 85       	ldd	r19, Y+11	; 0x0b
+    16e4:	21 50       	subi	r18, 0x01	; 1
+    16e6:	31 09       	sbc	r19, r1
+    16e8:	3b 87       	std	Y+11, r19	; 0x0b
+    16ea:	2a 87       	std	Y+10, r18	; 0x0a
+    16ec:	8f 81       	ldd	r24, Y+7	; 0x07
+    16ee:	98 85       	ldd	r25, Y+8	; 0x08
+    16f0:	02 96       	adiw	r24, 0x02	; 2
+    16f2:	98 87       	std	Y+8, r25	; 0x08
+    16f4:	8f 83       	std	Y+7, r24	; 0x07
+    16f6:	08 0f       	add	r16, r24
+    16f8:	19 1f       	adc	r17, r25
+    16fa:	2c 0d       	add	r18, r12
+    16fc:	3d 1d       	adc	r19, r13
+    16fe:	3e 83       	std	Y+6, r19	; 0x06
+    1700:	2d 83       	std	Y+5, r18	; 0x05
+    1702:	9f ef       	ldi	r25, 0xFF	; 255
+    1704:	69 1a       	sub	r6, r25
+    1706:	79 0a       	sbc	r7, r25
+    1708:	22 e0       	ldi	r18, 0x02	; 2
+    170a:	42 0e       	add	r4, r18
+    170c:	51 1c       	adc	r5, r1
+    170e:	04 0d       	add	r16, r4
+    1710:	15 1d       	adc	r17, r5
+    1712:	aa 84       	ldd	r10, Y+10	; 0x0a
+    1714:	bb 84       	ldd	r11, Y+11	; 0x0b
+    1716:	ae 0c       	add	r10, r14
+    1718:	bf 1c       	adc	r11, r15
+    171a:	89 81       	ldd	r24, Y+1	; 0x01
+    171c:	9a 81       	ldd	r25, Y+2	; 0x02
+    171e:	80 38       	cpi	r24, 0x80	; 128
+    1720:	91 05       	cpc	r25, r1
+    1722:	08 f4       	brcc	.+2      	; 0x1726 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1b2>
+    1724:	98 cf       	rjmp	.-208    	; 0x1656 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xe2>
+    1726:	2b 81       	ldd	r18, Y+3	; 0x03
+    1728:	3c 81       	ldd	r19, Y+4	; 0x04
+    172a:	20 38       	cpi	r18, 0x80	; 128
+    172c:	31 05       	cpc	r19, r1
+    172e:	08 f0       	brcs	.+2      	; 0x1732 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1be>
+    1730:	a5 cf       	rjmp	.-182    	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    1732:	47 01       	movw	r8, r14
+    1734:	8a 85       	ldd	r24, Y+10	; 0x0a
+    1736:	9b 85       	ldd	r25, Y+11	; 0x0b
+    1738:	88 1a       	sub	r8, r24
+    173a:	99 0a       	sbc	r9, r25
+    173c:	b7 fc       	sbrc	r11, 7
+    173e:	a2 c0       	rjmp	.+324    	; 0x1884 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x310>
+    1740:	80 e4       	ldi	r24, 0x40	; 64
+    1742:	a8 16       	cp	r10, r24
+    1744:	b1 04       	cpc	r11, r1
+    1746:	0c f4       	brge	.+2      	; 0x174a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1d6>
+    1748:	59 c0       	rjmp	.+178    	; 0x17fc <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x288>
+    174a:	c6 01       	movw	r24, r12
+    174c:	86 19       	sub	r24, r6
+    174e:	97 09       	sbc	r25, r7
+    1750:	80 38       	cpi	r24, 0x80	; 128
+    1752:	91 05       	cpc	r25, r1
+    1754:	08 f0       	brcs	.+2      	; 0x1758 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1e4>
+    1756:	92 cf       	rjmp	.-220    	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    1758:	97 fc       	sbrc	r9, 7
+    175a:	90 cf       	rjmp	.-224    	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    175c:	20 e4       	ldi	r18, 0x40	; 64
+    175e:	82 16       	cp	r8, r18
+    1760:	91 04       	cpc	r9, r1
+    1762:	0c f0       	brlt	.+2      	; 0x1766 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1f2>
+    1764:	8b cf       	rjmp	.-234    	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    1766:	49 85       	ldd	r20, Y+9	; 0x09
+    1768:	b4 01       	movw	r22, r8
+    176a:	8b 81       	ldd	r24, Y+3	; 0x03
+    176c:	9c 81       	ldd	r25, Y+4	; 0x04
+    176e:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1772:	84 cf       	rjmp	.-248    	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    1774:	90 e8       	ldi	r25, 0x80	; 128
+    1776:	89 16       	cp	r8, r25
+    1778:	91 04       	cpc	r9, r1
+    177a:	08 f0       	brcs	.+2      	; 0x177e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x20a>
+    177c:	9b cf       	rjmp	.-202    	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    177e:	57 01       	movw	r10, r14
+    1780:	a6 18       	sub	r10, r6
+    1782:	b7 08       	sbc	r11, r7
+    1784:	37 fc       	sbrc	r3, 7
+    1786:	09 c0       	rjmp	.+18     	; 0x179a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x226>
+    1788:	20 e4       	ldi	r18, 0x40	; 64
+    178a:	22 16       	cp	r2, r18
+    178c:	31 04       	cpc	r3, r1
+    178e:	2c f4       	brge	.+10     	; 0x179a <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x226>
+    1790:	49 85       	ldd	r20, Y+9	; 0x09
+    1792:	b1 01       	movw	r22, r2
+    1794:	c4 01       	movw	r24, r8
+    1796:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    179a:	b7 fc       	sbrc	r11, 7
+    179c:	8b cf       	rjmp	.-234    	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    179e:	30 e4       	ldi	r19, 0x40	; 64
+    17a0:	a3 16       	cp	r10, r19
+    17a2:	b1 04       	cpc	r11, r1
+    17a4:	0c f0       	brlt	.+2      	; 0x17a8 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x234>
+    17a6:	86 cf       	rjmp	.-244    	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    17a8:	49 85       	ldd	r20, Y+9	; 0x09
+    17aa:	b5 01       	movw	r22, r10
+    17ac:	c4 01       	movw	r24, r8
+    17ae:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    17b2:	80 cf       	rjmp	.-256    	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    17b4:	2b 96       	adiw	r28, 0x0b	; 11
+    17b6:	0f b6       	in	r0, 0x3f	; 63
+    17b8:	f8 94       	cli
+    17ba:	de bf       	out	0x3e, r29	; 62
+    17bc:	0f be       	out	0x3f, r0	; 63
+    17be:	cd bf       	out	0x3d, r28	; 61
+    17c0:	df 91       	pop	r29
+    17c2:	cf 91       	pop	r28
+    17c4:	1f 91       	pop	r17
+    17c6:	0f 91       	pop	r16
+    17c8:	ff 90       	pop	r15
+    17ca:	ef 90       	pop	r14
+    17cc:	df 90       	pop	r13
+    17ce:	cf 90       	pop	r12
+    17d0:	bf 90       	pop	r11
+    17d2:	af 90       	pop	r10
+    17d4:	9f 90       	pop	r9
+    17d6:	8f 90       	pop	r8
+    17d8:	7f 90       	pop	r7
+    17da:	6f 90       	pop	r6
+    17dc:	5f 90       	pop	r5
+    17de:	4f 90       	pop	r4
+    17e0:	3f 90       	pop	r3
+    17e2:	2f 90       	pop	r2
+    17e4:	08 95       	ret
+    17e6:	49 85       	ldd	r20, Y+9	; 0x09
+    17e8:	b5 01       	movw	r22, r10
+    17ea:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    17ee:	c6 01       	movw	r24, r12
+    17f0:	86 19       	sub	r24, r6
+    17f2:	97 09       	sbc	r25, r7
+    17f4:	80 38       	cpi	r24, 0x80	; 128
+    17f6:	91 05       	cpc	r25, r1
+    17f8:	08 f0       	brcs	.+2      	; 0x17fc <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x288>
+    17fa:	39 cf       	rjmp	.-398    	; 0x166e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
+    17fc:	49 85       	ldd	r20, Y+9	; 0x09
+    17fe:	b5 01       	movw	r22, r10
+    1800:	8b 81       	ldd	r24, Y+3	; 0x03
+    1802:	9c 81       	ldd	r25, Y+4	; 0x04
+    1804:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1808:	c3 01       	movw	r24, r6
+    180a:	8c 0d       	add	r24, r12
+    180c:	9d 1d       	adc	r25, r13
+    180e:	80 38       	cpi	r24, 0x80	; 128
+    1810:	91 05       	cpc	r25, r1
+    1812:	08 f0       	brcs	.+2      	; 0x1816 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2a2>
+    1814:	a1 cf       	rjmp	.-190    	; 0x1758 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1e4>
+    1816:	2b cf       	rjmp	.-426    	; 0x166e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
+    1818:	49 85       	ldd	r20, Y+9	; 0x09
+    181a:	b5 01       	movw	r22, r10
+    181c:	8d 81       	ldd	r24, Y+5	; 0x05
+    181e:	9e 81       	ldd	r25, Y+6	; 0x06
+    1820:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1824:	20 e8       	ldi	r18, 0x80	; 128
+    1826:	82 16       	cp	r8, r18
+    1828:	91 04       	cpc	r9, r1
+    182a:	08 f0       	brcs	.+2      	; 0x182e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2ba>
+    182c:	43 cf       	rjmp	.-378    	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    182e:	49 85       	ldd	r20, Y+9	; 0x09
+    1830:	b5 01       	movw	r22, r10
+    1832:	c4 01       	movw	r24, r8
+    1834:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1838:	3d cf       	rjmp	.-390    	; 0x16b4 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x140>
+    183a:	49 85       	ldd	r20, Y+9	; 0x09
+    183c:	b4 01       	movw	r22, r8
+    183e:	89 81       	ldd	r24, Y+1	; 0x01
+    1840:	9a 81       	ldd	r25, Y+2	; 0x02
+    1842:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1846:	c6 01       	movw	r24, r12
+    1848:	86 19       	sub	r24, r6
+    184a:	97 09       	sbc	r25, r7
+    184c:	80 38       	cpi	r24, 0x80	; 128
+    184e:	91 05       	cpc	r25, r1
+    1850:	08 f0       	brcs	.+2      	; 0x1854 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x2e0>
+    1852:	14 cf       	rjmp	.-472    	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    1854:	49 85       	ldd	r20, Y+9	; 0x09
+    1856:	b4 01       	movw	r22, r8
+    1858:	8b 81       	ldd	r24, Y+3	; 0x03
+    185a:	9c 81       	ldd	r25, Y+4	; 0x04
+    185c:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1860:	0d cf       	rjmp	.-486    	; 0x167c <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x108>
+    1862:	49 85       	ldd	r20, Y+9	; 0x09
+    1864:	b1 01       	movw	r22, r2
+    1866:	8d 81       	ldd	r24, Y+5	; 0x05
+    1868:	9e 81       	ldd	r25, Y+6	; 0x06
+    186a:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    186e:	80 e8       	ldi	r24, 0x80	; 128
+    1870:	88 16       	cp	r8, r24
+    1872:	91 04       	cpc	r9, r1
+    1874:	08 f0       	brcs	.+2      	; 0x1878 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x304>
+    1876:	17 cf       	rjmp	.-466    	; 0x16a6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
+    1878:	49 85       	ldd	r20, Y+9	; 0x09
+    187a:	b1 01       	movw	r22, r2
+    187c:	c4 01       	movw	r24, r8
+    187e:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1882:	11 cf       	rjmp	.-478    	; 0x16a6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x132>
+    1884:	c3 01       	movw	r24, r6
+    1886:	8c 0d       	add	r24, r12
+    1888:	9d 1d       	adc	r25, r13
+    188a:	80 38       	cpi	r24, 0x80	; 128
+    188c:	91 05       	cpc	r25, r1
+    188e:	08 f4       	brcc	.+2      	; 0x1892 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x31e>
+    1890:	ee ce       	rjmp	.-548    	; 0x166e <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xfa>
+    1892:	62 cf       	rjmp	.-316    	; 0x1758 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x1e4>
+    1894:	56 01       	movw	r10, r12
+    1896:	2a 85       	ldd	r18, Y+10	; 0x0a
+    1898:	3b 85       	ldd	r19, Y+11	; 0x0b
+    189a:	a2 1a       	sub	r10, r18
+    189c:	b3 0a       	sbc	r11, r19
+    189e:	30 e8       	ldi	r19, 0x80	; 128
+    18a0:	a3 16       	cp	r10, r19
+    18a2:	b1 04       	cpc	r11, r1
+    18a4:	08 f0       	brcs	.+2      	; 0x18a8 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x334>
+    18a6:	bf ce       	rjmp	.-642    	; 0x1626 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
+    18a8:	f7 fc       	sbrc	r15, 7
+    18aa:	bd ce       	rjmp	.-646    	; 0x1626 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
+    18ac:	80 e4       	ldi	r24, 0x40	; 64
+    18ae:	e8 16       	cp	r14, r24
+    18b0:	f1 04       	cpc	r15, r1
+    18b2:	0c f0       	brlt	.+2      	; 0x18b6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x342>
+    18b4:	b8 ce       	rjmp	.-656    	; 0x1626 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
+    18b6:	49 85       	ldd	r20, Y+9	; 0x09
+    18b8:	b7 01       	movw	r22, r14
+    18ba:	c5 01       	movw	r24, r10
+    18bc:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    18c0:	b2 ce       	rjmp	.-668    	; 0x1626 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
+    18c2:	49 85       	ldd	r20, Y+9	; 0x09
+    18c4:	c6 01       	movw	r24, r12
+    18c6:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    18ca:	97 ce       	rjmp	.-722    	; 0x15fa <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x86>
+    18cc:	49 85       	ldd	r20, Y+9	; 0x09
+    18ce:	b7 01       	movw	r22, r14
+    18d0:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    18d4:	80 e8       	ldi	r24, 0x80	; 128
+    18d6:	a8 16       	cp	r10, r24
+    18d8:	b1 04       	cpc	r11, r1
+    18da:	68 f3       	brcs	.-38     	; 0x18b6 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x342>
+    18dc:	a4 ce       	rjmp	.-696    	; 0x1626 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0xb2>
+    18de:	49 85       	ldd	r20, Y+9	; 0x09
+    18e0:	c6 01       	movw	r24, r12
+    18e2:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    18e6:	80 ce       	rjmp	.-768    	; 0x15e8 <Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)+0x74>
 
-00001a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>:
-    1a42:	df 92       	push	r13
-    1a44:	ef 92       	push	r14
-    1a46:	ff 92       	push	r15
-    1a48:	0f 93       	push	r16
-    1a4a:	1f 93       	push	r17
-    1a4c:	cf 93       	push	r28
-    1a4e:	df 93       	push	r29
-    1a50:	7c 01       	movw	r14, r24
-    1a52:	d2 2e       	mov	r13, r18
-    1a54:	eb 01       	movw	r28, r22
-    1a56:	77 ff       	sbrs	r23, 7
-    1a58:	02 c0       	rjmp	.+4      	; 0x1a5e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x1c>
-    1a5a:	d0 e0       	ldi	r29, 0x00	; 0
-    1a5c:	c0 e0       	ldi	r28, 0x00	; 0
-    1a5e:	8b 01       	movw	r16, r22
-    1a60:	04 0f       	add	r16, r20
-    1a62:	11 1d       	adc	r17, r1
-    1a64:	01 34       	cpi	r16, 0x41	; 65
-    1a66:	11 05       	cpc	r17, r1
-    1a68:	14 f0       	brlt	.+4      	; 0x1a6e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x2c>
-    1a6a:	00 e4       	ldi	r16, 0x40	; 64
-    1a6c:	10 e0       	ldi	r17, 0x00	; 0
-    1a6e:	c0 17       	cp	r28, r16
-    1a70:	d1 07       	cpc	r29, r17
-    1a72:	6c f4       	brge	.+26     	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x4c>
-    1a74:	80 e8       	ldi	r24, 0x80	; 128
-    1a76:	e8 16       	cp	r14, r24
-    1a78:	f1 04       	cpc	r15, r1
-    1a7a:	28 f4       	brcc	.+10     	; 0x1a86 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x44>
-    1a7c:	4d 2d       	mov	r20, r13
-    1a7e:	be 01       	movw	r22, r28
-    1a80:	c7 01       	movw	r24, r14
-    1a82:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    1a86:	21 96       	adiw	r28, 0x01	; 1
-    1a88:	c0 17       	cp	r28, r16
-    1a8a:	d1 07       	cpc	r29, r17
-    1a8c:	99 f7       	brne	.-26     	; 0x1a74 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x32>
-    1a8e:	df 91       	pop	r29
-    1a90:	cf 91       	pop	r28
-    1a92:	1f 91       	pop	r17
-    1a94:	0f 91       	pop	r16
-    1a96:	ff 90       	pop	r15
-    1a98:	ef 90       	pop	r14
-    1a9a:	df 90       	pop	r13
-    1a9c:	08 95       	ret
+000018e8 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)>:
+    18e8:	2f 92       	push	r2
+    18ea:	3f 92       	push	r3
+    18ec:	4f 92       	push	r4
+    18ee:	5f 92       	push	r5
+    18f0:	6f 92       	push	r6
+    18f2:	7f 92       	push	r7
+    18f4:	8f 92       	push	r8
+    18f6:	9f 92       	push	r9
+    18f8:	af 92       	push	r10
+    18fa:	bf 92       	push	r11
+    18fc:	cf 92       	push	r12
+    18fe:	df 92       	push	r13
+    1900:	ef 92       	push	r14
+    1902:	ff 92       	push	r15
+    1904:	0f 93       	push	r16
+    1906:	1f 93       	push	r17
+    1908:	cf 93       	push	r28
+    190a:	df 93       	push	r29
+    190c:	00 d0       	rcall	.+0      	; 0x190e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x26>
+    190e:	1f 92       	push	r1
+    1910:	cd b7       	in	r28, 0x3d	; 61
+    1912:	de b7       	in	r29, 0x3e	; 62
+    1914:	9b 83       	std	Y+3, r25	; 0x03
+    1916:	8a 83       	std	Y+2, r24	; 0x02
+    1918:	7b 01       	movw	r14, r22
+    191a:	6a 01       	movw	r12, r20
+    191c:	09 83       	std	Y+1, r16	; 0x01
+    191e:	39 01       	movw	r6, r18
+    1920:	66 1a       	sub	r6, r22
+    1922:	77 0a       	sbc	r7, r23
+    1924:	77 fe       	sbrs	r7, 7
+    1926:	03 c0       	rjmp	.+6      	; 0x192e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x46>
+    1928:	71 94       	neg	r7
+    192a:	61 94       	neg	r6
+    192c:	71 08       	sbc	r7, r1
+    192e:	56 01       	movw	r10, r12
+    1930:	8a 81       	ldd	r24, Y+2	; 0x02
+    1932:	9b 81       	ldd	r25, Y+3	; 0x03
+    1934:	a8 1a       	sub	r10, r24
+    1936:	b9 0a       	sbc	r11, r25
+    1938:	b7 fe       	sbrs	r11, 7
+    193a:	03 c0       	rjmp	.+6      	; 0x1942 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x5a>
+    193c:	b1 94       	neg	r11
+    193e:	a1 94       	neg	r10
+    1940:	b1 08       	sbc	r11, r1
+    1942:	a6 14       	cp	r10, r6
+    1944:	b7 04       	cpc	r11, r7
+    1946:	5c f4       	brge	.+22     	; 0x195e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x76>
+    1948:	9c 2d       	mov	r25, r12
+    194a:	8d 2d       	mov	r24, r13
+    194c:	69 01       	movw	r12, r18
+    194e:	29 2f       	mov	r18, r25
+    1950:	38 2f       	mov	r19, r24
+    1952:	9a 81       	ldd	r25, Y+2	; 0x02
+    1954:	8b 81       	ldd	r24, Y+3	; 0x03
+    1956:	fb 82       	std	Y+3, r15	; 0x03
+    1958:	ea 82       	std	Y+2, r14	; 0x02
+    195a:	e9 2e       	mov	r14, r25
+    195c:	f8 2e       	mov	r15, r24
+    195e:	8a 81       	ldd	r24, Y+2	; 0x02
+    1960:	9b 81       	ldd	r25, Y+3	; 0x03
+    1962:	c8 16       	cp	r12, r24
+    1964:	d9 06       	cpc	r13, r25
+    1966:	0c f0       	brlt	.+2      	; 0x196a <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x82>
+    1968:	5e c0       	rjmp	.+188    	; 0x1a26 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x13e>
+    196a:	1c 01       	movw	r2, r24
+    196c:	2c 18       	sub	r2, r12
+    196e:	3d 08       	sbc	r3, r13
+    1970:	27 01       	movw	r4, r14
+    1972:	42 1a       	sub	r4, r18
+    1974:	53 0a       	sbc	r5, r19
+    1976:	57 fc       	sbrc	r5, 7
+    1978:	7e c0       	rjmp	.+252    	; 0x1a76 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x18e>
+    197a:	81 01       	movw	r16, r2
+    197c:	15 95       	asr	r17
+    197e:	07 95       	ror	r16
+    1980:	81 e0       	ldi	r24, 0x01	; 1
+    1982:	2e 15       	cp	r18, r14
+    1984:	3f 05       	cpc	r19, r15
+    1986:	0c f0       	brlt	.+2      	; 0x198a <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xa2>
+    1988:	62 c0       	rjmp	.+196    	; 0x1a4e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x166>
+    198a:	79 01       	movw	r14, r18
+    198c:	2a 81       	ldd	r18, Y+2	; 0x02
+    198e:	9b 81       	ldd	r25, Y+3	; 0x03
+    1990:	db 82       	std	Y+3, r13	; 0x03
+    1992:	ca 82       	std	Y+2, r12	; 0x02
+    1994:	c2 2e       	mov	r12, r18
+    1996:	d9 2e       	mov	r13, r25
+    1998:	88 2e       	mov	r8, r24
+    199a:	88 0f       	add	r24, r24
+    199c:	99 08       	sbc	r9, r9
+    199e:	1a c0       	rjmp	.+52     	; 0x19d4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xec>
+    19a0:	90 e8       	ldi	r25, 0x80	; 128
+    19a2:	e9 16       	cp	r14, r25
+    19a4:	f1 04       	cpc	r15, r1
+    19a6:	30 f4       	brcc	.+12     	; 0x19b4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
+    19a8:	8a 81       	ldd	r24, Y+2	; 0x02
+    19aa:	9b 81       	ldd	r25, Y+3	; 0x03
+    19ac:	80 34       	cpi	r24, 0x40	; 64
+    19ae:	91 05       	cpc	r25, r1
+    19b0:	08 f4       	brcc	.+2      	; 0x19b4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
+    19b2:	4f c0       	rjmp	.+158    	; 0x1a52 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x16a>
+    19b4:	04 19       	sub	r16, r4
+    19b6:	15 09       	sbc	r17, r5
+    19b8:	17 ff       	sbrs	r17, 7
+    19ba:	04 c0       	rjmp	.+8      	; 0x19c4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xdc>
+    19bc:	e8 0c       	add	r14, r8
+    19be:	f9 1c       	adc	r15, r9
+    19c0:	02 0d       	add	r16, r2
+    19c2:	13 1d       	adc	r17, r3
+    19c4:	8a 81       	ldd	r24, Y+2	; 0x02
+    19c6:	9b 81       	ldd	r25, Y+3	; 0x03
+    19c8:	01 96       	adiw	r24, 0x01	; 1
+    19ca:	9b 83       	std	Y+3, r25	; 0x03
+    19cc:	8a 83       	std	Y+2, r24	; 0x02
+    19ce:	c8 16       	cp	r12, r24
+    19d0:	d9 06       	cpc	r13, r25
+    19d2:	9c f0       	brlt	.+38     	; 0x19fa <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x112>
+    19d4:	a6 14       	cp	r10, r6
+    19d6:	b7 04       	cpc	r11, r7
+    19d8:	1c f3       	brlt	.-58     	; 0x19a0 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb8>
+    19da:	8a 81       	ldd	r24, Y+2	; 0x02
+    19dc:	9b 81       	ldd	r25, Y+3	; 0x03
+    19de:	80 38       	cpi	r24, 0x80	; 128
+    19e0:	91 05       	cpc	r25, r1
+    19e2:	40 f7       	brcc	.-48     	; 0x19b4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
+    19e4:	90 e4       	ldi	r25, 0x40	; 64
+    19e6:	e9 16       	cp	r14, r25
+    19e8:	f1 04       	cpc	r15, r1
+    19ea:	20 f7       	brcc	.-56     	; 0x19b4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
+    19ec:	49 81       	ldd	r20, Y+1	; 0x01
+    19ee:	b7 01       	movw	r22, r14
+    19f0:	8a 81       	ldd	r24, Y+2	; 0x02
+    19f2:	9b 81       	ldd	r25, Y+3	; 0x03
+    19f4:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    19f8:	dd cf       	rjmp	.-70     	; 0x19b4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
+    19fa:	0f 90       	pop	r0
+    19fc:	0f 90       	pop	r0
+    19fe:	0f 90       	pop	r0
+    1a00:	df 91       	pop	r29
+    1a02:	cf 91       	pop	r28
+    1a04:	1f 91       	pop	r17
+    1a06:	0f 91       	pop	r16
+    1a08:	ff 90       	pop	r15
+    1a0a:	ef 90       	pop	r14
+    1a0c:	df 90       	pop	r13
+    1a0e:	cf 90       	pop	r12
+    1a10:	bf 90       	pop	r11
+    1a12:	af 90       	pop	r10
+    1a14:	9f 90       	pop	r9
+    1a16:	8f 90       	pop	r8
+    1a18:	7f 90       	pop	r7
+    1a1a:	6f 90       	pop	r6
+    1a1c:	5f 90       	pop	r5
+    1a1e:	4f 90       	pop	r4
+    1a20:	3f 90       	pop	r3
+    1a22:	2f 90       	pop	r2
+    1a24:	08 95       	ret
+    1a26:	16 01       	movw	r2, r12
+    1a28:	8a 81       	ldd	r24, Y+2	; 0x02
+    1a2a:	9b 81       	ldd	r25, Y+3	; 0x03
+    1a2c:	28 1a       	sub	r2, r24
+    1a2e:	39 0a       	sbc	r3, r25
+    1a30:	29 01       	movw	r4, r18
+    1a32:	4e 18       	sub	r4, r14
+    1a34:	5f 08       	sbc	r5, r15
+    1a36:	57 fc       	sbrc	r5, 7
+    1a38:	12 c0       	rjmp	.+36     	; 0x1a5e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x176>
+    1a3a:	81 01       	movw	r16, r2
+    1a3c:	15 95       	asr	r17
+    1a3e:	07 95       	ror	r16
+    1a40:	8f ef       	ldi	r24, 0xFF	; 255
+    1a42:	e2 16       	cp	r14, r18
+    1a44:	f3 06       	cpc	r15, r19
+    1a46:	0c f0       	brlt	.+2      	; 0x1a4a <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x162>
+    1a48:	a7 cf       	rjmp	.-178    	; 0x1998 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb0>
+    1a4a:	81 e0       	ldi	r24, 0x01	; 1
+    1a4c:	a5 cf       	rjmp	.-182    	; 0x1998 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb0>
+    1a4e:	8f ef       	ldi	r24, 0xFF	; 255
+    1a50:	9c cf       	rjmp	.-200    	; 0x198a <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xa2>
+    1a52:	49 81       	ldd	r20, Y+1	; 0x01
+    1a54:	bc 01       	movw	r22, r24
+    1a56:	c7 01       	movw	r24, r14
+    1a58:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1a5c:	ab cf       	rjmp	.-170    	; 0x19b4 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xcc>
+    1a5e:	51 94       	neg	r5
+    1a60:	41 94       	neg	r4
+    1a62:	51 08       	sbc	r5, r1
+    1a64:	81 01       	movw	r16, r2
+    1a66:	15 95       	asr	r17
+    1a68:	07 95       	ror	r16
+    1a6a:	8f ef       	ldi	r24, 0xFF	; 255
+    1a6c:	e2 16       	cp	r14, r18
+    1a6e:	f3 06       	cpc	r15, r19
+    1a70:	0c f0       	brlt	.+2      	; 0x1a74 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x18c>
+    1a72:	92 cf       	rjmp	.-220    	; 0x1998 <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xb0>
+    1a74:	ea cf       	rjmp	.-44     	; 0x1a4a <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x162>
+    1a76:	51 94       	neg	r5
+    1a78:	41 94       	neg	r4
+    1a7a:	51 08       	sbc	r5, r1
+    1a7c:	81 01       	movw	r16, r2
+    1a7e:	15 95       	asr	r17
+    1a80:	07 95       	ror	r16
+    1a82:	81 e0       	ldi	r24, 0x01	; 1
+    1a84:	2e 15       	cp	r18, r14
+    1a86:	3f 05       	cpc	r19, r15
+    1a88:	0c f4       	brge	.+2      	; 0x1a8c <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x1a4>
+    1a8a:	7f cf       	rjmp	.-258    	; 0x198a <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0xa2>
+    1a8c:	e0 cf       	rjmp	.-64     	; 0x1a4e <Arduboy2Base::drawLine(int, int, int, int, unsigned char)+0x166>
 
-00001a9e <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)>:
-    1a9e:	2f 92       	push	r2
-    1aa0:	3f 92       	push	r3
-    1aa2:	4f 92       	push	r4
-    1aa4:	5f 92       	push	r5
-    1aa6:	6f 92       	push	r6
-    1aa8:	7f 92       	push	r7
-    1aaa:	8f 92       	push	r8
-    1aac:	9f 92       	push	r9
-    1aae:	af 92       	push	r10
-    1ab0:	bf 92       	push	r11
-    1ab2:	cf 92       	push	r12
-    1ab4:	df 92       	push	r13
-    1ab6:	ef 92       	push	r14
-    1ab8:	ff 92       	push	r15
-    1aba:	0f 93       	push	r16
-    1abc:	1f 93       	push	r17
-    1abe:	cf 93       	push	r28
-    1ac0:	df 93       	push	r29
-    1ac2:	00 d0       	rcall	.+0      	; 0x1ac4 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x26>
-    1ac4:	1f 92       	push	r1
-    1ac6:	cd b7       	in	r28, 0x3d	; 61
-    1ac8:	de b7       	in	r29, 0x3e	; 62
-    1aca:	e4 2f       	mov	r30, r20
-    1acc:	f0 e0       	ldi	r31, 0x00	; 0
-    1ace:	fb 83       	std	Y+3, r31	; 0x03
-    1ad0:	ea 83       	std	Y+2, r30	; 0x02
-    1ad2:	41 e0       	ldi	r20, 0x01	; 1
-    1ad4:	50 e0       	ldi	r21, 0x00	; 0
-    1ad6:	6a 01       	movw	r12, r20
-    1ad8:	ce 1a       	sub	r12, r30
-    1ada:	df 0a       	sbc	r13, r31
-    1adc:	4f 01       	movw	r8, r30
-    1ade:	91 94       	neg	r9
-    1ae0:	81 94       	neg	r8
-    1ae2:	91 08       	sbc	r9, r1
-    1ae4:	88 0c       	add	r8, r8
-    1ae6:	99 1c       	adc	r9, r9
-    1ae8:	ef 2b       	or	r30, r31
-    1aea:	09 f4       	brne	.+2      	; 0x1aee <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x50>
-    1aec:	6b c0       	rjmp	.+214    	; 0x1bc4 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x126>
-    1aee:	30 2e       	mov	r3, r16
-    1af0:	3b 01       	movw	r6, r22
-    1af2:	2c 01       	movw	r4, r24
-    1af4:	f2 2f       	mov	r31, r18
-    1af6:	f1 70       	andi	r31, 0x01	; 1
-    1af8:	2f 2e       	mov	r2, r31
-    1afa:	22 70       	andi	r18, 0x02	; 2
-    1afc:	f2 2e       	mov	r15, r18
-    1afe:	b1 2c       	mov	r11, r1
-    1b00:	a1 2c       	mov	r10, r1
-    1b02:	01 e0       	ldi	r16, 0x01	; 1
-    1b04:	10 e0       	ldi	r17, 0x00	; 0
-    1b06:	43 0d       	add	r20, r3
-    1b08:	49 83       	std	Y+1, r20	; 0x01
-    1b0a:	08 c0       	rjmp	.+16     	; 0x1b1c <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x7e>
-    1b0c:	f1 10       	cpse	r15, r1
-    1b0e:	38 c0       	rjmp	.+112    	; 0x1b80 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0xe2>
-    1b10:	8a 81       	ldd	r24, Y+2	; 0x02
-    1b12:	9b 81       	ldd	r25, Y+3	; 0x03
-    1b14:	a8 16       	cp	r10, r24
-    1b16:	b9 06       	cpc	r11, r25
-    1b18:	0c f0       	brlt	.+2      	; 0x1b1c <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x7e>
-    1b1a:	54 c0       	rjmp	.+168    	; 0x1bc4 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x126>
-    1b1c:	d7 fc       	sbrc	r13, 7
-    1b1e:	0a c0       	rjmp	.+20     	; 0x1b34 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x96>
-    1b20:	ea 81       	ldd	r30, Y+2	; 0x02
-    1b22:	fb 81       	ldd	r31, Y+3	; 0x03
-    1b24:	31 97       	sbiw	r30, 0x01	; 1
-    1b26:	fb 83       	std	Y+3, r31	; 0x03
-    1b28:	ea 83       	std	Y+2, r30	; 0x02
-    1b2a:	f2 e0       	ldi	r31, 0x02	; 2
-    1b2c:	8f 0e       	add	r8, r31
-    1b2e:	91 1c       	adc	r9, r1
-    1b30:	c8 0c       	add	r12, r8
-    1b32:	d9 1c       	adc	r13, r9
-    1b34:	4f ef       	ldi	r20, 0xFF	; 255
-    1b36:	a4 1a       	sub	r10, r20
-    1b38:	b4 0a       	sbc	r11, r20
-    1b3a:	0e 5f       	subi	r16, 0xFE	; 254
-    1b3c:	1f 4f       	sbci	r17, 0xFF	; 255
-    1b3e:	c0 0e       	add	r12, r16
-    1b40:	d1 1e       	adc	r13, r17
-    1b42:	22 20       	and	r2, r2
-    1b44:	19 f3       	breq	.-58     	; 0x1b0c <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x6e>
-    1b46:	4a 81       	ldd	r20, Y+2	; 0x02
-    1b48:	44 0f       	add	r20, r20
-    1b4a:	59 81       	ldd	r21, Y+1	; 0x01
-    1b4c:	45 0f       	add	r20, r21
-    1b4e:	2e 2d       	mov	r18, r14
-    1b50:	b3 01       	movw	r22, r6
-    1b52:	8a 81       	ldd	r24, Y+2	; 0x02
-    1b54:	9b 81       	ldd	r25, Y+3	; 0x03
-    1b56:	68 1b       	sub	r22, r24
-    1b58:	79 0b       	sbc	r23, r25
-    1b5a:	c2 01       	movw	r24, r4
-    1b5c:	8a 0d       	add	r24, r10
-    1b5e:	9b 1d       	adc	r25, r11
-    1b60:	0e 94 21 0d 	call	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1b64:	2e 2d       	mov	r18, r14
-    1b66:	43 2d       	mov	r20, r3
-    1b68:	40 0f       	add	r20, r16
-    1b6a:	b3 01       	movw	r22, r6
-    1b6c:	6a 19       	sub	r22, r10
-    1b6e:	7b 09       	sbc	r23, r11
-    1b70:	8a 81       	ldd	r24, Y+2	; 0x02
-    1b72:	9b 81       	ldd	r25, Y+3	; 0x03
-    1b74:	84 0d       	add	r24, r4
-    1b76:	95 1d       	adc	r25, r5
-    1b78:	0e 94 21 0d 	call	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1b7c:	ff 20       	and	r15, r15
-    1b7e:	41 f2       	breq	.-112    	; 0x1b10 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x72>
-    1b80:	4a 81       	ldd	r20, Y+2	; 0x02
-    1b82:	44 0f       	add	r20, r20
-    1b84:	99 81       	ldd	r25, Y+1	; 0x01
-    1b86:	49 0f       	add	r20, r25
-    1b88:	2e 2d       	mov	r18, r14
-    1b8a:	b3 01       	movw	r22, r6
-    1b8c:	ea 81       	ldd	r30, Y+2	; 0x02
-    1b8e:	fb 81       	ldd	r31, Y+3	; 0x03
-    1b90:	6e 1b       	sub	r22, r30
-    1b92:	7f 0b       	sbc	r23, r31
-    1b94:	c2 01       	movw	r24, r4
-    1b96:	8a 19       	sub	r24, r10
-    1b98:	9b 09       	sbc	r25, r11
-    1b9a:	0e 94 21 0d 	call	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1b9e:	2e 2d       	mov	r18, r14
-    1ba0:	43 2d       	mov	r20, r3
-    1ba2:	40 0f       	add	r20, r16
-    1ba4:	b3 01       	movw	r22, r6
-    1ba6:	6a 19       	sub	r22, r10
-    1ba8:	7b 09       	sbc	r23, r11
-    1baa:	c2 01       	movw	r24, r4
-    1bac:	ea 81       	ldd	r30, Y+2	; 0x02
-    1bae:	fb 81       	ldd	r31, Y+3	; 0x03
-    1bb0:	8e 1b       	sub	r24, r30
-    1bb2:	9f 0b       	sbc	r25, r31
-    1bb4:	0e 94 21 0d 	call	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1bb8:	8a 81       	ldd	r24, Y+2	; 0x02
-    1bba:	9b 81       	ldd	r25, Y+3	; 0x03
-    1bbc:	a8 16       	cp	r10, r24
-    1bbe:	b9 06       	cpc	r11, r25
-    1bc0:	0c f4       	brge	.+2      	; 0x1bc4 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x126>
-    1bc2:	ac cf       	rjmp	.-168    	; 0x1b1c <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x7e>
-    1bc4:	0f 90       	pop	r0
-    1bc6:	0f 90       	pop	r0
-    1bc8:	0f 90       	pop	r0
-    1bca:	df 91       	pop	r29
-    1bcc:	cf 91       	pop	r28
-    1bce:	1f 91       	pop	r17
-    1bd0:	0f 91       	pop	r16
-    1bd2:	ff 90       	pop	r15
-    1bd4:	ef 90       	pop	r14
-    1bd6:	df 90       	pop	r13
-    1bd8:	cf 90       	pop	r12
-    1bda:	bf 90       	pop	r11
-    1bdc:	af 90       	pop	r10
-    1bde:	9f 90       	pop	r9
-    1be0:	8f 90       	pop	r8
-    1be2:	7f 90       	pop	r7
-    1be4:	6f 90       	pop	r6
-    1be6:	5f 90       	pop	r5
-    1be8:	4f 90       	pop	r4
-    1bea:	3f 90       	pop	r3
-    1bec:	2f 90       	pop	r2
-    1bee:	08 95       	ret
+00001a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>:
+    1a8e:	df 92       	push	r13
+    1a90:	ef 92       	push	r14
+    1a92:	ff 92       	push	r15
+    1a94:	0f 93       	push	r16
+    1a96:	1f 93       	push	r17
+    1a98:	cf 93       	push	r28
+    1a9a:	df 93       	push	r29
+    1a9c:	7c 01       	movw	r14, r24
+    1a9e:	d2 2e       	mov	r13, r18
+    1aa0:	eb 01       	movw	r28, r22
+    1aa2:	77 ff       	sbrs	r23, 7
+    1aa4:	02 c0       	rjmp	.+4      	; 0x1aaa <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x1c>
+    1aa6:	d0 e0       	ldi	r29, 0x00	; 0
+    1aa8:	c0 e0       	ldi	r28, 0x00	; 0
+    1aaa:	8b 01       	movw	r16, r22
+    1aac:	04 0f       	add	r16, r20
+    1aae:	11 1d       	adc	r17, r1
+    1ab0:	01 34       	cpi	r16, 0x41	; 65
+    1ab2:	11 05       	cpc	r17, r1
+    1ab4:	14 f0       	brlt	.+4      	; 0x1aba <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x2c>
+    1ab6:	00 e4       	ldi	r16, 0x40	; 64
+    1ab8:	10 e0       	ldi	r17, 0x00	; 0
+    1aba:	c0 17       	cp	r28, r16
+    1abc:	d1 07       	cpc	r29, r17
+    1abe:	6c f4       	brge	.+26     	; 0x1ada <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x4c>
+    1ac0:	80 e8       	ldi	r24, 0x80	; 128
+    1ac2:	e8 16       	cp	r14, r24
+    1ac4:	f1 04       	cpc	r15, r1
+    1ac6:	28 f4       	brcc	.+10     	; 0x1ad2 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x44>
+    1ac8:	4d 2d       	mov	r20, r13
+    1aca:	be 01       	movw	r22, r28
+    1acc:	c7 01       	movw	r24, r14
+    1ace:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    1ad2:	21 96       	adiw	r28, 0x01	; 1
+    1ad4:	c0 17       	cp	r28, r16
+    1ad6:	d1 07       	cpc	r29, r17
+    1ad8:	99 f7       	brne	.-26     	; 0x1ac0 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)+0x32>
+    1ada:	df 91       	pop	r29
+    1adc:	cf 91       	pop	r28
+    1ade:	1f 91       	pop	r17
+    1ae0:	0f 91       	pop	r16
+    1ae2:	ff 90       	pop	r15
+    1ae4:	ef 90       	pop	r14
+    1ae6:	df 90       	pop	r13
+    1ae8:	08 95       	ret
 
-00001bf0 <Arduboy2Base::fillCircle(int, int, unsigned char, unsigned char)>:
-    1bf0:	af 92       	push	r10
-    1bf2:	bf 92       	push	r11
-    1bf4:	cf 92       	push	r12
-    1bf6:	df 92       	push	r13
-    1bf8:	ef 92       	push	r14
-    1bfa:	0f 93       	push	r16
-    1bfc:	1f 93       	push	r17
-    1bfe:	cf 93       	push	r28
-    1c00:	6c 01       	movw	r12, r24
-    1c02:	5b 01       	movw	r10, r22
-    1c04:	c4 2f       	mov	r28, r20
-    1c06:	e2 2e       	mov	r14, r18
-    1c08:	44 0f       	add	r20, r20
-    1c0a:	4f 5f       	subi	r20, 0xFF	; 255
-    1c0c:	6c 1b       	sub	r22, r28
-    1c0e:	71 09       	sbc	r23, r1
-    1c10:	0e 94 21 0d 	call	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1c14:	10 e0       	ldi	r17, 0x00	; 0
-    1c16:	00 e0       	ldi	r16, 0x00	; 0
-    1c18:	23 e0       	ldi	r18, 0x03	; 3
-    1c1a:	4c 2f       	mov	r20, r28
-    1c1c:	b5 01       	movw	r22, r10
-    1c1e:	c6 01       	movw	r24, r12
-    1c20:	0e 94 4f 0d 	call	0x1a9e	; 0x1a9e <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)>
-    1c24:	cf 91       	pop	r28
-    1c26:	1f 91       	pop	r17
-    1c28:	0f 91       	pop	r16
-    1c2a:	ef 90       	pop	r14
-    1c2c:	df 90       	pop	r13
-    1c2e:	cf 90       	pop	r12
-    1c30:	bf 90       	pop	r11
-    1c32:	af 90       	pop	r10
-    1c34:	08 95       	ret
+00001aea <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)>:
+    1aea:	2f 92       	push	r2
+    1aec:	3f 92       	push	r3
+    1aee:	4f 92       	push	r4
+    1af0:	5f 92       	push	r5
+    1af2:	6f 92       	push	r6
+    1af4:	7f 92       	push	r7
+    1af6:	8f 92       	push	r8
+    1af8:	9f 92       	push	r9
+    1afa:	af 92       	push	r10
+    1afc:	bf 92       	push	r11
+    1afe:	cf 92       	push	r12
+    1b00:	df 92       	push	r13
+    1b02:	ef 92       	push	r14
+    1b04:	ff 92       	push	r15
+    1b06:	0f 93       	push	r16
+    1b08:	1f 93       	push	r17
+    1b0a:	cf 93       	push	r28
+    1b0c:	df 93       	push	r29
+    1b0e:	00 d0       	rcall	.+0      	; 0x1b10 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x26>
+    1b10:	1f 92       	push	r1
+    1b12:	cd b7       	in	r28, 0x3d	; 61
+    1b14:	de b7       	in	r29, 0x3e	; 62
+    1b16:	e4 2f       	mov	r30, r20
+    1b18:	f0 e0       	ldi	r31, 0x00	; 0
+    1b1a:	fb 83       	std	Y+3, r31	; 0x03
+    1b1c:	ea 83       	std	Y+2, r30	; 0x02
+    1b1e:	41 e0       	ldi	r20, 0x01	; 1
+    1b20:	50 e0       	ldi	r21, 0x00	; 0
+    1b22:	6a 01       	movw	r12, r20
+    1b24:	ce 1a       	sub	r12, r30
+    1b26:	df 0a       	sbc	r13, r31
+    1b28:	4f 01       	movw	r8, r30
+    1b2a:	91 94       	neg	r9
+    1b2c:	81 94       	neg	r8
+    1b2e:	91 08       	sbc	r9, r1
+    1b30:	88 0c       	add	r8, r8
+    1b32:	99 1c       	adc	r9, r9
+    1b34:	ef 2b       	or	r30, r31
+    1b36:	09 f4       	brne	.+2      	; 0x1b3a <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x50>
+    1b38:	6b c0       	rjmp	.+214    	; 0x1c10 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x126>
+    1b3a:	30 2e       	mov	r3, r16
+    1b3c:	3b 01       	movw	r6, r22
+    1b3e:	2c 01       	movw	r4, r24
+    1b40:	f2 2f       	mov	r31, r18
+    1b42:	f1 70       	andi	r31, 0x01	; 1
+    1b44:	2f 2e       	mov	r2, r31
+    1b46:	22 70       	andi	r18, 0x02	; 2
+    1b48:	f2 2e       	mov	r15, r18
+    1b4a:	b1 2c       	mov	r11, r1
+    1b4c:	a1 2c       	mov	r10, r1
+    1b4e:	01 e0       	ldi	r16, 0x01	; 1
+    1b50:	10 e0       	ldi	r17, 0x00	; 0
+    1b52:	43 0d       	add	r20, r3
+    1b54:	49 83       	std	Y+1, r20	; 0x01
+    1b56:	08 c0       	rjmp	.+16     	; 0x1b68 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x7e>
+    1b58:	f1 10       	cpse	r15, r1
+    1b5a:	38 c0       	rjmp	.+112    	; 0x1bcc <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0xe2>
+    1b5c:	8a 81       	ldd	r24, Y+2	; 0x02
+    1b5e:	9b 81       	ldd	r25, Y+3	; 0x03
+    1b60:	a8 16       	cp	r10, r24
+    1b62:	b9 06       	cpc	r11, r25
+    1b64:	0c f0       	brlt	.+2      	; 0x1b68 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x7e>
+    1b66:	54 c0       	rjmp	.+168    	; 0x1c10 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x126>
+    1b68:	d7 fc       	sbrc	r13, 7
+    1b6a:	0a c0       	rjmp	.+20     	; 0x1b80 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x96>
+    1b6c:	ea 81       	ldd	r30, Y+2	; 0x02
+    1b6e:	fb 81       	ldd	r31, Y+3	; 0x03
+    1b70:	31 97       	sbiw	r30, 0x01	; 1
+    1b72:	fb 83       	std	Y+3, r31	; 0x03
+    1b74:	ea 83       	std	Y+2, r30	; 0x02
+    1b76:	f2 e0       	ldi	r31, 0x02	; 2
+    1b78:	8f 0e       	add	r8, r31
+    1b7a:	91 1c       	adc	r9, r1
+    1b7c:	c8 0c       	add	r12, r8
+    1b7e:	d9 1c       	adc	r13, r9
+    1b80:	4f ef       	ldi	r20, 0xFF	; 255
+    1b82:	a4 1a       	sub	r10, r20
+    1b84:	b4 0a       	sbc	r11, r20
+    1b86:	0e 5f       	subi	r16, 0xFE	; 254
+    1b88:	1f 4f       	sbci	r17, 0xFF	; 255
+    1b8a:	c0 0e       	add	r12, r16
+    1b8c:	d1 1e       	adc	r13, r17
+    1b8e:	22 20       	and	r2, r2
+    1b90:	19 f3       	breq	.-58     	; 0x1b58 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x6e>
+    1b92:	4a 81       	ldd	r20, Y+2	; 0x02
+    1b94:	44 0f       	add	r20, r20
+    1b96:	59 81       	ldd	r21, Y+1	; 0x01
+    1b98:	45 0f       	add	r20, r21
+    1b9a:	2e 2d       	mov	r18, r14
+    1b9c:	b3 01       	movw	r22, r6
+    1b9e:	8a 81       	ldd	r24, Y+2	; 0x02
+    1ba0:	9b 81       	ldd	r25, Y+3	; 0x03
+    1ba2:	68 1b       	sub	r22, r24
+    1ba4:	79 0b       	sbc	r23, r25
+    1ba6:	c2 01       	movw	r24, r4
+    1ba8:	8a 0d       	add	r24, r10
+    1baa:	9b 1d       	adc	r25, r11
+    1bac:	0e 94 47 0d 	call	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1bb0:	2e 2d       	mov	r18, r14
+    1bb2:	43 2d       	mov	r20, r3
+    1bb4:	40 0f       	add	r20, r16
+    1bb6:	b3 01       	movw	r22, r6
+    1bb8:	6a 19       	sub	r22, r10
+    1bba:	7b 09       	sbc	r23, r11
+    1bbc:	8a 81       	ldd	r24, Y+2	; 0x02
+    1bbe:	9b 81       	ldd	r25, Y+3	; 0x03
+    1bc0:	84 0d       	add	r24, r4
+    1bc2:	95 1d       	adc	r25, r5
+    1bc4:	0e 94 47 0d 	call	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1bc8:	ff 20       	and	r15, r15
+    1bca:	41 f2       	breq	.-112    	; 0x1b5c <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x72>
+    1bcc:	4a 81       	ldd	r20, Y+2	; 0x02
+    1bce:	44 0f       	add	r20, r20
+    1bd0:	99 81       	ldd	r25, Y+1	; 0x01
+    1bd2:	49 0f       	add	r20, r25
+    1bd4:	2e 2d       	mov	r18, r14
+    1bd6:	b3 01       	movw	r22, r6
+    1bd8:	ea 81       	ldd	r30, Y+2	; 0x02
+    1bda:	fb 81       	ldd	r31, Y+3	; 0x03
+    1bdc:	6e 1b       	sub	r22, r30
+    1bde:	7f 0b       	sbc	r23, r31
+    1be0:	c2 01       	movw	r24, r4
+    1be2:	8a 19       	sub	r24, r10
+    1be4:	9b 09       	sbc	r25, r11
+    1be6:	0e 94 47 0d 	call	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1bea:	2e 2d       	mov	r18, r14
+    1bec:	43 2d       	mov	r20, r3
+    1bee:	40 0f       	add	r20, r16
+    1bf0:	b3 01       	movw	r22, r6
+    1bf2:	6a 19       	sub	r22, r10
+    1bf4:	7b 09       	sbc	r23, r11
+    1bf6:	c2 01       	movw	r24, r4
+    1bf8:	ea 81       	ldd	r30, Y+2	; 0x02
+    1bfa:	fb 81       	ldd	r31, Y+3	; 0x03
+    1bfc:	8e 1b       	sub	r24, r30
+    1bfe:	9f 0b       	sbc	r25, r31
+    1c00:	0e 94 47 0d 	call	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1c04:	8a 81       	ldd	r24, Y+2	; 0x02
+    1c06:	9b 81       	ldd	r25, Y+3	; 0x03
+    1c08:	a8 16       	cp	r10, r24
+    1c0a:	b9 06       	cpc	r11, r25
+    1c0c:	0c f4       	brge	.+2      	; 0x1c10 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x126>
+    1c0e:	ac cf       	rjmp	.-168    	; 0x1b68 <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)+0x7e>
+    1c10:	0f 90       	pop	r0
+    1c12:	0f 90       	pop	r0
+    1c14:	0f 90       	pop	r0
+    1c16:	df 91       	pop	r29
+    1c18:	cf 91       	pop	r28
+    1c1a:	1f 91       	pop	r17
+    1c1c:	0f 91       	pop	r16
+    1c1e:	ff 90       	pop	r15
+    1c20:	ef 90       	pop	r14
+    1c22:	df 90       	pop	r13
+    1c24:	cf 90       	pop	r12
+    1c26:	bf 90       	pop	r11
+    1c28:	af 90       	pop	r10
+    1c2a:	9f 90       	pop	r9
+    1c2c:	8f 90       	pop	r8
+    1c2e:	7f 90       	pop	r7
+    1c30:	6f 90       	pop	r6
+    1c32:	5f 90       	pop	r5
+    1c34:	4f 90       	pop	r4
+    1c36:	3f 90       	pop	r3
+    1c38:	2f 90       	pop	r2
+    1c3a:	08 95       	ret
 
-00001c36 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)>:
-    1c36:	cf 92       	push	r12
-    1c38:	df 92       	push	r13
-    1c3a:	ff 92       	push	r15
-    1c3c:	0f 93       	push	r16
-    1c3e:	1f 93       	push	r17
-    1c40:	cf 93       	push	r28
-    1c42:	df 93       	push	r29
-    1c44:	6c 01       	movw	r12, r24
-    1c46:	eb 01       	movw	r28, r22
-    1c48:	14 2f       	mov	r17, r20
-    1c4a:	f2 2e       	mov	r15, r18
-    1c4c:	60 34       	cpi	r22, 0x40	; 64
-    1c4e:	71 05       	cpc	r23, r1
-    1c50:	18 f1       	brcs	.+70     	; 0x1c98 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)+0x62>
-    1c52:	be 01       	movw	r22, r28
-    1c54:	6f 0d       	add	r22, r15
-    1c56:	71 1d       	adc	r23, r1
-    1c58:	61 50       	subi	r22, 0x01	; 1
+00001c3c <Arduboy2Base::fillCircle(int, int, unsigned char, unsigned char)>:
+    1c3c:	af 92       	push	r10
+    1c3e:	bf 92       	push	r11
+    1c40:	cf 92       	push	r12
+    1c42:	df 92       	push	r13
+    1c44:	ef 92       	push	r14
+    1c46:	0f 93       	push	r16
+    1c48:	1f 93       	push	r17
+    1c4a:	cf 93       	push	r28
+    1c4c:	6c 01       	movw	r12, r24
+    1c4e:	5b 01       	movw	r10, r22
+    1c50:	c4 2f       	mov	r28, r20
+    1c52:	e2 2e       	mov	r14, r18
+    1c54:	44 0f       	add	r20, r20
+    1c56:	4f 5f       	subi	r20, 0xFF	; 255
+    1c58:	6c 1b       	sub	r22, r28
     1c5a:	71 09       	sbc	r23, r1
-    1c5c:	60 34       	cpi	r22, 0x40	; 64
-    1c5e:	71 05       	cpc	r23, r1
-    1c60:	28 f4       	brcc	.+10     	; 0x1c6c <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)+0x36>
-    1c62:	20 2f       	mov	r18, r16
-    1c64:	41 2f       	mov	r20, r17
-    1c66:	c6 01       	movw	r24, r12
-    1c68:	0e 94 11 0a 	call	0x1422	; 0x1422 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>
-    1c6c:	20 2f       	mov	r18, r16
-    1c6e:	4f 2d       	mov	r20, r15
-    1c70:	be 01       	movw	r22, r28
-    1c72:	c6 01       	movw	r24, r12
-    1c74:	0e 94 21 0d 	call	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1c78:	c6 01       	movw	r24, r12
-    1c7a:	81 0f       	add	r24, r17
-    1c7c:	91 1d       	adc	r25, r1
-    1c7e:	20 2f       	mov	r18, r16
-    1c80:	4f 2d       	mov	r20, r15
-    1c82:	be 01       	movw	r22, r28
-    1c84:	01 97       	sbiw	r24, 0x01	; 1
-    1c86:	df 91       	pop	r29
-    1c88:	cf 91       	pop	r28
-    1c8a:	1f 91       	pop	r17
-    1c8c:	0f 91       	pop	r16
-    1c8e:	ff 90       	pop	r15
-    1c90:	df 90       	pop	r13
-    1c92:	cf 90       	pop	r12
-    1c94:	0c 94 21 0d 	jmp	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1c98:	20 2f       	mov	r18, r16
-    1c9a:	0e 94 11 0a 	call	0x1422	; 0x1422 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>
-    1c9e:	d9 cf       	rjmp	.-78     	; 0x1c52 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)+0x1c>
+    1c5c:	0e 94 47 0d 	call	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1c60:	10 e0       	ldi	r17, 0x00	; 0
+    1c62:	00 e0       	ldi	r16, 0x00	; 0
+    1c64:	23 e0       	ldi	r18, 0x03	; 3
+    1c66:	4c 2f       	mov	r20, r28
+    1c68:	b5 01       	movw	r22, r10
+    1c6a:	c6 01       	movw	r24, r12
+    1c6c:	0e 94 75 0d 	call	0x1aea	; 0x1aea <Arduboy2Base::fillCircleHelper(int, int, unsigned char, unsigned char, int, unsigned char)>
+    1c70:	cf 91       	pop	r28
+    1c72:	1f 91       	pop	r17
+    1c74:	0f 91       	pop	r16
+    1c76:	ef 90       	pop	r14
+    1c78:	df 90       	pop	r13
+    1c7a:	cf 90       	pop	r12
+    1c7c:	bf 90       	pop	r11
+    1c7e:	af 90       	pop	r10
+    1c80:	08 95       	ret
 
-00001ca0 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char)>:
-    1ca0:	60 34       	cpi	r22, 0x40	; 64
-    1ca2:	71 05       	cpc	r23, r1
-    1ca4:	10 f4       	brcc	.+4      	; 0x1caa <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char)+0xa>
-    1ca6:	0c 94 11 0a 	jmp	0x1422	; 0x1422 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>
-    1caa:	08 95       	ret
+00001c82 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)>:
+    1c82:	cf 92       	push	r12
+    1c84:	df 92       	push	r13
+    1c86:	ff 92       	push	r15
+    1c88:	0f 93       	push	r16
+    1c8a:	1f 93       	push	r17
+    1c8c:	cf 93       	push	r28
+    1c8e:	df 93       	push	r29
+    1c90:	6c 01       	movw	r12, r24
+    1c92:	eb 01       	movw	r28, r22
+    1c94:	14 2f       	mov	r17, r20
+    1c96:	f2 2e       	mov	r15, r18
+    1c98:	60 34       	cpi	r22, 0x40	; 64
+    1c9a:	71 05       	cpc	r23, r1
+    1c9c:	18 f1       	brcs	.+70     	; 0x1ce4 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)+0x62>
+    1c9e:	be 01       	movw	r22, r28
+    1ca0:	6f 0d       	add	r22, r15
+    1ca2:	71 1d       	adc	r23, r1
+    1ca4:	61 50       	subi	r22, 0x01	; 1
+    1ca6:	71 09       	sbc	r23, r1
+    1ca8:	60 34       	cpi	r22, 0x40	; 64
+    1caa:	71 05       	cpc	r23, r1
+    1cac:	28 f4       	brcc	.+10     	; 0x1cb8 <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)+0x36>
+    1cae:	20 2f       	mov	r18, r16
+    1cb0:	41 2f       	mov	r20, r17
+    1cb2:	c6 01       	movw	r24, r12
+    1cb4:	0e 94 37 0a 	call	0x146e	; 0x146e <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>
+    1cb8:	20 2f       	mov	r18, r16
+    1cba:	4f 2d       	mov	r20, r15
+    1cbc:	be 01       	movw	r22, r28
+    1cbe:	c6 01       	movw	r24, r12
+    1cc0:	0e 94 47 0d 	call	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1cc4:	c6 01       	movw	r24, r12
+    1cc6:	81 0f       	add	r24, r17
+    1cc8:	91 1d       	adc	r25, r1
+    1cca:	20 2f       	mov	r18, r16
+    1ccc:	4f 2d       	mov	r20, r15
+    1cce:	be 01       	movw	r22, r28
+    1cd0:	01 97       	sbiw	r24, 0x01	; 1
+    1cd2:	df 91       	pop	r29
+    1cd4:	cf 91       	pop	r28
+    1cd6:	1f 91       	pop	r17
+    1cd8:	0f 91       	pop	r16
+    1cda:	ff 90       	pop	r15
+    1cdc:	df 90       	pop	r13
+    1cde:	cf 90       	pop	r12
+    1ce0:	0c 94 47 0d 	jmp	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1ce4:	20 2f       	mov	r18, r16
+    1ce6:	0e 94 37 0a 	call	0x146e	; 0x146e <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>
+    1cea:	d9 cf       	rjmp	.-78     	; 0x1c9e <Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)+0x1c>
 
-00001cac <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>:
-    1cac:	cf 92       	push	r12
-    1cae:	df 92       	push	r13
-    1cb0:	ef 92       	push	r14
-    1cb2:	ff 92       	push	r15
-    1cb4:	0f 93       	push	r16
-    1cb6:	1f 93       	push	r17
-    1cb8:	cf 93       	push	r28
-    1cba:	df 93       	push	r29
-    1cbc:	ec 01       	movw	r28, r24
-    1cbe:	6b 01       	movw	r12, r22
-    1cc0:	12 2f       	mov	r17, r18
-    1cc2:	7c 01       	movw	r14, r24
-    1cc4:	e4 0e       	add	r14, r20
-    1cc6:	f1 1c       	adc	r15, r1
-    1cc8:	8e 15       	cp	r24, r14
-    1cca:	9f 05       	cpc	r25, r15
-    1ccc:	54 f4       	brge	.+20     	; 0x1ce2 <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)+0x36>
-    1cce:	20 2f       	mov	r18, r16
-    1cd0:	41 2f       	mov	r20, r17
-    1cd2:	b6 01       	movw	r22, r12
-    1cd4:	ce 01       	movw	r24, r28
-    1cd6:	0e 94 21 0d 	call	0x1a42	; 0x1a42 <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
-    1cda:	21 96       	adiw	r28, 0x01	; 1
-    1cdc:	ce 15       	cp	r28, r14
-    1cde:	df 05       	cpc	r29, r15
-    1ce0:	b1 f7       	brne	.-20     	; 0x1cce <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)+0x22>
-    1ce2:	df 91       	pop	r29
-    1ce4:	cf 91       	pop	r28
-    1ce6:	1f 91       	pop	r17
-    1ce8:	0f 91       	pop	r16
-    1cea:	ff 90       	pop	r15
-    1cec:	ef 90       	pop	r14
-    1cee:	df 90       	pop	r13
-    1cf0:	cf 90       	pop	r12
-    1cf2:	08 95       	ret
+00001cec <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char)>:
+    1cec:	60 34       	cpi	r22, 0x40	; 64
+    1cee:	71 05       	cpc	r23, r1
+    1cf0:	10 f4       	brcc	.+4      	; 0x1cf6 <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char)+0xa>
+    1cf2:	0c 94 37 0a 	jmp	0x146e	; 0x146e <Arduboy2Base::drawFastHLine(int, int, unsigned char, unsigned char) [clone .part.3]>
+    1cf6:	08 95       	ret
 
-00001cf4 <Arduboy2Base::fillScreen(unsigned char)>:
-    1cf4:	ea e3       	ldi	r30, 0x3A	; 58
-    1cf6:	f1 e0       	ldi	r31, 0x01	; 1
-    1cf8:	81 11       	cpse	r24, r1
-    1cfa:	8f ef       	ldi	r24, 0xFF	; 255
-    1cfc:	00 24       	eor	r0, r0
-    1cfe:	81 93       	st	Z+, r24
-    1d00:	81 93       	st	Z+, r24
-    1d02:	81 93       	st	Z+, r24
-    1d04:	81 93       	st	Z+, r24
-    1d06:	03 94       	inc	r0
-    1d08:	d1 f7       	brne	.-12     	; 0x1cfe <Arduboy2Base::fillScreen(unsigned char)+0xa>
-    1d0a:	08 95       	ret
+00001cf8 <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)>:
+    1cf8:	cf 92       	push	r12
+    1cfa:	df 92       	push	r13
+    1cfc:	ef 92       	push	r14
+    1cfe:	ff 92       	push	r15
+    1d00:	0f 93       	push	r16
+    1d02:	1f 93       	push	r17
+    1d04:	cf 93       	push	r28
+    1d06:	df 93       	push	r29
+    1d08:	ec 01       	movw	r28, r24
+    1d0a:	6b 01       	movw	r12, r22
+    1d0c:	12 2f       	mov	r17, r18
+    1d0e:	7c 01       	movw	r14, r24
+    1d10:	e4 0e       	add	r14, r20
+    1d12:	f1 1c       	adc	r15, r1
+    1d14:	8e 15       	cp	r24, r14
+    1d16:	9f 05       	cpc	r25, r15
+    1d18:	54 f4       	brge	.+20     	; 0x1d2e <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)+0x36>
+    1d1a:	20 2f       	mov	r18, r16
+    1d1c:	41 2f       	mov	r20, r17
+    1d1e:	b6 01       	movw	r22, r12
+    1d20:	ce 01       	movw	r24, r28
+    1d22:	0e 94 47 0d 	call	0x1a8e	; 0x1a8e <Arduboy2Base::drawFastVLine(int, int, unsigned char, unsigned char)>
+    1d26:	21 96       	adiw	r28, 0x01	; 1
+    1d28:	ce 15       	cp	r28, r14
+    1d2a:	df 05       	cpc	r29, r15
+    1d2c:	b1 f7       	brne	.-20     	; 0x1d1a <Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)+0x22>
+    1d2e:	df 91       	pop	r29
+    1d30:	cf 91       	pop	r28
+    1d32:	1f 91       	pop	r17
+    1d34:	0f 91       	pop	r16
+    1d36:	ff 90       	pop	r15
+    1d38:	ef 90       	pop	r14
+    1d3a:	df 90       	pop	r13
+    1d3c:	cf 90       	pop	r12
+    1d3e:	08 95       	ret
 
-00001d0c <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)>:
-    1d0c:	2f 92       	push	r2
-    1d0e:	3f 92       	push	r3
-    1d10:	4f 92       	push	r4
-    1d12:	5f 92       	push	r5
-    1d14:	6f 92       	push	r6
-    1d16:	7f 92       	push	r7
-    1d18:	8f 92       	push	r8
-    1d1a:	9f 92       	push	r9
-    1d1c:	af 92       	push	r10
-    1d1e:	bf 92       	push	r11
-    1d20:	cf 92       	push	r12
-    1d22:	df 92       	push	r13
-    1d24:	ef 92       	push	r14
-    1d26:	ff 92       	push	r15
-    1d28:	0f 93       	push	r16
-    1d2a:	1f 93       	push	r17
-    1d2c:	cf 93       	push	r28
-    1d2e:	df 93       	push	r29
-    1d30:	9e 2c       	mov	r9, r14
-    1d32:	30 e0       	ldi	r19, 0x00	; 0
-    1d34:	f9 01       	movw	r30, r18
-    1d36:	e8 0f       	add	r30, r24
-    1d38:	f9 1f       	adc	r31, r25
-    1d3a:	1e 16       	cp	r1, r30
-    1d3c:	1f 06       	cpc	r1, r31
-    1d3e:	0c f0       	brlt	.+2      	; 0x1d42 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x36>
-    1d40:	c0 c0       	rjmp	.+384    	; 0x1ec2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
-    1d42:	80 38       	cpi	r24, 0x80	; 128
-    1d44:	91 05       	cpc	r25, r1
-    1d46:	0c f0       	brlt	.+2      	; 0x1d4a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3e>
-    1d48:	bc c0       	rjmp	.+376    	; 0x1ec2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
-    1d4a:	fb 01       	movw	r30, r22
-    1d4c:	e0 0f       	add	r30, r16
-    1d4e:	f1 1d       	adc	r31, r1
-    1d50:	1e 16       	cp	r1, r30
-    1d52:	1f 06       	cpc	r1, r31
-    1d54:	0c f0       	brlt	.+2      	; 0x1d58 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x4c>
-    1d56:	b5 c0       	rjmp	.+362    	; 0x1ec2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
-    1d58:	60 34       	cpi	r22, 0x40	; 64
-    1d5a:	71 05       	cpc	r23, r1
-    1d5c:	0c f0       	brlt	.+2      	; 0x1d60 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x54>
-    1d5e:	b1 c0       	rjmp	.+354    	; 0x1ec2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
-    1d60:	7b 01       	movw	r14, r22
-    1d62:	77 ff       	sbrs	r23, 7
-    1d64:	04 c0       	rjmp	.+8      	; 0x1d6e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x62>
-    1d66:	ee 24       	eor	r14, r14
-    1d68:	ff 24       	eor	r15, r15
-    1d6a:	e6 1a       	sub	r14, r22
-    1d6c:	f7 0a       	sbc	r15, r23
-    1d6e:	e7 e0       	ldi	r30, 0x07	; 7
-    1d70:	ee 22       	and	r14, r30
-    1d72:	ff 24       	eor	r15, r15
-    1d74:	db 01       	movw	r26, r22
-    1d76:	77 fd       	sbrc	r23, 7
-    1d78:	17 96       	adiw	r26, 0x07	; 7
-    1d7a:	b5 95       	asr	r27
-    1d7c:	a7 95       	ror	r26
-    1d7e:	b5 95       	asr	r27
-    1d80:	a7 95       	ror	r26
-    1d82:	b5 95       	asr	r27
-    1d84:	a7 95       	ror	r26
-    1d86:	77 ff       	sbrs	r23, 7
-    1d88:	07 c0       	rjmp	.+14     	; 0x1d98 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x8c>
-    1d8a:	11 97       	sbiw	r26, 0x01	; 1
-    1d8c:	68 e0       	ldi	r22, 0x08	; 8
-    1d8e:	70 e0       	ldi	r23, 0x00	; 0
-    1d90:	fb 01       	movw	r30, r22
-    1d92:	ee 19       	sub	r30, r14
-    1d94:	ff 09       	sbc	r31, r15
-    1d96:	7f 01       	movw	r14, r30
-    1d98:	60 2e       	mov	r6, r16
-    1d9a:	66 94       	lsr	r6
-    1d9c:	66 94       	lsr	r6
-    1d9e:	66 94       	lsr	r6
-    1da0:	71 2c       	mov	r7, r1
-    1da2:	07 70       	andi	r16, 0x07	; 7
-    1da4:	09 f4       	brne	.+2      	; 0x1da8 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x9c>
-    1da6:	ce c0       	rjmp	.+412    	; 0x1f44 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x238>
-    1da8:	ff ef       	ldi	r31, 0xFF	; 255
-    1daa:	6f 1a       	sub	r6, r31
-    1dac:	7f 0a       	sbc	r7, r31
-    1dae:	8d 01       	movw	r16, r26
-    1db0:	0f 5f       	subi	r16, 0xFF	; 255
-    1db2:	1f 4f       	sbci	r17, 0xFF	; 255
-    1db4:	16 95       	lsr	r17
-    1db6:	10 2f       	mov	r17, r16
-    1db8:	00 27       	eor	r16, r16
-    1dba:	17 95       	ror	r17
-    1dbc:	07 95       	ror	r16
-    1dbe:	08 0f       	add	r16, r24
-    1dc0:	19 1f       	adc	r17, r25
-    1dc2:	06 5c       	subi	r16, 0xC6	; 198
-    1dc4:	1e 4f       	sbci	r17, 0xFE	; 254
-    1dc6:	ba 01       	movw	r22, r20
-    1dc8:	ad 01       	movw	r20, r26
-    1dca:	41 50       	subi	r20, 0x01	; 1
-    1dcc:	51 09       	sbc	r21, r1
-    1dce:	64 0e       	add	r6, r20
-    1dd0:	75 1e       	adc	r7, r21
-    1dd2:	40 e8       	ldi	r20, 0x80	; 128
-    1dd4:	50 e0       	ldi	r21, 0x00	; 0
-    1dd6:	5a 01       	movw	r10, r20
-    1dd8:	a8 1a       	sub	r10, r24
-    1dda:	b9 0a       	sbc	r11, r25
-    1ddc:	48 e0       	ldi	r20, 0x08	; 8
-    1dde:	50 e0       	ldi	r21, 0x00	; 0
-    1de0:	2a 01       	movw	r4, r20
-    1de2:	4e 18       	sub	r4, r14
-    1de4:	5f 08       	sbc	r5, r15
-    1de6:	af 3f       	cpi	r26, 0xFF	; 255
-    1de8:	4f ef       	ldi	r20, 0xFF	; 255
-    1dea:	b4 07       	cpc	r27, r20
-    1dec:	0c f4       	brge	.+2      	; 0x1df0 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xe4>
-    1dee:	5d c0       	rjmp	.+186    	; 0x1eaa <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
-    1df0:	21 15       	cp	r18, r1
-    1df2:	31 05       	cpc	r19, r1
-    1df4:	09 f4       	brne	.+2      	; 0x1df8 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xec>
-    1df6:	59 c0       	rjmp	.+178    	; 0x1eaa <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
-    1df8:	e8 01       	movw	r28, r16
-    1dfa:	c0 58       	subi	r28, 0x80	; 128
-    1dfc:	d1 09       	sbc	r29, r1
-    1dfe:	50 e0       	ldi	r21, 0x00	; 0
-    1e00:	40 e0       	ldi	r20, 0x00	; 0
-    1e02:	26 c0       	rjmp	.+76     	; 0x1e50 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x144>
-    1e04:	88 80       	ld	r8, Y
-    1e06:	1a 01       	movw	r2, r20
-    1e08:	26 0e       	add	r2, r22
-    1e0a:	37 1e       	adc	r3, r23
-    1e0c:	f1 e0       	ldi	r31, 0x01	; 1
-    1e0e:	9f 16       	cp	r9, r31
-    1e10:	09 f4       	brne	.+2      	; 0x1e14 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x108>
-    1e12:	6a c0       	rjmp	.+212    	; 0x1ee8 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1dc>
-    1e14:	f1 01       	movw	r30, r2
-    1e16:	91 10       	cpse	r9, r1
-    1e18:	71 c0       	rjmp	.+226    	; 0x1efc <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f0>
-    1e1a:	c4 90       	lpm	r12, Z
-    1e1c:	d1 2c       	mov	r13, r1
-    1e1e:	0e 2c       	mov	r0, r14
-    1e20:	02 c0       	rjmp	.+4      	; 0x1e26 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x11a>
-    1e22:	cc 0c       	add	r12, r12
-    1e24:	dd 1c       	adc	r13, r13
-    1e26:	0a 94       	dec	r0
-    1e28:	e2 f7       	brpl	.-8      	; 0x1e22 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x116>
-    1e2a:	c0 94       	com	r12
-    1e2c:	d0 94       	com	r13
-    1e2e:	c8 20       	and	r12, r8
-    1e30:	c8 82       	st	Y, r12
-    1e32:	e1 14       	cp	r14, r1
-    1e34:	f1 04       	cpc	r15, r1
-    1e36:	19 f0       	breq	.+6      	; 0x1e3e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
-    1e38:	a7 30       	cpi	r26, 0x07	; 7
-    1e3a:	b1 05       	cpc	r27, r1
-    1e3c:	b9 f4       	brne	.+46     	; 0x1e6c <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x160>
-    1e3e:	4f 5f       	subi	r20, 0xFF	; 255
-    1e40:	5f 4f       	sbci	r21, 0xFF	; 255
-    1e42:	24 17       	cp	r18, r20
-    1e44:	35 07       	cpc	r19, r21
-    1e46:	89 f1       	breq	.+98     	; 0x1eaa <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
-    1e48:	21 96       	adiw	r28, 0x01	; 1
-    1e4a:	4a 15       	cp	r20, r10
-    1e4c:	5b 05       	cpc	r21, r11
-    1e4e:	69 f1       	breq	.+90     	; 0x1eaa <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
-    1e50:	fa 01       	movw	r30, r20
-    1e52:	e8 0f       	add	r30, r24
-    1e54:	f9 1f       	adc	r31, r25
-    1e56:	f7 fd       	sbrc	r31, 7
-    1e58:	f2 cf       	rjmp	.-28     	; 0x1e3e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
-    1e5a:	af 3f       	cpi	r26, 0xFF	; 255
-    1e5c:	ba 07       	cpc	r27, r26
-    1e5e:	91 f6       	brne	.-92     	; 0x1e04 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xf8>
-    1e60:	e1 14       	cp	r14, r1
-    1e62:	f1 04       	cpc	r15, r1
-    1e64:	61 f3       	breq	.-40     	; 0x1e3e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
-    1e66:	1a 01       	movw	r2, r20
-    1e68:	26 0e       	add	r2, r22
-    1e6a:	37 1e       	adc	r3, r23
-    1e6c:	68 01       	movw	r12, r16
-    1e6e:	c4 0e       	add	r12, r20
-    1e70:	d5 1e       	adc	r13, r21
-    1e72:	f6 01       	movw	r30, r12
-    1e74:	80 80       	ld	r8, Z
-    1e76:	f1 e0       	ldi	r31, 0x01	; 1
-    1e78:	9f 16       	cp	r9, r31
-    1e7a:	09 f4       	brne	.+2      	; 0x1e7e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x172>
-    1e7c:	48 c0       	rjmp	.+144    	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x202>
-    1e7e:	f1 01       	movw	r30, r2
-    1e80:	91 10       	cpse	r9, r1
-    1e82:	53 c0       	rjmp	.+166    	; 0x1f2a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x21e>
-    1e84:	24 90       	lpm	r2, Z
-    1e86:	e2 2d       	mov	r30, r2
-    1e88:	f0 e0       	ldi	r31, 0x00	; 0
-    1e8a:	04 2c       	mov	r0, r4
-    1e8c:	02 c0       	rjmp	.+4      	; 0x1e92 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x186>
-    1e8e:	f5 95       	asr	r31
-    1e90:	e7 95       	ror	r30
-    1e92:	0a 94       	dec	r0
-    1e94:	e2 f7       	brpl	.-8      	; 0x1e8e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x182>
-    1e96:	e0 95       	com	r30
-    1e98:	f0 95       	com	r31
-    1e9a:	8e 22       	and	r8, r30
-    1e9c:	f6 01       	movw	r30, r12
-    1e9e:	80 82       	st	Z, r8
-    1ea0:	4f 5f       	subi	r20, 0xFF	; 255
-    1ea2:	5f 4f       	sbci	r21, 0xFF	; 255
-    1ea4:	24 17       	cp	r18, r20
-    1ea6:	35 07       	cpc	r19, r21
-    1ea8:	79 f6       	brne	.-98     	; 0x1e48 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x13c>
-    1eaa:	a6 15       	cp	r26, r6
-    1eac:	b7 05       	cpc	r27, r7
-    1eae:	49 f0       	breq	.+18     	; 0x1ec2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
-    1eb0:	11 96       	adiw	r26, 0x01	; 1
-    1eb2:	00 58       	subi	r16, 0x80	; 128
-    1eb4:	1f 4f       	sbci	r17, 0xFF	; 255
-    1eb6:	62 0f       	add	r22, r18
-    1eb8:	73 1f       	adc	r23, r19
-    1eba:	a8 30       	cpi	r26, 0x08	; 8
-    1ebc:	b1 05       	cpc	r27, r1
-    1ebe:	09 f0       	breq	.+2      	; 0x1ec2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
-    1ec0:	92 cf       	rjmp	.-220    	; 0x1de6 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xda>
-    1ec2:	df 91       	pop	r29
-    1ec4:	cf 91       	pop	r28
-    1ec6:	1f 91       	pop	r17
-    1ec8:	0f 91       	pop	r16
-    1eca:	ff 90       	pop	r15
-    1ecc:	ef 90       	pop	r14
-    1ece:	df 90       	pop	r13
-    1ed0:	cf 90       	pop	r12
-    1ed2:	bf 90       	pop	r11
-    1ed4:	af 90       	pop	r10
-    1ed6:	9f 90       	pop	r9
-    1ed8:	8f 90       	pop	r8
-    1eda:	7f 90       	pop	r7
-    1edc:	6f 90       	pop	r6
-    1ede:	5f 90       	pop	r5
-    1ee0:	4f 90       	pop	r4
-    1ee2:	3f 90       	pop	r3
-    1ee4:	2f 90       	pop	r2
-    1ee6:	08 95       	ret
-    1ee8:	f1 01       	movw	r30, r2
-    1eea:	c4 90       	lpm	r12, Z
-    1eec:	0e 2c       	mov	r0, r14
-    1eee:	01 c0       	rjmp	.+2      	; 0x1ef2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e6>
-    1ef0:	cc 0c       	add	r12, r12
-    1ef2:	0a 94       	dec	r0
-    1ef4:	ea f7       	brpl	.-6      	; 0x1ef0 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e4>
-    1ef6:	c8 28       	or	r12, r8
-    1ef8:	c8 82       	st	Y, r12
-    1efa:	9b cf       	rjmp	.-202    	; 0x1e32 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x126>
-    1efc:	c4 90       	lpm	r12, Z
-    1efe:	0e 2c       	mov	r0, r14
-    1f00:	01 c0       	rjmp	.+2      	; 0x1f04 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f8>
-    1f02:	cc 0c       	add	r12, r12
-    1f04:	0a 94       	dec	r0
-    1f06:	ea f7       	brpl	.-6      	; 0x1f02 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f6>
-    1f08:	c8 24       	eor	r12, r8
-    1f0a:	c8 82       	st	Y, r12
-    1f0c:	92 cf       	rjmp	.-220    	; 0x1e32 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x126>
-    1f0e:	f1 01       	movw	r30, r2
-    1f10:	24 90       	lpm	r2, Z
-    1f12:	e2 2d       	mov	r30, r2
-    1f14:	f0 e0       	ldi	r31, 0x00	; 0
-    1f16:	04 2c       	mov	r0, r4
-    1f18:	02 c0       	rjmp	.+4      	; 0x1f1e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x212>
-    1f1a:	f5 95       	asr	r31
-    1f1c:	e7 95       	ror	r30
-    1f1e:	0a 94       	dec	r0
-    1f20:	e2 f7       	brpl	.-8      	; 0x1f1a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x20e>
-    1f22:	8e 2a       	or	r8, r30
-    1f24:	f6 01       	movw	r30, r12
-    1f26:	80 82       	st	Z, r8
-    1f28:	8a cf       	rjmp	.-236    	; 0x1e3e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
-    1f2a:	24 90       	lpm	r2, Z
-    1f2c:	e2 2d       	mov	r30, r2
-    1f2e:	f0 e0       	ldi	r31, 0x00	; 0
-    1f30:	04 2c       	mov	r0, r4
-    1f32:	02 c0       	rjmp	.+4      	; 0x1f38 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x22c>
-    1f34:	f5 95       	asr	r31
-    1f36:	e7 95       	ror	r30
-    1f38:	0a 94       	dec	r0
-    1f3a:	e2 f7       	brpl	.-8      	; 0x1f34 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x228>
-    1f3c:	8e 26       	eor	r8, r30
-    1f3e:	f6 01       	movw	r30, r12
-    1f40:	80 82       	st	Z, r8
-    1f42:	7d cf       	rjmp	.-262    	; 0x1e3e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
-    1f44:	61 14       	cp	r6, r1
-    1f46:	71 04       	cpc	r7, r1
-    1f48:	09 f0       	breq	.+2      	; 0x1f4c <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x240>
-    1f4a:	31 cf       	rjmp	.-414    	; 0x1dae <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa2>
-    1f4c:	ba cf       	rjmp	.-140    	; 0x1ec2 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
+00001d40 <Arduboy2Base::fillScreen(unsigned char)>:
+    1d40:	ea e3       	ldi	r30, 0x3A	; 58
+    1d42:	f1 e0       	ldi	r31, 0x01	; 1
+    1d44:	81 11       	cpse	r24, r1
+    1d46:	8f ef       	ldi	r24, 0xFF	; 255
+    1d48:	00 24       	eor	r0, r0
+    1d4a:	81 93       	st	Z+, r24
+    1d4c:	81 93       	st	Z+, r24
+    1d4e:	81 93       	st	Z+, r24
+    1d50:	81 93       	st	Z+, r24
+    1d52:	03 94       	inc	r0
+    1d54:	d1 f7       	brne	.-12     	; 0x1d4a <Arduboy2Base::fillScreen(unsigned char)+0xa>
+    1d56:	08 95       	ret
 
-00001f4e <Arduboy2Base::display()>:
-    1f4e:	60 e0       	ldi	r22, 0x00	; 0
-    1f50:	8a e3       	ldi	r24, 0x3A	; 58
-    1f52:	91 e0       	ldi	r25, 0x01	; 1
-    1f54:	0c 94 b8 11 	jmp	0x2370	; 0x2370 <Arduboy2Core::paintScreen(unsigned char*, bool)>
+00001d58 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)>:
+    1d58:	2f 92       	push	r2
+    1d5a:	3f 92       	push	r3
+    1d5c:	4f 92       	push	r4
+    1d5e:	5f 92       	push	r5
+    1d60:	6f 92       	push	r6
+    1d62:	7f 92       	push	r7
+    1d64:	8f 92       	push	r8
+    1d66:	9f 92       	push	r9
+    1d68:	af 92       	push	r10
+    1d6a:	bf 92       	push	r11
+    1d6c:	cf 92       	push	r12
+    1d6e:	df 92       	push	r13
+    1d70:	ef 92       	push	r14
+    1d72:	ff 92       	push	r15
+    1d74:	0f 93       	push	r16
+    1d76:	1f 93       	push	r17
+    1d78:	cf 93       	push	r28
+    1d7a:	df 93       	push	r29
+    1d7c:	9e 2c       	mov	r9, r14
+    1d7e:	30 e0       	ldi	r19, 0x00	; 0
+    1d80:	f9 01       	movw	r30, r18
+    1d82:	e8 0f       	add	r30, r24
+    1d84:	f9 1f       	adc	r31, r25
+    1d86:	1e 16       	cp	r1, r30
+    1d88:	1f 06       	cpc	r1, r31
+    1d8a:	0c f0       	brlt	.+2      	; 0x1d8e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x36>
+    1d8c:	c0 c0       	rjmp	.+384    	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
+    1d8e:	80 38       	cpi	r24, 0x80	; 128
+    1d90:	91 05       	cpc	r25, r1
+    1d92:	0c f0       	brlt	.+2      	; 0x1d96 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3e>
+    1d94:	bc c0       	rjmp	.+376    	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
+    1d96:	fb 01       	movw	r30, r22
+    1d98:	e0 0f       	add	r30, r16
+    1d9a:	f1 1d       	adc	r31, r1
+    1d9c:	1e 16       	cp	r1, r30
+    1d9e:	1f 06       	cpc	r1, r31
+    1da0:	0c f0       	brlt	.+2      	; 0x1da4 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x4c>
+    1da2:	b5 c0       	rjmp	.+362    	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
+    1da4:	60 34       	cpi	r22, 0x40	; 64
+    1da6:	71 05       	cpc	r23, r1
+    1da8:	0c f0       	brlt	.+2      	; 0x1dac <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x54>
+    1daa:	b1 c0       	rjmp	.+354    	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
+    1dac:	7b 01       	movw	r14, r22
+    1dae:	77 ff       	sbrs	r23, 7
+    1db0:	04 c0       	rjmp	.+8      	; 0x1dba <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x62>
+    1db2:	ee 24       	eor	r14, r14
+    1db4:	ff 24       	eor	r15, r15
+    1db6:	e6 1a       	sub	r14, r22
+    1db8:	f7 0a       	sbc	r15, r23
+    1dba:	e7 e0       	ldi	r30, 0x07	; 7
+    1dbc:	ee 22       	and	r14, r30
+    1dbe:	ff 24       	eor	r15, r15
+    1dc0:	db 01       	movw	r26, r22
+    1dc2:	77 fd       	sbrc	r23, 7
+    1dc4:	17 96       	adiw	r26, 0x07	; 7
+    1dc6:	b5 95       	asr	r27
+    1dc8:	a7 95       	ror	r26
+    1dca:	b5 95       	asr	r27
+    1dcc:	a7 95       	ror	r26
+    1dce:	b5 95       	asr	r27
+    1dd0:	a7 95       	ror	r26
+    1dd2:	77 ff       	sbrs	r23, 7
+    1dd4:	07 c0       	rjmp	.+14     	; 0x1de4 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x8c>
+    1dd6:	11 97       	sbiw	r26, 0x01	; 1
+    1dd8:	68 e0       	ldi	r22, 0x08	; 8
+    1dda:	70 e0       	ldi	r23, 0x00	; 0
+    1ddc:	fb 01       	movw	r30, r22
+    1dde:	ee 19       	sub	r30, r14
+    1de0:	ff 09       	sbc	r31, r15
+    1de2:	7f 01       	movw	r14, r30
+    1de4:	60 2e       	mov	r6, r16
+    1de6:	66 94       	lsr	r6
+    1de8:	66 94       	lsr	r6
+    1dea:	66 94       	lsr	r6
+    1dec:	71 2c       	mov	r7, r1
+    1dee:	07 70       	andi	r16, 0x07	; 7
+    1df0:	09 f4       	brne	.+2      	; 0x1df4 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x9c>
+    1df2:	ce c0       	rjmp	.+412    	; 0x1f90 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x238>
+    1df4:	ff ef       	ldi	r31, 0xFF	; 255
+    1df6:	6f 1a       	sub	r6, r31
+    1df8:	7f 0a       	sbc	r7, r31
+    1dfa:	8d 01       	movw	r16, r26
+    1dfc:	0f 5f       	subi	r16, 0xFF	; 255
+    1dfe:	1f 4f       	sbci	r17, 0xFF	; 255
+    1e00:	16 95       	lsr	r17
+    1e02:	10 2f       	mov	r17, r16
+    1e04:	00 27       	eor	r16, r16
+    1e06:	17 95       	ror	r17
+    1e08:	07 95       	ror	r16
+    1e0a:	08 0f       	add	r16, r24
+    1e0c:	19 1f       	adc	r17, r25
+    1e0e:	06 5c       	subi	r16, 0xC6	; 198
+    1e10:	1e 4f       	sbci	r17, 0xFE	; 254
+    1e12:	ba 01       	movw	r22, r20
+    1e14:	ad 01       	movw	r20, r26
+    1e16:	41 50       	subi	r20, 0x01	; 1
+    1e18:	51 09       	sbc	r21, r1
+    1e1a:	64 0e       	add	r6, r20
+    1e1c:	75 1e       	adc	r7, r21
+    1e1e:	40 e8       	ldi	r20, 0x80	; 128
+    1e20:	50 e0       	ldi	r21, 0x00	; 0
+    1e22:	5a 01       	movw	r10, r20
+    1e24:	a8 1a       	sub	r10, r24
+    1e26:	b9 0a       	sbc	r11, r25
+    1e28:	48 e0       	ldi	r20, 0x08	; 8
+    1e2a:	50 e0       	ldi	r21, 0x00	; 0
+    1e2c:	2a 01       	movw	r4, r20
+    1e2e:	4e 18       	sub	r4, r14
+    1e30:	5f 08       	sbc	r5, r15
+    1e32:	af 3f       	cpi	r26, 0xFF	; 255
+    1e34:	4f ef       	ldi	r20, 0xFF	; 255
+    1e36:	b4 07       	cpc	r27, r20
+    1e38:	0c f4       	brge	.+2      	; 0x1e3c <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xe4>
+    1e3a:	5d c0       	rjmp	.+186    	; 0x1ef6 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
+    1e3c:	21 15       	cp	r18, r1
+    1e3e:	31 05       	cpc	r19, r1
+    1e40:	09 f4       	brne	.+2      	; 0x1e44 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xec>
+    1e42:	59 c0       	rjmp	.+178    	; 0x1ef6 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
+    1e44:	e8 01       	movw	r28, r16
+    1e46:	c0 58       	subi	r28, 0x80	; 128
+    1e48:	d1 09       	sbc	r29, r1
+    1e4a:	50 e0       	ldi	r21, 0x00	; 0
+    1e4c:	40 e0       	ldi	r20, 0x00	; 0
+    1e4e:	26 c0       	rjmp	.+76     	; 0x1e9c <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x144>
+    1e50:	88 80       	ld	r8, Y
+    1e52:	1a 01       	movw	r2, r20
+    1e54:	26 0e       	add	r2, r22
+    1e56:	37 1e       	adc	r3, r23
+    1e58:	f1 e0       	ldi	r31, 0x01	; 1
+    1e5a:	9f 16       	cp	r9, r31
+    1e5c:	09 f4       	brne	.+2      	; 0x1e60 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x108>
+    1e5e:	6a c0       	rjmp	.+212    	; 0x1f34 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1dc>
+    1e60:	f1 01       	movw	r30, r2
+    1e62:	91 10       	cpse	r9, r1
+    1e64:	71 c0       	rjmp	.+226    	; 0x1f48 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f0>
+    1e66:	c4 90       	lpm	r12, Z
+    1e68:	d1 2c       	mov	r13, r1
+    1e6a:	0e 2c       	mov	r0, r14
+    1e6c:	02 c0       	rjmp	.+4      	; 0x1e72 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x11a>
+    1e6e:	cc 0c       	add	r12, r12
+    1e70:	dd 1c       	adc	r13, r13
+    1e72:	0a 94       	dec	r0
+    1e74:	e2 f7       	brpl	.-8      	; 0x1e6e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x116>
+    1e76:	c0 94       	com	r12
+    1e78:	d0 94       	com	r13
+    1e7a:	c8 20       	and	r12, r8
+    1e7c:	c8 82       	st	Y, r12
+    1e7e:	e1 14       	cp	r14, r1
+    1e80:	f1 04       	cpc	r15, r1
+    1e82:	19 f0       	breq	.+6      	; 0x1e8a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
+    1e84:	a7 30       	cpi	r26, 0x07	; 7
+    1e86:	b1 05       	cpc	r27, r1
+    1e88:	b9 f4       	brne	.+46     	; 0x1eb8 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x160>
+    1e8a:	4f 5f       	subi	r20, 0xFF	; 255
+    1e8c:	5f 4f       	sbci	r21, 0xFF	; 255
+    1e8e:	24 17       	cp	r18, r20
+    1e90:	35 07       	cpc	r19, r21
+    1e92:	89 f1       	breq	.+98     	; 0x1ef6 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
+    1e94:	21 96       	adiw	r28, 0x01	; 1
+    1e96:	4a 15       	cp	r20, r10
+    1e98:	5b 05       	cpc	r21, r11
+    1e9a:	69 f1       	breq	.+90     	; 0x1ef6 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x19e>
+    1e9c:	fa 01       	movw	r30, r20
+    1e9e:	e8 0f       	add	r30, r24
+    1ea0:	f9 1f       	adc	r31, r25
+    1ea2:	f7 fd       	sbrc	r31, 7
+    1ea4:	f2 cf       	rjmp	.-28     	; 0x1e8a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
+    1ea6:	af 3f       	cpi	r26, 0xFF	; 255
+    1ea8:	ba 07       	cpc	r27, r26
+    1eaa:	91 f6       	brne	.-92     	; 0x1e50 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xf8>
+    1eac:	e1 14       	cp	r14, r1
+    1eae:	f1 04       	cpc	r15, r1
+    1eb0:	61 f3       	breq	.-40     	; 0x1e8a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
+    1eb2:	1a 01       	movw	r2, r20
+    1eb4:	26 0e       	add	r2, r22
+    1eb6:	37 1e       	adc	r3, r23
+    1eb8:	68 01       	movw	r12, r16
+    1eba:	c4 0e       	add	r12, r20
+    1ebc:	d5 1e       	adc	r13, r21
+    1ebe:	f6 01       	movw	r30, r12
+    1ec0:	80 80       	ld	r8, Z
+    1ec2:	f1 e0       	ldi	r31, 0x01	; 1
+    1ec4:	9f 16       	cp	r9, r31
+    1ec6:	09 f4       	brne	.+2      	; 0x1eca <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x172>
+    1ec8:	48 c0       	rjmp	.+144    	; 0x1f5a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x202>
+    1eca:	f1 01       	movw	r30, r2
+    1ecc:	91 10       	cpse	r9, r1
+    1ece:	53 c0       	rjmp	.+166    	; 0x1f76 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x21e>
+    1ed0:	24 90       	lpm	r2, Z
+    1ed2:	e2 2d       	mov	r30, r2
+    1ed4:	f0 e0       	ldi	r31, 0x00	; 0
+    1ed6:	04 2c       	mov	r0, r4
+    1ed8:	02 c0       	rjmp	.+4      	; 0x1ede <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x186>
+    1eda:	f5 95       	asr	r31
+    1edc:	e7 95       	ror	r30
+    1ede:	0a 94       	dec	r0
+    1ee0:	e2 f7       	brpl	.-8      	; 0x1eda <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x182>
+    1ee2:	e0 95       	com	r30
+    1ee4:	f0 95       	com	r31
+    1ee6:	8e 22       	and	r8, r30
+    1ee8:	f6 01       	movw	r30, r12
+    1eea:	80 82       	st	Z, r8
+    1eec:	4f 5f       	subi	r20, 0xFF	; 255
+    1eee:	5f 4f       	sbci	r21, 0xFF	; 255
+    1ef0:	24 17       	cp	r18, r20
+    1ef2:	35 07       	cpc	r19, r21
+    1ef4:	79 f6       	brne	.-98     	; 0x1e94 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x13c>
+    1ef6:	a6 15       	cp	r26, r6
+    1ef8:	b7 05       	cpc	r27, r7
+    1efa:	49 f0       	breq	.+18     	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
+    1efc:	11 96       	adiw	r26, 0x01	; 1
+    1efe:	00 58       	subi	r16, 0x80	; 128
+    1f00:	1f 4f       	sbci	r17, 0xFF	; 255
+    1f02:	62 0f       	add	r22, r18
+    1f04:	73 1f       	adc	r23, r19
+    1f06:	a8 30       	cpi	r26, 0x08	; 8
+    1f08:	b1 05       	cpc	r27, r1
+    1f0a:	09 f0       	breq	.+2      	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
+    1f0c:	92 cf       	rjmp	.-220    	; 0x1e32 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xda>
+    1f0e:	df 91       	pop	r29
+    1f10:	cf 91       	pop	r28
+    1f12:	1f 91       	pop	r17
+    1f14:	0f 91       	pop	r16
+    1f16:	ff 90       	pop	r15
+    1f18:	ef 90       	pop	r14
+    1f1a:	df 90       	pop	r13
+    1f1c:	cf 90       	pop	r12
+    1f1e:	bf 90       	pop	r11
+    1f20:	af 90       	pop	r10
+    1f22:	9f 90       	pop	r9
+    1f24:	8f 90       	pop	r8
+    1f26:	7f 90       	pop	r7
+    1f28:	6f 90       	pop	r6
+    1f2a:	5f 90       	pop	r5
+    1f2c:	4f 90       	pop	r4
+    1f2e:	3f 90       	pop	r3
+    1f30:	2f 90       	pop	r2
+    1f32:	08 95       	ret
+    1f34:	f1 01       	movw	r30, r2
+    1f36:	c4 90       	lpm	r12, Z
+    1f38:	0e 2c       	mov	r0, r14
+    1f3a:	01 c0       	rjmp	.+2      	; 0x1f3e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e6>
+    1f3c:	cc 0c       	add	r12, r12
+    1f3e:	0a 94       	dec	r0
+    1f40:	ea f7       	brpl	.-6      	; 0x1f3c <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e4>
+    1f42:	c8 28       	or	r12, r8
+    1f44:	c8 82       	st	Y, r12
+    1f46:	9b cf       	rjmp	.-202    	; 0x1e7e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x126>
+    1f48:	c4 90       	lpm	r12, Z
+    1f4a:	0e 2c       	mov	r0, r14
+    1f4c:	01 c0       	rjmp	.+2      	; 0x1f50 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f8>
+    1f4e:	cc 0c       	add	r12, r12
+    1f50:	0a 94       	dec	r0
+    1f52:	ea f7       	brpl	.-6      	; 0x1f4e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f6>
+    1f54:	c8 24       	eor	r12, r8
+    1f56:	c8 82       	st	Y, r12
+    1f58:	92 cf       	rjmp	.-220    	; 0x1e7e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x126>
+    1f5a:	f1 01       	movw	r30, r2
+    1f5c:	24 90       	lpm	r2, Z
+    1f5e:	e2 2d       	mov	r30, r2
+    1f60:	f0 e0       	ldi	r31, 0x00	; 0
+    1f62:	04 2c       	mov	r0, r4
+    1f64:	02 c0       	rjmp	.+4      	; 0x1f6a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x212>
+    1f66:	f5 95       	asr	r31
+    1f68:	e7 95       	ror	r30
+    1f6a:	0a 94       	dec	r0
+    1f6c:	e2 f7       	brpl	.-8      	; 0x1f66 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x20e>
+    1f6e:	8e 2a       	or	r8, r30
+    1f70:	f6 01       	movw	r30, r12
+    1f72:	80 82       	st	Z, r8
+    1f74:	8a cf       	rjmp	.-236    	; 0x1e8a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
+    1f76:	24 90       	lpm	r2, Z
+    1f78:	e2 2d       	mov	r30, r2
+    1f7a:	f0 e0       	ldi	r31, 0x00	; 0
+    1f7c:	04 2c       	mov	r0, r4
+    1f7e:	02 c0       	rjmp	.+4      	; 0x1f84 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x22c>
+    1f80:	f5 95       	asr	r31
+    1f82:	e7 95       	ror	r30
+    1f84:	0a 94       	dec	r0
+    1f86:	e2 f7       	brpl	.-8      	; 0x1f80 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x228>
+    1f88:	8e 26       	eor	r8, r30
+    1f8a:	f6 01       	movw	r30, r12
+    1f8c:	80 82       	st	Z, r8
+    1f8e:	7d cf       	rjmp	.-262    	; 0x1e8a <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
+    1f90:	61 14       	cp	r6, r1
+    1f92:	71 04       	cpc	r7, r1
+    1f94:	09 f0       	breq	.+2      	; 0x1f98 <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x240>
+    1f96:	31 cf       	rjmp	.-414    	; 0x1dfa <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa2>
+    1f98:	ba cf       	rjmp	.-140    	; 0x1f0e <Arduboy2Base::drawBitmap(int, int, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1b6>
 
-00001f58 <Arduboy2Base::display(bool)>:
-    1f58:	68 2f       	mov	r22, r24
-    1f5a:	8a e3       	ldi	r24, 0x3A	; 58
-    1f5c:	91 e0       	ldi	r25, 0x01	; 1
-    1f5e:	0c 94 b8 11 	jmp	0x2370	; 0x2370 <Arduboy2Core::paintScreen(unsigned char*, bool)>
+00001f9a <Arduboy2Base::display()>:
+    1f9a:	60 e0       	ldi	r22, 0x00	; 0
+    1f9c:	8a e3       	ldi	r24, 0x3A	; 58
+    1f9e:	91 e0       	ldi	r25, 0x01	; 1
+    1fa0:	0c 94 e1 11 	jmp	0x23c2	; 0x23c2 <Arduboy2Core::paintScreen(unsigned char*, bool)>
 
-00001f62 <Arduboy2Base::pressed(unsigned char)>:
-    1f62:	cf 93       	push	r28
-    1f64:	c8 2f       	mov	r28, r24
-    1f66:	0e 94 c6 11 	call	0x238c	; 0x238c <Arduboy2Core::buttonsState()>
-    1f6a:	98 2f       	mov	r25, r24
-    1f6c:	9c 23       	and	r25, r28
-    1f6e:	81 e0       	ldi	r24, 0x01	; 1
-    1f70:	9c 13       	cpse	r25, r28
-    1f72:	80 e0       	ldi	r24, 0x00	; 0
-    1f74:	cf 91       	pop	r28
-    1f76:	08 95       	ret
+00001fa4 <Arduboy2Base::display(bool)>:
+    1fa4:	68 2f       	mov	r22, r24
+    1fa6:	8a e3       	ldi	r24, 0x3A	; 58
+    1fa8:	91 e0       	ldi	r25, 0x01	; 1
+    1faa:	0c 94 e1 11 	jmp	0x23c2	; 0x23c2 <Arduboy2Core::paintScreen(unsigned char*, bool)>
 
-00001f78 <Arduboy2Base::anyPressed(unsigned char)>:
-    1f78:	cf 93       	push	r28
-    1f7a:	c8 2f       	mov	r28, r24
-    1f7c:	0e 94 c6 11 	call	0x238c	; 0x238c <Arduboy2Core::buttonsState()>
-    1f80:	c8 23       	and	r28, r24
-    1f82:	81 e0       	ldi	r24, 0x01	; 1
-    1f84:	09 f4       	brne	.+2      	; 0x1f88 <Arduboy2Base::anyPressed(unsigned char)+0x10>
-    1f86:	80 e0       	ldi	r24, 0x00	; 0
-    1f88:	cf 91       	pop	r28
-    1f8a:	08 95       	ret
+00001fae <Arduboy2Base::getBuffer()>:
+    1fae:	8a e3       	ldi	r24, 0x3A	; 58
+    1fb0:	91 e0       	ldi	r25, 0x01	; 1
+    1fb2:	08 95       	ret
 
-00001f8c <Arduboy2Base::notPressed(unsigned char)>:
-    1f8c:	cf 93       	push	r28
-    1f8e:	c8 2f       	mov	r28, r24
-    1f90:	0e 94 c6 11 	call	0x238c	; 0x238c <Arduboy2Core::buttonsState()>
-    1f94:	c8 23       	and	r28, r24
-    1f96:	81 e0       	ldi	r24, 0x01	; 1
-    1f98:	09 f0       	breq	.+2      	; 0x1f9c <Arduboy2Base::notPressed(unsigned char)+0x10>
-    1f9a:	80 e0       	ldi	r24, 0x00	; 0
-    1f9c:	cf 91       	pop	r28
-    1f9e:	08 95       	ret
-
-00001fa0 <Arduboy2Base::pollButtons()>:
-    1fa0:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <Arduboy2Base::currentButtonState>
-    1fa4:	80 93 38 01 	sts	0x0138, r24	; 0x800138 <Arduboy2Base::previousButtonState>
-    1fa8:	0e 94 c6 11 	call	0x238c	; 0x238c <Arduboy2Core::buttonsState()>
-    1fac:	80 93 39 01 	sts	0x0139, r24	; 0x800139 <Arduboy2Base::currentButtonState>
-    1fb0:	08 95       	ret
-
-00001fb2 <Arduboy2Base::justPressed(unsigned char)>:
-    1fb2:	90 91 38 01 	lds	r25, 0x0138	; 0x800138 <Arduboy2Base::previousButtonState>
-    1fb6:	98 23       	and	r25, r24
-    1fb8:	31 f4       	brne	.+12     	; 0x1fc6 <Arduboy2Base::justPressed(unsigned char)+0x14>
-    1fba:	90 91 39 01 	lds	r25, 0x0139	; 0x800139 <Arduboy2Base::currentButtonState>
-    1fbe:	98 23       	and	r25, r24
+00001fb4 <Arduboy2Base::pressed(unsigned char)>:
+    1fb4:	cf 93       	push	r28
+    1fb6:	c8 2f       	mov	r28, r24
+    1fb8:	0e 94 ef 11 	call	0x23de	; 0x23de <Arduboy2Core::buttonsState()>
+    1fbc:	98 2f       	mov	r25, r24
+    1fbe:	9c 23       	and	r25, r28
     1fc0:	81 e0       	ldi	r24, 0x01	; 1
-    1fc2:	09 f0       	breq	.+2      	; 0x1fc6 <Arduboy2Base::justPressed(unsigned char)+0x14>
-    1fc4:	08 95       	ret
-    1fc6:	80 e0       	ldi	r24, 0x00	; 0
+    1fc2:	9c 13       	cpse	r25, r28
+    1fc4:	80 e0       	ldi	r24, 0x00	; 0
+    1fc6:	cf 91       	pop	r28
     1fc8:	08 95       	ret
 
-00001fca <Arduboy2Base::justReleased(unsigned char)>:
-    1fca:	90 91 38 01 	lds	r25, 0x0138	; 0x800138 <Arduboy2Base::previousButtonState>
-    1fce:	98 23       	and	r25, r24
-    1fd0:	31 f0       	breq	.+12     	; 0x1fde <Arduboy2Base::justReleased(unsigned char)+0x14>
-    1fd2:	90 91 39 01 	lds	r25, 0x0139	; 0x800139 <Arduboy2Base::currentButtonState>
-    1fd6:	98 23       	and	r25, r24
-    1fd8:	81 e0       	ldi	r24, 0x01	; 1
-    1fda:	09 f4       	brne	.+2      	; 0x1fde <Arduboy2Base::justReleased(unsigned char)+0x14>
+00001fca <Arduboy2Base::anyPressed(unsigned char)>:
+    1fca:	cf 93       	push	r28
+    1fcc:	c8 2f       	mov	r28, r24
+    1fce:	0e 94 ef 11 	call	0x23de	; 0x23de <Arduboy2Core::buttonsState()>
+    1fd2:	c8 23       	and	r28, r24
+    1fd4:	81 e0       	ldi	r24, 0x01	; 1
+    1fd6:	09 f4       	brne	.+2      	; 0x1fda <Arduboy2Base::anyPressed(unsigned char)+0x10>
+    1fd8:	80 e0       	ldi	r24, 0x00	; 0
+    1fda:	cf 91       	pop	r28
     1fdc:	08 95       	ret
-    1fde:	80 e0       	ldi	r24, 0x00	; 0
-    1fe0:	08 95       	ret
 
-00001fe2 <Arduboy2Base::collide(Rect, Rect)>:
-    1fe2:	ef 92       	push	r14
-    1fe4:	ff 92       	push	r15
-    1fe6:	0f 93       	push	r16
-    1fe8:	1f 93       	push	r17
-    1fea:	cf 93       	push	r28
-    1fec:	df 93       	push	r29
-    1fee:	cd b7       	in	r28, 0x3d	; 61
-    1ff0:	de b7       	in	r29, 0x3e	; 62
-    1ff2:	2c 97       	sbiw	r28, 0x0c	; 12
-    1ff4:	0f b6       	in	r0, 0x3f	; 63
-    1ff6:	f8 94       	cli
-    1ff8:	de bf       	out	0x3e, r29	; 62
-    1ffa:	0f be       	out	0x3f, r0	; 63
-    1ffc:	cd bf       	out	0x3d, r28	; 61
-    1ffe:	49 83       	std	Y+1, r20	; 0x01
-    2000:	5a 83       	std	Y+2, r21	; 0x02
-    2002:	6b 83       	std	Y+3, r22	; 0x03
-    2004:	7c 83       	std	Y+4, r23	; 0x04
-    2006:	9e 83       	std	Y+6, r25	; 0x06
-    2008:	ef 82       	std	Y+7, r14	; 0x07
-    200a:	f8 86       	std	Y+8, r15	; 0x08
-    200c:	09 87       	std	Y+9, r16	; 0x09
-    200e:	1a 87       	std	Y+10, r17	; 0x0a
-    2010:	2b 87       	std	Y+11, r18	; 0x0b
-    2012:	3c 87       	std	Y+12, r19	; 0x0c
-    2014:	29 81       	ldd	r18, Y+1	; 0x01
-    2016:	3a 81       	ldd	r19, Y+2	; 0x02
-    2018:	4f 81       	ldd	r20, Y+7	; 0x07
-    201a:	58 85       	ldd	r21, Y+8	; 0x08
-    201c:	82 0f       	add	r24, r18
-    201e:	93 2f       	mov	r25, r19
-    2020:	91 1d       	adc	r25, r1
-    2022:	48 17       	cp	r20, r24
-    2024:	59 07       	cpc	r21, r25
-    2026:	34 f4       	brge	.+12     	; 0x2034 <Arduboy2Base::collide(Rect, Rect)+0x52>
-    2028:	8b 85       	ldd	r24, Y+11	; 0x0b
-    202a:	48 0f       	add	r20, r24
-    202c:	51 1d       	adc	r21, r1
-    202e:	24 17       	cp	r18, r20
-    2030:	35 07       	cpc	r19, r21
-    2032:	74 f0       	brlt	.+28     	; 0x2050 <Arduboy2Base::collide(Rect, Rect)+0x6e>
-    2034:	80 e0       	ldi	r24, 0x00	; 0
-    2036:	2c 96       	adiw	r28, 0x0c	; 12
-    2038:	0f b6       	in	r0, 0x3f	; 63
-    203a:	f8 94       	cli
-    203c:	de bf       	out	0x3e, r29	; 62
-    203e:	0f be       	out	0x3f, r0	; 63
-    2040:	cd bf       	out	0x3d, r28	; 61
-    2042:	df 91       	pop	r29
-    2044:	cf 91       	pop	r28
-    2046:	1f 91       	pop	r17
-    2048:	0f 91       	pop	r16
-    204a:	ff 90       	pop	r15
-    204c:	ef 90       	pop	r14
-    204e:	08 95       	ret
-    2050:	2b 81       	ldd	r18, Y+3	; 0x03
-    2052:	3c 81       	ldd	r19, Y+4	; 0x04
-    2054:	49 85       	ldd	r20, Y+9	; 0x09
-    2056:	5a 85       	ldd	r21, Y+10	; 0x0a
-    2058:	8e 81       	ldd	r24, Y+6	; 0x06
-    205a:	82 0f       	add	r24, r18
-    205c:	93 2f       	mov	r25, r19
-    205e:	91 1d       	adc	r25, r1
-    2060:	48 17       	cp	r20, r24
-    2062:	59 07       	cpc	r21, r25
-    2064:	3c f7       	brge	.-50     	; 0x2034 <Arduboy2Base::collide(Rect, Rect)+0x52>
-    2066:	8c 85       	ldd	r24, Y+12	; 0x0c
-    2068:	48 0f       	add	r20, r24
-    206a:	51 1d       	adc	r21, r1
-    206c:	81 e0       	ldi	r24, 0x01	; 1
-    206e:	24 17       	cp	r18, r20
-    2070:	35 07       	cpc	r19, r21
-    2072:	0c f3       	brlt	.-62     	; 0x2036 <Arduboy2Base::collide(Rect, Rect)+0x54>
-    2074:	df cf       	rjmp	.-66     	; 0x2034 <Arduboy2Base::collide(Rect, Rect)+0x52>
+00001fde <Arduboy2Base::notPressed(unsigned char)>:
+    1fde:	cf 93       	push	r28
+    1fe0:	c8 2f       	mov	r28, r24
+    1fe2:	0e 94 ef 11 	call	0x23de	; 0x23de <Arduboy2Core::buttonsState()>
+    1fe6:	c8 23       	and	r28, r24
+    1fe8:	81 e0       	ldi	r24, 0x01	; 1
+    1fea:	09 f0       	breq	.+2      	; 0x1fee <Arduboy2Base::notPressed(unsigned char)+0x10>
+    1fec:	80 e0       	ldi	r24, 0x00	; 0
+    1fee:	cf 91       	pop	r28
+    1ff0:	08 95       	ret
 
-00002076 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)>:
-    2076:	2f 92       	push	r2
-    2078:	3f 92       	push	r3
-    207a:	4f 92       	push	r4
-    207c:	5f 92       	push	r5
-    207e:	6f 92       	push	r6
-    2080:	7f 92       	push	r7
-    2082:	8f 92       	push	r8
-    2084:	9f 92       	push	r9
-    2086:	af 92       	push	r10
-    2088:	bf 92       	push	r11
-    208a:	cf 92       	push	r12
-    208c:	df 92       	push	r13
-    208e:	ef 92       	push	r14
-    2090:	ff 92       	push	r15
-    2092:	0f 93       	push	r16
-    2094:	1f 93       	push	r17
-    2096:	cf 93       	push	r28
-    2098:	df 93       	push	r29
-    209a:	cd b7       	in	r28, 0x3d	; 61
-    209c:	de b7       	in	r29, 0x3e	; 62
-    209e:	2d 97       	sbiw	r28, 0x0d	; 13
-    20a0:	0f b6       	in	r0, 0x3f	; 63
-    20a2:	f8 94       	cli
-    20a4:	de bf       	out	0x3e, r29	; 62
-    20a6:	0f be       	out	0x3f, r0	; 63
-    20a8:	cd bf       	out	0x3d, r28	; 61
-    20aa:	79 87       	std	Y+9, r23	; 0x09
-    20ac:	68 87       	std	Y+8, r22	; 0x08
-    20ae:	2c 87       	std	Y+12, r18	; 0x0c
-    20b0:	09 83       	std	Y+1, r16	; 0x01
-    20b2:	25 e0       	ldi	r18, 0x05	; 5
-    20b4:	42 9f       	mul	r20, r18
-    20b6:	a0 01       	movw	r20, r0
-    20b8:	11 24       	eor	r1, r1
-    20ba:	fa 01       	movw	r30, r20
-    20bc:	e2 57       	subi	r30, 0x72	; 114
-    20be:	fe 4f       	sbci	r31, 0xFE	; 254
-    20c0:	fd 83       	std	Y+5, r31	; 0x05
-    20c2:	ec 83       	std	Y+4, r30	; 0x04
-    20c4:	6e 2c       	mov	r6, r14
-    20c6:	71 2c       	mov	r7, r1
-    20c8:	1c 01       	movw	r2, r24
-    20ca:	8f ef       	ldi	r24, 0xFF	; 255
-    20cc:	8e 0d       	add	r24, r14
-    20ce:	28 2f       	mov	r18, r24
-    20d0:	30 e0       	ldi	r19, 0x00	; 0
-    20d2:	3f 83       	std	Y+7, r19	; 0x07
-    20d4:	2e 83       	std	Y+6, r18	; 0x06
-    20d6:	41 01       	movw	r8, r2
-    20d8:	3f ef       	ldi	r19, 0xFF	; 255
-    20da:	83 1a       	sub	r8, r19
-    20dc:	93 0a       	sbc	r9, r19
-    20de:	8e 81       	ldd	r24, Y+6	; 0x06
-    20e0:	9f 81       	ldd	r25, Y+7	; 0x07
-    20e2:	88 0e       	add	r8, r24
-    20e4:	99 1e       	adc	r9, r25
-    20e6:	1b 82       	std	Y+3, r1	; 0x03
-    20e8:	fb 01       	movw	r30, r22
-    20ea:	31 96       	adiw	r30, 0x01	; 1
-    20ec:	fb 87       	std	Y+11, r31	; 0x0b
-    20ee:	ea 87       	std	Y+10, r30	; 0x0a
-    20f0:	ea 82       	std	Y+2, r14	; 0x02
-    20f2:	ec 84       	ldd	r14, Y+12	; 0x0c
-    20f4:	fb 81       	ldd	r31, Y+3	; 0x03
-    20f6:	f1 2c       	mov	r15, r1
-    20f8:	f5 30       	cpi	r31, 0x05	; 5
-    20fa:	41 f0       	breq	.+16     	; 0x210c <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x96>
-    20fc:	8c 81       	ldd	r24, Y+4	; 0x04
-    20fe:	9d 81       	ldd	r25, Y+5	; 0x05
-    2100:	01 96       	adiw	r24, 0x01	; 1
-    2102:	ec 81       	ldd	r30, Y+4	; 0x04
-    2104:	fd 81       	ldd	r31, Y+5	; 0x05
-    2106:	f4 90       	lpm	r15, Z
-    2108:	9d 83       	std	Y+5, r25	; 0x05
-    210a:	8c 83       	std	Y+4, r24	; 0x04
-    210c:	c8 84       	ldd	r12, Y+8	; 0x08
-    210e:	d9 84       	ldd	r13, Y+9	; 0x09
-    2110:	aa 84       	ldd	r10, Y+10	; 0x0a
-    2112:	bb 84       	ldd	r11, Y+11	; 0x0b
-    2114:	2e 81       	ldd	r18, Y+6	; 0x06
-    2116:	3f 81       	ldd	r19, Y+7	; 0x07
-    2118:	a2 0e       	add	r10, r18
-    211a:	b3 1e       	adc	r11, r19
-    211c:	88 e0       	ldi	r24, 0x08	; 8
-    211e:	58 2e       	mov	r5, r24
-    2120:	8f 2d       	mov	r24, r15
-    2122:	81 70       	andi	r24, 0x01	; 1
-    2124:	f0 fc       	sbrc	r15, 0
-    2126:	03 c0       	rjmp	.+6      	; 0x212e <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xb8>
-    2128:	39 81       	ldd	r19, Y+1	; 0x01
-    212a:	3e 15       	cp	r19, r14
-    212c:	f9 f0       	breq	.+62     	; 0x216c <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xf6>
-    212e:	9a 81       	ldd	r25, Y+2	; 0x02
-    2130:	99 23       	and	r25, r25
-    2132:	e1 f0       	breq	.+56     	; 0x216c <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xf6>
-    2134:	49 80       	ldd	r4, Y+1	; 0x01
-    2136:	81 11       	cpse	r24, r1
-    2138:	4e 2c       	mov	r4, r14
-    213a:	81 01       	movw	r16, r2
-    213c:	dd 86       	std	Y+13, r13	; 0x0d
-    213e:	cc 86       	std	Y+12, r12	; 0x0c
-    2140:	00 38       	cpi	r16, 0x80	; 128
-    2142:	11 05       	cpc	r17, r1
-    2144:	28 f4       	brcc	.+10     	; 0x2150 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xda>
-    2146:	ec 85       	ldd	r30, Y+12	; 0x0c
-    2148:	fd 85       	ldd	r31, Y+13	; 0x0d
-    214a:	e0 34       	cpi	r30, 0x40	; 64
-    214c:	f1 05       	cpc	r31, r1
-    214e:	c8 f1       	brcs	.+114    	; 0x21c2 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x14c>
-    2150:	2c 85       	ldd	r18, Y+12	; 0x0c
-    2152:	3d 85       	ldd	r19, Y+13	; 0x0d
-    2154:	2f 5f       	subi	r18, 0xFF	; 255
-    2156:	3f 4f       	sbci	r19, 0xFF	; 255
-    2158:	3d 87       	std	Y+13, r19	; 0x0d
-    215a:	2c 87       	std	Y+12, r18	; 0x0c
-    215c:	2a 15       	cp	r18, r10
-    215e:	3b 05       	cpc	r19, r11
-    2160:	79 f7       	brne	.-34     	; 0x2140 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xca>
-    2162:	0f 5f       	subi	r16, 0xFF	; 255
-    2164:	1f 4f       	sbci	r17, 0xFF	; 255
-    2166:	80 16       	cp	r8, r16
-    2168:	91 06       	cpc	r9, r17
-    216a:	41 f7       	brne	.-48     	; 0x213c <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xc6>
-    216c:	f6 94       	lsr	r15
-    216e:	5a 94       	dec	r5
-    2170:	a6 0c       	add	r10, r6
-    2172:	b7 1c       	adc	r11, r7
-    2174:	c6 0c       	add	r12, r6
-    2176:	d7 1c       	adc	r13, r7
-    2178:	51 10       	cpse	r5, r1
-    217a:	d2 cf       	rjmp	.-92     	; 0x2120 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xaa>
-    217c:	3b 81       	ldd	r19, Y+3	; 0x03
-    217e:	3f 5f       	subi	r19, 0xFF	; 255
-    2180:	3b 83       	std	Y+3, r19	; 0x03
-    2182:	86 0c       	add	r8, r6
-    2184:	97 1c       	adc	r9, r7
-    2186:	26 0c       	add	r2, r6
-    2188:	37 1c       	adc	r3, r7
-    218a:	36 30       	cpi	r19, 0x06	; 6
-    218c:	09 f0       	breq	.+2      	; 0x2190 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x11a>
-    218e:	b2 cf       	rjmp	.-156    	; 0x20f4 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x7e>
-    2190:	2d 96       	adiw	r28, 0x0d	; 13
-    2192:	0f b6       	in	r0, 0x3f	; 63
-    2194:	f8 94       	cli
-    2196:	de bf       	out	0x3e, r29	; 62
-    2198:	0f be       	out	0x3f, r0	; 63
-    219a:	cd bf       	out	0x3d, r28	; 61
-    219c:	df 91       	pop	r29
-    219e:	cf 91       	pop	r28
-    21a0:	1f 91       	pop	r17
-    21a2:	0f 91       	pop	r16
-    21a4:	ff 90       	pop	r15
-    21a6:	ef 90       	pop	r14
-    21a8:	df 90       	pop	r13
-    21aa:	cf 90       	pop	r12
-    21ac:	bf 90       	pop	r11
-    21ae:	af 90       	pop	r10
-    21b0:	9f 90       	pop	r9
-    21b2:	8f 90       	pop	r8
-    21b4:	7f 90       	pop	r7
-    21b6:	6f 90       	pop	r6
-    21b8:	5f 90       	pop	r5
-    21ba:	4f 90       	pop	r4
-    21bc:	3f 90       	pop	r3
-    21be:	2f 90       	pop	r2
-    21c0:	08 95       	ret
-    21c2:	44 2d       	mov	r20, r4
-    21c4:	bf 01       	movw	r22, r30
-    21c6:	c8 01       	movw	r24, r16
-    21c8:	0e 94 f8 09 	call	0x13f0	; 0x13f0 <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
-    21cc:	c1 cf       	rjmp	.-126    	; 0x2150 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xda>
+00001ff2 <Arduboy2Base::pollButtons()>:
+    1ff2:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <Arduboy2Base::currentButtonState>
+    1ff6:	80 93 38 01 	sts	0x0138, r24	; 0x800138 <Arduboy2Base::previousButtonState>
+    1ffa:	0e 94 ef 11 	call	0x23de	; 0x23de <Arduboy2Core::buttonsState()>
+    1ffe:	80 93 39 01 	sts	0x0139, r24	; 0x800139 <Arduboy2Base::currentButtonState>
+    2002:	08 95       	ret
 
-000021ce <Arduboy2::write(unsigned char)>:
-    21ce:	ef 92       	push	r14
-    21d0:	0f 93       	push	r16
-    21d2:	1f 93       	push	r17
-    21d4:	6d 30       	cpi	r22, 0x0D	; 13
-    21d6:	09 f4       	brne	.+2      	; 0x21da <Arduboy2::write(unsigned char)+0xc>
-    21d8:	64 c0       	rjmp	.+200    	; 0x22a2 <Arduboy2::write(unsigned char)+0xd4>
-    21da:	e0 90 07 01 	lds	r14, 0x0107	; 0x800107 <Arduboy2::textSize>
-    21de:	6a 30       	cpi	r22, 0x0A	; 10
-    21e0:	09 f4       	brne	.+2      	; 0x21e4 <Arduboy2::write(unsigned char)+0x16>
-    21e2:	44 c0       	rjmp	.+136    	; 0x226c <Arduboy2::write(unsigned char)+0x9e>
-    21e4:	20 91 36 01 	lds	r18, 0x0136	; 0x800136 <Arduboy2::cursor_x>
-    21e8:	30 91 37 01 	lds	r19, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
-    21ec:	c9 01       	movw	r24, r18
-    21ee:	40 91 32 01 	lds	r20, 0x0132	; 0x800132 <Arduboy2::textWrap>
-    21f2:	44 23       	and	r20, r20
-    21f4:	d9 f0       	breq	.+54     	; 0x222c <Arduboy2::write(unsigned char)+0x5e>
-    21f6:	8e 2d       	mov	r24, r14
-    21f8:	90 e0       	ldi	r25, 0x00	; 0
-    21fa:	1e 2d       	mov	r17, r14
-    21fc:	7b ef       	ldi	r23, 0xFB	; 251
-    21fe:	71 03       	mulsu	r23, r17
-    2200:	a0 01       	movw	r20, r0
-    2202:	11 24       	eor	r1, r1
-    2204:	40 58       	subi	r20, 0x80	; 128
-    2206:	5f 4f       	sbci	r21, 0xFF	; 255
-    2208:	42 17       	cp	r20, r18
-    220a:	53 07       	cpc	r21, r19
-    220c:	ac f1       	brlt	.+106    	; 0x2278 <Arduboy2::write(unsigned char)+0xaa>
-    220e:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <Arduboy2::cursor_x>
-    2212:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
-    2216:	6a 30       	cpi	r22, 0x0A	; 10
-    2218:	49 f4       	brne	.+18     	; 0x222c <Arduboy2::write(unsigned char)+0x5e>
-    221a:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <Arduboy2::textRaw>
-    221e:	88 23       	and	r24, r24
-    2220:	f9 f0       	breq	.+62     	; 0x2260 <Arduboy2::write(unsigned char)+0x92>
-    2222:	20 91 36 01 	lds	r18, 0x0136	; 0x800136 <Arduboy2::cursor_x>
-    2226:	30 91 37 01 	lds	r19, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
-    222a:	c9 01       	movw	r24, r18
-    222c:	46 2f       	mov	r20, r22
-    222e:	60 91 34 01 	lds	r22, 0x0134	; 0x800134 <Arduboy2::cursor_y>
-    2232:	70 91 35 01 	lds	r23, 0x0135	; 0x800135 <Arduboy2::cursor_y+0x1>
-    2236:	00 91 33 01 	lds	r16, 0x0133	; 0x800133 <Arduboy2::textBackground>
-    223a:	20 91 08 01 	lds	r18, 0x0108	; 0x800108 <Arduboy2::textColor>
-    223e:	0e 94 3b 10 	call	0x2076	; 0x2076 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)>
-    2242:	20 91 07 01 	lds	r18, 0x0107	; 0x800107 <Arduboy2::textSize>
-    2246:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <Arduboy2::cursor_x>
-    224a:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
-    224e:	16 e0       	ldi	r17, 0x06	; 6
-    2250:	21 9f       	mul	r18, r17
-    2252:	80 0d       	add	r24, r0
-    2254:	91 1d       	adc	r25, r1
-    2256:	11 24       	eor	r1, r1
-    2258:	90 93 37 01 	sts	0x0137, r25	; 0x800137 <Arduboy2::cursor_x+0x1>
-    225c:	80 93 36 01 	sts	0x0136, r24	; 0x800136 <Arduboy2::cursor_x>
-    2260:	81 e0       	ldi	r24, 0x01	; 1
-    2262:	90 e0       	ldi	r25, 0x00	; 0
-    2264:	1f 91       	pop	r17
-    2266:	0f 91       	pop	r16
-    2268:	ef 90       	pop	r14
-    226a:	08 95       	ret
+00002004 <Arduboy2Base::justPressed(unsigned char)>:
+    2004:	90 91 38 01 	lds	r25, 0x0138	; 0x800138 <Arduboy2Base::previousButtonState>
+    2008:	98 23       	and	r25, r24
+    200a:	31 f4       	brne	.+12     	; 0x2018 <Arduboy2Base::justPressed(unsigned char)+0x14>
+    200c:	90 91 39 01 	lds	r25, 0x0139	; 0x800139 <Arduboy2Base::currentButtonState>
+    2010:	98 23       	and	r25, r24
+    2012:	81 e0       	ldi	r24, 0x01	; 1
+    2014:	09 f0       	breq	.+2      	; 0x2018 <Arduboy2Base::justPressed(unsigned char)+0x14>
+    2016:	08 95       	ret
+    2018:	80 e0       	ldi	r24, 0x00	; 0
+    201a:	08 95       	ret
+
+0000201c <Arduboy2Base::justReleased(unsigned char)>:
+    201c:	90 91 38 01 	lds	r25, 0x0138	; 0x800138 <Arduboy2Base::previousButtonState>
+    2020:	98 23       	and	r25, r24
+    2022:	31 f0       	breq	.+12     	; 0x2030 <Arduboy2Base::justReleased(unsigned char)+0x14>
+    2024:	90 91 39 01 	lds	r25, 0x0139	; 0x800139 <Arduboy2Base::currentButtonState>
+    2028:	98 23       	and	r25, r24
+    202a:	81 e0       	ldi	r24, 0x01	; 1
+    202c:	09 f4       	brne	.+2      	; 0x2030 <Arduboy2Base::justReleased(unsigned char)+0x14>
+    202e:	08 95       	ret
+    2030:	80 e0       	ldi	r24, 0x00	; 0
+    2032:	08 95       	ret
+
+00002034 <Arduboy2Base::collide(Rect, Rect)>:
+    2034:	ef 92       	push	r14
+    2036:	ff 92       	push	r15
+    2038:	0f 93       	push	r16
+    203a:	1f 93       	push	r17
+    203c:	cf 93       	push	r28
+    203e:	df 93       	push	r29
+    2040:	cd b7       	in	r28, 0x3d	; 61
+    2042:	de b7       	in	r29, 0x3e	; 62
+    2044:	2c 97       	sbiw	r28, 0x0c	; 12
+    2046:	0f b6       	in	r0, 0x3f	; 63
+    2048:	f8 94       	cli
+    204a:	de bf       	out	0x3e, r29	; 62
+    204c:	0f be       	out	0x3f, r0	; 63
+    204e:	cd bf       	out	0x3d, r28	; 61
+    2050:	49 83       	std	Y+1, r20	; 0x01
+    2052:	5a 83       	std	Y+2, r21	; 0x02
+    2054:	6b 83       	std	Y+3, r22	; 0x03
+    2056:	7c 83       	std	Y+4, r23	; 0x04
+    2058:	9e 83       	std	Y+6, r25	; 0x06
+    205a:	ef 82       	std	Y+7, r14	; 0x07
+    205c:	f8 86       	std	Y+8, r15	; 0x08
+    205e:	09 87       	std	Y+9, r16	; 0x09
+    2060:	1a 87       	std	Y+10, r17	; 0x0a
+    2062:	2b 87       	std	Y+11, r18	; 0x0b
+    2064:	3c 87       	std	Y+12, r19	; 0x0c
+    2066:	29 81       	ldd	r18, Y+1	; 0x01
+    2068:	3a 81       	ldd	r19, Y+2	; 0x02
+    206a:	4f 81       	ldd	r20, Y+7	; 0x07
+    206c:	58 85       	ldd	r21, Y+8	; 0x08
+    206e:	82 0f       	add	r24, r18
+    2070:	93 2f       	mov	r25, r19
+    2072:	91 1d       	adc	r25, r1
+    2074:	48 17       	cp	r20, r24
+    2076:	59 07       	cpc	r21, r25
+    2078:	34 f4       	brge	.+12     	; 0x2086 <Arduboy2Base::collide(Rect, Rect)+0x52>
+    207a:	8b 85       	ldd	r24, Y+11	; 0x0b
+    207c:	48 0f       	add	r20, r24
+    207e:	51 1d       	adc	r21, r1
+    2080:	24 17       	cp	r18, r20
+    2082:	35 07       	cpc	r19, r21
+    2084:	74 f0       	brlt	.+28     	; 0x20a2 <Arduboy2Base::collide(Rect, Rect)+0x6e>
+    2086:	80 e0       	ldi	r24, 0x00	; 0
+    2088:	2c 96       	adiw	r28, 0x0c	; 12
+    208a:	0f b6       	in	r0, 0x3f	; 63
+    208c:	f8 94       	cli
+    208e:	de bf       	out	0x3e, r29	; 62
+    2090:	0f be       	out	0x3f, r0	; 63
+    2092:	cd bf       	out	0x3d, r28	; 61
+    2094:	df 91       	pop	r29
+    2096:	cf 91       	pop	r28
+    2098:	1f 91       	pop	r17
+    209a:	0f 91       	pop	r16
+    209c:	ff 90       	pop	r15
+    209e:	ef 90       	pop	r14
+    20a0:	08 95       	ret
+    20a2:	2b 81       	ldd	r18, Y+3	; 0x03
+    20a4:	3c 81       	ldd	r19, Y+4	; 0x04
+    20a6:	49 85       	ldd	r20, Y+9	; 0x09
+    20a8:	5a 85       	ldd	r21, Y+10	; 0x0a
+    20aa:	8e 81       	ldd	r24, Y+6	; 0x06
+    20ac:	82 0f       	add	r24, r18
+    20ae:	93 2f       	mov	r25, r19
+    20b0:	91 1d       	adc	r25, r1
+    20b2:	48 17       	cp	r20, r24
+    20b4:	59 07       	cpc	r21, r25
+    20b6:	3c f7       	brge	.-50     	; 0x2086 <Arduboy2Base::collide(Rect, Rect)+0x52>
+    20b8:	8c 85       	ldd	r24, Y+12	; 0x0c
+    20ba:	48 0f       	add	r20, r24
+    20bc:	51 1d       	adc	r21, r1
+    20be:	81 e0       	ldi	r24, 0x01	; 1
+    20c0:	24 17       	cp	r18, r20
+    20c2:	35 07       	cpc	r19, r21
+    20c4:	0c f3       	brlt	.-62     	; 0x2088 <Arduboy2Base::collide(Rect, Rect)+0x54>
+    20c6:	df cf       	rjmp	.-66     	; 0x2086 <Arduboy2Base::collide(Rect, Rect)+0x52>
+
+000020c8 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)>:
+    20c8:	2f 92       	push	r2
+    20ca:	3f 92       	push	r3
+    20cc:	4f 92       	push	r4
+    20ce:	5f 92       	push	r5
+    20d0:	6f 92       	push	r6
+    20d2:	7f 92       	push	r7
+    20d4:	8f 92       	push	r8
+    20d6:	9f 92       	push	r9
+    20d8:	af 92       	push	r10
+    20da:	bf 92       	push	r11
+    20dc:	cf 92       	push	r12
+    20de:	df 92       	push	r13
+    20e0:	ef 92       	push	r14
+    20e2:	ff 92       	push	r15
+    20e4:	0f 93       	push	r16
+    20e6:	1f 93       	push	r17
+    20e8:	cf 93       	push	r28
+    20ea:	df 93       	push	r29
+    20ec:	cd b7       	in	r28, 0x3d	; 61
+    20ee:	de b7       	in	r29, 0x3e	; 62
+    20f0:	2d 97       	sbiw	r28, 0x0d	; 13
+    20f2:	0f b6       	in	r0, 0x3f	; 63
+    20f4:	f8 94       	cli
+    20f6:	de bf       	out	0x3e, r29	; 62
+    20f8:	0f be       	out	0x3f, r0	; 63
+    20fa:	cd bf       	out	0x3d, r28	; 61
+    20fc:	79 87       	std	Y+9, r23	; 0x09
+    20fe:	68 87       	std	Y+8, r22	; 0x08
+    2100:	2c 87       	std	Y+12, r18	; 0x0c
+    2102:	09 83       	std	Y+1, r16	; 0x01
+    2104:	25 e0       	ldi	r18, 0x05	; 5
+    2106:	42 9f       	mul	r20, r18
+    2108:	a0 01       	movw	r20, r0
+    210a:	11 24       	eor	r1, r1
+    210c:	fa 01       	movw	r30, r20
+    210e:	e2 57       	subi	r30, 0x72	; 114
+    2110:	fe 4f       	sbci	r31, 0xFE	; 254
+    2112:	fd 83       	std	Y+5, r31	; 0x05
+    2114:	ec 83       	std	Y+4, r30	; 0x04
+    2116:	6e 2c       	mov	r6, r14
+    2118:	71 2c       	mov	r7, r1
+    211a:	1c 01       	movw	r2, r24
+    211c:	8f ef       	ldi	r24, 0xFF	; 255
+    211e:	8e 0d       	add	r24, r14
+    2120:	28 2f       	mov	r18, r24
+    2122:	30 e0       	ldi	r19, 0x00	; 0
+    2124:	3f 83       	std	Y+7, r19	; 0x07
+    2126:	2e 83       	std	Y+6, r18	; 0x06
+    2128:	41 01       	movw	r8, r2
+    212a:	3f ef       	ldi	r19, 0xFF	; 255
+    212c:	83 1a       	sub	r8, r19
+    212e:	93 0a       	sbc	r9, r19
+    2130:	8e 81       	ldd	r24, Y+6	; 0x06
+    2132:	9f 81       	ldd	r25, Y+7	; 0x07
+    2134:	88 0e       	add	r8, r24
+    2136:	99 1e       	adc	r9, r25
+    2138:	1b 82       	std	Y+3, r1	; 0x03
+    213a:	fb 01       	movw	r30, r22
+    213c:	31 96       	adiw	r30, 0x01	; 1
+    213e:	fb 87       	std	Y+11, r31	; 0x0b
+    2140:	ea 87       	std	Y+10, r30	; 0x0a
+    2142:	ea 82       	std	Y+2, r14	; 0x02
+    2144:	ec 84       	ldd	r14, Y+12	; 0x0c
+    2146:	fb 81       	ldd	r31, Y+3	; 0x03
+    2148:	f1 2c       	mov	r15, r1
+    214a:	f5 30       	cpi	r31, 0x05	; 5
+    214c:	41 f0       	breq	.+16     	; 0x215e <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x96>
+    214e:	8c 81       	ldd	r24, Y+4	; 0x04
+    2150:	9d 81       	ldd	r25, Y+5	; 0x05
+    2152:	01 96       	adiw	r24, 0x01	; 1
+    2154:	ec 81       	ldd	r30, Y+4	; 0x04
+    2156:	fd 81       	ldd	r31, Y+5	; 0x05
+    2158:	f4 90       	lpm	r15, Z
+    215a:	9d 83       	std	Y+5, r25	; 0x05
+    215c:	8c 83       	std	Y+4, r24	; 0x04
+    215e:	c8 84       	ldd	r12, Y+8	; 0x08
+    2160:	d9 84       	ldd	r13, Y+9	; 0x09
+    2162:	aa 84       	ldd	r10, Y+10	; 0x0a
+    2164:	bb 84       	ldd	r11, Y+11	; 0x0b
+    2166:	2e 81       	ldd	r18, Y+6	; 0x06
+    2168:	3f 81       	ldd	r19, Y+7	; 0x07
+    216a:	a2 0e       	add	r10, r18
+    216c:	b3 1e       	adc	r11, r19
+    216e:	88 e0       	ldi	r24, 0x08	; 8
+    2170:	58 2e       	mov	r5, r24
+    2172:	8f 2d       	mov	r24, r15
+    2174:	81 70       	andi	r24, 0x01	; 1
+    2176:	f0 fc       	sbrc	r15, 0
+    2178:	03 c0       	rjmp	.+6      	; 0x2180 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xb8>
+    217a:	39 81       	ldd	r19, Y+1	; 0x01
+    217c:	3e 15       	cp	r19, r14
+    217e:	f9 f0       	breq	.+62     	; 0x21be <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xf6>
+    2180:	9a 81       	ldd	r25, Y+2	; 0x02
+    2182:	99 23       	and	r25, r25
+    2184:	e1 f0       	breq	.+56     	; 0x21be <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xf6>
+    2186:	49 80       	ldd	r4, Y+1	; 0x01
+    2188:	81 11       	cpse	r24, r1
+    218a:	4e 2c       	mov	r4, r14
+    218c:	81 01       	movw	r16, r2
+    218e:	dd 86       	std	Y+13, r13	; 0x0d
+    2190:	cc 86       	std	Y+12, r12	; 0x0c
+    2192:	00 38       	cpi	r16, 0x80	; 128
+    2194:	11 05       	cpc	r17, r1
+    2196:	28 f4       	brcc	.+10     	; 0x21a2 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xda>
+    2198:	ec 85       	ldd	r30, Y+12	; 0x0c
+    219a:	fd 85       	ldd	r31, Y+13	; 0x0d
+    219c:	e0 34       	cpi	r30, 0x40	; 64
+    219e:	f1 05       	cpc	r31, r1
+    21a0:	c8 f1       	brcs	.+114    	; 0x2214 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x14c>
+    21a2:	2c 85       	ldd	r18, Y+12	; 0x0c
+    21a4:	3d 85       	ldd	r19, Y+13	; 0x0d
+    21a6:	2f 5f       	subi	r18, 0xFF	; 255
+    21a8:	3f 4f       	sbci	r19, 0xFF	; 255
+    21aa:	3d 87       	std	Y+13, r19	; 0x0d
+    21ac:	2c 87       	std	Y+12, r18	; 0x0c
+    21ae:	2a 15       	cp	r18, r10
+    21b0:	3b 05       	cpc	r19, r11
+    21b2:	79 f7       	brne	.-34     	; 0x2192 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xca>
+    21b4:	0f 5f       	subi	r16, 0xFF	; 255
+    21b6:	1f 4f       	sbci	r17, 0xFF	; 255
+    21b8:	80 16       	cp	r8, r16
+    21ba:	91 06       	cpc	r9, r17
+    21bc:	41 f7       	brne	.-48     	; 0x218e <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xc6>
+    21be:	f6 94       	lsr	r15
+    21c0:	5a 94       	dec	r5
+    21c2:	a6 0c       	add	r10, r6
+    21c4:	b7 1c       	adc	r11, r7
+    21c6:	c6 0c       	add	r12, r6
+    21c8:	d7 1c       	adc	r13, r7
+    21ca:	51 10       	cpse	r5, r1
+    21cc:	d2 cf       	rjmp	.-92     	; 0x2172 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xaa>
+    21ce:	3b 81       	ldd	r19, Y+3	; 0x03
+    21d0:	3f 5f       	subi	r19, 0xFF	; 255
+    21d2:	3b 83       	std	Y+3, r19	; 0x03
+    21d4:	86 0c       	add	r8, r6
+    21d6:	97 1c       	adc	r9, r7
+    21d8:	26 0c       	add	r2, r6
+    21da:	37 1c       	adc	r3, r7
+    21dc:	36 30       	cpi	r19, 0x06	; 6
+    21de:	09 f0       	breq	.+2      	; 0x21e2 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x11a>
+    21e0:	b2 cf       	rjmp	.-156    	; 0x2146 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0x7e>
+    21e2:	2d 96       	adiw	r28, 0x0d	; 13
+    21e4:	0f b6       	in	r0, 0x3f	; 63
+    21e6:	f8 94       	cli
+    21e8:	de bf       	out	0x3e, r29	; 62
+    21ea:	0f be       	out	0x3f, r0	; 63
+    21ec:	cd bf       	out	0x3d, r28	; 61
+    21ee:	df 91       	pop	r29
+    21f0:	cf 91       	pop	r28
+    21f2:	1f 91       	pop	r17
+    21f4:	0f 91       	pop	r16
+    21f6:	ff 90       	pop	r15
+    21f8:	ef 90       	pop	r14
+    21fa:	df 90       	pop	r13
+    21fc:	cf 90       	pop	r12
+    21fe:	bf 90       	pop	r11
+    2200:	af 90       	pop	r10
+    2202:	9f 90       	pop	r9
+    2204:	8f 90       	pop	r8
+    2206:	7f 90       	pop	r7
+    2208:	6f 90       	pop	r6
+    220a:	5f 90       	pop	r5
+    220c:	4f 90       	pop	r4
+    220e:	3f 90       	pop	r3
+    2210:	2f 90       	pop	r2
+    2212:	08 95       	ret
+    2214:	44 2d       	mov	r20, r4
+    2216:	bf 01       	movw	r22, r30
+    2218:	c8 01       	movw	r24, r16
+    221a:	0e 94 1e 0a 	call	0x143c	; 0x143c <Arduboy2Base::drawPixel(int, int, unsigned char) [clone .part.2]>
+    221e:	c1 cf       	rjmp	.-126    	; 0x21a2 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)+0xda>
+
+00002220 <Arduboy2::write(unsigned char)>:
+    2220:	ef 92       	push	r14
+    2222:	0f 93       	push	r16
+    2224:	1f 93       	push	r17
+    2226:	6d 30       	cpi	r22, 0x0D	; 13
+    2228:	09 f4       	brne	.+2      	; 0x222c <Arduboy2::write(unsigned char)+0xc>
+    222a:	64 c0       	rjmp	.+200    	; 0x22f4 <Arduboy2::write(unsigned char)+0xd4>
+    222c:	e0 90 07 01 	lds	r14, 0x0107	; 0x800107 <Arduboy2::textSize>
+    2230:	6a 30       	cpi	r22, 0x0A	; 10
+    2232:	09 f4       	brne	.+2      	; 0x2236 <Arduboy2::write(unsigned char)+0x16>
+    2234:	44 c0       	rjmp	.+136    	; 0x22be <Arduboy2::write(unsigned char)+0x9e>
+    2236:	20 91 36 01 	lds	r18, 0x0136	; 0x800136 <Arduboy2::cursor_x>
+    223a:	30 91 37 01 	lds	r19, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
+    223e:	c9 01       	movw	r24, r18
+    2240:	40 91 32 01 	lds	r20, 0x0132	; 0x800132 <Arduboy2::textWrap>
+    2244:	44 23       	and	r20, r20
+    2246:	d9 f0       	breq	.+54     	; 0x227e <Arduboy2::write(unsigned char)+0x5e>
+    2248:	8e 2d       	mov	r24, r14
+    224a:	90 e0       	ldi	r25, 0x00	; 0
+    224c:	1e 2d       	mov	r17, r14
+    224e:	7b ef       	ldi	r23, 0xFB	; 251
+    2250:	71 03       	mulsu	r23, r17
+    2252:	a0 01       	movw	r20, r0
+    2254:	11 24       	eor	r1, r1
+    2256:	40 58       	subi	r20, 0x80	; 128
+    2258:	5f 4f       	sbci	r21, 0xFF	; 255
+    225a:	42 17       	cp	r20, r18
+    225c:	53 07       	cpc	r21, r19
+    225e:	ac f1       	brlt	.+106    	; 0x22ca <Arduboy2::write(unsigned char)+0xaa>
+    2260:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <Arduboy2::cursor_x>
+    2264:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
+    2268:	6a 30       	cpi	r22, 0x0A	; 10
+    226a:	49 f4       	brne	.+18     	; 0x227e <Arduboy2::write(unsigned char)+0x5e>
     226c:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <Arduboy2::textRaw>
-    2270:	81 11       	cpse	r24, r1
-    2272:	1e c0       	rjmp	.+60     	; 0x22b0 <Arduboy2::write(unsigned char)+0xe2>
-    2274:	8e 2d       	mov	r24, r14
-    2276:	90 e0       	ldi	r25, 0x00	; 0
-    2278:	10 92 37 01 	sts	0x0137, r1	; 0x800137 <Arduboy2::cursor_x+0x1>
-    227c:	10 92 36 01 	sts	0x0136, r1	; 0x800136 <Arduboy2::cursor_x>
-    2280:	88 0f       	add	r24, r24
-    2282:	99 1f       	adc	r25, r25
-    2284:	88 0f       	add	r24, r24
-    2286:	99 1f       	adc	r25, r25
-    2288:	88 0f       	add	r24, r24
-    228a:	99 1f       	adc	r25, r25
-    228c:	20 91 34 01 	lds	r18, 0x0134	; 0x800134 <Arduboy2::cursor_y>
-    2290:	30 91 35 01 	lds	r19, 0x0135	; 0x800135 <Arduboy2::cursor_y+0x1>
-    2294:	82 0f       	add	r24, r18
-    2296:	93 1f       	adc	r25, r19
-    2298:	90 93 35 01 	sts	0x0135, r25	; 0x800135 <Arduboy2::cursor_y+0x1>
-    229c:	80 93 34 01 	sts	0x0134, r24	; 0x800134 <Arduboy2::cursor_y>
-    22a0:	b6 cf       	rjmp	.-148    	; 0x220e <Arduboy2::write(unsigned char)+0x40>
-    22a2:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <Arduboy2::textRaw>
-    22a6:	e0 90 07 01 	lds	r14, 0x0107	; 0x800107 <Arduboy2::textSize>
-    22aa:	81 11       	cpse	r24, r1
-    22ac:	9b cf       	rjmp	.-202    	; 0x21e4 <Arduboy2::write(unsigned char)+0x16>
-    22ae:	d8 cf       	rjmp	.-80     	; 0x2260 <Arduboy2::write(unsigned char)+0x92>
-    22b0:	20 91 36 01 	lds	r18, 0x0136	; 0x800136 <Arduboy2::cursor_x>
-    22b4:	30 91 37 01 	lds	r19, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
-    22b8:	c9 01       	movw	r24, r18
-    22ba:	40 91 32 01 	lds	r20, 0x0132	; 0x800132 <Arduboy2::textWrap>
-    22be:	44 23       	and	r20, r20
-    22c0:	09 f4       	brne	.+2      	; 0x22c4 <Arduboy2::write(unsigned char)+0xf6>
-    22c2:	b4 cf       	rjmp	.-152    	; 0x222c <Arduboy2::write(unsigned char)+0x5e>
-    22c4:	8e 2d       	mov	r24, r14
-    22c6:	90 e0       	ldi	r25, 0x00	; 0
-    22c8:	7e 2d       	mov	r23, r14
-    22ca:	1b ef       	ldi	r17, 0xFB	; 251
-    22cc:	17 03       	mulsu	r17, r23
-    22ce:	a0 01       	movw	r20, r0
-    22d0:	11 24       	eor	r1, r1
-    22d2:	40 58       	subi	r20, 0x80	; 128
-    22d4:	5f 4f       	sbci	r21, 0xFF	; 255
-    22d6:	42 17       	cp	r20, r18
-    22d8:	53 07       	cpc	r21, r19
-    22da:	74 f2       	brlt	.-100    	; 0x2278 <Arduboy2::write(unsigned char)+0xaa>
-    22dc:	a6 cf       	rjmp	.-180    	; 0x222a <Arduboy2::write(unsigned char)+0x5c>
+    2270:	88 23       	and	r24, r24
+    2272:	f9 f0       	breq	.+62     	; 0x22b2 <Arduboy2::write(unsigned char)+0x92>
+    2274:	20 91 36 01 	lds	r18, 0x0136	; 0x800136 <Arduboy2::cursor_x>
+    2278:	30 91 37 01 	lds	r19, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
+    227c:	c9 01       	movw	r24, r18
+    227e:	46 2f       	mov	r20, r22
+    2280:	60 91 34 01 	lds	r22, 0x0134	; 0x800134 <Arduboy2::cursor_y>
+    2284:	70 91 35 01 	lds	r23, 0x0135	; 0x800135 <Arduboy2::cursor_y+0x1>
+    2288:	00 91 33 01 	lds	r16, 0x0133	; 0x800133 <Arduboy2::textBackground>
+    228c:	20 91 08 01 	lds	r18, 0x0108	; 0x800108 <Arduboy2::textColor>
+    2290:	0e 94 64 10 	call	0x20c8	; 0x20c8 <Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)>
+    2294:	20 91 07 01 	lds	r18, 0x0107	; 0x800107 <Arduboy2::textSize>
+    2298:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <Arduboy2::cursor_x>
+    229c:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
+    22a0:	16 e0       	ldi	r17, 0x06	; 6
+    22a2:	21 9f       	mul	r18, r17
+    22a4:	80 0d       	add	r24, r0
+    22a6:	91 1d       	adc	r25, r1
+    22a8:	11 24       	eor	r1, r1
+    22aa:	90 93 37 01 	sts	0x0137, r25	; 0x800137 <Arduboy2::cursor_x+0x1>
+    22ae:	80 93 36 01 	sts	0x0136, r24	; 0x800136 <Arduboy2::cursor_x>
+    22b2:	81 e0       	ldi	r24, 0x01	; 1
+    22b4:	90 e0       	ldi	r25, 0x00	; 0
+    22b6:	1f 91       	pop	r17
+    22b8:	0f 91       	pop	r16
+    22ba:	ef 90       	pop	r14
+    22bc:	08 95       	ret
+    22be:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <Arduboy2::textRaw>
+    22c2:	81 11       	cpse	r24, r1
+    22c4:	1e c0       	rjmp	.+60     	; 0x2302 <Arduboy2::write(unsigned char)+0xe2>
+    22c6:	8e 2d       	mov	r24, r14
+    22c8:	90 e0       	ldi	r25, 0x00	; 0
+    22ca:	10 92 37 01 	sts	0x0137, r1	; 0x800137 <Arduboy2::cursor_x+0x1>
+    22ce:	10 92 36 01 	sts	0x0136, r1	; 0x800136 <Arduboy2::cursor_x>
+    22d2:	88 0f       	add	r24, r24
+    22d4:	99 1f       	adc	r25, r25
+    22d6:	88 0f       	add	r24, r24
+    22d8:	99 1f       	adc	r25, r25
+    22da:	88 0f       	add	r24, r24
+    22dc:	99 1f       	adc	r25, r25
+    22de:	20 91 34 01 	lds	r18, 0x0134	; 0x800134 <Arduboy2::cursor_y>
+    22e2:	30 91 35 01 	lds	r19, 0x0135	; 0x800135 <Arduboy2::cursor_y+0x1>
+    22e6:	82 0f       	add	r24, r18
+    22e8:	93 1f       	adc	r25, r19
+    22ea:	90 93 35 01 	sts	0x0135, r25	; 0x800135 <Arduboy2::cursor_y+0x1>
+    22ee:	80 93 34 01 	sts	0x0134, r24	; 0x800134 <Arduboy2::cursor_y>
+    22f2:	b6 cf       	rjmp	.-148    	; 0x2260 <Arduboy2::write(unsigned char)+0x40>
+    22f4:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <Arduboy2::textRaw>
+    22f8:	e0 90 07 01 	lds	r14, 0x0107	; 0x800107 <Arduboy2::textSize>
+    22fc:	81 11       	cpse	r24, r1
+    22fe:	9b cf       	rjmp	.-202    	; 0x2236 <Arduboy2::write(unsigned char)+0x16>
+    2300:	d8 cf       	rjmp	.-80     	; 0x22b2 <Arduboy2::write(unsigned char)+0x92>
+    2302:	20 91 36 01 	lds	r18, 0x0136	; 0x800136 <Arduboy2::cursor_x>
+    2306:	30 91 37 01 	lds	r19, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
+    230a:	c9 01       	movw	r24, r18
+    230c:	40 91 32 01 	lds	r20, 0x0132	; 0x800132 <Arduboy2::textWrap>
+    2310:	44 23       	and	r20, r20
+    2312:	09 f4       	brne	.+2      	; 0x2316 <Arduboy2::write(unsigned char)+0xf6>
+    2314:	b4 cf       	rjmp	.-152    	; 0x227e <Arduboy2::write(unsigned char)+0x5e>
+    2316:	8e 2d       	mov	r24, r14
+    2318:	90 e0       	ldi	r25, 0x00	; 0
+    231a:	7e 2d       	mov	r23, r14
+    231c:	1b ef       	ldi	r17, 0xFB	; 251
+    231e:	17 03       	mulsu	r17, r23
+    2320:	a0 01       	movw	r20, r0
+    2322:	11 24       	eor	r1, r1
+    2324:	40 58       	subi	r20, 0x80	; 128
+    2326:	5f 4f       	sbci	r21, 0xFF	; 255
+    2328:	42 17       	cp	r20, r18
+    232a:	53 07       	cpc	r21, r19
+    232c:	74 f2       	brlt	.-100    	; 0x22ca <Arduboy2::write(unsigned char)+0xaa>
+    232e:	a6 cf       	rjmp	.-180    	; 0x227c <Arduboy2::write(unsigned char)+0x5c>
 
-000022de <Arduboy2::setCursor(int, int)>:
-    22de:	90 93 37 01 	sts	0x0137, r25	; 0x800137 <Arduboy2::cursor_x+0x1>
-    22e2:	80 93 36 01 	sts	0x0136, r24	; 0x800136 <Arduboy2::cursor_x>
-    22e6:	70 93 35 01 	sts	0x0135, r23	; 0x800135 <Arduboy2::cursor_y+0x1>
-    22ea:	60 93 34 01 	sts	0x0134, r22	; 0x800134 <Arduboy2::cursor_y>
-    22ee:	08 95       	ret
+00002330 <Arduboy2::setCursor(int, int)>:
+    2330:	90 93 37 01 	sts	0x0137, r25	; 0x800137 <Arduboy2::cursor_x+0x1>
+    2334:	80 93 36 01 	sts	0x0136, r24	; 0x800136 <Arduboy2::cursor_x>
+    2338:	70 93 35 01 	sts	0x0135, r23	; 0x800135 <Arduboy2::cursor_y+0x1>
+    233c:	60 93 34 01 	sts	0x0134, r22	; 0x800134 <Arduboy2::cursor_y>
+    2340:	08 95       	ret
 
-000022f0 <Arduboy2::getCursorX()>:
-    22f0:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <Arduboy2::cursor_x>
-    22f4:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
-    22f8:	08 95       	ret
+00002342 <Arduboy2::getCursorX()>:
+    2342:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <Arduboy2::cursor_x>
+    2346:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <Arduboy2::cursor_x+0x1>
+    234a:	08 95       	ret
 
-000022fa <Arduboy2::getCursorY()>:
-    22fa:	80 91 34 01 	lds	r24, 0x0134	; 0x800134 <Arduboy2::cursor_y>
-    22fe:	90 91 35 01 	lds	r25, 0x0135	; 0x800135 <Arduboy2::cursor_y+0x1>
-    2302:	08 95       	ret
+0000234c <Arduboy2::getCursorY()>:
+    234c:	80 91 34 01 	lds	r24, 0x0134	; 0x800134 <Arduboy2::cursor_y>
+    2350:	90 91 35 01 	lds	r25, 0x0135	; 0x800135 <Arduboy2::cursor_y+0x1>
+    2354:	08 95       	ret
 
-00002304 <Arduboy2::setTextSize(unsigned char)>:
-    2304:	81 11       	cpse	r24, r1
-    2306:	01 c0       	rjmp	.+2      	; 0x230a <Arduboy2::setTextSize(unsigned char)+0x6>
-    2308:	81 e0       	ldi	r24, 0x01	; 1
-    230a:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <Arduboy2::textSize>
-    230e:	08 95       	ret
+00002356 <Arduboy2::setTextSize(unsigned char)>:
+    2356:	81 11       	cpse	r24, r1
+    2358:	01 c0       	rjmp	.+2      	; 0x235c <Arduboy2::setTextSize(unsigned char)+0x6>
+    235a:	81 e0       	ldi	r24, 0x01	; 1
+    235c:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <Arduboy2::textSize>
+    2360:	08 95       	ret
 
-00002310 <Arduboy2::setTextWrap(bool)>:
-    2310:	80 93 32 01 	sts	0x0132, r24	; 0x800132 <Arduboy2::textWrap>
-    2314:	08 95       	ret
+00002362 <Arduboy2::setTextWrap(bool)>:
+    2362:	80 93 32 01 	sts	0x0132, r24	; 0x800132 <Arduboy2::textWrap>
+    2366:	08 95       	ret
 
-00002316 <Arduboy2::clear()>:
-    2316:	80 e0       	ldi	r24, 0x00	; 0
-    2318:	ea e3       	ldi	r30, 0x3A	; 58
-    231a:	f1 e0       	ldi	r31, 0x01	; 1
-    231c:	81 11       	cpse	r24, r1
-    231e:	8f ef       	ldi	r24, 0xFF	; 255
-    2320:	00 24       	eor	r0, r0
-    2322:	81 93       	st	Z+, r24
-    2324:	81 93       	st	Z+, r24
-    2326:	81 93       	st	Z+, r24
-    2328:	81 93       	st	Z+, r24
-    232a:	03 94       	inc	r0
-    232c:	d1 f7       	brne	.-12     	; 0x2322 <Arduboy2::clear()+0xc>
-    232e:	10 92 35 01 	sts	0x0135, r1	; 0x800135 <Arduboy2::cursor_y+0x1>
-    2332:	10 92 34 01 	sts	0x0134, r1	; 0x800134 <Arduboy2::cursor_y>
-    2336:	10 92 37 01 	sts	0x0137, r1	; 0x800137 <Arduboy2::cursor_x+0x1>
-    233a:	10 92 36 01 	sts	0x0136, r1	; 0x800136 <Arduboy2::cursor_x>
-    233e:	08 95       	ret
+00002368 <Arduboy2::clear()>:
+    2368:	80 e0       	ldi	r24, 0x00	; 0
+    236a:	ea e3       	ldi	r30, 0x3A	; 58
+    236c:	f1 e0       	ldi	r31, 0x01	; 1
+    236e:	81 11       	cpse	r24, r1
+    2370:	8f ef       	ldi	r24, 0xFF	; 255
+    2372:	00 24       	eor	r0, r0
+    2374:	81 93       	st	Z+, r24
+    2376:	81 93       	st	Z+, r24
+    2378:	81 93       	st	Z+, r24
+    237a:	81 93       	st	Z+, r24
+    237c:	03 94       	inc	r0
+    237e:	d1 f7       	brne	.-12     	; 0x2374 <Arduboy2::clear()+0xc>
+    2380:	10 92 35 01 	sts	0x0135, r1	; 0x800135 <Arduboy2::cursor_y+0x1>
+    2384:	10 92 34 01 	sts	0x0134, r1	; 0x800134 <Arduboy2::cursor_y>
+    2388:	10 92 37 01 	sts	0x0137, r1	; 0x800137 <Arduboy2::cursor_x+0x1>
+    238c:	10 92 36 01 	sts	0x0136, r1	; 0x800136 <Arduboy2::cursor_x>
+    2390:	08 95       	ret
 
-00002340 <Arduboy2Core::bootPins()>:
-    2340:	85 b1       	in	r24, 0x05	; 5
-    2342:	80 6f       	ori	r24, 0xF0	; 240
-    2344:	85 b9       	out	0x05, r24	; 5
-    2346:	84 b1       	in	r24, 0x04	; 4
-    2348:	87 7e       	andi	r24, 0xE7	; 231
-    234a:	84 b9       	out	0x04, r24	; 4
-    234c:	84 b1       	in	r24, 0x04	; 4
-    234e:	87 6e       	ori	r24, 0xE7	; 231
-    2350:	84 b9       	out	0x04, r24	; 4
-    2352:	5e 9a       	sbi	0x0b, 6	; 11
-    2354:	5f 98       	cbi	0x0b, 7	; 11
-    2356:	8a b1       	in	r24, 0x0a	; 10
-    2358:	80 6d       	ori	r24, 0xD0	; 208
-    235a:	8a b9       	out	0x0a, r24	; 10
-    235c:	76 9a       	sbi	0x0e, 6	; 14
-    235e:	6e 98       	cbi	0x0d, 6	; 13
-    2360:	81 b3       	in	r24, 0x11	; 17
-    2362:	80 6f       	ori	r24, 0xF0	; 240
-    2364:	81 bb       	out	0x11, r24	; 17
-    2366:	89 98       	cbi	0x11, 1	; 17
-    2368:	80 b3       	in	r24, 0x10	; 16
-    236a:	8d 70       	andi	r24, 0x0D	; 13
-    236c:	80 bb       	out	0x10, r24	; 16
-    236e:	08 95       	ret
+00002392 <Arduboy2Core::bootPins()>:
+    2392:	85 b1       	in	r24, 0x05	; 5
+    2394:	80 6f       	ori	r24, 0xF0	; 240
+    2396:	85 b9       	out	0x05, r24	; 5
+    2398:	84 b1       	in	r24, 0x04	; 4
+    239a:	87 7e       	andi	r24, 0xE7	; 231
+    239c:	84 b9       	out	0x04, r24	; 4
+    239e:	84 b1       	in	r24, 0x04	; 4
+    23a0:	87 6e       	ori	r24, 0xE7	; 231
+    23a2:	84 b9       	out	0x04, r24	; 4
+    23a4:	5e 9a       	sbi	0x0b, 6	; 11
+    23a6:	5f 98       	cbi	0x0b, 7	; 11
+    23a8:	8a b1       	in	r24, 0x0a	; 10
+    23aa:	80 6d       	ori	r24, 0xD0	; 208
+    23ac:	8a b9       	out	0x0a, r24	; 10
+    23ae:	76 9a       	sbi	0x0e, 6	; 14
+    23b0:	6e 98       	cbi	0x0d, 6	; 13
+    23b2:	81 b3       	in	r24, 0x11	; 17
+    23b4:	80 6f       	ori	r24, 0xF0	; 240
+    23b6:	81 bb       	out	0x11, r24	; 17
+    23b8:	89 98       	cbi	0x11, 1	; 17
+    23ba:	80 b3       	in	r24, 0x10	; 16
+    23bc:	8d 70       	andi	r24, 0x0D	; 13
+    23be:	80 bb       	out	0x10, r24	; 16
+    23c0:	08 95       	ret
 
-00002370 <Arduboy2Core::paintScreen(unsigned char*, bool)>:
-    2370:	dc 01       	movw	r26, r24
-    2372:	e0 e0       	ldi	r30, 0x00	; 0
-    2374:	f8 e0       	ldi	r31, 0x08	; 8
-    2376:	0c 90       	ld	r0, X
-    2378:	0e bc       	out	0x2e, r0	; 46
-    237a:	61 11       	cpse	r22, r1
-    237c:	01 2c       	mov	r0, r1
-    237e:	31 97       	sbiw	r30, 0x01	; 1
-    2380:	e0 fd       	sbrc	r30, 0
-    2382:	fd cf       	rjmp	.-6      	; 0x237e <Arduboy2Core::paintScreen(unsigned char*, bool)+0xe>
-    2384:	0d 92       	st	X+, r0
-    2386:	b9 f7       	brne	.-18     	; 0x2376 <Arduboy2Core::paintScreen(unsigned char*, bool)+0x6>
-    2388:	0d b4       	in	r0, 0x2d	; 45
-    238a:	08 95       	ret
+000023c2 <Arduboy2Core::paintScreen(unsigned char*, bool)>:
+    23c2:	dc 01       	movw	r26, r24
+    23c4:	e0 e0       	ldi	r30, 0x00	; 0
+    23c6:	f8 e0       	ldi	r31, 0x08	; 8
+    23c8:	0c 90       	ld	r0, X
+    23ca:	0e bc       	out	0x2e, r0	; 46
+    23cc:	61 11       	cpse	r22, r1
+    23ce:	01 2c       	mov	r0, r1
+    23d0:	31 97       	sbiw	r30, 0x01	; 1
+    23d2:	e0 fd       	sbrc	r30, 0
+    23d4:	fd cf       	rjmp	.-6      	; 0x23d0 <Arduboy2Core::paintScreen(unsigned char*, bool)+0xe>
+    23d6:	0d 92       	st	X+, r0
+    23d8:	b9 f7       	brne	.-18     	; 0x23c8 <Arduboy2Core::paintScreen(unsigned char*, bool)+0x6>
+    23da:	0d b4       	in	r0, 0x2d	; 45
+    23dc:	08 95       	ret
 
-0000238c <Arduboy2Core::buttonsState()>:
-    238c:	8f b1       	in	r24, 0x0f	; 15
-    238e:	80 95       	com	r24
-    2390:	80 7f       	andi	r24, 0xF0	; 240
-    2392:	66 9b       	sbis	0x0c, 6	; 12
-    2394:	88 60       	ori	r24, 0x08	; 8
-    2396:	1c 9b       	sbis	0x03, 4	; 3
-    2398:	84 60       	ori	r24, 0x04	; 4
-    239a:	08 95       	ret
+000023de <Arduboy2Core::buttonsState()>:
+    23de:	8f b1       	in	r24, 0x0f	; 15
+    23e0:	80 95       	com	r24
+    23e2:	80 7f       	andi	r24, 0xF0	; 240
+    23e4:	66 9b       	sbis	0x0c, 6	; 12
+    23e6:	88 60       	ori	r24, 0x08	; 8
+    23e8:	1c 9b       	sbis	0x03, 4	; 3
+    23ea:	84 60       	ori	r24, 0x04	; 4
+    23ec:	08 95       	ret
 
-0000239c <Arduboy2Core::delayShort(unsigned int)>:
-    239c:	bc 01       	movw	r22, r24
-    239e:	90 e0       	ldi	r25, 0x00	; 0
-    23a0:	80 e0       	ldi	r24, 0x00	; 0
-    23a2:	0c 94 de 18 	jmp	0x31bc	; 0x31bc <delay>
+000023ee <Arduboy2Core::delayShort(unsigned int)>:
+    23ee:	bc 01       	movw	r22, r24
+    23f0:	90 e0       	ldi	r25, 0x00	; 0
+    23f2:	80 e0       	ldi	r24, 0x00	; 0
+    23f4:	0c 94 07 19 	jmp	0x320e	; 0x320e <delay>
 
-000023a6 <Arduboy2Core::bootOLED()>:
-    23a6:	85 e0       	ldi	r24, 0x05	; 5
-    23a8:	90 e0       	ldi	r25, 0x00	; 0
-    23aa:	0e 94 ce 11 	call	0x239c	; 0x239c <Arduboy2Core::delayShort(unsigned int)>
-    23ae:	5f 9a       	sbi	0x0b, 7	; 11
-    23b0:	85 e0       	ldi	r24, 0x05	; 5
-    23b2:	90 e0       	ldi	r25, 0x00	; 0
-    23b4:	0e 94 ce 11 	call	0x239c	; 0x239c <Arduboy2Core::delayShort(unsigned int)>
-    23b8:	5e 98       	cbi	0x0b, 6	; 11
-    23ba:	5c 98       	cbi	0x0b, 4	; 11
-    23bc:	e1 e8       	ldi	r30, 0x81	; 129
-    23be:	f1 e0       	ldi	r31, 0x01	; 1
-    23c0:	84 91       	lpm	r24, Z
-    23c2:	8e bd       	out	0x2e, r24	; 46
-    23c4:	00 00       	nop
-    23c6:	0d b4       	in	r0, 0x2d	; 45
-    23c8:	07 fe       	sbrs	r0, 7
-    23ca:	fd cf       	rjmp	.-6      	; 0x23c6 <Arduboy2Core::bootOLED()+0x20>
-    23cc:	31 96       	adiw	r30, 0x01	; 1
-    23ce:	81 e0       	ldi	r24, 0x01	; 1
-    23d0:	ee 38       	cpi	r30, 0x8E	; 142
-    23d2:	f8 07       	cpc	r31, r24
-    23d4:	a9 f7       	brne	.-22     	; 0x23c0 <Arduboy2Core::bootOLED()+0x1a>
-    23d6:	5c 9a       	sbi	0x0b, 4	; 11
-    23d8:	08 95       	ret
+000023f8 <Arduboy2Core::bootOLED()>:
+    23f8:	85 e0       	ldi	r24, 0x05	; 5
+    23fa:	90 e0       	ldi	r25, 0x00	; 0
+    23fc:	0e 94 f7 11 	call	0x23ee	; 0x23ee <Arduboy2Core::delayShort(unsigned int)>
+    2400:	5f 9a       	sbi	0x0b, 7	; 11
+    2402:	85 e0       	ldi	r24, 0x05	; 5
+    2404:	90 e0       	ldi	r25, 0x00	; 0
+    2406:	0e 94 f7 11 	call	0x23ee	; 0x23ee <Arduboy2Core::delayShort(unsigned int)>
+    240a:	5e 98       	cbi	0x0b, 6	; 11
+    240c:	5c 98       	cbi	0x0b, 4	; 11
+    240e:	e1 e8       	ldi	r30, 0x81	; 129
+    2410:	f1 e0       	ldi	r31, 0x01	; 1
+    2412:	84 91       	lpm	r24, Z
+    2414:	8e bd       	out	0x2e, r24	; 46
+    2416:	00 00       	nop
+    2418:	0d b4       	in	r0, 0x2d	; 45
+    241a:	07 fe       	sbrs	r0, 7
+    241c:	fd cf       	rjmp	.-6      	; 0x2418 <Arduboy2Core::bootOLED()+0x20>
+    241e:	31 96       	adiw	r30, 0x01	; 1
+    2420:	81 e0       	ldi	r24, 0x01	; 1
+    2422:	ee 38       	cpi	r30, 0x8E	; 142
+    2424:	f8 07       	cpc	r31, r24
+    2426:	a9 f7       	brne	.-22     	; 0x2412 <Arduboy2Core::bootOLED()+0x1a>
+    2428:	5c 9a       	sbi	0x0b, 4	; 11
+    242a:	08 95       	ret
 
-000023da <Arduboy2Core::boot()>:
-    23da:	81 ec       	ldi	r24, 0xC1	; 193
-    23dc:	80 93 7c 00 	sts	0x007C, r24	; 0x80007c <__TEXT_REGION_LENGTH__+0x7f807c>
-    23e0:	0e 94 a0 11 	call	0x2340	; 0x2340 <Arduboy2Core::bootPins()>
-    23e4:	80 e5       	ldi	r24, 0x50	; 80
-    23e6:	8c bd       	out	0x2c, r24	; 44
-    23e8:	81 e0       	ldi	r24, 0x01	; 1
-    23ea:	8d bd       	out	0x2d, r24	; 45
-    23ec:	0e 94 d3 11 	call	0x23a6	; 0x23a6 <Arduboy2Core::bootOLED()>
-    23f0:	81 e8       	ldi	r24, 0x81	; 129
-    23f2:	80 93 64 00 	sts	0x0064, r24	; 0x800064 <__TEXT_REGION_LENGTH__+0x7f8064>
-    23f6:	e5 e6       	ldi	r30, 0x65	; 101
-    23f8:	f0 e0       	ldi	r31, 0x00	; 0
-    23fa:	80 81       	ld	r24, Z
-    23fc:	81 60       	ori	r24, 0x01	; 1
-    23fe:	80 83       	st	Z, r24
-    2400:	08 95       	ret
+0000242c <Arduboy2Core::boot()>:
+    242c:	81 ec       	ldi	r24, 0xC1	; 193
+    242e:	80 93 7c 00 	sts	0x007C, r24	; 0x80007c <__TEXT_REGION_LENGTH__+0x7f807c>
+    2432:	0e 94 c9 11 	call	0x2392	; 0x2392 <Arduboy2Core::bootPins()>
+    2436:	80 e5       	ldi	r24, 0x50	; 80
+    2438:	8c bd       	out	0x2c, r24	; 44
+    243a:	81 e0       	ldi	r24, 0x01	; 1
+    243c:	8d bd       	out	0x2d, r24	; 45
+    243e:	0e 94 fc 11 	call	0x23f8	; 0x23f8 <Arduboy2Core::bootOLED()>
+    2442:	81 e8       	ldi	r24, 0x81	; 129
+    2444:	80 93 64 00 	sts	0x0064, r24	; 0x800064 <__TEXT_REGION_LENGTH__+0x7f8064>
+    2448:	e5 e6       	ldi	r30, 0x65	; 101
+    244a:	f0 e0       	ldi	r31, 0x00	; 0
+    244c:	80 81       	ld	r24, Z
+    244e:	81 60       	ori	r24, 0x01	; 1
+    2450:	80 83       	st	Z, r24
+    2452:	08 95       	ret
 
-00002402 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>:
-    2402:	2f 92       	push	r2
-    2404:	3f 92       	push	r3
-    2406:	4f 92       	push	r4
-    2408:	5f 92       	push	r5
-    240a:	6f 92       	push	r6
-    240c:	7f 92       	push	r7
-    240e:	8f 92       	push	r8
-    2410:	9f 92       	push	r9
-    2412:	af 92       	push	r10
-    2414:	bf 92       	push	r11
-    2416:	cf 92       	push	r12
-    2418:	df 92       	push	r13
-    241a:	ef 92       	push	r14
-    241c:	ff 92       	push	r15
-    241e:	0f 93       	push	r16
-    2420:	1f 93       	push	r17
-    2422:	cf 93       	push	r28
-    2424:	df 93       	push	r29
-    2426:	00 d0       	rcall	.+0      	; 0x2428 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x26>
-    2428:	00 d0       	rcall	.+0      	; 0x242a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28>
-    242a:	00 d0       	rcall	.+0      	; 0x242c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2a>
-    242c:	cd b7       	in	r28, 0x3d	; 61
-    242e:	de b7       	in	r29, 0x3e	; 62
-    2430:	80 2e       	mov	r8, r16
-    2432:	91 2c       	mov	r9, r1
-    2434:	f4 01       	movw	r30, r8
-    2436:	e8 0f       	add	r30, r24
-    2438:	f9 1f       	adc	r31, r25
-    243a:	1e 16       	cp	r1, r30
-    243c:	1f 06       	cpc	r1, r31
-    243e:	0c f0       	brlt	.+2      	; 0x2442 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x40>
-    2440:	c7 c0       	rjmp	.+398    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2442:	80 38       	cpi	r24, 0x80	; 128
-    2444:	91 05       	cpc	r25, r1
-    2446:	0c f0       	brlt	.+2      	; 0x244a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x48>
-    2448:	c3 c0       	rjmp	.+390    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    244a:	db 01       	movw	r26, r22
-    244c:	ae 0d       	add	r26, r14
-    244e:	b1 1d       	adc	r27, r1
-    2450:	1a 16       	cp	r1, r26
-    2452:	1b 06       	cpc	r1, r27
-    2454:	0c f0       	brlt	.+2      	; 0x2458 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x56>
-    2456:	bc c0       	rjmp	.+376    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2458:	60 34       	cpi	r22, 0x40	; 64
-    245a:	71 05       	cpc	r23, r1
-    245c:	0c f0       	brlt	.+2      	; 0x2460 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x5e>
-    245e:	b8 c0       	rjmp	.+368    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2460:	41 15       	cp	r20, r1
-    2462:	51 05       	cpc	r21, r1
-    2464:	09 f4       	brne	.+2      	; 0x2468 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x66>
-    2466:	b4 c0       	rjmp	.+360    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2468:	16 2f       	mov	r17, r22
-    246a:	17 70       	andi	r17, 0x07	; 7
-    246c:	61 2e       	mov	r6, r17
-    246e:	db 01       	movw	r26, r22
-    2470:	77 fd       	sbrc	r23, 7
-    2472:	17 96       	adiw	r26, 0x07	; 7
-    2474:	b5 95       	asr	r27
-    2476:	a7 95       	ror	r26
-    2478:	b5 95       	asr	r27
-    247a:	a7 95       	ror	r26
-    247c:	b5 95       	asr	r27
-    247e:	a7 95       	ror	r26
-    2480:	7a 2e       	mov	r7, r26
-    2482:	77 fd       	sbrc	r23, 7
-    2484:	29 c1       	rjmp	.+594    	; 0x26d8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2d6>
-    2486:	60 e0       	ldi	r22, 0x00	; 0
-    2488:	b0 e0       	ldi	r27, 0x00	; 0
-    248a:	a0 e0       	ldi	r26, 0x00	; 0
-    248c:	97 ff       	sbrs	r25, 7
-    248e:	05 c0       	rjmp	.+10     	; 0x249a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x98>
-    2490:	aa 27       	eor	r26, r26
-    2492:	bb 27       	eor	r27, r27
-    2494:	a8 1b       	sub	r26, r24
-    2496:	b9 0b       	sbc	r27, r25
-    2498:	6a 2f       	mov	r22, r26
-    249a:	50 2e       	mov	r5, r16
-    249c:	56 1a       	sub	r5, r22
-    249e:	e0 38       	cpi	r30, 0x80	; 128
-    24a0:	f1 05       	cpc	r31, r1
-    24a2:	0c f0       	brlt	.+2      	; 0x24a6 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa4>
-    24a4:	b4 c0       	rjmp	.+360    	; 0x260e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x20c>
-    24a6:	e7 2d       	mov	r30, r7
-    24a8:	07 2c       	mov	r0, r7
-    24aa:	00 0c       	add	r0, r0
-    24ac:	ff 0b       	sbc	r31, r31
-    24ae:	f7 2c       	mov	r15, r7
-    24b0:	6f ef       	ldi	r22, 0xFF	; 255
-    24b2:	76 16       	cp	r7, r22
-    24b4:	0c f4       	brge	.+2      	; 0x24b8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xb6>
-    24b6:	01 c1       	rjmp	.+514    	; 0x26ba <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2b8>
-    24b8:	ba 83       	std	Y+2, r27	; 0x02
-    24ba:	a9 83       	std	Y+1, r26	; 0x01
-    24bc:	bf 01       	movw	r22, r30
-    24be:	10 e0       	ldi	r17, 0x00	; 0
-    24c0:	44 24       	eor	r4, r4
-    24c2:	43 94       	inc	r4
-    24c4:	0e 2d       	mov	r16, r14
-    24c6:	07 70       	andi	r16, 0x07	; 7
-    24c8:	09 f4       	brne	.+2      	; 0x24cc <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
-    24ca:	9f c0       	rjmp	.+318    	; 0x260a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x208>
-    24cc:	e6 94       	lsr	r14
-    24ce:	e6 94       	lsr	r14
-    24d0:	e6 94       	lsr	r14
-    24d2:	e4 0c       	add	r14, r4
-    24d4:	ee 0d       	add	r30, r14
-    24d6:	f1 1d       	adc	r31, r1
-    24d8:	39 97       	sbiw	r30, 0x09	; 9
-    24da:	0c f0       	brlt	.+2      	; 0x24de <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xdc>
-    24dc:	92 c0       	rjmp	.+292    	; 0x2602 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x200>
-    24de:	4e 2c       	mov	r4, r14
-    24e0:	41 1a       	sub	r4, r17
-    24e2:	76 95       	lsr	r23
-    24e4:	76 2f       	mov	r23, r22
-    24e6:	66 27       	eor	r22, r22
-    24e8:	77 95       	ror	r23
-    24ea:	67 95       	ror	r22
-    24ec:	86 0f       	add	r24, r22
-    24ee:	97 1f       	adc	r25, r23
-    24f0:	8a 0f       	add	r24, r26
-    24f2:	9b 1f       	adc	r25, r27
-    24f4:	09 81       	ldd	r16, Y+1	; 0x01
-    24f6:	1a 81       	ldd	r17, Y+2	; 0x02
-    24f8:	40 0f       	add	r20, r16
-    24fa:	51 1f       	adc	r21, r17
-    24fc:	a6 2d       	mov	r26, r6
-    24fe:	06 2c       	mov	r0, r6
-    2500:	00 0c       	add	r0, r0
-    2502:	bb 0b       	sbc	r27, r27
-    2504:	13 e0       	ldi	r17, 0x03	; 3
-    2506:	c1 16       	cp	r12, r17
-    2508:	09 f4       	brne	.+2      	; 0x250c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x10a>
-    250a:	b0 c1       	rjmp	.+864    	; 0x286c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x46a>
-    250c:	1c 15       	cp	r17, r12
-    250e:	08 f4       	brcc	.+2      	; 0x2512 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x110>
-    2510:	83 c0       	rjmp	.+262    	; 0x2618 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x216>
-    2512:	61 e0       	ldi	r22, 0x01	; 1
-    2514:	c6 16       	cp	r12, r22
-    2516:	09 f4       	brne	.+2      	; 0x251a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x118>
-    2518:	2d c1       	rjmp	.+602    	; 0x2774 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x372>
-    251a:	72 e0       	ldi	r23, 0x02	; 2
-    251c:	c7 12       	cpse	r12, r23
-    251e:	58 c0       	rjmp	.+176    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2520:	0f ef       	ldi	r16, 0xFF	; 255
-    2522:	10 e0       	ldi	r17, 0x00	; 0
-    2524:	06 2c       	mov	r0, r6
-    2526:	02 c0       	rjmp	.+4      	; 0x252c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x12a>
-    2528:	00 0f       	add	r16, r16
-    252a:	11 1f       	adc	r17, r17
-    252c:	0a 94       	dec	r0
-    252e:	e2 f7       	brpl	.-8      	; 0x2528 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x126>
-    2530:	00 95       	com	r16
-    2532:	10 95       	com	r17
-    2534:	44 20       	and	r4, r4
-    2536:	09 f4       	brne	.+2      	; 0x253a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x138>
-    2538:	4b c0       	rjmp	.+150    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    253a:	b1 2e       	mov	r11, r17
-    253c:	25 2d       	mov	r18, r5
-    253e:	30 e0       	ldi	r19, 0x00	; 0
-    2540:	82 1a       	sub	r8, r18
-    2542:	93 0a       	sbc	r9, r19
-    2544:	60 e8       	ldi	r22, 0x80	; 128
-    2546:	70 e0       	ldi	r23, 0x00	; 0
-    2548:	6b 01       	movw	r12, r22
-    254a:	c2 1a       	sub	r12, r18
-    254c:	d3 0a       	sbc	r13, r19
-    254e:	47 0c       	add	r4, r7
-    2550:	ee 24       	eor	r14, r14
-    2552:	ea 94       	dec	r14
-    2554:	e5 0c       	add	r14, r5
-    2556:	f1 2c       	mov	r15, r1
-    2558:	2f ef       	ldi	r18, 0xFF	; 255
-    255a:	e2 1a       	sub	r14, r18
-    255c:	f2 0a       	sbc	r15, r18
-    255e:	55 20       	and	r5, r5
-    2560:	81 f1       	breq	.+96     	; 0x25c2 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1c0>
-    2562:	bc 01       	movw	r22, r24
-    2564:	66 5c       	subi	r22, 0xC6	; 198
-    2566:	7e 4f       	sbci	r23, 0xFE	; 254
-    2568:	1b 01       	movw	r2, r22
-    256a:	ba 01       	movw	r22, r20
-    256c:	6e 0d       	add	r22, r14
-    256e:	7f 1d       	adc	r23, r15
-    2570:	fa 01       	movw	r30, r20
-    2572:	24 91       	lpm	r18, Z
-    2574:	30 e0       	ldi	r19, 0x00	; 0
-    2576:	0a 2e       	mov	r0, r26
-    2578:	02 c0       	rjmp	.+4      	; 0x257e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x17c>
-    257a:	22 0f       	add	r18, r18
-    257c:	33 1f       	adc	r19, r19
+00002454 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>:
+    2454:	2f 92       	push	r2
+    2456:	3f 92       	push	r3
+    2458:	4f 92       	push	r4
+    245a:	5f 92       	push	r5
+    245c:	6f 92       	push	r6
+    245e:	7f 92       	push	r7
+    2460:	8f 92       	push	r8
+    2462:	9f 92       	push	r9
+    2464:	af 92       	push	r10
+    2466:	bf 92       	push	r11
+    2468:	cf 92       	push	r12
+    246a:	df 92       	push	r13
+    246c:	ef 92       	push	r14
+    246e:	ff 92       	push	r15
+    2470:	0f 93       	push	r16
+    2472:	1f 93       	push	r17
+    2474:	cf 93       	push	r28
+    2476:	df 93       	push	r29
+    2478:	00 d0       	rcall	.+0      	; 0x247a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x26>
+    247a:	00 d0       	rcall	.+0      	; 0x247c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28>
+    247c:	00 d0       	rcall	.+0      	; 0x247e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2a>
+    247e:	cd b7       	in	r28, 0x3d	; 61
+    2480:	de b7       	in	r29, 0x3e	; 62
+    2482:	80 2e       	mov	r8, r16
+    2484:	91 2c       	mov	r9, r1
+    2486:	f4 01       	movw	r30, r8
+    2488:	e8 0f       	add	r30, r24
+    248a:	f9 1f       	adc	r31, r25
+    248c:	1e 16       	cp	r1, r30
+    248e:	1f 06       	cpc	r1, r31
+    2490:	0c f0       	brlt	.+2      	; 0x2494 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x40>
+    2492:	c7 c0       	rjmp	.+398    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    2494:	80 38       	cpi	r24, 0x80	; 128
+    2496:	91 05       	cpc	r25, r1
+    2498:	0c f0       	brlt	.+2      	; 0x249c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x48>
+    249a:	c3 c0       	rjmp	.+390    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    249c:	db 01       	movw	r26, r22
+    249e:	ae 0d       	add	r26, r14
+    24a0:	b1 1d       	adc	r27, r1
+    24a2:	1a 16       	cp	r1, r26
+    24a4:	1b 06       	cpc	r1, r27
+    24a6:	0c f0       	brlt	.+2      	; 0x24aa <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x56>
+    24a8:	bc c0       	rjmp	.+376    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    24aa:	60 34       	cpi	r22, 0x40	; 64
+    24ac:	71 05       	cpc	r23, r1
+    24ae:	0c f0       	brlt	.+2      	; 0x24b2 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x5e>
+    24b0:	b8 c0       	rjmp	.+368    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    24b2:	41 15       	cp	r20, r1
+    24b4:	51 05       	cpc	r21, r1
+    24b6:	09 f4       	brne	.+2      	; 0x24ba <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x66>
+    24b8:	b4 c0       	rjmp	.+360    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    24ba:	16 2f       	mov	r17, r22
+    24bc:	17 70       	andi	r17, 0x07	; 7
+    24be:	61 2e       	mov	r6, r17
+    24c0:	db 01       	movw	r26, r22
+    24c2:	77 fd       	sbrc	r23, 7
+    24c4:	17 96       	adiw	r26, 0x07	; 7
+    24c6:	b5 95       	asr	r27
+    24c8:	a7 95       	ror	r26
+    24ca:	b5 95       	asr	r27
+    24cc:	a7 95       	ror	r26
+    24ce:	b5 95       	asr	r27
+    24d0:	a7 95       	ror	r26
+    24d2:	7a 2e       	mov	r7, r26
+    24d4:	77 fd       	sbrc	r23, 7
+    24d6:	29 c1       	rjmp	.+594    	; 0x272a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2d6>
+    24d8:	60 e0       	ldi	r22, 0x00	; 0
+    24da:	b0 e0       	ldi	r27, 0x00	; 0
+    24dc:	a0 e0       	ldi	r26, 0x00	; 0
+    24de:	97 ff       	sbrs	r25, 7
+    24e0:	05 c0       	rjmp	.+10     	; 0x24ec <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x98>
+    24e2:	aa 27       	eor	r26, r26
+    24e4:	bb 27       	eor	r27, r27
+    24e6:	a8 1b       	sub	r26, r24
+    24e8:	b9 0b       	sbc	r27, r25
+    24ea:	6a 2f       	mov	r22, r26
+    24ec:	50 2e       	mov	r5, r16
+    24ee:	56 1a       	sub	r5, r22
+    24f0:	e0 38       	cpi	r30, 0x80	; 128
+    24f2:	f1 05       	cpc	r31, r1
+    24f4:	0c f0       	brlt	.+2      	; 0x24f8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa4>
+    24f6:	b4 c0       	rjmp	.+360    	; 0x2660 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x20c>
+    24f8:	e7 2d       	mov	r30, r7
+    24fa:	07 2c       	mov	r0, r7
+    24fc:	00 0c       	add	r0, r0
+    24fe:	ff 0b       	sbc	r31, r31
+    2500:	f7 2c       	mov	r15, r7
+    2502:	6f ef       	ldi	r22, 0xFF	; 255
+    2504:	76 16       	cp	r7, r22
+    2506:	0c f4       	brge	.+2      	; 0x250a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xb6>
+    2508:	01 c1       	rjmp	.+514    	; 0x270c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2b8>
+    250a:	ba 83       	std	Y+2, r27	; 0x02
+    250c:	a9 83       	std	Y+1, r26	; 0x01
+    250e:	bf 01       	movw	r22, r30
+    2510:	10 e0       	ldi	r17, 0x00	; 0
+    2512:	44 24       	eor	r4, r4
+    2514:	43 94       	inc	r4
+    2516:	0e 2d       	mov	r16, r14
+    2518:	07 70       	andi	r16, 0x07	; 7
+    251a:	09 f4       	brne	.+2      	; 0x251e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
+    251c:	9f c0       	rjmp	.+318    	; 0x265c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x208>
+    251e:	e6 94       	lsr	r14
+    2520:	e6 94       	lsr	r14
+    2522:	e6 94       	lsr	r14
+    2524:	e4 0c       	add	r14, r4
+    2526:	ee 0d       	add	r30, r14
+    2528:	f1 1d       	adc	r31, r1
+    252a:	39 97       	sbiw	r30, 0x09	; 9
+    252c:	0c f0       	brlt	.+2      	; 0x2530 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xdc>
+    252e:	92 c0       	rjmp	.+292    	; 0x2654 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x200>
+    2530:	4e 2c       	mov	r4, r14
+    2532:	41 1a       	sub	r4, r17
+    2534:	76 95       	lsr	r23
+    2536:	76 2f       	mov	r23, r22
+    2538:	66 27       	eor	r22, r22
+    253a:	77 95       	ror	r23
+    253c:	67 95       	ror	r22
+    253e:	86 0f       	add	r24, r22
+    2540:	97 1f       	adc	r25, r23
+    2542:	8a 0f       	add	r24, r26
+    2544:	9b 1f       	adc	r25, r27
+    2546:	09 81       	ldd	r16, Y+1	; 0x01
+    2548:	1a 81       	ldd	r17, Y+2	; 0x02
+    254a:	40 0f       	add	r20, r16
+    254c:	51 1f       	adc	r21, r17
+    254e:	a6 2d       	mov	r26, r6
+    2550:	06 2c       	mov	r0, r6
+    2552:	00 0c       	add	r0, r0
+    2554:	bb 0b       	sbc	r27, r27
+    2556:	13 e0       	ldi	r17, 0x03	; 3
+    2558:	c1 16       	cp	r12, r17
+    255a:	09 f4       	brne	.+2      	; 0x255e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x10a>
+    255c:	b0 c1       	rjmp	.+864    	; 0x28be <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x46a>
+    255e:	1c 15       	cp	r17, r12
+    2560:	08 f4       	brcc	.+2      	; 0x2564 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x110>
+    2562:	83 c0       	rjmp	.+262    	; 0x266a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x216>
+    2564:	61 e0       	ldi	r22, 0x01	; 1
+    2566:	c6 16       	cp	r12, r22
+    2568:	09 f4       	brne	.+2      	; 0x256c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x118>
+    256a:	2d c1       	rjmp	.+602    	; 0x27c6 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x372>
+    256c:	72 e0       	ldi	r23, 0x02	; 2
+    256e:	c7 12       	cpse	r12, r23
+    2570:	58 c0       	rjmp	.+176    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    2572:	0f ef       	ldi	r16, 0xFF	; 255
+    2574:	10 e0       	ldi	r17, 0x00	; 0
+    2576:	06 2c       	mov	r0, r6
+    2578:	02 c0       	rjmp	.+4      	; 0x257e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x12a>
+    257a:	00 0f       	add	r16, r16
+    257c:	11 1f       	adc	r17, r17
     257e:	0a 94       	dec	r0
-    2580:	e2 f7       	brpl	.-8      	; 0x257a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x178>
-    2582:	77 fc       	sbrc	r7, 7
-    2584:	08 c0       	rjmp	.+16     	; 0x2596 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x194>
-    2586:	f1 01       	movw	r30, r2
-    2588:	a0 80       	ld	r10, Z
-    258a:	ea 2d       	mov	r30, r10
-    258c:	e0 23       	and	r30, r16
-    258e:	ae 2e       	mov	r10, r30
-    2590:	a2 2a       	or	r10, r18
-    2592:	f1 01       	movw	r30, r2
-    2594:	a0 82       	st	Z, r10
-    2596:	66 20       	and	r6, r6
-    2598:	51 f0       	breq	.+20     	; 0x25ae <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ac>
-    259a:	f6 e0       	ldi	r31, 0x06	; 6
-    259c:	f7 15       	cp	r31, r7
-    259e:	3c f0       	brlt	.+14     	; 0x25ae <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ac>
-    25a0:	f1 01       	movw	r30, r2
-    25a2:	e0 58       	subi	r30, 0x80	; 128
-    25a4:	ff 4f       	sbci	r31, 0xFF	; 255
-    25a6:	20 81       	ld	r18, Z
-    25a8:	2b 21       	and	r18, r11
-    25aa:	23 2b       	or	r18, r19
-    25ac:	20 83       	st	Z, r18
-    25ae:	4f 5f       	subi	r20, 0xFF	; 255
-    25b0:	5f 4f       	sbci	r21, 0xFF	; 255
-    25b2:	2f ef       	ldi	r18, 0xFF	; 255
-    25b4:	22 1a       	sub	r2, r18
-    25b6:	32 0a       	sbc	r3, r18
-    25b8:	64 17       	cp	r22, r20
-    25ba:	75 07       	cpc	r23, r21
-    25bc:	c9 f6       	brne	.-78     	; 0x2570 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x16e>
-    25be:	8e 0d       	add	r24, r14
-    25c0:	9f 1d       	adc	r25, r15
-    25c2:	73 94       	inc	r7
-    25c4:	48 0d       	add	r20, r8
-    25c6:	59 1d       	adc	r21, r9
-    25c8:	8c 0d       	add	r24, r12
-    25ca:	9d 1d       	adc	r25, r13
-    25cc:	74 10       	cpse	r7, r4
-    25ce:	c7 cf       	rjmp	.-114    	; 0x255e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x15c>
-    25d0:	26 96       	adiw	r28, 0x06	; 6
-    25d2:	0f b6       	in	r0, 0x3f	; 63
-    25d4:	f8 94       	cli
-    25d6:	de bf       	out	0x3e, r29	; 62
-    25d8:	0f be       	out	0x3f, r0	; 63
-    25da:	cd bf       	out	0x3d, r28	; 61
-    25dc:	df 91       	pop	r29
-    25de:	cf 91       	pop	r28
-    25e0:	1f 91       	pop	r17
-    25e2:	0f 91       	pop	r16
-    25e4:	ff 90       	pop	r15
-    25e6:	ef 90       	pop	r14
-    25e8:	df 90       	pop	r13
-    25ea:	cf 90       	pop	r12
-    25ec:	bf 90       	pop	r11
-    25ee:	af 90       	pop	r10
-    25f0:	9f 90       	pop	r9
-    25f2:	8f 90       	pop	r8
-    25f4:	7f 90       	pop	r7
-    25f6:	6f 90       	pop	r6
-    25f8:	5f 90       	pop	r5
-    25fa:	4f 90       	pop	r4
-    25fc:	3f 90       	pop	r3
-    25fe:	2f 90       	pop	r2
-    2600:	08 95       	ret
-    2602:	f8 e0       	ldi	r31, 0x08	; 8
-    2604:	ef 2e       	mov	r14, r31
-    2606:	ef 18       	sub	r14, r15
-    2608:	6a cf       	rjmp	.-300    	; 0x24de <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xdc>
-    260a:	41 2c       	mov	r4, r1
-    260c:	5f cf       	rjmp	.-322    	; 0x24cc <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
-    260e:	10 e8       	ldi	r17, 0x80	; 128
-    2610:	51 2e       	mov	r5, r17
-    2612:	58 1a       	sub	r5, r24
-    2614:	56 1a       	sub	r5, r22
-    2616:	47 cf       	rjmp	.-370    	; 0x24a6 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa4>
-    2618:	ea ef       	ldi	r30, 0xFA	; 250
-    261a:	ce 16       	cp	r12, r30
-    261c:	09 f4       	brne	.+2      	; 0x2620 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x21e>
-    261e:	63 c0       	rjmp	.+198    	; 0x26e6 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2e4>
-    2620:	fb ef       	ldi	r31, 0xFB	; 251
-    2622:	cf 12       	cpse	r12, r31
-    2624:	d5 cf       	rjmp	.-86     	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2626:	44 20       	and	r4, r4
-    2628:	99 f2       	breq	.-90     	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    262a:	25 2d       	mov	r18, r5
-    262c:	30 e0       	ldi	r19, 0x00	; 0
-    262e:	82 1a       	sub	r8, r18
-    2630:	93 0a       	sbc	r9, r19
-    2632:	60 e8       	ldi	r22, 0x80	; 128
-    2634:	70 e0       	ldi	r23, 0x00	; 0
-    2636:	7b 01       	movw	r14, r22
-    2638:	e2 1a       	sub	r14, r18
-    263a:	f3 0a       	sbc	r15, r19
-    263c:	47 0c       	add	r4, r7
-    263e:	0f ef       	ldi	r16, 0xFF	; 255
-    2640:	05 0d       	add	r16, r5
-    2642:	10 e0       	ldi	r17, 0x00	; 0
-    2644:	0f 5f       	subi	r16, 0xFF	; 255
-    2646:	1f 4f       	sbci	r17, 0xFF	; 255
-    2648:	55 20       	and	r5, r5
-    264a:	79 f1       	breq	.+94     	; 0x26aa <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2a8>
-    264c:	bc 01       	movw	r22, r24
-    264e:	66 5c       	subi	r22, 0xC6	; 198
-    2650:	7e 4f       	sbci	r23, 0xFE	; 254
-    2652:	6b 01       	movw	r12, r22
-    2654:	ba 01       	movw	r22, r20
-    2656:	60 0f       	add	r22, r16
-    2658:	71 1f       	adc	r23, r17
-    265a:	fa 01       	movw	r30, r20
-    265c:	24 91       	lpm	r18, Z
-    265e:	30 e0       	ldi	r19, 0x00	; 0
-    2660:	0a 2e       	mov	r0, r26
-    2662:	02 c0       	rjmp	.+4      	; 0x2668 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x266>
-    2664:	22 0f       	add	r18, r18
-    2666:	33 1f       	adc	r19, r19
-    2668:	0a 94       	dec	r0
-    266a:	e2 f7       	brpl	.-8      	; 0x2664 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x262>
-    266c:	77 fc       	sbrc	r7, 7
-    266e:	07 c0       	rjmp	.+14     	; 0x267e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x27c>
-    2670:	f6 01       	movw	r30, r12
-    2672:	b0 80       	ld	r11, Z
-    2674:	f2 2f       	mov	r31, r18
-    2676:	f0 95       	com	r31
-    2678:	bf 22       	and	r11, r31
-    267a:	f6 01       	movw	r30, r12
-    267c:	b0 82       	st	Z, r11
-    267e:	66 20       	and	r6, r6
-    2680:	51 f0       	breq	.+20     	; 0x2696 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x294>
-    2682:	f6 e0       	ldi	r31, 0x06	; 6
-    2684:	f7 15       	cp	r31, r7
-    2686:	3c f0       	brlt	.+14     	; 0x2696 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x294>
-    2688:	f6 01       	movw	r30, r12
-    268a:	e0 58       	subi	r30, 0x80	; 128
-    268c:	ff 4f       	sbci	r31, 0xFF	; 255
-    268e:	30 95       	com	r19
-    2690:	20 81       	ld	r18, Z
-    2692:	23 23       	and	r18, r19
-    2694:	20 83       	st	Z, r18
-    2696:	4f 5f       	subi	r20, 0xFF	; 255
-    2698:	5f 4f       	sbci	r21, 0xFF	; 255
-    269a:	2f ef       	ldi	r18, 0xFF	; 255
-    269c:	c2 1a       	sub	r12, r18
-    269e:	d2 0a       	sbc	r13, r18
-    26a0:	46 17       	cp	r20, r22
-    26a2:	57 07       	cpc	r21, r23
-    26a4:	d1 f6       	brne	.-76     	; 0x265a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x258>
-    26a6:	80 0f       	add	r24, r16
-    26a8:	91 1f       	adc	r25, r17
-    26aa:	48 0d       	add	r20, r8
-    26ac:	59 1d       	adc	r21, r9
-    26ae:	8e 0d       	add	r24, r14
-    26b0:	9f 1d       	adc	r25, r15
-    26b2:	73 94       	inc	r7
-    26b4:	47 10       	cpse	r4, r7
-    26b6:	c8 cf       	rjmp	.-112    	; 0x2648 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x246>
-    26b8:	8b cf       	rjmp	.-234    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    26ba:	1e 2f       	mov	r17, r30
-    26bc:	10 95       	com	r17
-    26be:	71 0e       	add	r7, r17
-    26c0:	67 2d       	mov	r22, r7
-    26c2:	07 2c       	mov	r0, r7
-    26c4:	00 0c       	add	r0, r0
-    26c6:	77 0b       	sbc	r23, r23
-    26c8:	5d 01       	movw	r10, r26
-    26ca:	01 9f       	mul	r16, r17
-    26cc:	a0 0c       	add	r10, r0
-    26ce:	b1 1c       	adc	r11, r1
-    26d0:	11 24       	eor	r1, r1
-    26d2:	ba 82       	std	Y+2, r11	; 0x02
-    26d4:	a9 82       	std	Y+1, r10	; 0x01
-    26d6:	f4 ce       	rjmp	.-536    	; 0x24c0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xbe>
-    26d8:	66 20       	and	r6, r6
-    26da:	09 f4       	brne	.+2      	; 0x26de <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2dc>
-    26dc:	d4 ce       	rjmp	.-600    	; 0x2486 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x84>
-    26de:	77 24       	eor	r7, r7
-    26e0:	7a 94       	dec	r7
-    26e2:	7a 0e       	add	r7, r26
-    26e4:	d0 ce       	rjmp	.-608    	; 0x2486 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x84>
-    26e6:	44 20       	and	r4, r4
-    26e8:	09 f4       	brne	.+2      	; 0x26ec <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2ea>
-    26ea:	72 cf       	rjmp	.-284    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    26ec:	25 2d       	mov	r18, r5
-    26ee:	30 e0       	ldi	r19, 0x00	; 0
-    26f0:	82 1a       	sub	r8, r18
-    26f2:	93 0a       	sbc	r9, r19
-    26f4:	60 e8       	ldi	r22, 0x80	; 128
-    26f6:	70 e0       	ldi	r23, 0x00	; 0
-    26f8:	7b 01       	movw	r14, r22
-    26fa:	e2 1a       	sub	r14, r18
-    26fc:	f3 0a       	sbc	r15, r19
-    26fe:	47 0c       	add	r4, r7
-    2700:	0f ef       	ldi	r16, 0xFF	; 255
-    2702:	05 0d       	add	r16, r5
-    2704:	10 e0       	ldi	r17, 0x00	; 0
-    2706:	0f 5f       	subi	r16, 0xFF	; 255
-    2708:	1f 4f       	sbci	r17, 0xFF	; 255
-    270a:	55 20       	and	r5, r5
-    270c:	59 f1       	breq	.+86     	; 0x2764 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x362>
-    270e:	bc 01       	movw	r22, r24
-    2710:	66 5c       	subi	r22, 0xC6	; 198
-    2712:	7e 4f       	sbci	r23, 0xFE	; 254
-    2714:	6b 01       	movw	r12, r22
-    2716:	ba 01       	movw	r22, r20
-    2718:	60 0f       	add	r22, r16
-    271a:	71 1f       	adc	r23, r17
-    271c:	fa 01       	movw	r30, r20
-    271e:	24 91       	lpm	r18, Z
-    2720:	30 e0       	ldi	r19, 0x00	; 0
-    2722:	0a 2e       	mov	r0, r26
-    2724:	02 c0       	rjmp	.+4      	; 0x272a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x328>
-    2726:	22 0f       	add	r18, r18
-    2728:	33 1f       	adc	r19, r19
-    272a:	0a 94       	dec	r0
-    272c:	e2 f7       	brpl	.-8      	; 0x2726 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x324>
-    272e:	77 fc       	sbrc	r7, 7
-    2730:	04 c0       	rjmp	.+8      	; 0x273a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x338>
-    2732:	f6 01       	movw	r30, r12
-    2734:	b0 80       	ld	r11, Z
-    2736:	b2 2a       	or	r11, r18
-    2738:	b0 82       	st	Z, r11
-    273a:	66 20       	and	r6, r6
-    273c:	49 f0       	breq	.+18     	; 0x2750 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x34e>
-    273e:	f6 e0       	ldi	r31, 0x06	; 6
-    2740:	f7 15       	cp	r31, r7
-    2742:	34 f0       	brlt	.+12     	; 0x2750 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x34e>
-    2744:	f6 01       	movw	r30, r12
-    2746:	e0 58       	subi	r30, 0x80	; 128
-    2748:	ff 4f       	sbci	r31, 0xFF	; 255
-    274a:	20 81       	ld	r18, Z
-    274c:	23 2b       	or	r18, r19
-    274e:	20 83       	st	Z, r18
-    2750:	4f 5f       	subi	r20, 0xFF	; 255
-    2752:	5f 4f       	sbci	r21, 0xFF	; 255
-    2754:	2f ef       	ldi	r18, 0xFF	; 255
-    2756:	c2 1a       	sub	r12, r18
-    2758:	d2 0a       	sbc	r13, r18
-    275a:	64 17       	cp	r22, r20
-    275c:	75 07       	cpc	r23, r21
-    275e:	f1 f6       	brne	.-68     	; 0x271c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x31a>
-    2760:	80 0f       	add	r24, r16
-    2762:	91 1f       	adc	r25, r17
-    2764:	48 0d       	add	r20, r8
-    2766:	59 1d       	adc	r21, r9
-    2768:	8e 0d       	add	r24, r14
-    276a:	9f 1d       	adc	r25, r15
-    276c:	73 94       	inc	r7
-    276e:	47 10       	cpse	r4, r7
-    2770:	cc cf       	rjmp	.-104    	; 0x270a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x308>
-    2772:	2e cf       	rjmp	.-420    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2774:	69 81       	ldd	r22, Y+1	; 0x01
-    2776:	7a 81       	ldd	r23, Y+2	; 0x02
-    2778:	62 0f       	add	r22, r18
-    277a:	73 1f       	adc	r23, r19
-    277c:	7c 83       	std	Y+4, r23	; 0x04
-    277e:	6b 83       	std	Y+3, r22	; 0x03
-    2780:	44 20       	and	r4, r4
-    2782:	09 f4       	brne	.+2      	; 0x2786 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x384>
-    2784:	25 cf       	rjmp	.-438    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    2786:	65 2d       	mov	r22, r5
-    2788:	70 e0       	ldi	r23, 0x00	; 0
-    278a:	86 1a       	sub	r8, r22
-    278c:	97 0a       	sbc	r9, r23
-    278e:	e0 e8       	ldi	r30, 0x80	; 128
-    2790:	f0 e0       	ldi	r31, 0x00	; 0
-    2792:	1f 01       	movw	r2, r30
-    2794:	26 1a       	sub	r2, r22
-    2796:	37 0a       	sbc	r3, r23
-    2798:	47 0c       	add	r4, r7
-    279a:	cc 24       	eor	r12, r12
-    279c:	ca 94       	dec	r12
-    279e:	c5 0c       	add	r12, r5
-    27a0:	d1 2c       	mov	r13, r1
-    27a2:	7f ef       	ldi	r23, 0xFF	; 255
-    27a4:	c7 1a       	sub	r12, r23
-    27a6:	d7 0a       	sbc	r13, r23
-    27a8:	55 20       	and	r5, r5
-    27aa:	09 f4       	brne	.+2      	; 0x27ae <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3ac>
-    27ac:	51 c0       	rjmp	.+162    	; 0x2850 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x44e>
-    27ae:	8c 01       	movw	r16, r24
-    27b0:	06 5c       	subi	r16, 0xC6	; 198
-    27b2:	1e 4f       	sbci	r17, 0xFE	; 254
-    27b4:	1e 83       	std	Y+6, r17	; 0x06
-    27b6:	0d 83       	std	Y+5, r16	; 0x05
-    27b8:	7a 01       	movw	r14, r20
-    27ba:	ec 0c       	add	r14, r12
-    27bc:	fd 1c       	adc	r15, r13
-    27be:	0b 81       	ldd	r16, Y+3	; 0x03
-    27c0:	1c 81       	ldd	r17, Y+4	; 0x04
-    27c2:	f8 01       	movw	r30, r16
-    27c4:	64 91       	lpm	r22, Z
-    27c6:	70 e0       	ldi	r23, 0x00	; 0
-    27c8:	0a 2e       	mov	r0, r26
-    27ca:	02 c0       	rjmp	.+4      	; 0x27d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3ce>
-    27cc:	66 0f       	add	r22, r22
-    27ce:	77 1f       	adc	r23, r23
-    27d0:	0a 94       	dec	r0
-    27d2:	e2 f7       	brpl	.-8      	; 0x27cc <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3ca>
-    27d4:	60 95       	com	r22
-    27d6:	70 95       	com	r23
-    27d8:	fa 01       	movw	r30, r20
-    27da:	24 91       	lpm	r18, Z
-    27dc:	e2 2f       	mov	r30, r18
-    27de:	f0 e0       	ldi	r31, 0x00	; 0
-    27e0:	5f 01       	movw	r10, r30
-    27e2:	0a 2e       	mov	r0, r26
-    27e4:	02 c0       	rjmp	.+4      	; 0x27ea <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3e8>
-    27e6:	aa 0c       	add	r10, r10
-    27e8:	bb 1c       	adc	r11, r11
-    27ea:	0a 94       	dec	r0
-    27ec:	e2 f7       	brpl	.-8      	; 0x27e6 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3e4>
-    27ee:	ba 82       	std	Y+2, r11	; 0x02
-    27f0:	a9 82       	std	Y+1, r10	; 0x01
-    27f2:	77 fc       	sbrc	r7, 7
-    27f4:	06 c0       	rjmp	.+12     	; 0x2802 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x400>
-    27f6:	ed 81       	ldd	r30, Y+5	; 0x05
-    27f8:	fe 81       	ldd	r31, Y+6	; 0x06
-    27fa:	b0 80       	ld	r11, Z
-    27fc:	b6 22       	and	r11, r22
-    27fe:	ba 28       	or	r11, r10
-    2800:	b0 82       	st	Z, r11
-    2802:	66 20       	and	r6, r6
-    2804:	79 f0       	breq	.+30     	; 0x2824 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x422>
-    2806:	f6 e0       	ldi	r31, 0x06	; 6
-    2808:	f7 15       	cp	r31, r7
-    280a:	64 f0       	brlt	.+24     	; 0x2824 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x422>
-    280c:	ad 80       	ldd	r10, Y+5	; 0x05
-    280e:	be 80       	ldd	r11, Y+6	; 0x06
-    2810:	20 e8       	ldi	r18, 0x80	; 128
-    2812:	a2 0e       	add	r10, r18
-    2814:	b1 1c       	adc	r11, r1
-    2816:	f5 01       	movw	r30, r10
-    2818:	60 81       	ld	r22, Z
-    281a:	67 23       	and	r22, r23
-    281c:	fa 81       	ldd	r31, Y+2	; 0x02
-    281e:	6f 2b       	or	r22, r31
-    2820:	f5 01       	movw	r30, r10
-    2822:	60 83       	st	Z, r22
-    2824:	0f 5f       	subi	r16, 0xFF	; 255
-    2826:	1f 4f       	sbci	r17, 0xFF	; 255
-    2828:	4f 5f       	subi	r20, 0xFF	; 255
-    282a:	5f 4f       	sbci	r21, 0xFF	; 255
-    282c:	2d 81       	ldd	r18, Y+5	; 0x05
-    282e:	3e 81       	ldd	r19, Y+6	; 0x06
-    2830:	2f 5f       	subi	r18, 0xFF	; 255
-    2832:	3f 4f       	sbci	r19, 0xFF	; 255
-    2834:	3e 83       	std	Y+6, r19	; 0x06
-    2836:	2d 83       	std	Y+5, r18	; 0x05
-    2838:	4e 15       	cp	r20, r14
-    283a:	5f 05       	cpc	r21, r15
-    283c:	09 f0       	breq	.+2      	; 0x2840 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x43e>
-    283e:	c1 cf       	rjmp	.-126    	; 0x27c2 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3c0>
-    2840:	8c 0d       	add	r24, r12
-    2842:	9d 1d       	adc	r25, r13
-    2844:	6b 81       	ldd	r22, Y+3	; 0x03
-    2846:	7c 81       	ldd	r23, Y+4	; 0x04
-    2848:	6c 0d       	add	r22, r12
-    284a:	7d 1d       	adc	r23, r13
-    284c:	7c 83       	std	Y+4, r23	; 0x04
-    284e:	6b 83       	std	Y+3, r22	; 0x03
-    2850:	73 94       	inc	r7
-    2852:	48 0d       	add	r20, r8
-    2854:	59 1d       	adc	r21, r9
-    2856:	ab 80       	ldd	r10, Y+3	; 0x03
-    2858:	bc 80       	ldd	r11, Y+4	; 0x04
-    285a:	a8 0c       	add	r10, r8
-    285c:	b9 1c       	adc	r11, r9
-    285e:	bc 82       	std	Y+4, r11	; 0x04
-    2860:	ab 82       	std	Y+3, r10	; 0x03
-    2862:	82 0d       	add	r24, r2
-    2864:	93 1d       	adc	r25, r3
-    2866:	74 10       	cpse	r7, r4
-    2868:	9f cf       	rjmp	.-194    	; 0x27a8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3a6>
-    286a:	b2 ce       	rjmp	.-668    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
-    286c:	65 2d       	mov	r22, r5
-    286e:	70 e0       	ldi	r23, 0x00	; 0
-    2870:	a9 80       	ldd	r10, Y+1	; 0x01
-    2872:	ba 80       	ldd	r11, Y+2	; 0x02
-    2874:	a4 0e       	add	r10, r20
-    2876:	b5 1e       	adc	r11, r21
-    2878:	dc 01       	movw	r26, r24
-    287a:	a6 5c       	subi	r26, 0xC6	; 198
-    287c:	be 4f       	sbci	r27, 0xFE	; 254
-    287e:	20 e8       	ldi	r18, 0x80	; 128
-    2880:	30 e0       	ldi	r19, 0x00	; 0
-    2882:	69 01       	movw	r12, r18
-    2884:	c6 1a       	sub	r12, r22
-    2886:	d7 0a       	sbc	r13, r23
-    2888:	86 1a       	sub	r8, r22
-    288a:	97 0a       	sbc	r9, r23
-    288c:	88 0c       	add	r8, r8
-    288e:	99 1c       	adc	r9, r9
-    2890:	81 e0       	ldi	r24, 0x01	; 1
-    2892:	90 e0       	ldi	r25, 0x00	; 0
-    2894:	7c 01       	movw	r14, r24
-    2896:	06 2c       	mov	r0, r6
-    2898:	01 c0       	rjmp	.+2      	; 0x289c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x49a>
-    289a:	ee 0c       	add	r14, r14
-    289c:	0a 94       	dec	r0
-    289e:	ea f7       	brpl	.-6      	; 0x289a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x498>
-    28a0:	45 2d       	mov	r20, r5
-    28a2:	54 2d       	mov	r21, r4
-    28a4:	67 2d       	mov	r22, r7
-    28a6:	f5 01       	movw	r30, r10
-    28a8:	86 01       	movw	r16, r12
-    28aa:	94 01       	movw	r18, r8
-    28ac:	cf 93       	push	r28
-    28ae:	df 93       	push	r29
-    28b0:	ed 01       	movw	r28, r26
-    28b2:	ef 96       	adiw	r28, 0x3f	; 63
-    28b4:	ef 96       	adiw	r28, 0x3f	; 63
-    28b6:	22 96       	adiw	r28, 0x02	; 2
-
-000028b8 <loop_x>:
-    28b8:	a5 90       	lpm	r10, Z+
-    28ba:	c5 90       	lpm	r12, Z+
-    28bc:	66 20       	and	r6, r6
-    28be:	59 f0       	breq	.+22     	; 0x28d6 <end_second_page>
-    28c0:	ae 9c       	mul	r10, r14
-    28c2:	50 01       	movw	r10, r0
-    28c4:	ce 9c       	mul	r12, r14
-    28c6:	60 01       	movw	r12, r0
-    28c8:	67 30       	cpi	r22, 0x07	; 7
-    28ca:	2c f4       	brge	.+10     	; 0x28d6 <end_second_page>
-    28cc:	88 80       	ld	r8, Y
-    28ce:	d0 94       	com	r13
-    28d0:	8d 20       	and	r8, r13
-    28d2:	8b 28       	or	r8, r11
-    28d4:	89 92       	st	Y+, r8
-
-000028d6 <end_second_page>:
-    28d6:	66 23       	and	r22, r22
-    28d8:	3a f0       	brmi	.+14     	; 0x28e8 <skip_first_page>
-    28da:	8c 90       	ld	r8, X
-    28dc:	c0 94       	com	r12
-    28de:	8c 20       	and	r8, r12
-    28e0:	8a 28       	or	r8, r10
-    28e2:	8d 92       	st	X+, r8
-    28e4:	0c 94 75 14 	jmp	0x28ea	; 0x28ea <end_first_page>
-
-000028e8 <skip_first_page>:
-    28e8:	11 96       	adiw	r26, 0x01	; 1
-
-000028ea <end_first_page>:
-    28ea:	4a 95       	dec	r20
-    28ec:	29 f7       	brne	.-54     	; 0x28b8 <loop_x>
-
-000028ee <next_loop_y>:
-    28ee:	5a 95       	dec	r21
-    28f0:	51 f0       	breq	.+20     	; 0x2906 <finished>
+    2580:	e2 f7       	brpl	.-8      	; 0x257a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x126>
+    2582:	00 95       	com	r16
+    2584:	10 95       	com	r17
+    2586:	44 20       	and	r4, r4
+    2588:	09 f4       	brne	.+2      	; 0x258c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x138>
+    258a:	4b c0       	rjmp	.+150    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    258c:	b1 2e       	mov	r11, r17
+    258e:	25 2d       	mov	r18, r5
+    2590:	30 e0       	ldi	r19, 0x00	; 0
+    2592:	82 1a       	sub	r8, r18
+    2594:	93 0a       	sbc	r9, r19
+    2596:	60 e8       	ldi	r22, 0x80	; 128
+    2598:	70 e0       	ldi	r23, 0x00	; 0
+    259a:	6b 01       	movw	r12, r22
+    259c:	c2 1a       	sub	r12, r18
+    259e:	d3 0a       	sbc	r13, r19
+    25a0:	47 0c       	add	r4, r7
+    25a2:	ee 24       	eor	r14, r14
+    25a4:	ea 94       	dec	r14
+    25a6:	e5 0c       	add	r14, r5
+    25a8:	f1 2c       	mov	r15, r1
+    25aa:	2f ef       	ldi	r18, 0xFF	; 255
+    25ac:	e2 1a       	sub	r14, r18
+    25ae:	f2 0a       	sbc	r15, r18
+    25b0:	55 20       	and	r5, r5
+    25b2:	81 f1       	breq	.+96     	; 0x2614 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1c0>
+    25b4:	bc 01       	movw	r22, r24
+    25b6:	66 5c       	subi	r22, 0xC6	; 198
+    25b8:	7e 4f       	sbci	r23, 0xFE	; 254
+    25ba:	1b 01       	movw	r2, r22
+    25bc:	ba 01       	movw	r22, r20
+    25be:	6e 0d       	add	r22, r14
+    25c0:	7f 1d       	adc	r23, r15
+    25c2:	fa 01       	movw	r30, r20
+    25c4:	24 91       	lpm	r18, Z
+    25c6:	30 e0       	ldi	r19, 0x00	; 0
+    25c8:	0a 2e       	mov	r0, r26
+    25ca:	02 c0       	rjmp	.+4      	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x17c>
+    25cc:	22 0f       	add	r18, r18
+    25ce:	33 1f       	adc	r19, r19
+    25d0:	0a 94       	dec	r0
+    25d2:	e2 f7       	brpl	.-8      	; 0x25cc <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x178>
+    25d4:	77 fc       	sbrc	r7, 7
+    25d6:	08 c0       	rjmp	.+16     	; 0x25e8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x194>
+    25d8:	f1 01       	movw	r30, r2
+    25da:	a0 80       	ld	r10, Z
+    25dc:	ea 2d       	mov	r30, r10
+    25de:	e0 23       	and	r30, r16
+    25e0:	ae 2e       	mov	r10, r30
+    25e2:	a2 2a       	or	r10, r18
+    25e4:	f1 01       	movw	r30, r2
+    25e6:	a0 82       	st	Z, r10
+    25e8:	66 20       	and	r6, r6
+    25ea:	51 f0       	breq	.+20     	; 0x2600 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ac>
+    25ec:	f6 e0       	ldi	r31, 0x06	; 6
+    25ee:	f7 15       	cp	r31, r7
+    25f0:	3c f0       	brlt	.+14     	; 0x2600 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ac>
+    25f2:	f1 01       	movw	r30, r2
+    25f4:	e0 58       	subi	r30, 0x80	; 128
+    25f6:	ff 4f       	sbci	r31, 0xFF	; 255
+    25f8:	20 81       	ld	r18, Z
+    25fa:	2b 21       	and	r18, r11
+    25fc:	23 2b       	or	r18, r19
+    25fe:	20 83       	st	Z, r18
+    2600:	4f 5f       	subi	r20, 0xFF	; 255
+    2602:	5f 4f       	sbci	r21, 0xFF	; 255
+    2604:	2f ef       	ldi	r18, 0xFF	; 255
+    2606:	22 1a       	sub	r2, r18
+    2608:	32 0a       	sbc	r3, r18
+    260a:	64 17       	cp	r22, r20
+    260c:	75 07       	cpc	r23, r21
+    260e:	c9 f6       	brne	.-78     	; 0x25c2 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x16e>
+    2610:	8e 0d       	add	r24, r14
+    2612:	9f 1d       	adc	r25, r15
+    2614:	73 94       	inc	r7
+    2616:	48 0d       	add	r20, r8
+    2618:	59 1d       	adc	r21, r9
+    261a:	8c 0d       	add	r24, r12
+    261c:	9d 1d       	adc	r25, r13
+    261e:	74 10       	cpse	r7, r4
+    2620:	c7 cf       	rjmp	.-114    	; 0x25b0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x15c>
+    2622:	26 96       	adiw	r28, 0x06	; 6
+    2624:	0f b6       	in	r0, 0x3f	; 63
+    2626:	f8 94       	cli
+    2628:	de bf       	out	0x3e, r29	; 62
+    262a:	0f be       	out	0x3f, r0	; 63
+    262c:	cd bf       	out	0x3d, r28	; 61
+    262e:	df 91       	pop	r29
+    2630:	cf 91       	pop	r28
+    2632:	1f 91       	pop	r17
+    2634:	0f 91       	pop	r16
+    2636:	ff 90       	pop	r15
+    2638:	ef 90       	pop	r14
+    263a:	df 90       	pop	r13
+    263c:	cf 90       	pop	r12
+    263e:	bf 90       	pop	r11
+    2640:	af 90       	pop	r10
+    2642:	9f 90       	pop	r9
+    2644:	8f 90       	pop	r8
+    2646:	7f 90       	pop	r7
+    2648:	6f 90       	pop	r6
+    264a:	5f 90       	pop	r5
+    264c:	4f 90       	pop	r4
+    264e:	3f 90       	pop	r3
+    2650:	2f 90       	pop	r2
+    2652:	08 95       	ret
+    2654:	f8 e0       	ldi	r31, 0x08	; 8
+    2656:	ef 2e       	mov	r14, r31
+    2658:	ef 18       	sub	r14, r15
+    265a:	6a cf       	rjmp	.-300    	; 0x2530 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xdc>
+    265c:	41 2c       	mov	r4, r1
+    265e:	5f cf       	rjmp	.-322    	; 0x251e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
+    2660:	10 e8       	ldi	r17, 0x80	; 128
+    2662:	51 2e       	mov	r5, r17
+    2664:	58 1a       	sub	r5, r24
+    2666:	56 1a       	sub	r5, r22
+    2668:	47 cf       	rjmp	.-370    	; 0x24f8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa4>
+    266a:	ea ef       	ldi	r30, 0xFA	; 250
+    266c:	ce 16       	cp	r12, r30
+    266e:	09 f4       	brne	.+2      	; 0x2672 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x21e>
+    2670:	63 c0       	rjmp	.+198    	; 0x2738 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2e4>
+    2672:	fb ef       	ldi	r31, 0xFB	; 251
+    2674:	cf 12       	cpse	r12, r31
+    2676:	d5 cf       	rjmp	.-86     	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    2678:	44 20       	and	r4, r4
+    267a:	99 f2       	breq	.-90     	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    267c:	25 2d       	mov	r18, r5
+    267e:	30 e0       	ldi	r19, 0x00	; 0
+    2680:	82 1a       	sub	r8, r18
+    2682:	93 0a       	sbc	r9, r19
+    2684:	60 e8       	ldi	r22, 0x80	; 128
+    2686:	70 e0       	ldi	r23, 0x00	; 0
+    2688:	7b 01       	movw	r14, r22
+    268a:	e2 1a       	sub	r14, r18
+    268c:	f3 0a       	sbc	r15, r19
+    268e:	47 0c       	add	r4, r7
+    2690:	0f ef       	ldi	r16, 0xFF	; 255
+    2692:	05 0d       	add	r16, r5
+    2694:	10 e0       	ldi	r17, 0x00	; 0
+    2696:	0f 5f       	subi	r16, 0xFF	; 255
+    2698:	1f 4f       	sbci	r17, 0xFF	; 255
+    269a:	55 20       	and	r5, r5
+    269c:	79 f1       	breq	.+94     	; 0x26fc <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2a8>
+    269e:	bc 01       	movw	r22, r24
+    26a0:	66 5c       	subi	r22, 0xC6	; 198
+    26a2:	7e 4f       	sbci	r23, 0xFE	; 254
+    26a4:	6b 01       	movw	r12, r22
+    26a6:	ba 01       	movw	r22, r20
+    26a8:	60 0f       	add	r22, r16
+    26aa:	71 1f       	adc	r23, r17
+    26ac:	fa 01       	movw	r30, r20
+    26ae:	24 91       	lpm	r18, Z
+    26b0:	30 e0       	ldi	r19, 0x00	; 0
+    26b2:	0a 2e       	mov	r0, r26
+    26b4:	02 c0       	rjmp	.+4      	; 0x26ba <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x266>
+    26b6:	22 0f       	add	r18, r18
+    26b8:	33 1f       	adc	r19, r19
+    26ba:	0a 94       	dec	r0
+    26bc:	e2 f7       	brpl	.-8      	; 0x26b6 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x262>
+    26be:	77 fc       	sbrc	r7, 7
+    26c0:	07 c0       	rjmp	.+14     	; 0x26d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x27c>
+    26c2:	f6 01       	movw	r30, r12
+    26c4:	b0 80       	ld	r11, Z
+    26c6:	f2 2f       	mov	r31, r18
+    26c8:	f0 95       	com	r31
+    26ca:	bf 22       	and	r11, r31
+    26cc:	f6 01       	movw	r30, r12
+    26ce:	b0 82       	st	Z, r11
+    26d0:	66 20       	and	r6, r6
+    26d2:	51 f0       	breq	.+20     	; 0x26e8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x294>
+    26d4:	f6 e0       	ldi	r31, 0x06	; 6
+    26d6:	f7 15       	cp	r31, r7
+    26d8:	3c f0       	brlt	.+14     	; 0x26e8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x294>
+    26da:	f6 01       	movw	r30, r12
+    26dc:	e0 58       	subi	r30, 0x80	; 128
+    26de:	ff 4f       	sbci	r31, 0xFF	; 255
+    26e0:	30 95       	com	r19
+    26e2:	20 81       	ld	r18, Z
+    26e4:	23 23       	and	r18, r19
+    26e6:	20 83       	st	Z, r18
+    26e8:	4f 5f       	subi	r20, 0xFF	; 255
+    26ea:	5f 4f       	sbci	r21, 0xFF	; 255
+    26ec:	2f ef       	ldi	r18, 0xFF	; 255
+    26ee:	c2 1a       	sub	r12, r18
+    26f0:	d2 0a       	sbc	r13, r18
+    26f2:	46 17       	cp	r20, r22
+    26f4:	57 07       	cpc	r21, r23
+    26f6:	d1 f6       	brne	.-76     	; 0x26ac <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x258>
+    26f8:	80 0f       	add	r24, r16
+    26fa:	91 1f       	adc	r25, r17
+    26fc:	48 0d       	add	r20, r8
+    26fe:	59 1d       	adc	r21, r9
+    2700:	8e 0d       	add	r24, r14
+    2702:	9f 1d       	adc	r25, r15
+    2704:	73 94       	inc	r7
+    2706:	47 10       	cpse	r4, r7
+    2708:	c8 cf       	rjmp	.-112    	; 0x269a <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x246>
+    270a:	8b cf       	rjmp	.-234    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    270c:	1e 2f       	mov	r17, r30
+    270e:	10 95       	com	r17
+    2710:	71 0e       	add	r7, r17
+    2712:	67 2d       	mov	r22, r7
+    2714:	07 2c       	mov	r0, r7
+    2716:	00 0c       	add	r0, r0
+    2718:	77 0b       	sbc	r23, r23
+    271a:	5d 01       	movw	r10, r26
+    271c:	01 9f       	mul	r16, r17
+    271e:	a0 0c       	add	r10, r0
+    2720:	b1 1c       	adc	r11, r1
+    2722:	11 24       	eor	r1, r1
+    2724:	ba 82       	std	Y+2, r11	; 0x02
+    2726:	a9 82       	std	Y+1, r10	; 0x01
+    2728:	f4 ce       	rjmp	.-536    	; 0x2512 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xbe>
+    272a:	66 20       	and	r6, r6
+    272c:	09 f4       	brne	.+2      	; 0x2730 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2dc>
+    272e:	d4 ce       	rjmp	.-600    	; 0x24d8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x84>
+    2730:	77 24       	eor	r7, r7
+    2732:	7a 94       	dec	r7
+    2734:	7a 0e       	add	r7, r26
+    2736:	d0 ce       	rjmp	.-608    	; 0x24d8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x84>
+    2738:	44 20       	and	r4, r4
+    273a:	09 f4       	brne	.+2      	; 0x273e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2ea>
+    273c:	72 cf       	rjmp	.-284    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    273e:	25 2d       	mov	r18, r5
+    2740:	30 e0       	ldi	r19, 0x00	; 0
+    2742:	82 1a       	sub	r8, r18
+    2744:	93 0a       	sbc	r9, r19
+    2746:	60 e8       	ldi	r22, 0x80	; 128
+    2748:	70 e0       	ldi	r23, 0x00	; 0
+    274a:	7b 01       	movw	r14, r22
+    274c:	e2 1a       	sub	r14, r18
+    274e:	f3 0a       	sbc	r15, r19
+    2750:	47 0c       	add	r4, r7
+    2752:	0f ef       	ldi	r16, 0xFF	; 255
+    2754:	05 0d       	add	r16, r5
+    2756:	10 e0       	ldi	r17, 0x00	; 0
+    2758:	0f 5f       	subi	r16, 0xFF	; 255
+    275a:	1f 4f       	sbci	r17, 0xFF	; 255
+    275c:	55 20       	and	r5, r5
+    275e:	59 f1       	breq	.+86     	; 0x27b6 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x362>
+    2760:	bc 01       	movw	r22, r24
+    2762:	66 5c       	subi	r22, 0xC6	; 198
+    2764:	7e 4f       	sbci	r23, 0xFE	; 254
+    2766:	6b 01       	movw	r12, r22
+    2768:	ba 01       	movw	r22, r20
+    276a:	60 0f       	add	r22, r16
+    276c:	71 1f       	adc	r23, r17
+    276e:	fa 01       	movw	r30, r20
+    2770:	24 91       	lpm	r18, Z
+    2772:	30 e0       	ldi	r19, 0x00	; 0
+    2774:	0a 2e       	mov	r0, r26
+    2776:	02 c0       	rjmp	.+4      	; 0x277c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x328>
+    2778:	22 0f       	add	r18, r18
+    277a:	33 1f       	adc	r19, r19
+    277c:	0a 94       	dec	r0
+    277e:	e2 f7       	brpl	.-8      	; 0x2778 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x324>
+    2780:	77 fc       	sbrc	r7, 7
+    2782:	04 c0       	rjmp	.+8      	; 0x278c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x338>
+    2784:	f6 01       	movw	r30, r12
+    2786:	b0 80       	ld	r11, Z
+    2788:	b2 2a       	or	r11, r18
+    278a:	b0 82       	st	Z, r11
+    278c:	66 20       	and	r6, r6
+    278e:	49 f0       	breq	.+18     	; 0x27a2 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x34e>
+    2790:	f6 e0       	ldi	r31, 0x06	; 6
+    2792:	f7 15       	cp	r31, r7
+    2794:	34 f0       	brlt	.+12     	; 0x27a2 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x34e>
+    2796:	f6 01       	movw	r30, r12
+    2798:	e0 58       	subi	r30, 0x80	; 128
+    279a:	ff 4f       	sbci	r31, 0xFF	; 255
+    279c:	20 81       	ld	r18, Z
+    279e:	23 2b       	or	r18, r19
+    27a0:	20 83       	st	Z, r18
+    27a2:	4f 5f       	subi	r20, 0xFF	; 255
+    27a4:	5f 4f       	sbci	r21, 0xFF	; 255
+    27a6:	2f ef       	ldi	r18, 0xFF	; 255
+    27a8:	c2 1a       	sub	r12, r18
+    27aa:	d2 0a       	sbc	r13, r18
+    27ac:	64 17       	cp	r22, r20
+    27ae:	75 07       	cpc	r23, r21
+    27b0:	f1 f6       	brne	.-68     	; 0x276e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x31a>
+    27b2:	80 0f       	add	r24, r16
+    27b4:	91 1f       	adc	r25, r17
+    27b6:	48 0d       	add	r20, r8
+    27b8:	59 1d       	adc	r21, r9
+    27ba:	8e 0d       	add	r24, r14
+    27bc:	9f 1d       	adc	r25, r15
+    27be:	73 94       	inc	r7
+    27c0:	47 10       	cpse	r4, r7
+    27c2:	cc cf       	rjmp	.-104    	; 0x275c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x308>
+    27c4:	2e cf       	rjmp	.-420    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    27c6:	69 81       	ldd	r22, Y+1	; 0x01
+    27c8:	7a 81       	ldd	r23, Y+2	; 0x02
+    27ca:	62 0f       	add	r22, r18
+    27cc:	73 1f       	adc	r23, r19
+    27ce:	7c 83       	std	Y+4, r23	; 0x04
+    27d0:	6b 83       	std	Y+3, r22	; 0x03
+    27d2:	44 20       	and	r4, r4
+    27d4:	09 f4       	brne	.+2      	; 0x27d8 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x384>
+    27d6:	25 cf       	rjmp	.-438    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    27d8:	65 2d       	mov	r22, r5
+    27da:	70 e0       	ldi	r23, 0x00	; 0
+    27dc:	86 1a       	sub	r8, r22
+    27de:	97 0a       	sbc	r9, r23
+    27e0:	e0 e8       	ldi	r30, 0x80	; 128
+    27e2:	f0 e0       	ldi	r31, 0x00	; 0
+    27e4:	1f 01       	movw	r2, r30
+    27e6:	26 1a       	sub	r2, r22
+    27e8:	37 0a       	sbc	r3, r23
+    27ea:	47 0c       	add	r4, r7
+    27ec:	cc 24       	eor	r12, r12
+    27ee:	ca 94       	dec	r12
+    27f0:	c5 0c       	add	r12, r5
+    27f2:	d1 2c       	mov	r13, r1
+    27f4:	7f ef       	ldi	r23, 0xFF	; 255
+    27f6:	c7 1a       	sub	r12, r23
+    27f8:	d7 0a       	sbc	r13, r23
+    27fa:	55 20       	and	r5, r5
+    27fc:	09 f4       	brne	.+2      	; 0x2800 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3ac>
+    27fe:	51 c0       	rjmp	.+162    	; 0x28a2 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x44e>
+    2800:	8c 01       	movw	r16, r24
+    2802:	06 5c       	subi	r16, 0xC6	; 198
+    2804:	1e 4f       	sbci	r17, 0xFE	; 254
+    2806:	1e 83       	std	Y+6, r17	; 0x06
+    2808:	0d 83       	std	Y+5, r16	; 0x05
+    280a:	7a 01       	movw	r14, r20
+    280c:	ec 0c       	add	r14, r12
+    280e:	fd 1c       	adc	r15, r13
+    2810:	0b 81       	ldd	r16, Y+3	; 0x03
+    2812:	1c 81       	ldd	r17, Y+4	; 0x04
+    2814:	f8 01       	movw	r30, r16
+    2816:	64 91       	lpm	r22, Z
+    2818:	70 e0       	ldi	r23, 0x00	; 0
+    281a:	0a 2e       	mov	r0, r26
+    281c:	02 c0       	rjmp	.+4      	; 0x2822 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3ce>
+    281e:	66 0f       	add	r22, r22
+    2820:	77 1f       	adc	r23, r23
+    2822:	0a 94       	dec	r0
+    2824:	e2 f7       	brpl	.-8      	; 0x281e <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3ca>
+    2826:	60 95       	com	r22
+    2828:	70 95       	com	r23
+    282a:	fa 01       	movw	r30, r20
+    282c:	24 91       	lpm	r18, Z
+    282e:	e2 2f       	mov	r30, r18
+    2830:	f0 e0       	ldi	r31, 0x00	; 0
+    2832:	5f 01       	movw	r10, r30
+    2834:	0a 2e       	mov	r0, r26
+    2836:	02 c0       	rjmp	.+4      	; 0x283c <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3e8>
+    2838:	aa 0c       	add	r10, r10
+    283a:	bb 1c       	adc	r11, r11
+    283c:	0a 94       	dec	r0
+    283e:	e2 f7       	brpl	.-8      	; 0x2838 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3e4>
+    2840:	ba 82       	std	Y+2, r11	; 0x02
+    2842:	a9 82       	std	Y+1, r10	; 0x01
+    2844:	77 fc       	sbrc	r7, 7
+    2846:	06 c0       	rjmp	.+12     	; 0x2854 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x400>
+    2848:	ed 81       	ldd	r30, Y+5	; 0x05
+    284a:	fe 81       	ldd	r31, Y+6	; 0x06
+    284c:	b0 80       	ld	r11, Z
+    284e:	b6 22       	and	r11, r22
+    2850:	ba 28       	or	r11, r10
+    2852:	b0 82       	st	Z, r11
+    2854:	66 20       	and	r6, r6
+    2856:	79 f0       	breq	.+30     	; 0x2876 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x422>
+    2858:	f6 e0       	ldi	r31, 0x06	; 6
+    285a:	f7 15       	cp	r31, r7
+    285c:	64 f0       	brlt	.+24     	; 0x2876 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x422>
+    285e:	ad 80       	ldd	r10, Y+5	; 0x05
+    2860:	be 80       	ldd	r11, Y+6	; 0x06
+    2862:	20 e8       	ldi	r18, 0x80	; 128
+    2864:	a2 0e       	add	r10, r18
+    2866:	b1 1c       	adc	r11, r1
+    2868:	f5 01       	movw	r30, r10
+    286a:	60 81       	ld	r22, Z
+    286c:	67 23       	and	r22, r23
+    286e:	fa 81       	ldd	r31, Y+2	; 0x02
+    2870:	6f 2b       	or	r22, r31
+    2872:	f5 01       	movw	r30, r10
+    2874:	60 83       	st	Z, r22
+    2876:	0f 5f       	subi	r16, 0xFF	; 255
+    2878:	1f 4f       	sbci	r17, 0xFF	; 255
+    287a:	4f 5f       	subi	r20, 0xFF	; 255
+    287c:	5f 4f       	sbci	r21, 0xFF	; 255
+    287e:	2d 81       	ldd	r18, Y+5	; 0x05
+    2880:	3e 81       	ldd	r19, Y+6	; 0x06
+    2882:	2f 5f       	subi	r18, 0xFF	; 255
+    2884:	3f 4f       	sbci	r19, 0xFF	; 255
+    2886:	3e 83       	std	Y+6, r19	; 0x06
+    2888:	2d 83       	std	Y+5, r18	; 0x05
+    288a:	4e 15       	cp	r20, r14
+    288c:	5f 05       	cpc	r21, r15
+    288e:	09 f0       	breq	.+2      	; 0x2892 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x43e>
+    2890:	c1 cf       	rjmp	.-126    	; 0x2814 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3c0>
+    2892:	8c 0d       	add	r24, r12
+    2894:	9d 1d       	adc	r25, r13
+    2896:	6b 81       	ldd	r22, Y+3	; 0x03
+    2898:	7c 81       	ldd	r23, Y+4	; 0x04
+    289a:	6c 0d       	add	r22, r12
+    289c:	7d 1d       	adc	r23, r13
+    289e:	7c 83       	std	Y+4, r23	; 0x04
+    28a0:	6b 83       	std	Y+3, r22	; 0x03
+    28a2:	73 94       	inc	r7
+    28a4:	48 0d       	add	r20, r8
+    28a6:	59 1d       	adc	r21, r9
+    28a8:	ab 80       	ldd	r10, Y+3	; 0x03
+    28aa:	bc 80       	ldd	r11, Y+4	; 0x04
+    28ac:	a8 0c       	add	r10, r8
+    28ae:	b9 1c       	adc	r11, r9
+    28b0:	bc 82       	std	Y+4, r11	; 0x04
+    28b2:	ab 82       	std	Y+3, r10	; 0x03
+    28b4:	82 0d       	add	r24, r2
+    28b6:	93 1d       	adc	r25, r3
+    28b8:	74 10       	cpse	r7, r4
+    28ba:	9f cf       	rjmp	.-194    	; 0x27fa <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x3a6>
+    28bc:	b2 ce       	rjmp	.-668    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+    28be:	65 2d       	mov	r22, r5
+    28c0:	70 e0       	ldi	r23, 0x00	; 0
+    28c2:	a9 80       	ldd	r10, Y+1	; 0x01
+    28c4:	ba 80       	ldd	r11, Y+2	; 0x02
+    28c6:	a4 0e       	add	r10, r20
+    28c8:	b5 1e       	adc	r11, r21
+    28ca:	dc 01       	movw	r26, r24
+    28cc:	a6 5c       	subi	r26, 0xC6	; 198
+    28ce:	be 4f       	sbci	r27, 0xFE	; 254
+    28d0:	20 e8       	ldi	r18, 0x80	; 128
+    28d2:	30 e0       	ldi	r19, 0x00	; 0
+    28d4:	69 01       	movw	r12, r18
+    28d6:	c6 1a       	sub	r12, r22
+    28d8:	d7 0a       	sbc	r13, r23
+    28da:	86 1a       	sub	r8, r22
+    28dc:	97 0a       	sbc	r9, r23
+    28de:	88 0c       	add	r8, r8
+    28e0:	99 1c       	adc	r9, r9
+    28e2:	81 e0       	ldi	r24, 0x01	; 1
+    28e4:	90 e0       	ldi	r25, 0x00	; 0
+    28e6:	7c 01       	movw	r14, r24
+    28e8:	06 2c       	mov	r0, r6
+    28ea:	01 c0       	rjmp	.+2      	; 0x28ee <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x49a>
+    28ec:	ee 0c       	add	r14, r14
+    28ee:	0a 94       	dec	r0
+    28f0:	ea f7       	brpl	.-6      	; 0x28ec <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x498>
     28f2:	45 2d       	mov	r20, r5
-    28f4:	63 95       	inc	r22
-    28f6:	11 24       	eor	r1, r1
-    28f8:	e2 0f       	add	r30, r18
-    28fa:	f1 1d       	adc	r31, r1
-    28fc:	a0 0f       	add	r26, r16
-    28fe:	b1 1d       	adc	r27, r1
-    2900:	c0 0f       	add	r28, r16
-    2902:	d1 1d       	adc	r29, r1
-    2904:	d9 cf       	rjmp	.-78     	; 0x28b8 <loop_x>
+    28f4:	54 2d       	mov	r21, r4
+    28f6:	67 2d       	mov	r22, r7
+    28f8:	f5 01       	movw	r30, r10
+    28fa:	86 01       	movw	r16, r12
+    28fc:	94 01       	movw	r18, r8
+    28fe:	cf 93       	push	r28
+    2900:	df 93       	push	r29
+    2902:	ed 01       	movw	r28, r26
+    2904:	ef 96       	adiw	r28, 0x3f	; 63
+    2906:	ef 96       	adiw	r28, 0x3f	; 63
+    2908:	22 96       	adiw	r28, 0x02	; 2
 
-00002906 <finished>:
-    2906:	df 91       	pop	r29
-    2908:	cf 91       	pop	r28
-    290a:	11 24       	eor	r1, r1
-    290c:	61 ce       	rjmp	.-830    	; 0x25d0 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
+0000290a <loop_x>:
+    290a:	a5 90       	lpm	r10, Z+
+    290c:	c5 90       	lpm	r12, Z+
+    290e:	66 20       	and	r6, r6
+    2910:	59 f0       	breq	.+22     	; 0x2928 <end_second_page>
+    2912:	ae 9c       	mul	r10, r14
+    2914:	50 01       	movw	r10, r0
+    2916:	ce 9c       	mul	r12, r14
+    2918:	60 01       	movw	r12, r0
+    291a:	67 30       	cpi	r22, 0x07	; 7
+    291c:	2c f4       	brge	.+10     	; 0x2928 <end_second_page>
+    291e:	88 80       	ld	r8, Y
+    2920:	d0 94       	com	r13
+    2922:	8d 20       	and	r8, r13
+    2924:	8b 28       	or	r8, r11
+    2926:	89 92       	st	Y+, r8
 
-0000290e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>:
-    290e:	8f 92       	push	r8
-    2910:	9f 92       	push	r9
-    2912:	af 92       	push	r10
-    2914:	bf 92       	push	r11
-    2916:	cf 92       	push	r12
-    2918:	ef 92       	push	r14
-    291a:	0f 93       	push	r16
-    291c:	1f 93       	push	r17
-    291e:	cf 93       	push	r28
-    2920:	df 93       	push	r29
-    2922:	e8 01       	movw	r28, r16
-    2924:	41 15       	cp	r20, r1
-    2926:	51 05       	cpc	r21, r1
-    2928:	09 f4       	brne	.+2      	; 0x292c <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x1e>
-    292a:	3d c0       	rjmp	.+122    	; 0x29a6 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
-    292c:	fa 01       	movw	r30, r20
-    292e:	04 91       	lpm	r16, Z
-    2930:	31 96       	adiw	r30, 0x01	; 1
-    2932:	e4 91       	lpm	r30, Z
-    2934:	4e 5f       	subi	r20, 0xFE	; 254
-    2936:	5f 4f       	sbci	r21, 0xFF	; 255
-    2938:	22 23       	and	r18, r18
-    293a:	09 f4       	brne	.+2      	; 0x293e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x30>
-    293c:	3f c0       	rjmp	.+126    	; 0x29bc <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xae>
-    293e:	a1 e0       	ldi	r26, 0x01	; 1
-    2940:	b0 e0       	ldi	r27, 0x00	; 0
-    2942:	3e 2f       	mov	r19, r30
-    2944:	37 70       	andi	r19, 0x07	; 7
-    2946:	09 f4       	brne	.+2      	; 0x294a <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
-    2948:	41 c0       	rjmp	.+130    	; 0x29cc <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
-    294a:	ae 2e       	mov	r10, r30
-    294c:	a6 94       	lsr	r10
-    294e:	a6 94       	lsr	r10
-    2950:	a6 94       	lsr	r10
-    2952:	aa 0e       	add	r10, r26
-    2954:	bb 2e       	mov	r11, r27
-    2956:	b1 1c       	adc	r11, r1
-    2958:	0a 9d       	mul	r16, r10
-    295a:	40 01       	movw	r8, r0
-    295c:	0b 9d       	mul	r16, r11
-    295e:	90 0c       	add	r9, r0
-    2960:	11 24       	eor	r1, r1
-    2962:	a2 2f       	mov	r26, r18
-    2964:	b0 e0       	ldi	r27, 0x00	; 0
-    2966:	f3 e0       	ldi	r31, 0x03	; 3
-    2968:	cf 16       	cp	r12, r31
-    296a:	99 f1       	breq	.+102    	; 0x29d2 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xc4>
-    296c:	8a 9e       	mul	r8, r26
-    296e:	90 01       	movw	r18, r0
-    2970:	8b 9e       	mul	r8, r27
-    2972:	30 0d       	add	r19, r0
-    2974:	9a 9e       	mul	r9, r26
-    2976:	30 0d       	add	r19, r0
-    2978:	11 24       	eor	r1, r1
-    297a:	42 0f       	add	r20, r18
-    297c:	53 1f       	adc	r21, r19
-    297e:	20 97       	sbiw	r28, 0x00	; 0
-    2980:	c1 f1       	breq	.+112    	; 0x29f2 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xe4>
-    2982:	e8 9c       	mul	r14, r8
-    2984:	90 01       	movw	r18, r0
-    2986:	e9 9c       	mul	r14, r9
-    2988:	30 0d       	add	r19, r0
-    298a:	11 24       	eor	r1, r1
-    298c:	c2 0f       	add	r28, r18
-    298e:	d3 1f       	adc	r29, r19
-    2990:	ff ef       	ldi	r31, 0xFF	; 255
-    2992:	cf 12       	cpse	r12, r31
-    2994:	04 c0       	rjmp	.+8      	; 0x299e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
-    2996:	cc 24       	eor	r12, r12
-    2998:	c3 94       	inc	r12
-    299a:	20 97       	sbiw	r28, 0x00	; 0
-    299c:	69 f1       	breq	.+90     	; 0x29f8 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xea>
-    299e:	ee 2e       	mov	r14, r30
-    29a0:	9e 01       	movw	r18, r28
-    29a2:	0e 94 01 12 	call	0x2402	; 0x2402 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
-    29a6:	df 91       	pop	r29
-    29a8:	cf 91       	pop	r28
-    29aa:	1f 91       	pop	r17
-    29ac:	0f 91       	pop	r16
-    29ae:	ef 90       	pop	r14
-    29b0:	cf 90       	pop	r12
-    29b2:	bf 90       	pop	r11
-    29b4:	af 90       	pop	r10
-    29b6:	9f 90       	pop	r9
-    29b8:	8f 90       	pop	r8
-    29ba:	08 95       	ret
-    29bc:	ee 20       	and	r14, r14
-    29be:	41 f3       	breq	.-48     	; 0x2990 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x82>
-    29c0:	a1 e0       	ldi	r26, 0x01	; 1
-    29c2:	b0 e0       	ldi	r27, 0x00	; 0
-    29c4:	3e 2f       	mov	r19, r30
-    29c6:	37 70       	andi	r19, 0x07	; 7
-    29c8:	09 f0       	breq	.+2      	; 0x29cc <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
-    29ca:	bf cf       	rjmp	.-130    	; 0x294a <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
-    29cc:	b0 e0       	ldi	r27, 0x00	; 0
-    29ce:	a0 e0       	ldi	r26, 0x00	; 0
-    29d0:	bc cf       	rjmp	.-136    	; 0x294a <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
-    29d2:	aa 0f       	add	r26, r26
-    29d4:	bb 1f       	adc	r27, r27
-    29d6:	a8 9d       	mul	r26, r8
-    29d8:	90 01       	movw	r18, r0
-    29da:	a9 9d       	mul	r26, r9
-    29dc:	30 0d       	add	r19, r0
-    29de:	b8 9d       	mul	r27, r8
-    29e0:	30 0d       	add	r19, r0
-    29e2:	11 24       	eor	r1, r1
-    29e4:	42 0f       	add	r20, r18
-    29e6:	53 1f       	adc	r21, r19
-    29e8:	ee 2e       	mov	r14, r30
-    29ea:	9e 01       	movw	r18, r28
-    29ec:	0e 94 01 12 	call	0x2402	; 0x2402 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
-    29f0:	da cf       	rjmp	.-76     	; 0x29a6 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
-    29f2:	2f ef       	ldi	r18, 0xFF	; 255
-    29f4:	c2 12       	cpse	r12, r18
-    29f6:	d3 cf       	rjmp	.-90     	; 0x299e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
-    29f8:	d0 e0       	ldi	r29, 0x00	; 0
-    29fa:	c0 e0       	ldi	r28, 0x00	; 0
-    29fc:	22 e0       	ldi	r18, 0x02	; 2
-    29fe:	c2 2e       	mov	r12, r18
-    2a00:	ce cf       	rjmp	.-100    	; 0x299e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
+00002928 <end_second_page>:
+    2928:	66 23       	and	r22, r22
+    292a:	3a f0       	brmi	.+14     	; 0x293a <skip_first_page>
+    292c:	8c 90       	ld	r8, X
+    292e:	c0 94       	com	r12
+    2930:	8c 20       	and	r8, r12
+    2932:	8a 28       	or	r8, r10
+    2934:	8d 92       	st	X+, r8
+    2936:	0c 94 9e 14 	jmp	0x293c	; 0x293c <end_first_page>
 
-00002a02 <Sprites::drawExternalMask(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char)>:
-    2a02:	cf 92       	push	r12
-    2a04:	ef 92       	push	r14
-    2a06:	0f 93       	push	r16
-    2a08:	1f 93       	push	r17
-    2a0a:	f9 01       	movw	r30, r18
-    2a0c:	20 2f       	mov	r18, r16
-    2a0e:	cc 24       	eor	r12, r12
-    2a10:	c3 94       	inc	r12
-    2a12:	8f 01       	movw	r16, r30
-    2a14:	0e 94 87 14 	call	0x290e	; 0x290e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
-    2a18:	1f 91       	pop	r17
-    2a1a:	0f 91       	pop	r16
-    2a1c:	ef 90       	pop	r14
-    2a1e:	cf 90       	pop	r12
-    2a20:	08 95       	ret
+0000293a <skip_first_page>:
+    293a:	11 96       	adiw	r26, 0x01	; 1
 
-00002a22 <Sprites::drawOverwrite(int, int, unsigned char const*, unsigned char)>:
-    2a22:	cf 92       	push	r12
-    2a24:	ef 92       	push	r14
-    2a26:	0f 93       	push	r16
-    2a28:	1f 93       	push	r17
-    2a2a:	32 e0       	ldi	r19, 0x02	; 2
-    2a2c:	c3 2e       	mov	r12, r19
-    2a2e:	e1 2c       	mov	r14, r1
-    2a30:	10 e0       	ldi	r17, 0x00	; 0
-    2a32:	00 e0       	ldi	r16, 0x00	; 0
-    2a34:	0e 94 87 14 	call	0x290e	; 0x290e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
-    2a38:	1f 91       	pop	r17
-    2a3a:	0f 91       	pop	r16
-    2a3c:	ef 90       	pop	r14
-    2a3e:	cf 90       	pop	r12
-    2a40:	08 95       	ret
+0000293c <end_first_page>:
+    293c:	4a 95       	dec	r20
+    293e:	29 f7       	brne	.-54     	; 0x290a <loop_x>
 
-00002a42 <Sprites::drawSelfMasked(int, int, unsigned char const*, unsigned char)>:
-    2a42:	cf 92       	push	r12
-    2a44:	ef 92       	push	r14
-    2a46:	0f 93       	push	r16
-    2a48:	1f 93       	push	r17
-    2a4a:	3a ef       	ldi	r19, 0xFA	; 250
-    2a4c:	c3 2e       	mov	r12, r19
-    2a4e:	e1 2c       	mov	r14, r1
-    2a50:	10 e0       	ldi	r17, 0x00	; 0
-    2a52:	00 e0       	ldi	r16, 0x00	; 0
-    2a54:	0e 94 87 14 	call	0x290e	; 0x290e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
-    2a58:	1f 91       	pop	r17
-    2a5a:	0f 91       	pop	r16
-    2a5c:	ef 90       	pop	r14
-    2a5e:	cf 90       	pop	r12
-    2a60:	08 95       	ret
+00002940 <next_loop_y>:
+    2940:	5a 95       	dec	r21
+    2942:	51 f0       	breq	.+20     	; 0x2958 <finished>
+    2944:	45 2d       	mov	r20, r5
+    2946:	63 95       	inc	r22
+    2948:	11 24       	eor	r1, r1
+    294a:	e2 0f       	add	r30, r18
+    294c:	f1 1d       	adc	r31, r1
+    294e:	a0 0f       	add	r26, r16
+    2950:	b1 1d       	adc	r27, r1
+    2952:	c0 0f       	add	r28, r16
+    2954:	d1 1d       	adc	r29, r1
+    2956:	d9 cf       	rjmp	.-78     	; 0x290a <loop_x>
 
-00002a62 <Sprites::drawPlusMask(int, int, unsigned char const*, unsigned char)>:
-    2a62:	cf 92       	push	r12
-    2a64:	ef 92       	push	r14
-    2a66:	0f 93       	push	r16
-    2a68:	1f 93       	push	r17
-    2a6a:	33 e0       	ldi	r19, 0x03	; 3
-    2a6c:	c3 2e       	mov	r12, r19
-    2a6e:	e1 2c       	mov	r14, r1
-    2a70:	10 e0       	ldi	r17, 0x00	; 0
-    2a72:	00 e0       	ldi	r16, 0x00	; 0
-    2a74:	0e 94 87 14 	call	0x290e	; 0x290e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
-    2a78:	1f 91       	pop	r17
-    2a7a:	0f 91       	pop	r16
-    2a7c:	ef 90       	pop	r14
-    2a7e:	cf 90       	pop	r12
-    2a80:	08 95       	ret
+00002958 <finished>:
+    2958:	df 91       	pop	r29
+    295a:	cf 91       	pop	r28
+    295c:	11 24       	eor	r1, r1
+    295e:	61 ce       	rjmp	.-830    	; 0x2622 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ce>
 
-00002a82 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>:
-    2a82:	2f 92       	push	r2
-    2a84:	3f 92       	push	r3
-    2a86:	4f 92       	push	r4
-    2a88:	5f 92       	push	r5
-    2a8a:	6f 92       	push	r6
-    2a8c:	7f 92       	push	r7
-    2a8e:	8f 92       	push	r8
-    2a90:	9f 92       	push	r9
-    2a92:	af 92       	push	r10
-    2a94:	bf 92       	push	r11
-    2a96:	cf 92       	push	r12
-    2a98:	df 92       	push	r13
-    2a9a:	ef 92       	push	r14
-    2a9c:	ff 92       	push	r15
-    2a9e:	0f 93       	push	r16
-    2aa0:	1f 93       	push	r17
-    2aa2:	cf 93       	push	r28
-    2aa4:	df 93       	push	r29
-    2aa6:	cd b7       	in	r28, 0x3d	; 61
-    2aa8:	de b7       	in	r29, 0x3e	; 62
-    2aaa:	61 97       	sbiw	r28, 0x11	; 17
-    2aac:	0f b6       	in	r0, 0x3f	; 63
-    2aae:	f8 94       	cli
-    2ab0:	de bf       	out	0x3e, r29	; 62
-    2ab2:	0f be       	out	0x3f, r0	; 63
-    2ab4:	cd bf       	out	0x3d, r28	; 61
-    2ab6:	fc 01       	movw	r30, r24
-    2ab8:	e0 0f       	add	r30, r16
-    2aba:	f1 1d       	adc	r31, r1
-    2abc:	1e 16       	cp	r1, r30
-    2abe:	1f 06       	cpc	r1, r31
-    2ac0:	0c f0       	brlt	.+2      	; 0x2ac4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x42>
-    2ac2:	24 c1       	rjmp	.+584    	; 0x2d0c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
-    2ac4:	80 38       	cpi	r24, 0x80	; 128
-    2ac6:	91 05       	cpc	r25, r1
-    2ac8:	0c f0       	brlt	.+2      	; 0x2acc <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x4a>
-    2aca:	20 c1       	rjmp	.+576    	; 0x2d0c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
-    2acc:	db 01       	movw	r26, r22
-    2ace:	ae 0d       	add	r26, r14
-    2ad0:	b1 1d       	adc	r27, r1
-    2ad2:	1a 16       	cp	r1, r26
-    2ad4:	1b 06       	cpc	r1, r27
-    2ad6:	0c f0       	brlt	.+2      	; 0x2ada <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x58>
-    2ad8:	19 c1       	rjmp	.+562    	; 0x2d0c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
-    2ada:	60 34       	cpi	r22, 0x40	; 64
-    2adc:	71 05       	cpc	r23, r1
-    2ade:	0c f0       	brlt	.+2      	; 0x2ae2 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x60>
-    2ae0:	15 c1       	rjmp	.+554    	; 0x2d0c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
-    2ae2:	41 15       	cp	r20, r1
-    2ae4:	51 05       	cpc	r21, r1
-    2ae6:	09 f4       	brne	.+2      	; 0x2aea <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x68>
-    2ae8:	11 c1       	rjmp	.+546    	; 0x2d0c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
-    2aea:	a6 2f       	mov	r26, r22
-    2aec:	a7 70       	andi	r26, 0x07	; 7
-    2aee:	5a 2e       	mov	r5, r26
-    2af0:	db 01       	movw	r26, r22
-    2af2:	77 fd       	sbrc	r23, 7
-    2af4:	17 96       	adiw	r26, 0x07	; 7
-    2af6:	b5 95       	asr	r27
-    2af8:	a7 95       	ror	r26
-    2afa:	b5 95       	asr	r27
-    2afc:	a7 95       	ror	r26
-    2afe:	b5 95       	asr	r27
-    2b00:	a7 95       	ror	r26
-    2b02:	da 2e       	mov	r13, r26
-    2b04:	77 fd       	sbrc	r23, 7
-    2b06:	3d c1       	rjmp	.+634    	; 0x2d82 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x300>
-    2b08:	60 e0       	ldi	r22, 0x00	; 0
-    2b0a:	b0 e0       	ldi	r27, 0x00	; 0
-    2b0c:	a0 e0       	ldi	r26, 0x00	; 0
-    2b0e:	97 ff       	sbrs	r25, 7
-    2b10:	05 c0       	rjmp	.+10     	; 0x2b1c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x9a>
-    2b12:	aa 27       	eor	r26, r26
-    2b14:	bb 27       	eor	r27, r27
-    2b16:	a8 1b       	sub	r26, r24
-    2b18:	b9 0b       	sbc	r27, r25
-    2b1a:	6a 2f       	mov	r22, r26
-    2b1c:	40 2e       	mov	r4, r16
-    2b1e:	46 1a       	sub	r4, r22
-    2b20:	e0 38       	cpi	r30, 0x80	; 128
-    2b22:	f1 05       	cpc	r31, r1
-    2b24:	0c f0       	brlt	.+2      	; 0x2b28 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa6>
-    2b26:	15 c1       	rjmp	.+554    	; 0x2d52 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2d0>
-    2b28:	ad 2c       	mov	r10, r13
-    2b2a:	0d 2c       	mov	r0, r13
-    2b2c:	00 0c       	add	r0, r0
-    2b2e:	bb 08       	sbc	r11, r11
-    2b30:	fd 2c       	mov	r15, r13
-    2b32:	ef ef       	ldi	r30, 0xFF	; 255
-    2b34:	de 16       	cp	r13, r30
-    2b36:	0c f4       	brge	.+2      	; 0x2b3a <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xb8>
-    2b38:	15 c1       	rjmp	.+554    	; 0x2d64 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2e2>
-    2b3a:	fd 01       	movw	r30, r26
-    2b3c:	ba 82       	std	Y+2, r11	; 0x02
-    2b3e:	a9 82       	std	Y+1, r10	; 0x01
-    2b40:	10 e0       	ldi	r17, 0x00	; 0
-    2b42:	61 e0       	ldi	r22, 0x01	; 1
-    2b44:	7e 2d       	mov	r23, r14
-    2b46:	77 70       	andi	r23, 0x07	; 7
-    2b48:	09 f4       	brne	.+2      	; 0x2b4c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
-    2b4a:	01 c1       	rjmp	.+514    	; 0x2d4e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2cc>
-    2b4c:	e6 94       	lsr	r14
-    2b4e:	e6 94       	lsr	r14
-    2b50:	e6 94       	lsr	r14
-    2b52:	e6 0e       	add	r14, r22
-    2b54:	ae 0c       	add	r10, r14
-    2b56:	b1 1c       	adc	r11, r1
-    2b58:	69 e0       	ldi	r22, 0x09	; 9
-    2b5a:	a6 16       	cp	r10, r22
-    2b5c:	b1 04       	cpc	r11, r1
-    2b5e:	0c f0       	brlt	.+2      	; 0x2b62 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xe0>
-    2b60:	fd c0       	rjmp	.+506    	; 0x2d5c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2da>
-    2b62:	6e 2d       	mov	r22, r14
-    2b64:	61 1b       	sub	r22, r17
-    2b66:	e9 80       	ldd	r14, Y+1	; 0x01
-    2b68:	fa 80       	ldd	r15, Y+2	; 0x02
-    2b6a:	f6 94       	lsr	r15
-    2b6c:	fe 2c       	mov	r15, r14
-    2b6e:	ee 24       	eor	r14, r14
-    2b70:	f7 94       	ror	r15
-    2b72:	e7 94       	ror	r14
-    2b74:	e8 0e       	add	r14, r24
-    2b76:	f9 1e       	adc	r15, r25
-    2b78:	ea 0e       	add	r14, r26
-    2b7a:	fb 1e       	adc	r15, r27
-    2b7c:	65 2c       	mov	r6, r5
-    2b7e:	05 2c       	mov	r0, r5
-    2b80:	00 0c       	add	r0, r0
-    2b82:	77 08       	sbc	r7, r7
-    2b84:	73 e0       	ldi	r23, 0x03	; 3
-    2b86:	5f 01       	movw	r10, r30
-    2b88:	c7 16       	cp	r12, r23
-    2b8a:	09 f4       	brne	.+2      	; 0x2b8e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x10c>
-    2b8c:	01 c1       	rjmp	.+514    	; 0x2d90 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x30e>
-    2b8e:	81 e0       	ldi	r24, 0x01	; 1
-    2b90:	90 e0       	ldi	r25, 0x00	; 0
-    2b92:	9d 87       	std	Y+13, r25	; 0x0d
-    2b94:	8c 87       	std	Y+12, r24	; 0x0c
-    2b96:	04 19       	sub	r16, r4
-    2b98:	08 9f       	mul	r16, r24
-    2b9a:	00 2d       	mov	r16, r0
-    2b9c:	11 24       	eor	r1, r1
-    2b9e:	a4 0e       	add	r10, r20
-    2ba0:	b5 1e       	adc	r11, r21
-    2ba2:	21 15       	cp	r18, r1
-    2ba4:	31 05       	cpc	r19, r1
-    2ba6:	09 f4       	brne	.+2      	; 0x2baa <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x128>
-    2ba8:	fc c0       	rjmp	.+504    	; 0x2da2 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x320>
-    2baa:	2e 0f       	add	r18, r30
-    2bac:	3f 1f       	adc	r19, r31
-    2bae:	66 23       	and	r22, r22
-    2bb0:	09 f4       	brne	.+2      	; 0x2bb4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
-    2bb2:	ac c0       	rjmp	.+344    	; 0x2d0c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
-    2bb4:	8f ef       	ldi	r24, 0xFF	; 255
-    2bb6:	90 e0       	ldi	r25, 0x00	; 0
-    2bb8:	05 2c       	mov	r0, r5
-    2bba:	02 c0       	rjmp	.+4      	; 0x2bc0 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x13e>
-    2bbc:	88 0f       	add	r24, r24
-    2bbe:	99 1f       	adc	r25, r25
-    2bc0:	0a 94       	dec	r0
-    2bc2:	e2 f7       	brpl	.-8      	; 0x2bbc <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x13a>
-    2bc4:	1c 01       	movw	r2, r24
-    2bc6:	20 94       	com	r2
-    2bc8:	30 94       	com	r3
-    2bca:	3c 82       	std	Y+4, r3	; 0x04
-    2bcc:	2b 82       	std	Y+3, r2	; 0x03
-    2bce:	10 e0       	ldi	r17, 0x00	; 0
-    2bd0:	80 e8       	ldi	r24, 0x80	; 128
-    2bd2:	90 e0       	ldi	r25, 0x00	; 0
-    2bd4:	ac 01       	movw	r20, r24
-    2bd6:	44 19       	sub	r20, r4
-    2bd8:	51 09       	sbc	r21, r1
-    2bda:	58 87       	std	Y+8, r21	; 0x08
-    2bdc:	4f 83       	std	Y+7, r20	; 0x07
-    2bde:	6d 0d       	add	r22, r13
-    2be0:	22 24       	eor	r2, r2
-    2be2:	2a 94       	dec	r2
-    2be4:	24 0c       	add	r2, r4
-    2be6:	31 2c       	mov	r3, r1
-    2be8:	c1 01       	movw	r24, r2
-    2bea:	01 96       	adiw	r24, 0x01	; 1
-    2bec:	9b 87       	std	Y+11, r25	; 0x0b
-    2bee:	8a 87       	std	Y+10, r24	; 0x0a
-    2bf0:	ec 85       	ldd	r30, Y+12	; 0x0c
-    2bf2:	fd 85       	ldd	r31, Y+13	; 0x0d
-    2bf4:	8e 9f       	mul	r24, r30
-    2bf6:	a0 01       	movw	r20, r0
-    2bf8:	8f 9f       	mul	r24, r31
-    2bfa:	50 0d       	add	r21, r0
-    2bfc:	9e 9f       	mul	r25, r30
-    2bfe:	50 0d       	add	r21, r0
-    2c00:	11 24       	eor	r1, r1
-    2c02:	5e 83       	std	Y+6, r21	; 0x06
-    2c04:	4d 83       	std	Y+5, r20	; 0x05
-    2c06:	a1 01       	movw	r20, r2
-    2c08:	45 5c       	subi	r20, 0xC5	; 197
-    2c0a:	5e 4f       	sbci	r21, 0xFE	; 254
-    2c0c:	49 86       	std	Y+9, r4	; 0x09
-    2c0e:	3a 83       	std	Y+2, r19	; 0x02
-    2c10:	29 83       	std	Y+1, r18	; 0x01
-    2c12:	46 2e       	mov	r4, r22
-    2c14:	ff 87       	std	Y+15, r31	; 0x0f
-    2c16:	ee 87       	std	Y+14, r30	; 0x0e
-    2c18:	3c 2d       	mov	r19, r12
-    2c1a:	5d 87       	std	Y+13, r21	; 0x0d
-    2c1c:	4c 87       	std	Y+12, r20	; 0x0c
-    2c1e:	35 2c       	mov	r3, r5
-    2c20:	5d 2c       	mov	r5, r13
-    2c22:	68 01       	movw	r12, r16
-    2c24:	59 85       	ldd	r21, Y+9	; 0x09
-    2c26:	55 23       	and	r21, r21
-    2c28:	09 f4       	brne	.+2      	; 0x2c2c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1aa>
-    2c2a:	61 c0       	rjmp	.+194    	; 0x2cee <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x26c>
-    2c2c:	d7 01       	movw	r26, r14
-    2c2e:	a6 5c       	subi	r26, 0xC6	; 198
-    2c30:	be 4f       	sbci	r27, 0xFE	; 254
-    2c32:	0c 85       	ldd	r16, Y+12	; 0x0c
-    2c34:	1d 85       	ldd	r17, Y+13	; 0x0d
-    2c36:	0e 0d       	add	r16, r14
-    2c38:	1f 1d       	adc	r17, r15
-    2c3a:	69 81       	ldd	r22, Y+1	; 0x01
-    2c3c:	7a 81       	ldd	r23, Y+2	; 0x02
-    2c3e:	a5 01       	movw	r20, r10
-    2c40:	84 2c       	mov	r8, r4
-    2c42:	43 2c       	mov	r4, r3
-    2c44:	33 c0       	rjmp	.+102    	; 0x2cac <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x22a>
-    2c46:	3b 3f       	cpi	r19, 0xFB	; 251
-    2c48:	09 f4       	brne	.+2      	; 0x2c4c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ca>
-    2c4a:	79 c0       	rjmp	.+242    	; 0x2d3e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2bc>
-    2c4c:	fb 01       	movw	r30, r22
-    2c4e:	24 91       	lpm	r18, Z
-    2c50:	e2 2f       	mov	r30, r18
-    2c52:	f0 e0       	ldi	r31, 0x00	; 0
-    2c54:	06 2c       	mov	r0, r6
-    2c56:	02 c0       	rjmp	.+4      	; 0x2c5c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1da>
-    2c58:	ee 0f       	add	r30, r30
-    2c5a:	ff 1f       	adc	r31, r31
-    2c5c:	0a 94       	dec	r0
-    2c5e:	e2 f7       	brpl	.-8      	; 0x2c58 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1d6>
-    2c60:	1f 01       	movw	r2, r30
-    2c62:	20 94       	com	r2
-    2c64:	30 94       	com	r3
-    2c66:	39 8a       	std	Y+17, r3	; 0x11
-    2c68:	28 8a       	std	Y+16, r2	; 0x10
-    2c6a:	57 fc       	sbrc	r5, 7
-    2c6c:	05 c0       	rjmp	.+10     	; 0x2c78 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f6>
-    2c6e:	9c 90       	ld	r9, X
-    2c70:	38 88       	ldd	r3, Y+16	; 0x10
-    2c72:	93 20       	and	r9, r3
-    2c74:	98 2a       	or	r9, r24
-    2c76:	9c 92       	st	X, r9
-    2c78:	44 20       	and	r4, r4
-    2c7a:	71 f0       	breq	.+28     	; 0x2c98 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x216>
-    2c7c:	26 e0       	ldi	r18, 0x06	; 6
-    2c7e:	25 15       	cp	r18, r5
-    2c80:	5c f0       	brlt	.+22     	; 0x2c98 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x216>
-    2c82:	1d 01       	movw	r2, r26
-    2c84:	e0 e8       	ldi	r30, 0x80	; 128
-    2c86:	2e 0e       	add	r2, r30
-    2c88:	31 1c       	adc	r3, r1
-    2c8a:	f1 01       	movw	r30, r2
-    2c8c:	80 81       	ld	r24, Z
-    2c8e:	f9 89       	ldd	r31, Y+17	; 0x11
-    2c90:	8f 23       	and	r24, r31
-    2c92:	89 2b       	or	r24, r25
-    2c94:	f1 01       	movw	r30, r2
-    2c96:	80 83       	st	Z, r24
-    2c98:	2e 84       	ldd	r2, Y+14	; 0x0e
-    2c9a:	3f 84       	ldd	r3, Y+15	; 0x0f
-    2c9c:	62 0d       	add	r22, r2
-    2c9e:	73 1d       	adc	r23, r3
-    2ca0:	42 0d       	add	r20, r2
-    2ca2:	53 1d       	adc	r21, r3
-    2ca4:	11 96       	adiw	r26, 0x01	; 1
-    2ca6:	0a 17       	cp	r16, r26
-    2ca8:	1b 07       	cpc	r17, r27
-    2caa:	89 f0       	breq	.+34     	; 0x2cce <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x24c>
-    2cac:	fa 01       	movw	r30, r20
-    2cae:	84 91       	lpm	r24, Z
-    2cb0:	90 e0       	ldi	r25, 0x00	; 0
-    2cb2:	06 2c       	mov	r0, r6
-    2cb4:	02 c0       	rjmp	.+4      	; 0x2cba <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x238>
-    2cb6:	88 0f       	add	r24, r24
-    2cb8:	99 1f       	adc	r25, r25
-    2cba:	0a 94       	dec	r0
-    2cbc:	e2 f7       	brpl	.-8      	; 0x2cb6 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x234>
-    2cbe:	32 30       	cpi	r19, 0x02	; 2
-    2cc0:	09 f0       	breq	.+2      	; 0x2cc4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x242>
-    2cc2:	c1 cf       	rjmp	.-126    	; 0x2c46 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1c4>
-    2cc4:	2b 80       	ldd	r2, Y+3	; 0x03
-    2cc6:	3c 80       	ldd	r3, Y+4	; 0x04
-    2cc8:	39 8a       	std	Y+17, r3	; 0x11
-    2cca:	28 8a       	std	Y+16, r2	; 0x10
-    2ccc:	ce cf       	rjmp	.-100    	; 0x2c6a <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e8>
-    2cce:	34 2c       	mov	r3, r4
-    2cd0:	48 2c       	mov	r4, r8
-    2cd2:	4a 85       	ldd	r20, Y+10	; 0x0a
-    2cd4:	5b 85       	ldd	r21, Y+11	; 0x0b
-    2cd6:	e4 0e       	add	r14, r20
-    2cd8:	f5 1e       	adc	r15, r21
-    2cda:	69 81       	ldd	r22, Y+1	; 0x01
-    2cdc:	7a 81       	ldd	r23, Y+2	; 0x02
-    2cde:	8d 81       	ldd	r24, Y+5	; 0x05
-    2ce0:	9e 81       	ldd	r25, Y+6	; 0x06
-    2ce2:	68 0f       	add	r22, r24
-    2ce4:	79 1f       	adc	r23, r25
-    2ce6:	7a 83       	std	Y+2, r23	; 0x02
-    2ce8:	69 83       	std	Y+1, r22	; 0x01
-    2cea:	a8 0e       	add	r10, r24
-    2cec:	b9 1e       	adc	r11, r25
-    2cee:	53 94       	inc	r5
-    2cf0:	ac 0c       	add	r10, r12
-    2cf2:	bd 1c       	adc	r11, r13
-    2cf4:	49 81       	ldd	r20, Y+1	; 0x01
-    2cf6:	5a 81       	ldd	r21, Y+2	; 0x02
-    2cf8:	4c 0d       	add	r20, r12
-    2cfa:	5d 1d       	adc	r21, r13
-    2cfc:	5a 83       	std	Y+2, r21	; 0x02
-    2cfe:	49 83       	std	Y+1, r20	; 0x01
-    2d00:	6f 81       	ldd	r22, Y+7	; 0x07
-    2d02:	78 85       	ldd	r23, Y+8	; 0x08
-    2d04:	e6 0e       	add	r14, r22
-    2d06:	f7 1e       	adc	r15, r23
-    2d08:	54 10       	cpse	r5, r4
-    2d0a:	8c cf       	rjmp	.-232    	; 0x2c24 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1a2>
-    2d0c:	61 96       	adiw	r28, 0x11	; 17
-    2d0e:	0f b6       	in	r0, 0x3f	; 63
-    2d10:	f8 94       	cli
-    2d12:	de bf       	out	0x3e, r29	; 62
-    2d14:	0f be       	out	0x3f, r0	; 63
-    2d16:	cd bf       	out	0x3d, r28	; 61
-    2d18:	df 91       	pop	r29
-    2d1a:	cf 91       	pop	r28
-    2d1c:	1f 91       	pop	r17
-    2d1e:	0f 91       	pop	r16
-    2d20:	ff 90       	pop	r15
-    2d22:	ef 90       	pop	r14
-    2d24:	df 90       	pop	r13
-    2d26:	cf 90       	pop	r12
-    2d28:	bf 90       	pop	r11
-    2d2a:	af 90       	pop	r10
-    2d2c:	9f 90       	pop	r9
-    2d2e:	8f 90       	pop	r8
-    2d30:	7f 90       	pop	r7
-    2d32:	6f 90       	pop	r6
-    2d34:	5f 90       	pop	r5
-    2d36:	4f 90       	pop	r4
-    2d38:	3f 90       	pop	r3
-    2d3a:	2f 90       	pop	r2
-    2d3c:	08 95       	ret
-    2d3e:	1c 01       	movw	r2, r24
-    2d40:	20 94       	com	r2
-    2d42:	30 94       	com	r3
-    2d44:	39 8a       	std	Y+17, r3	; 0x11
-    2d46:	28 8a       	std	Y+16, r2	; 0x10
-    2d48:	90 e0       	ldi	r25, 0x00	; 0
-    2d4a:	80 e0       	ldi	r24, 0x00	; 0
-    2d4c:	8e cf       	rjmp	.-228    	; 0x2c6a <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e8>
-    2d4e:	60 e0       	ldi	r22, 0x00	; 0
-    2d50:	fd ce       	rjmp	.-518    	; 0x2b4c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
-    2d52:	70 e8       	ldi	r23, 0x80	; 128
-    2d54:	47 2e       	mov	r4, r23
-    2d56:	48 1a       	sub	r4, r24
-    2d58:	46 1a       	sub	r4, r22
-    2d5a:	e6 ce       	rjmp	.-564    	; 0x2b28 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa6>
-    2d5c:	68 e0       	ldi	r22, 0x08	; 8
-    2d5e:	e6 2e       	mov	r14, r22
-    2d60:	ef 18       	sub	r14, r15
-    2d62:	ff ce       	rjmp	.-514    	; 0x2b62 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xe0>
-    2d64:	1a 2d       	mov	r17, r10
-    2d66:	10 95       	com	r17
-    2d68:	d1 0e       	add	r13, r17
-    2d6a:	2d 2c       	mov	r2, r13
-    2d6c:	0d 2c       	mov	r0, r13
-    2d6e:	00 0c       	add	r0, r0
-    2d70:	33 08       	sbc	r3, r3
-    2d72:	3a 82       	std	Y+2, r3	; 0x02
-    2d74:	29 82       	std	Y+1, r2	; 0x01
-    2d76:	fd 01       	movw	r30, r26
-    2d78:	01 9f       	mul	r16, r17
-    2d7a:	e0 0d       	add	r30, r0
-    2d7c:	f1 1d       	adc	r31, r1
-    2d7e:	11 24       	eor	r1, r1
-    2d80:	e0 ce       	rjmp	.-576    	; 0x2b42 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xc0>
-    2d82:	55 20       	and	r5, r5
-    2d84:	09 f4       	brne	.+2      	; 0x2d88 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x306>
-    2d86:	c0 ce       	rjmp	.-640    	; 0x2b08 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x86>
-    2d88:	dd 24       	eor	r13, r13
-    2d8a:	da 94       	dec	r13
-    2d8c:	da 0e       	add	r13, r26
-    2d8e:	bc ce       	rjmp	.-648    	; 0x2b08 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x86>
-    2d90:	aa 0c       	add	r10, r10
-    2d92:	bb 1c       	adc	r11, r11
-    2d94:	f5 01       	movw	r30, r10
-    2d96:	31 96       	adiw	r30, 0x01	; 1
-    2d98:	82 e0       	ldi	r24, 0x02	; 2
+00002960 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>:
+    2960:	8f 92       	push	r8
+    2962:	9f 92       	push	r9
+    2964:	af 92       	push	r10
+    2966:	bf 92       	push	r11
+    2968:	cf 92       	push	r12
+    296a:	ef 92       	push	r14
+    296c:	0f 93       	push	r16
+    296e:	1f 93       	push	r17
+    2970:	cf 93       	push	r28
+    2972:	df 93       	push	r29
+    2974:	e8 01       	movw	r28, r16
+    2976:	41 15       	cp	r20, r1
+    2978:	51 05       	cpc	r21, r1
+    297a:	09 f4       	brne	.+2      	; 0x297e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x1e>
+    297c:	3d c0       	rjmp	.+122    	; 0x29f8 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
+    297e:	fa 01       	movw	r30, r20
+    2980:	04 91       	lpm	r16, Z
+    2982:	31 96       	adiw	r30, 0x01	; 1
+    2984:	e4 91       	lpm	r30, Z
+    2986:	4e 5f       	subi	r20, 0xFE	; 254
+    2988:	5f 4f       	sbci	r21, 0xFF	; 255
+    298a:	22 23       	and	r18, r18
+    298c:	09 f4       	brne	.+2      	; 0x2990 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x30>
+    298e:	3f c0       	rjmp	.+126    	; 0x2a0e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xae>
+    2990:	a1 e0       	ldi	r26, 0x01	; 1
+    2992:	b0 e0       	ldi	r27, 0x00	; 0
+    2994:	3e 2f       	mov	r19, r30
+    2996:	37 70       	andi	r19, 0x07	; 7
+    2998:	09 f4       	brne	.+2      	; 0x299c <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
+    299a:	41 c0       	rjmp	.+130    	; 0x2a1e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
+    299c:	ae 2e       	mov	r10, r30
+    299e:	a6 94       	lsr	r10
+    29a0:	a6 94       	lsr	r10
+    29a2:	a6 94       	lsr	r10
+    29a4:	aa 0e       	add	r10, r26
+    29a6:	bb 2e       	mov	r11, r27
+    29a8:	b1 1c       	adc	r11, r1
+    29aa:	0a 9d       	mul	r16, r10
+    29ac:	40 01       	movw	r8, r0
+    29ae:	0b 9d       	mul	r16, r11
+    29b0:	90 0c       	add	r9, r0
+    29b2:	11 24       	eor	r1, r1
+    29b4:	a2 2f       	mov	r26, r18
+    29b6:	b0 e0       	ldi	r27, 0x00	; 0
+    29b8:	f3 e0       	ldi	r31, 0x03	; 3
+    29ba:	cf 16       	cp	r12, r31
+    29bc:	99 f1       	breq	.+102    	; 0x2a24 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xc4>
+    29be:	8a 9e       	mul	r8, r26
+    29c0:	90 01       	movw	r18, r0
+    29c2:	8b 9e       	mul	r8, r27
+    29c4:	30 0d       	add	r19, r0
+    29c6:	9a 9e       	mul	r9, r26
+    29c8:	30 0d       	add	r19, r0
+    29ca:	11 24       	eor	r1, r1
+    29cc:	42 0f       	add	r20, r18
+    29ce:	53 1f       	adc	r21, r19
+    29d0:	20 97       	sbiw	r28, 0x00	; 0
+    29d2:	c1 f1       	breq	.+112    	; 0x2a44 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xe4>
+    29d4:	e8 9c       	mul	r14, r8
+    29d6:	90 01       	movw	r18, r0
+    29d8:	e9 9c       	mul	r14, r9
+    29da:	30 0d       	add	r19, r0
+    29dc:	11 24       	eor	r1, r1
+    29de:	c2 0f       	add	r28, r18
+    29e0:	d3 1f       	adc	r29, r19
+    29e2:	ff ef       	ldi	r31, 0xFF	; 255
+    29e4:	cf 12       	cpse	r12, r31
+    29e6:	04 c0       	rjmp	.+8      	; 0x29f0 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
+    29e8:	cc 24       	eor	r12, r12
+    29ea:	c3 94       	inc	r12
+    29ec:	20 97       	sbiw	r28, 0x00	; 0
+    29ee:	69 f1       	breq	.+90     	; 0x2a4a <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xea>
+    29f0:	ee 2e       	mov	r14, r30
+    29f2:	9e 01       	movw	r18, r28
+    29f4:	0e 94 2a 12 	call	0x2454	; 0x2454 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
+    29f8:	df 91       	pop	r29
+    29fa:	cf 91       	pop	r28
+    29fc:	1f 91       	pop	r17
+    29fe:	0f 91       	pop	r16
+    2a00:	ef 90       	pop	r14
+    2a02:	cf 90       	pop	r12
+    2a04:	bf 90       	pop	r11
+    2a06:	af 90       	pop	r10
+    2a08:	9f 90       	pop	r9
+    2a0a:	8f 90       	pop	r8
+    2a0c:	08 95       	ret
+    2a0e:	ee 20       	and	r14, r14
+    2a10:	41 f3       	breq	.-48     	; 0x29e2 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x82>
+    2a12:	a1 e0       	ldi	r26, 0x01	; 1
+    2a14:	b0 e0       	ldi	r27, 0x00	; 0
+    2a16:	3e 2f       	mov	r19, r30
+    2a18:	37 70       	andi	r19, 0x07	; 7
+    2a1a:	09 f0       	breq	.+2      	; 0x2a1e <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
+    2a1c:	bf cf       	rjmp	.-130    	; 0x299c <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
+    2a1e:	b0 e0       	ldi	r27, 0x00	; 0
+    2a20:	a0 e0       	ldi	r26, 0x00	; 0
+    2a22:	bc cf       	rjmp	.-136    	; 0x299c <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
+    2a24:	aa 0f       	add	r26, r26
+    2a26:	bb 1f       	adc	r27, r27
+    2a28:	a8 9d       	mul	r26, r8
+    2a2a:	90 01       	movw	r18, r0
+    2a2c:	a9 9d       	mul	r26, r9
+    2a2e:	30 0d       	add	r19, r0
+    2a30:	b8 9d       	mul	r27, r8
+    2a32:	30 0d       	add	r19, r0
+    2a34:	11 24       	eor	r1, r1
+    2a36:	42 0f       	add	r20, r18
+    2a38:	53 1f       	adc	r21, r19
+    2a3a:	ee 2e       	mov	r14, r30
+    2a3c:	9e 01       	movw	r18, r28
+    2a3e:	0e 94 2a 12 	call	0x2454	; 0x2454 <Sprites::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
+    2a42:	da cf       	rjmp	.-76     	; 0x29f8 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
+    2a44:	2f ef       	ldi	r18, 0xFF	; 255
+    2a46:	c2 12       	cpse	r12, r18
+    2a48:	d3 cf       	rjmp	.-90     	; 0x29f0 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
+    2a4a:	d0 e0       	ldi	r29, 0x00	; 0
+    2a4c:	c0 e0       	ldi	r28, 0x00	; 0
+    2a4e:	22 e0       	ldi	r18, 0x02	; 2
+    2a50:	c2 2e       	mov	r12, r18
+    2a52:	ce cf       	rjmp	.-100    	; 0x29f0 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
+
+00002a54 <Sprites::drawExternalMask(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char)>:
+    2a54:	cf 92       	push	r12
+    2a56:	ef 92       	push	r14
+    2a58:	0f 93       	push	r16
+    2a5a:	1f 93       	push	r17
+    2a5c:	f9 01       	movw	r30, r18
+    2a5e:	20 2f       	mov	r18, r16
+    2a60:	cc 24       	eor	r12, r12
+    2a62:	c3 94       	inc	r12
+    2a64:	8f 01       	movw	r16, r30
+    2a66:	0e 94 b0 14 	call	0x2960	; 0x2960 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
+    2a6a:	1f 91       	pop	r17
+    2a6c:	0f 91       	pop	r16
+    2a6e:	ef 90       	pop	r14
+    2a70:	cf 90       	pop	r12
+    2a72:	08 95       	ret
+
+00002a74 <Sprites::drawOverwrite(int, int, unsigned char const*, unsigned char)>:
+    2a74:	cf 92       	push	r12
+    2a76:	ef 92       	push	r14
+    2a78:	0f 93       	push	r16
+    2a7a:	1f 93       	push	r17
+    2a7c:	32 e0       	ldi	r19, 0x02	; 2
+    2a7e:	c3 2e       	mov	r12, r19
+    2a80:	e1 2c       	mov	r14, r1
+    2a82:	10 e0       	ldi	r17, 0x00	; 0
+    2a84:	00 e0       	ldi	r16, 0x00	; 0
+    2a86:	0e 94 b0 14 	call	0x2960	; 0x2960 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
+    2a8a:	1f 91       	pop	r17
+    2a8c:	0f 91       	pop	r16
+    2a8e:	ef 90       	pop	r14
+    2a90:	cf 90       	pop	r12
+    2a92:	08 95       	ret
+
+00002a94 <Sprites::drawSelfMasked(int, int, unsigned char const*, unsigned char)>:
+    2a94:	cf 92       	push	r12
+    2a96:	ef 92       	push	r14
+    2a98:	0f 93       	push	r16
+    2a9a:	1f 93       	push	r17
+    2a9c:	3a ef       	ldi	r19, 0xFA	; 250
+    2a9e:	c3 2e       	mov	r12, r19
+    2aa0:	e1 2c       	mov	r14, r1
+    2aa2:	10 e0       	ldi	r17, 0x00	; 0
+    2aa4:	00 e0       	ldi	r16, 0x00	; 0
+    2aa6:	0e 94 b0 14 	call	0x2960	; 0x2960 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
+    2aaa:	1f 91       	pop	r17
+    2aac:	0f 91       	pop	r16
+    2aae:	ef 90       	pop	r14
+    2ab0:	cf 90       	pop	r12
+    2ab2:	08 95       	ret
+
+00002ab4 <Sprites::drawPlusMask(int, int, unsigned char const*, unsigned char)>:
+    2ab4:	cf 92       	push	r12
+    2ab6:	ef 92       	push	r14
+    2ab8:	0f 93       	push	r16
+    2aba:	1f 93       	push	r17
+    2abc:	33 e0       	ldi	r19, 0x03	; 3
+    2abe:	c3 2e       	mov	r12, r19
+    2ac0:	e1 2c       	mov	r14, r1
+    2ac2:	10 e0       	ldi	r17, 0x00	; 0
+    2ac4:	00 e0       	ldi	r16, 0x00	; 0
+    2ac6:	0e 94 b0 14 	call	0x2960	; 0x2960 <Sprites::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
+    2aca:	1f 91       	pop	r17
+    2acc:	0f 91       	pop	r16
+    2ace:	ef 90       	pop	r14
+    2ad0:	cf 90       	pop	r12
+    2ad2:	08 95       	ret
+
+00002ad4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>:
+    2ad4:	2f 92       	push	r2
+    2ad6:	3f 92       	push	r3
+    2ad8:	4f 92       	push	r4
+    2ada:	5f 92       	push	r5
+    2adc:	6f 92       	push	r6
+    2ade:	7f 92       	push	r7
+    2ae0:	8f 92       	push	r8
+    2ae2:	9f 92       	push	r9
+    2ae4:	af 92       	push	r10
+    2ae6:	bf 92       	push	r11
+    2ae8:	cf 92       	push	r12
+    2aea:	df 92       	push	r13
+    2aec:	ef 92       	push	r14
+    2aee:	ff 92       	push	r15
+    2af0:	0f 93       	push	r16
+    2af2:	1f 93       	push	r17
+    2af4:	cf 93       	push	r28
+    2af6:	df 93       	push	r29
+    2af8:	cd b7       	in	r28, 0x3d	; 61
+    2afa:	de b7       	in	r29, 0x3e	; 62
+    2afc:	61 97       	sbiw	r28, 0x11	; 17
+    2afe:	0f b6       	in	r0, 0x3f	; 63
+    2b00:	f8 94       	cli
+    2b02:	de bf       	out	0x3e, r29	; 62
+    2b04:	0f be       	out	0x3f, r0	; 63
+    2b06:	cd bf       	out	0x3d, r28	; 61
+    2b08:	fc 01       	movw	r30, r24
+    2b0a:	e0 0f       	add	r30, r16
+    2b0c:	f1 1d       	adc	r31, r1
+    2b0e:	1e 16       	cp	r1, r30
+    2b10:	1f 06       	cpc	r1, r31
+    2b12:	0c f0       	brlt	.+2      	; 0x2b16 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x42>
+    2b14:	24 c1       	rjmp	.+584    	; 0x2d5e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
+    2b16:	80 38       	cpi	r24, 0x80	; 128
+    2b18:	91 05       	cpc	r25, r1
+    2b1a:	0c f0       	brlt	.+2      	; 0x2b1e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x4a>
+    2b1c:	20 c1       	rjmp	.+576    	; 0x2d5e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
+    2b1e:	db 01       	movw	r26, r22
+    2b20:	ae 0d       	add	r26, r14
+    2b22:	b1 1d       	adc	r27, r1
+    2b24:	1a 16       	cp	r1, r26
+    2b26:	1b 06       	cpc	r1, r27
+    2b28:	0c f0       	brlt	.+2      	; 0x2b2c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x58>
+    2b2a:	19 c1       	rjmp	.+562    	; 0x2d5e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
+    2b2c:	60 34       	cpi	r22, 0x40	; 64
+    2b2e:	71 05       	cpc	r23, r1
+    2b30:	0c f0       	brlt	.+2      	; 0x2b34 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x60>
+    2b32:	15 c1       	rjmp	.+554    	; 0x2d5e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
+    2b34:	41 15       	cp	r20, r1
+    2b36:	51 05       	cpc	r21, r1
+    2b38:	09 f4       	brne	.+2      	; 0x2b3c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x68>
+    2b3a:	11 c1       	rjmp	.+546    	; 0x2d5e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
+    2b3c:	a6 2f       	mov	r26, r22
+    2b3e:	a7 70       	andi	r26, 0x07	; 7
+    2b40:	5a 2e       	mov	r5, r26
+    2b42:	db 01       	movw	r26, r22
+    2b44:	77 fd       	sbrc	r23, 7
+    2b46:	17 96       	adiw	r26, 0x07	; 7
+    2b48:	b5 95       	asr	r27
+    2b4a:	a7 95       	ror	r26
+    2b4c:	b5 95       	asr	r27
+    2b4e:	a7 95       	ror	r26
+    2b50:	b5 95       	asr	r27
+    2b52:	a7 95       	ror	r26
+    2b54:	da 2e       	mov	r13, r26
+    2b56:	77 fd       	sbrc	r23, 7
+    2b58:	3d c1       	rjmp	.+634    	; 0x2dd4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x300>
+    2b5a:	60 e0       	ldi	r22, 0x00	; 0
+    2b5c:	b0 e0       	ldi	r27, 0x00	; 0
+    2b5e:	a0 e0       	ldi	r26, 0x00	; 0
+    2b60:	97 ff       	sbrs	r25, 7
+    2b62:	05 c0       	rjmp	.+10     	; 0x2b6e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x9a>
+    2b64:	aa 27       	eor	r26, r26
+    2b66:	bb 27       	eor	r27, r27
+    2b68:	a8 1b       	sub	r26, r24
+    2b6a:	b9 0b       	sbc	r27, r25
+    2b6c:	6a 2f       	mov	r22, r26
+    2b6e:	40 2e       	mov	r4, r16
+    2b70:	46 1a       	sub	r4, r22
+    2b72:	e0 38       	cpi	r30, 0x80	; 128
+    2b74:	f1 05       	cpc	r31, r1
+    2b76:	0c f0       	brlt	.+2      	; 0x2b7a <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa6>
+    2b78:	15 c1       	rjmp	.+554    	; 0x2da4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2d0>
+    2b7a:	ad 2c       	mov	r10, r13
+    2b7c:	0d 2c       	mov	r0, r13
+    2b7e:	00 0c       	add	r0, r0
+    2b80:	bb 08       	sbc	r11, r11
+    2b82:	fd 2c       	mov	r15, r13
+    2b84:	ef ef       	ldi	r30, 0xFF	; 255
+    2b86:	de 16       	cp	r13, r30
+    2b88:	0c f4       	brge	.+2      	; 0x2b8c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xb8>
+    2b8a:	15 c1       	rjmp	.+554    	; 0x2db6 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2e2>
+    2b8c:	fd 01       	movw	r30, r26
+    2b8e:	ba 82       	std	Y+2, r11	; 0x02
+    2b90:	a9 82       	std	Y+1, r10	; 0x01
+    2b92:	10 e0       	ldi	r17, 0x00	; 0
+    2b94:	61 e0       	ldi	r22, 0x01	; 1
+    2b96:	7e 2d       	mov	r23, r14
+    2b98:	77 70       	andi	r23, 0x07	; 7
+    2b9a:	09 f4       	brne	.+2      	; 0x2b9e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
+    2b9c:	01 c1       	rjmp	.+514    	; 0x2da0 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2cc>
+    2b9e:	e6 94       	lsr	r14
+    2ba0:	e6 94       	lsr	r14
+    2ba2:	e6 94       	lsr	r14
+    2ba4:	e6 0e       	add	r14, r22
+    2ba6:	ae 0c       	add	r10, r14
+    2ba8:	b1 1c       	adc	r11, r1
+    2baa:	69 e0       	ldi	r22, 0x09	; 9
+    2bac:	a6 16       	cp	r10, r22
+    2bae:	b1 04       	cpc	r11, r1
+    2bb0:	0c f0       	brlt	.+2      	; 0x2bb4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xe0>
+    2bb2:	fd c0       	rjmp	.+506    	; 0x2dae <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2da>
+    2bb4:	6e 2d       	mov	r22, r14
+    2bb6:	61 1b       	sub	r22, r17
+    2bb8:	e9 80       	ldd	r14, Y+1	; 0x01
+    2bba:	fa 80       	ldd	r15, Y+2	; 0x02
+    2bbc:	f6 94       	lsr	r15
+    2bbe:	fe 2c       	mov	r15, r14
+    2bc0:	ee 24       	eor	r14, r14
+    2bc2:	f7 94       	ror	r15
+    2bc4:	e7 94       	ror	r14
+    2bc6:	e8 0e       	add	r14, r24
+    2bc8:	f9 1e       	adc	r15, r25
+    2bca:	ea 0e       	add	r14, r26
+    2bcc:	fb 1e       	adc	r15, r27
+    2bce:	65 2c       	mov	r6, r5
+    2bd0:	05 2c       	mov	r0, r5
+    2bd2:	00 0c       	add	r0, r0
+    2bd4:	77 08       	sbc	r7, r7
+    2bd6:	73 e0       	ldi	r23, 0x03	; 3
+    2bd8:	5f 01       	movw	r10, r30
+    2bda:	c7 16       	cp	r12, r23
+    2bdc:	09 f4       	brne	.+2      	; 0x2be0 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x10c>
+    2bde:	01 c1       	rjmp	.+514    	; 0x2de2 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x30e>
+    2be0:	81 e0       	ldi	r24, 0x01	; 1
+    2be2:	90 e0       	ldi	r25, 0x00	; 0
+    2be4:	9d 87       	std	Y+13, r25	; 0x0d
+    2be6:	8c 87       	std	Y+12, r24	; 0x0c
+    2be8:	04 19       	sub	r16, r4
+    2bea:	08 9f       	mul	r16, r24
+    2bec:	00 2d       	mov	r16, r0
+    2bee:	11 24       	eor	r1, r1
+    2bf0:	a4 0e       	add	r10, r20
+    2bf2:	b5 1e       	adc	r11, r21
+    2bf4:	21 15       	cp	r18, r1
+    2bf6:	31 05       	cpc	r19, r1
+    2bf8:	09 f4       	brne	.+2      	; 0x2bfc <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x128>
+    2bfa:	fc c0       	rjmp	.+504    	; 0x2df4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x320>
+    2bfc:	2e 0f       	add	r18, r30
+    2bfe:	3f 1f       	adc	r19, r31
+    2c00:	66 23       	and	r22, r22
+    2c02:	09 f4       	brne	.+2      	; 0x2c06 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x132>
+    2c04:	ac c0       	rjmp	.+344    	; 0x2d5e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x28a>
+    2c06:	8f ef       	ldi	r24, 0xFF	; 255
+    2c08:	90 e0       	ldi	r25, 0x00	; 0
+    2c0a:	05 2c       	mov	r0, r5
+    2c0c:	02 c0       	rjmp	.+4      	; 0x2c12 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x13e>
+    2c0e:	88 0f       	add	r24, r24
+    2c10:	99 1f       	adc	r25, r25
+    2c12:	0a 94       	dec	r0
+    2c14:	e2 f7       	brpl	.-8      	; 0x2c0e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x13a>
+    2c16:	1c 01       	movw	r2, r24
+    2c18:	20 94       	com	r2
+    2c1a:	30 94       	com	r3
+    2c1c:	3c 82       	std	Y+4, r3	; 0x04
+    2c1e:	2b 82       	std	Y+3, r2	; 0x03
+    2c20:	10 e0       	ldi	r17, 0x00	; 0
+    2c22:	80 e8       	ldi	r24, 0x80	; 128
+    2c24:	90 e0       	ldi	r25, 0x00	; 0
+    2c26:	ac 01       	movw	r20, r24
+    2c28:	44 19       	sub	r20, r4
+    2c2a:	51 09       	sbc	r21, r1
+    2c2c:	58 87       	std	Y+8, r21	; 0x08
+    2c2e:	4f 83       	std	Y+7, r20	; 0x07
+    2c30:	6d 0d       	add	r22, r13
+    2c32:	22 24       	eor	r2, r2
+    2c34:	2a 94       	dec	r2
+    2c36:	24 0c       	add	r2, r4
+    2c38:	31 2c       	mov	r3, r1
+    2c3a:	c1 01       	movw	r24, r2
+    2c3c:	01 96       	adiw	r24, 0x01	; 1
+    2c3e:	9b 87       	std	Y+11, r25	; 0x0b
+    2c40:	8a 87       	std	Y+10, r24	; 0x0a
+    2c42:	ec 85       	ldd	r30, Y+12	; 0x0c
+    2c44:	fd 85       	ldd	r31, Y+13	; 0x0d
+    2c46:	8e 9f       	mul	r24, r30
+    2c48:	a0 01       	movw	r20, r0
+    2c4a:	8f 9f       	mul	r24, r31
+    2c4c:	50 0d       	add	r21, r0
+    2c4e:	9e 9f       	mul	r25, r30
+    2c50:	50 0d       	add	r21, r0
+    2c52:	11 24       	eor	r1, r1
+    2c54:	5e 83       	std	Y+6, r21	; 0x06
+    2c56:	4d 83       	std	Y+5, r20	; 0x05
+    2c58:	a1 01       	movw	r20, r2
+    2c5a:	45 5c       	subi	r20, 0xC5	; 197
+    2c5c:	5e 4f       	sbci	r21, 0xFE	; 254
+    2c5e:	49 86       	std	Y+9, r4	; 0x09
+    2c60:	3a 83       	std	Y+2, r19	; 0x02
+    2c62:	29 83       	std	Y+1, r18	; 0x01
+    2c64:	46 2e       	mov	r4, r22
+    2c66:	ff 87       	std	Y+15, r31	; 0x0f
+    2c68:	ee 87       	std	Y+14, r30	; 0x0e
+    2c6a:	3c 2d       	mov	r19, r12
+    2c6c:	5d 87       	std	Y+13, r21	; 0x0d
+    2c6e:	4c 87       	std	Y+12, r20	; 0x0c
+    2c70:	35 2c       	mov	r3, r5
+    2c72:	5d 2c       	mov	r5, r13
+    2c74:	68 01       	movw	r12, r16
+    2c76:	59 85       	ldd	r21, Y+9	; 0x09
+    2c78:	55 23       	and	r21, r21
+    2c7a:	09 f4       	brne	.+2      	; 0x2c7e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1aa>
+    2c7c:	61 c0       	rjmp	.+194    	; 0x2d40 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x26c>
+    2c7e:	d7 01       	movw	r26, r14
+    2c80:	a6 5c       	subi	r26, 0xC6	; 198
+    2c82:	be 4f       	sbci	r27, 0xFE	; 254
+    2c84:	0c 85       	ldd	r16, Y+12	; 0x0c
+    2c86:	1d 85       	ldd	r17, Y+13	; 0x0d
+    2c88:	0e 0d       	add	r16, r14
+    2c8a:	1f 1d       	adc	r17, r15
+    2c8c:	69 81       	ldd	r22, Y+1	; 0x01
+    2c8e:	7a 81       	ldd	r23, Y+2	; 0x02
+    2c90:	a5 01       	movw	r20, r10
+    2c92:	84 2c       	mov	r8, r4
+    2c94:	43 2c       	mov	r4, r3
+    2c96:	33 c0       	rjmp	.+102    	; 0x2cfe <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x22a>
+    2c98:	3b 3f       	cpi	r19, 0xFB	; 251
+    2c9a:	09 f4       	brne	.+2      	; 0x2c9e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1ca>
+    2c9c:	79 c0       	rjmp	.+242    	; 0x2d90 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x2bc>
+    2c9e:	fb 01       	movw	r30, r22
+    2ca0:	24 91       	lpm	r18, Z
+    2ca2:	e2 2f       	mov	r30, r18
+    2ca4:	f0 e0       	ldi	r31, 0x00	; 0
+    2ca6:	06 2c       	mov	r0, r6
+    2ca8:	02 c0       	rjmp	.+4      	; 0x2cae <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1da>
+    2caa:	ee 0f       	add	r30, r30
+    2cac:	ff 1f       	adc	r31, r31
+    2cae:	0a 94       	dec	r0
+    2cb0:	e2 f7       	brpl	.-8      	; 0x2caa <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1d6>
+    2cb2:	1f 01       	movw	r2, r30
+    2cb4:	20 94       	com	r2
+    2cb6:	30 94       	com	r3
+    2cb8:	39 8a       	std	Y+17, r3	; 0x11
+    2cba:	28 8a       	std	Y+16, r2	; 0x10
+    2cbc:	57 fc       	sbrc	r5, 7
+    2cbe:	05 c0       	rjmp	.+10     	; 0x2cca <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1f6>
+    2cc0:	9c 90       	ld	r9, X
+    2cc2:	38 88       	ldd	r3, Y+16	; 0x10
+    2cc4:	93 20       	and	r9, r3
+    2cc6:	98 2a       	or	r9, r24
+    2cc8:	9c 92       	st	X, r9
+    2cca:	44 20       	and	r4, r4
+    2ccc:	71 f0       	breq	.+28     	; 0x2cea <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x216>
+    2cce:	26 e0       	ldi	r18, 0x06	; 6
+    2cd0:	25 15       	cp	r18, r5
+    2cd2:	5c f0       	brlt	.+22     	; 0x2cea <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x216>
+    2cd4:	1d 01       	movw	r2, r26
+    2cd6:	e0 e8       	ldi	r30, 0x80	; 128
+    2cd8:	2e 0e       	add	r2, r30
+    2cda:	31 1c       	adc	r3, r1
+    2cdc:	f1 01       	movw	r30, r2
+    2cde:	80 81       	ld	r24, Z
+    2ce0:	f9 89       	ldd	r31, Y+17	; 0x11
+    2ce2:	8f 23       	and	r24, r31
+    2ce4:	89 2b       	or	r24, r25
+    2ce6:	f1 01       	movw	r30, r2
+    2ce8:	80 83       	st	Z, r24
+    2cea:	2e 84       	ldd	r2, Y+14	; 0x0e
+    2cec:	3f 84       	ldd	r3, Y+15	; 0x0f
+    2cee:	62 0d       	add	r22, r2
+    2cf0:	73 1d       	adc	r23, r3
+    2cf2:	42 0d       	add	r20, r2
+    2cf4:	53 1d       	adc	r21, r3
+    2cf6:	11 96       	adiw	r26, 0x01	; 1
+    2cf8:	0a 17       	cp	r16, r26
+    2cfa:	1b 07       	cpc	r17, r27
+    2cfc:	89 f0       	breq	.+34     	; 0x2d20 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x24c>
+    2cfe:	fa 01       	movw	r30, r20
+    2d00:	84 91       	lpm	r24, Z
+    2d02:	90 e0       	ldi	r25, 0x00	; 0
+    2d04:	06 2c       	mov	r0, r6
+    2d06:	02 c0       	rjmp	.+4      	; 0x2d0c <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x238>
+    2d08:	88 0f       	add	r24, r24
+    2d0a:	99 1f       	adc	r25, r25
+    2d0c:	0a 94       	dec	r0
+    2d0e:	e2 f7       	brpl	.-8      	; 0x2d08 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x234>
+    2d10:	32 30       	cpi	r19, 0x02	; 2
+    2d12:	09 f0       	breq	.+2      	; 0x2d16 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x242>
+    2d14:	c1 cf       	rjmp	.-126    	; 0x2c98 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1c4>
+    2d16:	2b 80       	ldd	r2, Y+3	; 0x03
+    2d18:	3c 80       	ldd	r3, Y+4	; 0x04
+    2d1a:	39 8a       	std	Y+17, r3	; 0x11
+    2d1c:	28 8a       	std	Y+16, r2	; 0x10
+    2d1e:	ce cf       	rjmp	.-100    	; 0x2cbc <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e8>
+    2d20:	34 2c       	mov	r3, r4
+    2d22:	48 2c       	mov	r4, r8
+    2d24:	4a 85       	ldd	r20, Y+10	; 0x0a
+    2d26:	5b 85       	ldd	r21, Y+11	; 0x0b
+    2d28:	e4 0e       	add	r14, r20
+    2d2a:	f5 1e       	adc	r15, r21
+    2d2c:	69 81       	ldd	r22, Y+1	; 0x01
+    2d2e:	7a 81       	ldd	r23, Y+2	; 0x02
+    2d30:	8d 81       	ldd	r24, Y+5	; 0x05
+    2d32:	9e 81       	ldd	r25, Y+6	; 0x06
+    2d34:	68 0f       	add	r22, r24
+    2d36:	79 1f       	adc	r23, r25
+    2d38:	7a 83       	std	Y+2, r23	; 0x02
+    2d3a:	69 83       	std	Y+1, r22	; 0x01
+    2d3c:	a8 0e       	add	r10, r24
+    2d3e:	b9 1e       	adc	r11, r25
+    2d40:	53 94       	inc	r5
+    2d42:	ac 0c       	add	r10, r12
+    2d44:	bd 1c       	adc	r11, r13
+    2d46:	49 81       	ldd	r20, Y+1	; 0x01
+    2d48:	5a 81       	ldd	r21, Y+2	; 0x02
+    2d4a:	4c 0d       	add	r20, r12
+    2d4c:	5d 1d       	adc	r21, r13
+    2d4e:	5a 83       	std	Y+2, r21	; 0x02
+    2d50:	49 83       	std	Y+1, r20	; 0x01
+    2d52:	6f 81       	ldd	r22, Y+7	; 0x07
+    2d54:	78 85       	ldd	r23, Y+8	; 0x08
+    2d56:	e6 0e       	add	r14, r22
+    2d58:	f7 1e       	adc	r15, r23
+    2d5a:	54 10       	cpse	r5, r4
+    2d5c:	8c cf       	rjmp	.-232    	; 0x2c76 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1a2>
+    2d5e:	61 96       	adiw	r28, 0x11	; 17
+    2d60:	0f b6       	in	r0, 0x3f	; 63
+    2d62:	f8 94       	cli
+    2d64:	de bf       	out	0x3e, r29	; 62
+    2d66:	0f be       	out	0x3f, r0	; 63
+    2d68:	cd bf       	out	0x3d, r28	; 61
+    2d6a:	df 91       	pop	r29
+    2d6c:	cf 91       	pop	r28
+    2d6e:	1f 91       	pop	r17
+    2d70:	0f 91       	pop	r16
+    2d72:	ff 90       	pop	r15
+    2d74:	ef 90       	pop	r14
+    2d76:	df 90       	pop	r13
+    2d78:	cf 90       	pop	r12
+    2d7a:	bf 90       	pop	r11
+    2d7c:	af 90       	pop	r10
+    2d7e:	9f 90       	pop	r9
+    2d80:	8f 90       	pop	r8
+    2d82:	7f 90       	pop	r7
+    2d84:	6f 90       	pop	r6
+    2d86:	5f 90       	pop	r5
+    2d88:	4f 90       	pop	r4
+    2d8a:	3f 90       	pop	r3
+    2d8c:	2f 90       	pop	r2
+    2d8e:	08 95       	ret
+    2d90:	1c 01       	movw	r2, r24
+    2d92:	20 94       	com	r2
+    2d94:	30 94       	com	r3
+    2d96:	39 8a       	std	Y+17, r3	; 0x11
+    2d98:	28 8a       	std	Y+16, r2	; 0x10
     2d9a:	90 e0       	ldi	r25, 0x00	; 0
-    2d9c:	9d 87       	std	Y+13, r25	; 0x0d
-    2d9e:	8c 87       	std	Y+12, r24	; 0x0c
-    2da0:	fa ce       	rjmp	.-524    	; 0x2b96 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x114>
-    2da2:	9a 01       	movw	r18, r20
-    2da4:	02 cf       	rjmp	.-508    	; 0x2baa <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x128>
+    2d9c:	80 e0       	ldi	r24, 0x00	; 0
+    2d9e:	8e cf       	rjmp	.-228    	; 0x2cbc <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x1e8>
+    2da0:	60 e0       	ldi	r22, 0x00	; 0
+    2da2:	fd ce       	rjmp	.-518    	; 0x2b9e <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xca>
+    2da4:	70 e8       	ldi	r23, 0x80	; 128
+    2da6:	47 2e       	mov	r4, r23
+    2da8:	48 1a       	sub	r4, r24
+    2daa:	46 1a       	sub	r4, r22
+    2dac:	e6 ce       	rjmp	.-564    	; 0x2b7a <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xa6>
+    2dae:	68 e0       	ldi	r22, 0x08	; 8
+    2db0:	e6 2e       	mov	r14, r22
+    2db2:	ef 18       	sub	r14, r15
+    2db4:	ff ce       	rjmp	.-514    	; 0x2bb4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xe0>
+    2db6:	1a 2d       	mov	r17, r10
+    2db8:	10 95       	com	r17
+    2dba:	d1 0e       	add	r13, r17
+    2dbc:	2d 2c       	mov	r2, r13
+    2dbe:	0d 2c       	mov	r0, r13
+    2dc0:	00 0c       	add	r0, r0
+    2dc2:	33 08       	sbc	r3, r3
+    2dc4:	3a 82       	std	Y+2, r3	; 0x02
+    2dc6:	29 82       	std	Y+1, r2	; 0x01
+    2dc8:	fd 01       	movw	r30, r26
+    2dca:	01 9f       	mul	r16, r17
+    2dcc:	e0 0d       	add	r30, r0
+    2dce:	f1 1d       	adc	r31, r1
+    2dd0:	11 24       	eor	r1, r1
+    2dd2:	e0 ce       	rjmp	.-576    	; 0x2b94 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0xc0>
+    2dd4:	55 20       	and	r5, r5
+    2dd6:	09 f4       	brne	.+2      	; 0x2dda <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x306>
+    2dd8:	c0 ce       	rjmp	.-640    	; 0x2b5a <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x86>
+    2dda:	dd 24       	eor	r13, r13
+    2ddc:	da 94       	dec	r13
+    2dde:	da 0e       	add	r13, r26
+    2de0:	bc ce       	rjmp	.-648    	; 0x2b5a <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x86>
+    2de2:	aa 0c       	add	r10, r10
+    2de4:	bb 1c       	adc	r11, r11
+    2de6:	f5 01       	movw	r30, r10
+    2de8:	31 96       	adiw	r30, 0x01	; 1
+    2dea:	82 e0       	ldi	r24, 0x02	; 2
+    2dec:	90 e0       	ldi	r25, 0x00	; 0
+    2dee:	9d 87       	std	Y+13, r25	; 0x0d
+    2df0:	8c 87       	std	Y+12, r24	; 0x0c
+    2df2:	fa ce       	rjmp	.-524    	; 0x2be8 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x114>
+    2df4:	9a 01       	movw	r18, r20
+    2df6:	02 cf       	rjmp	.-508    	; 0x2bfc <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)+0x128>
 
-00002da6 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>:
-    2da6:	8f 92       	push	r8
-    2da8:	9f 92       	push	r9
-    2daa:	af 92       	push	r10
-    2dac:	bf 92       	push	r11
-    2dae:	cf 92       	push	r12
-    2db0:	ef 92       	push	r14
-    2db2:	0f 93       	push	r16
-    2db4:	1f 93       	push	r17
-    2db6:	cf 93       	push	r28
-    2db8:	df 93       	push	r29
-    2dba:	e8 01       	movw	r28, r16
-    2dbc:	41 15       	cp	r20, r1
-    2dbe:	51 05       	cpc	r21, r1
-    2dc0:	09 f4       	brne	.+2      	; 0x2dc4 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x1e>
-    2dc2:	3d c0       	rjmp	.+122    	; 0x2e3e <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
-    2dc4:	fa 01       	movw	r30, r20
-    2dc6:	04 91       	lpm	r16, Z
-    2dc8:	31 96       	adiw	r30, 0x01	; 1
-    2dca:	e4 91       	lpm	r30, Z
-    2dcc:	4e 5f       	subi	r20, 0xFE	; 254
-    2dce:	5f 4f       	sbci	r21, 0xFF	; 255
-    2dd0:	22 23       	and	r18, r18
-    2dd2:	09 f4       	brne	.+2      	; 0x2dd6 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x30>
-    2dd4:	3f c0       	rjmp	.+126    	; 0x2e54 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xae>
-    2dd6:	a1 e0       	ldi	r26, 0x01	; 1
-    2dd8:	b0 e0       	ldi	r27, 0x00	; 0
-    2dda:	3e 2f       	mov	r19, r30
-    2ddc:	37 70       	andi	r19, 0x07	; 7
-    2dde:	09 f4       	brne	.+2      	; 0x2de2 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
-    2de0:	41 c0       	rjmp	.+130    	; 0x2e64 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
-    2de2:	ae 2e       	mov	r10, r30
-    2de4:	a6 94       	lsr	r10
-    2de6:	a6 94       	lsr	r10
-    2de8:	a6 94       	lsr	r10
-    2dea:	aa 0e       	add	r10, r26
-    2dec:	bb 2e       	mov	r11, r27
-    2dee:	b1 1c       	adc	r11, r1
-    2df0:	0a 9d       	mul	r16, r10
-    2df2:	40 01       	movw	r8, r0
-    2df4:	0b 9d       	mul	r16, r11
-    2df6:	90 0c       	add	r9, r0
-    2df8:	11 24       	eor	r1, r1
-    2dfa:	a2 2f       	mov	r26, r18
-    2dfc:	b0 e0       	ldi	r27, 0x00	; 0
-    2dfe:	f3 e0       	ldi	r31, 0x03	; 3
-    2e00:	cf 16       	cp	r12, r31
-    2e02:	99 f1       	breq	.+102    	; 0x2e6a <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xc4>
-    2e04:	8a 9e       	mul	r8, r26
-    2e06:	90 01       	movw	r18, r0
-    2e08:	8b 9e       	mul	r8, r27
-    2e0a:	30 0d       	add	r19, r0
-    2e0c:	9a 9e       	mul	r9, r26
-    2e0e:	30 0d       	add	r19, r0
-    2e10:	11 24       	eor	r1, r1
-    2e12:	42 0f       	add	r20, r18
-    2e14:	53 1f       	adc	r21, r19
-    2e16:	20 97       	sbiw	r28, 0x00	; 0
-    2e18:	c1 f1       	breq	.+112    	; 0x2e8a <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xe4>
-    2e1a:	e8 9c       	mul	r14, r8
-    2e1c:	90 01       	movw	r18, r0
-    2e1e:	e9 9c       	mul	r14, r9
-    2e20:	30 0d       	add	r19, r0
-    2e22:	11 24       	eor	r1, r1
-    2e24:	c2 0f       	add	r28, r18
-    2e26:	d3 1f       	adc	r29, r19
-    2e28:	ff ef       	ldi	r31, 0xFF	; 255
-    2e2a:	cf 12       	cpse	r12, r31
-    2e2c:	04 c0       	rjmp	.+8      	; 0x2e36 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
-    2e2e:	cc 24       	eor	r12, r12
-    2e30:	c3 94       	inc	r12
-    2e32:	20 97       	sbiw	r28, 0x00	; 0
-    2e34:	69 f1       	breq	.+90     	; 0x2e90 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xea>
-    2e36:	ee 2e       	mov	r14, r30
-    2e38:	9e 01       	movw	r18, r28
-    2e3a:	0e 94 41 15 	call	0x2a82	; 0x2a82 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
-    2e3e:	df 91       	pop	r29
-    2e40:	cf 91       	pop	r28
-    2e42:	1f 91       	pop	r17
-    2e44:	0f 91       	pop	r16
-    2e46:	ef 90       	pop	r14
-    2e48:	cf 90       	pop	r12
-    2e4a:	bf 90       	pop	r11
-    2e4c:	af 90       	pop	r10
-    2e4e:	9f 90       	pop	r9
-    2e50:	8f 90       	pop	r8
-    2e52:	08 95       	ret
-    2e54:	ee 20       	and	r14, r14
-    2e56:	41 f3       	breq	.-48     	; 0x2e28 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x82>
-    2e58:	a1 e0       	ldi	r26, 0x01	; 1
-    2e5a:	b0 e0       	ldi	r27, 0x00	; 0
-    2e5c:	3e 2f       	mov	r19, r30
-    2e5e:	37 70       	andi	r19, 0x07	; 7
-    2e60:	09 f0       	breq	.+2      	; 0x2e64 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
-    2e62:	bf cf       	rjmp	.-130    	; 0x2de2 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
-    2e64:	b0 e0       	ldi	r27, 0x00	; 0
-    2e66:	a0 e0       	ldi	r26, 0x00	; 0
-    2e68:	bc cf       	rjmp	.-136    	; 0x2de2 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
-    2e6a:	aa 0f       	add	r26, r26
-    2e6c:	bb 1f       	adc	r27, r27
-    2e6e:	a8 9d       	mul	r26, r8
-    2e70:	90 01       	movw	r18, r0
-    2e72:	a9 9d       	mul	r26, r9
-    2e74:	30 0d       	add	r19, r0
-    2e76:	b8 9d       	mul	r27, r8
-    2e78:	30 0d       	add	r19, r0
-    2e7a:	11 24       	eor	r1, r1
-    2e7c:	42 0f       	add	r20, r18
-    2e7e:	53 1f       	adc	r21, r19
-    2e80:	ee 2e       	mov	r14, r30
-    2e82:	9e 01       	movw	r18, r28
-    2e84:	0e 94 41 15 	call	0x2a82	; 0x2a82 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
-    2e88:	da cf       	rjmp	.-76     	; 0x2e3e <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
-    2e8a:	2f ef       	ldi	r18, 0xFF	; 255
-    2e8c:	c2 12       	cpse	r12, r18
-    2e8e:	d3 cf       	rjmp	.-90     	; 0x2e36 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
-    2e90:	d0 e0       	ldi	r29, 0x00	; 0
-    2e92:	c0 e0       	ldi	r28, 0x00	; 0
-    2e94:	22 e0       	ldi	r18, 0x02	; 2
-    2e96:	c2 2e       	mov	r12, r18
-    2e98:	ce cf       	rjmp	.-100    	; 0x2e36 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
+00002df8 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>:
+    2df8:	8f 92       	push	r8
+    2dfa:	9f 92       	push	r9
+    2dfc:	af 92       	push	r10
+    2dfe:	bf 92       	push	r11
+    2e00:	cf 92       	push	r12
+    2e02:	ef 92       	push	r14
+    2e04:	0f 93       	push	r16
+    2e06:	1f 93       	push	r17
+    2e08:	cf 93       	push	r28
+    2e0a:	df 93       	push	r29
+    2e0c:	e8 01       	movw	r28, r16
+    2e0e:	41 15       	cp	r20, r1
+    2e10:	51 05       	cpc	r21, r1
+    2e12:	09 f4       	brne	.+2      	; 0x2e16 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x1e>
+    2e14:	3d c0       	rjmp	.+122    	; 0x2e90 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
+    2e16:	fa 01       	movw	r30, r20
+    2e18:	04 91       	lpm	r16, Z
+    2e1a:	31 96       	adiw	r30, 0x01	; 1
+    2e1c:	e4 91       	lpm	r30, Z
+    2e1e:	4e 5f       	subi	r20, 0xFE	; 254
+    2e20:	5f 4f       	sbci	r21, 0xFF	; 255
+    2e22:	22 23       	and	r18, r18
+    2e24:	09 f4       	brne	.+2      	; 0x2e28 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x30>
+    2e26:	3f c0       	rjmp	.+126    	; 0x2ea6 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xae>
+    2e28:	a1 e0       	ldi	r26, 0x01	; 1
+    2e2a:	b0 e0       	ldi	r27, 0x00	; 0
+    2e2c:	3e 2f       	mov	r19, r30
+    2e2e:	37 70       	andi	r19, 0x07	; 7
+    2e30:	09 f4       	brne	.+2      	; 0x2e34 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
+    2e32:	41 c0       	rjmp	.+130    	; 0x2eb6 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
+    2e34:	ae 2e       	mov	r10, r30
+    2e36:	a6 94       	lsr	r10
+    2e38:	a6 94       	lsr	r10
+    2e3a:	a6 94       	lsr	r10
+    2e3c:	aa 0e       	add	r10, r26
+    2e3e:	bb 2e       	mov	r11, r27
+    2e40:	b1 1c       	adc	r11, r1
+    2e42:	0a 9d       	mul	r16, r10
+    2e44:	40 01       	movw	r8, r0
+    2e46:	0b 9d       	mul	r16, r11
+    2e48:	90 0c       	add	r9, r0
+    2e4a:	11 24       	eor	r1, r1
+    2e4c:	a2 2f       	mov	r26, r18
+    2e4e:	b0 e0       	ldi	r27, 0x00	; 0
+    2e50:	f3 e0       	ldi	r31, 0x03	; 3
+    2e52:	cf 16       	cp	r12, r31
+    2e54:	99 f1       	breq	.+102    	; 0x2ebc <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xc4>
+    2e56:	8a 9e       	mul	r8, r26
+    2e58:	90 01       	movw	r18, r0
+    2e5a:	8b 9e       	mul	r8, r27
+    2e5c:	30 0d       	add	r19, r0
+    2e5e:	9a 9e       	mul	r9, r26
+    2e60:	30 0d       	add	r19, r0
+    2e62:	11 24       	eor	r1, r1
+    2e64:	42 0f       	add	r20, r18
+    2e66:	53 1f       	adc	r21, r19
+    2e68:	20 97       	sbiw	r28, 0x00	; 0
+    2e6a:	c1 f1       	breq	.+112    	; 0x2edc <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xe4>
+    2e6c:	e8 9c       	mul	r14, r8
+    2e6e:	90 01       	movw	r18, r0
+    2e70:	e9 9c       	mul	r14, r9
+    2e72:	30 0d       	add	r19, r0
+    2e74:	11 24       	eor	r1, r1
+    2e76:	c2 0f       	add	r28, r18
+    2e78:	d3 1f       	adc	r29, r19
+    2e7a:	ff ef       	ldi	r31, 0xFF	; 255
+    2e7c:	cf 12       	cpse	r12, r31
+    2e7e:	04 c0       	rjmp	.+8      	; 0x2e88 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
+    2e80:	cc 24       	eor	r12, r12
+    2e82:	c3 94       	inc	r12
+    2e84:	20 97       	sbiw	r28, 0x00	; 0
+    2e86:	69 f1       	breq	.+90     	; 0x2ee2 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xea>
+    2e88:	ee 2e       	mov	r14, r30
+    2e8a:	9e 01       	movw	r18, r28
+    2e8c:	0e 94 6a 15 	call	0x2ad4	; 0x2ad4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
+    2e90:	df 91       	pop	r29
+    2e92:	cf 91       	pop	r28
+    2e94:	1f 91       	pop	r17
+    2e96:	0f 91       	pop	r16
+    2e98:	ef 90       	pop	r14
+    2e9a:	cf 90       	pop	r12
+    2e9c:	bf 90       	pop	r11
+    2e9e:	af 90       	pop	r10
+    2ea0:	9f 90       	pop	r9
+    2ea2:	8f 90       	pop	r8
+    2ea4:	08 95       	ret
+    2ea6:	ee 20       	and	r14, r14
+    2ea8:	41 f3       	breq	.-48     	; 0x2e7a <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x82>
+    2eaa:	a1 e0       	ldi	r26, 0x01	; 1
+    2eac:	b0 e0       	ldi	r27, 0x00	; 0
+    2eae:	3e 2f       	mov	r19, r30
+    2eb0:	37 70       	andi	r19, 0x07	; 7
+    2eb2:	09 f0       	breq	.+2      	; 0x2eb6 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0xbe>
+    2eb4:	bf cf       	rjmp	.-130    	; 0x2e34 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
+    2eb6:	b0 e0       	ldi	r27, 0x00	; 0
+    2eb8:	a0 e0       	ldi	r26, 0x00	; 0
+    2eba:	bc cf       	rjmp	.-136    	; 0x2e34 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x3c>
+    2ebc:	aa 0f       	add	r26, r26
+    2ebe:	bb 1f       	adc	r27, r27
+    2ec0:	a8 9d       	mul	r26, r8
+    2ec2:	90 01       	movw	r18, r0
+    2ec4:	a9 9d       	mul	r26, r9
+    2ec6:	30 0d       	add	r19, r0
+    2ec8:	b8 9d       	mul	r27, r8
+    2eca:	30 0d       	add	r19, r0
+    2ecc:	11 24       	eor	r1, r1
+    2ece:	42 0f       	add	r20, r18
+    2ed0:	53 1f       	adc	r21, r19
+    2ed2:	ee 2e       	mov	r14, r30
+    2ed4:	9e 01       	movw	r18, r28
+    2ed6:	0e 94 6a 15 	call	0x2ad4	; 0x2ad4 <SpritesB::drawBitmap(int, int, unsigned char const*, unsigned char const*, unsigned char, unsigned char, unsigned char)>
+    2eda:	da cf       	rjmp	.-76     	; 0x2e90 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x98>
+    2edc:	2f ef       	ldi	r18, 0xFF	; 255
+    2ede:	c2 12       	cpse	r12, r18
+    2ee0:	d3 cf       	rjmp	.-90     	; 0x2e88 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
+    2ee2:	d0 e0       	ldi	r29, 0x00	; 0
+    2ee4:	c0 e0       	ldi	r28, 0x00	; 0
+    2ee6:	22 e0       	ldi	r18, 0x02	; 2
+    2ee8:	c2 2e       	mov	r12, r18
+    2eea:	ce cf       	rjmp	.-100    	; 0x2e88 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)+0x90>
 
-00002e9a <SpritesB::drawErase(int, int, unsigned char const*, unsigned char)>:
-    2e9a:	cf 92       	push	r12
-    2e9c:	ef 92       	push	r14
-    2e9e:	0f 93       	push	r16
-    2ea0:	1f 93       	push	r17
-    2ea2:	3b ef       	ldi	r19, 0xFB	; 251
-    2ea4:	c3 2e       	mov	r12, r19
-    2ea6:	e1 2c       	mov	r14, r1
-    2ea8:	10 e0       	ldi	r17, 0x00	; 0
-    2eaa:	00 e0       	ldi	r16, 0x00	; 0
-    2eac:	0e 94 d3 16 	call	0x2da6	; 0x2da6 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
-    2eb0:	1f 91       	pop	r17
-    2eb2:	0f 91       	pop	r16
-    2eb4:	ef 90       	pop	r14
-    2eb6:	cf 90       	pop	r12
-    2eb8:	08 95       	ret
+00002eec <SpritesB::drawErase(int, int, unsigned char const*, unsigned char)>:
+    2eec:	cf 92       	push	r12
+    2eee:	ef 92       	push	r14
+    2ef0:	0f 93       	push	r16
+    2ef2:	1f 93       	push	r17
+    2ef4:	3b ef       	ldi	r19, 0xFB	; 251
+    2ef6:	c3 2e       	mov	r12, r19
+    2ef8:	e1 2c       	mov	r14, r1
+    2efa:	10 e0       	ldi	r17, 0x00	; 0
+    2efc:	00 e0       	ldi	r16, 0x00	; 0
+    2efe:	0e 94 fc 16 	call	0x2df8	; 0x2df8 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
+    2f02:	1f 91       	pop	r17
+    2f04:	0f 91       	pop	r16
+    2f06:	ef 90       	pop	r14
+    2f08:	cf 90       	pop	r12
+    2f0a:	08 95       	ret
 
-00002eba <SpritesB::drawSelfMasked(int, int, unsigned char const*, unsigned char)>:
-    2eba:	cf 92       	push	r12
-    2ebc:	ef 92       	push	r14
-    2ebe:	0f 93       	push	r16
-    2ec0:	1f 93       	push	r17
-    2ec2:	3a ef       	ldi	r19, 0xFA	; 250
-    2ec4:	c3 2e       	mov	r12, r19
-    2ec6:	e1 2c       	mov	r14, r1
-    2ec8:	10 e0       	ldi	r17, 0x00	; 0
-    2eca:	00 e0       	ldi	r16, 0x00	; 0
-    2ecc:	0e 94 d3 16 	call	0x2da6	; 0x2da6 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
-    2ed0:	1f 91       	pop	r17
-    2ed2:	0f 91       	pop	r16
-    2ed4:	ef 90       	pop	r14
-    2ed6:	cf 90       	pop	r12
-    2ed8:	08 95       	ret
+00002f0c <SpritesB::drawSelfMasked(int, int, unsigned char const*, unsigned char)>:
+    2f0c:	cf 92       	push	r12
+    2f0e:	ef 92       	push	r14
+    2f10:	0f 93       	push	r16
+    2f12:	1f 93       	push	r17
+    2f14:	3a ef       	ldi	r19, 0xFA	; 250
+    2f16:	c3 2e       	mov	r12, r19
+    2f18:	e1 2c       	mov	r14, r1
+    2f1a:	10 e0       	ldi	r17, 0x00	; 0
+    2f1c:	00 e0       	ldi	r16, 0x00	; 0
+    2f1e:	0e 94 fc 16 	call	0x2df8	; 0x2df8 <SpritesB::draw(int, int, unsigned char const*, unsigned char, unsigned char const*, unsigned char, unsigned char)>
+    2f22:	1f 91       	pop	r17
+    2f24:	0f 91       	pop	r16
+    2f26:	ef 90       	pop	r14
+    2f28:	cf 90       	pop	r12
+    2f2a:	08 95       	ret
 
-00002eda <Print::write(unsigned char const*, unsigned int)>:
-    2eda:	cf 92       	push	r12
-    2edc:	df 92       	push	r13
-    2ede:	ef 92       	push	r14
-    2ee0:	ff 92       	push	r15
-    2ee2:	0f 93       	push	r16
-    2ee4:	1f 93       	push	r17
-    2ee6:	cf 93       	push	r28
-    2ee8:	df 93       	push	r29
-    2eea:	41 15       	cp	r20, r1
-    2eec:	51 05       	cpc	r21, r1
-    2eee:	09 f1       	breq	.+66     	; 0x2f32 <Print::write(unsigned char const*, unsigned int)+0x58>
-    2ef0:	6a 01       	movw	r12, r20
-    2ef2:	8c 01       	movw	r16, r24
-    2ef4:	7b 01       	movw	r14, r22
-    2ef6:	d0 e0       	ldi	r29, 0x00	; 0
-    2ef8:	c0 e0       	ldi	r28, 0x00	; 0
-    2efa:	04 c0       	rjmp	.+8      	; 0x2f04 <Print::write(unsigned char const*, unsigned int)+0x2a>
-    2efc:	21 96       	adiw	r28, 0x01	; 1
-    2efe:	cc 16       	cp	r12, r28
-    2f00:	dd 06       	cpc	r13, r29
-    2f02:	69 f0       	breq	.+26     	; 0x2f1e <Print::write(unsigned char const*, unsigned int)+0x44>
-    2f04:	d7 01       	movw	r26, r14
-    2f06:	6d 91       	ld	r22, X+
-    2f08:	7d 01       	movw	r14, r26
-    2f0a:	d8 01       	movw	r26, r16
-    2f0c:	ed 91       	ld	r30, X+
-    2f0e:	fc 91       	ld	r31, X
-    2f10:	01 90       	ld	r0, Z+
-    2f12:	f0 81       	ld	r31, Z
-    2f14:	e0 2d       	mov	r30, r0
-    2f16:	c8 01       	movw	r24, r16
-    2f18:	09 95       	icall
-    2f1a:	89 2b       	or	r24, r25
-    2f1c:	79 f7       	brne	.-34     	; 0x2efc <Print::write(unsigned char const*, unsigned int)+0x22>
-    2f1e:	ce 01       	movw	r24, r28
-    2f20:	df 91       	pop	r29
-    2f22:	cf 91       	pop	r28
-    2f24:	1f 91       	pop	r17
-    2f26:	0f 91       	pop	r16
-    2f28:	ff 90       	pop	r15
-    2f2a:	ef 90       	pop	r14
-    2f2c:	df 90       	pop	r13
-    2f2e:	cf 90       	pop	r12
-    2f30:	08 95       	ret
-    2f32:	d0 e0       	ldi	r29, 0x00	; 0
-    2f34:	c0 e0       	ldi	r28, 0x00	; 0
-    2f36:	f3 cf       	rjmp	.-26     	; 0x2f1e <Print::write(unsigned char const*, unsigned int)+0x44>
+00002f2c <Print::write(unsigned char const*, unsigned int)>:
+    2f2c:	cf 92       	push	r12
+    2f2e:	df 92       	push	r13
+    2f30:	ef 92       	push	r14
+    2f32:	ff 92       	push	r15
+    2f34:	0f 93       	push	r16
+    2f36:	1f 93       	push	r17
+    2f38:	cf 93       	push	r28
+    2f3a:	df 93       	push	r29
+    2f3c:	41 15       	cp	r20, r1
+    2f3e:	51 05       	cpc	r21, r1
+    2f40:	09 f1       	breq	.+66     	; 0x2f84 <Print::write(unsigned char const*, unsigned int)+0x58>
+    2f42:	6a 01       	movw	r12, r20
+    2f44:	8c 01       	movw	r16, r24
+    2f46:	7b 01       	movw	r14, r22
+    2f48:	d0 e0       	ldi	r29, 0x00	; 0
+    2f4a:	c0 e0       	ldi	r28, 0x00	; 0
+    2f4c:	04 c0       	rjmp	.+8      	; 0x2f56 <Print::write(unsigned char const*, unsigned int)+0x2a>
+    2f4e:	21 96       	adiw	r28, 0x01	; 1
+    2f50:	cc 16       	cp	r12, r28
+    2f52:	dd 06       	cpc	r13, r29
+    2f54:	69 f0       	breq	.+26     	; 0x2f70 <Print::write(unsigned char const*, unsigned int)+0x44>
+    2f56:	d7 01       	movw	r26, r14
+    2f58:	6d 91       	ld	r22, X+
+    2f5a:	7d 01       	movw	r14, r26
+    2f5c:	d8 01       	movw	r26, r16
+    2f5e:	ed 91       	ld	r30, X+
+    2f60:	fc 91       	ld	r31, X
+    2f62:	01 90       	ld	r0, Z+
+    2f64:	f0 81       	ld	r31, Z
+    2f66:	e0 2d       	mov	r30, r0
+    2f68:	c8 01       	movw	r24, r16
+    2f6a:	09 95       	icall
+    2f6c:	89 2b       	or	r24, r25
+    2f6e:	79 f7       	brne	.-34     	; 0x2f4e <Print::write(unsigned char const*, unsigned int)+0x22>
+    2f70:	ce 01       	movw	r24, r28
+    2f72:	df 91       	pop	r29
+    2f74:	cf 91       	pop	r28
+    2f76:	1f 91       	pop	r17
+    2f78:	0f 91       	pop	r16
+    2f7a:	ff 90       	pop	r15
+    2f7c:	ef 90       	pop	r14
+    2f7e:	df 90       	pop	r13
+    2f80:	cf 90       	pop	r12
+    2f82:	08 95       	ret
+    2f84:	d0 e0       	ldi	r29, 0x00	; 0
+    2f86:	c0 e0       	ldi	r28, 0x00	; 0
+    2f88:	f3 cf       	rjmp	.-26     	; 0x2f70 <Print::write(unsigned char const*, unsigned int)+0x44>
 
-00002f38 <Print::print(__FlashStringHelper const*)>:
-    2f38:	ef 92       	push	r14
-    2f3a:	ff 92       	push	r15
-    2f3c:	0f 93       	push	r16
-    2f3e:	1f 93       	push	r17
-    2f40:	cf 93       	push	r28
-    2f42:	df 93       	push	r29
-    2f44:	fb 01       	movw	r30, r22
-    2f46:	64 91       	lpm	r22, Z
-    2f48:	66 23       	and	r22, r22
-    2f4a:	f1 f0       	breq	.+60     	; 0x2f88 <Print::print(__FlashStringHelper const*)+0x50>
-    2f4c:	7f 01       	movw	r14, r30
-    2f4e:	8c 01       	movw	r16, r24
-    2f50:	d0 e0       	ldi	r29, 0x00	; 0
-    2f52:	c0 e0       	ldi	r28, 0x00	; 0
-    2f54:	07 c0       	rjmp	.+14     	; 0x2f64 <Print::print(__FlashStringHelper const*)+0x2c>
-    2f56:	21 96       	adiw	r28, 0x01	; 1
-    2f58:	fe 01       	movw	r30, r28
-    2f5a:	ee 0d       	add	r30, r14
-    2f5c:	ff 1d       	adc	r31, r15
-    2f5e:	64 91       	lpm	r22, Z
-    2f60:	66 23       	and	r22, r22
-    2f62:	51 f0       	breq	.+20     	; 0x2f78 <Print::print(__FlashStringHelper const*)+0x40>
-    2f64:	d8 01       	movw	r26, r16
-    2f66:	ed 91       	ld	r30, X+
-    2f68:	fc 91       	ld	r31, X
-    2f6a:	01 90       	ld	r0, Z+
-    2f6c:	f0 81       	ld	r31, Z
-    2f6e:	e0 2d       	mov	r30, r0
-    2f70:	c8 01       	movw	r24, r16
-    2f72:	09 95       	icall
-    2f74:	89 2b       	or	r24, r25
-    2f76:	79 f7       	brne	.-34     	; 0x2f56 <Print::print(__FlashStringHelper const*)+0x1e>
-    2f78:	ce 01       	movw	r24, r28
-    2f7a:	df 91       	pop	r29
-    2f7c:	cf 91       	pop	r28
-    2f7e:	1f 91       	pop	r17
-    2f80:	0f 91       	pop	r16
-    2f82:	ff 90       	pop	r15
-    2f84:	ef 90       	pop	r14
-    2f86:	08 95       	ret
-    2f88:	d0 e0       	ldi	r29, 0x00	; 0
-    2f8a:	c0 e0       	ldi	r28, 0x00	; 0
-    2f8c:	f5 cf       	rjmp	.-22     	; 0x2f78 <Print::print(__FlashStringHelper const*)+0x40>
+00002f8a <Print::print(__FlashStringHelper const*)>:
+    2f8a:	ef 92       	push	r14
+    2f8c:	ff 92       	push	r15
+    2f8e:	0f 93       	push	r16
+    2f90:	1f 93       	push	r17
+    2f92:	cf 93       	push	r28
+    2f94:	df 93       	push	r29
+    2f96:	fb 01       	movw	r30, r22
+    2f98:	64 91       	lpm	r22, Z
+    2f9a:	66 23       	and	r22, r22
+    2f9c:	f1 f0       	breq	.+60     	; 0x2fda <Print::print(__FlashStringHelper const*)+0x50>
+    2f9e:	7f 01       	movw	r14, r30
+    2fa0:	8c 01       	movw	r16, r24
+    2fa2:	d0 e0       	ldi	r29, 0x00	; 0
+    2fa4:	c0 e0       	ldi	r28, 0x00	; 0
+    2fa6:	07 c0       	rjmp	.+14     	; 0x2fb6 <Print::print(__FlashStringHelper const*)+0x2c>
+    2fa8:	21 96       	adiw	r28, 0x01	; 1
+    2faa:	fe 01       	movw	r30, r28
+    2fac:	ee 0d       	add	r30, r14
+    2fae:	ff 1d       	adc	r31, r15
+    2fb0:	64 91       	lpm	r22, Z
+    2fb2:	66 23       	and	r22, r22
+    2fb4:	51 f0       	breq	.+20     	; 0x2fca <Print::print(__FlashStringHelper const*)+0x40>
+    2fb6:	d8 01       	movw	r26, r16
+    2fb8:	ed 91       	ld	r30, X+
+    2fba:	fc 91       	ld	r31, X
+    2fbc:	01 90       	ld	r0, Z+
+    2fbe:	f0 81       	ld	r31, Z
+    2fc0:	e0 2d       	mov	r30, r0
+    2fc2:	c8 01       	movw	r24, r16
+    2fc4:	09 95       	icall
+    2fc6:	89 2b       	or	r24, r25
+    2fc8:	79 f7       	brne	.-34     	; 0x2fa8 <Print::print(__FlashStringHelper const*)+0x1e>
+    2fca:	ce 01       	movw	r24, r28
+    2fcc:	df 91       	pop	r29
+    2fce:	cf 91       	pop	r28
+    2fd0:	1f 91       	pop	r17
+    2fd2:	0f 91       	pop	r16
+    2fd4:	ff 90       	pop	r15
+    2fd6:	ef 90       	pop	r14
+    2fd8:	08 95       	ret
+    2fda:	d0 e0       	ldi	r29, 0x00	; 0
+    2fdc:	c0 e0       	ldi	r28, 0x00	; 0
+    2fde:	f5 cf       	rjmp	.-22     	; 0x2fca <Print::print(__FlashStringHelper const*)+0x40>
 
-00002f8e <Print::printNumber(unsigned long, unsigned char)>:
-    2f8e:	8f 92       	push	r8
-    2f90:	9f 92       	push	r9
-    2f92:	af 92       	push	r10
-    2f94:	bf 92       	push	r11
-    2f96:	ef 92       	push	r14
-    2f98:	ff 92       	push	r15
-    2f9a:	0f 93       	push	r16
-    2f9c:	1f 93       	push	r17
-    2f9e:	cf 93       	push	r28
-    2fa0:	df 93       	push	r29
-    2fa2:	cd b7       	in	r28, 0x3d	; 61
-    2fa4:	de b7       	in	r29, 0x3e	; 62
-    2fa6:	a1 97       	sbiw	r28, 0x21	; 33
-    2fa8:	0f b6       	in	r0, 0x3f	; 63
-    2faa:	f8 94       	cli
-    2fac:	de bf       	out	0x3e, r29	; 62
-    2fae:	0f be       	out	0x3f, r0	; 63
-    2fb0:	cd bf       	out	0x3d, r28	; 61
-    2fb2:	7c 01       	movw	r14, r24
-    2fb4:	fa 01       	movw	r30, r20
-    2fb6:	cb 01       	movw	r24, r22
-    2fb8:	19 a2       	std	Y+33, r1	; 0x21
-    2fba:	22 30       	cpi	r18, 0x02	; 2
-    2fbc:	08 f4       	brcc	.+2      	; 0x2fc0 <Print::printNumber(unsigned long, unsigned char)+0x32>
-    2fbe:	2a e0       	ldi	r18, 0x0A	; 10
-    2fc0:	82 2e       	mov	r8, r18
-    2fc2:	91 2c       	mov	r9, r1
-    2fc4:	b1 2c       	mov	r11, r1
-    2fc6:	a1 2c       	mov	r10, r1
-    2fc8:	8e 01       	movw	r16, r28
-    2fca:	0f 5d       	subi	r16, 0xDF	; 223
-    2fcc:	1f 4f       	sbci	r17, 0xFF	; 255
-    2fce:	08 c0       	rjmp	.+16     	; 0x2fe0 <Print::printNumber(unsigned long, unsigned char)+0x52>
-    2fd0:	60 5d       	subi	r22, 0xD0	; 208
-    2fd2:	d8 01       	movw	r26, r16
-    2fd4:	6e 93       	st	-X, r22
-    2fd6:	8d 01       	movw	r16, r26
-    2fd8:	23 2b       	or	r18, r19
-    2fda:	24 2b       	or	r18, r20
-    2fdc:	25 2b       	or	r18, r21
-    2fde:	89 f0       	breq	.+34     	; 0x3002 <Print::printNumber(unsigned long, unsigned char)+0x74>
-    2fe0:	bf 01       	movw	r22, r30
-    2fe2:	a5 01       	movw	r20, r10
-    2fe4:	94 01       	movw	r18, r8
-    2fe6:	0e 94 b1 19 	call	0x3362	; 0x3362 <__udivmodsi4>
-    2fea:	f9 01       	movw	r30, r18
-    2fec:	ca 01       	movw	r24, r20
-    2fee:	6a 30       	cpi	r22, 0x0A	; 10
-    2ff0:	7c f3       	brlt	.-34     	; 0x2fd0 <Print::printNumber(unsigned long, unsigned char)+0x42>
-    2ff2:	69 5c       	subi	r22, 0xC9	; 201
-    2ff4:	d8 01       	movw	r26, r16
-    2ff6:	6e 93       	st	-X, r22
-    2ff8:	8d 01       	movw	r16, r26
-    2ffa:	23 2b       	or	r18, r19
-    2ffc:	24 2b       	or	r18, r20
-    2ffe:	25 2b       	or	r18, r21
-    3000:	79 f7       	brne	.-34     	; 0x2fe0 <Print::printNumber(unsigned long, unsigned char)+0x52>
-    3002:	90 e0       	ldi	r25, 0x00	; 0
-    3004:	80 e0       	ldi	r24, 0x00	; 0
-    3006:	10 97       	sbiw	r26, 0x00	; 0
-    3008:	89 f0       	breq	.+34     	; 0x302c <Print::printNumber(unsigned long, unsigned char)+0x9e>
-    300a:	fd 01       	movw	r30, r26
-    300c:	01 90       	ld	r0, Z+
-    300e:	00 20       	and	r0, r0
-    3010:	e9 f7       	brne	.-6      	; 0x300c <Print::printNumber(unsigned long, unsigned char)+0x7e>
-    3012:	31 97       	sbiw	r30, 0x01	; 1
-    3014:	af 01       	movw	r20, r30
-    3016:	4a 1b       	sub	r20, r26
-    3018:	5b 0b       	sbc	r21, r27
-    301a:	d7 01       	movw	r26, r14
-    301c:	ed 91       	ld	r30, X+
-    301e:	fc 91       	ld	r31, X
-    3020:	02 80       	ldd	r0, Z+2	; 0x02
-    3022:	f3 81       	ldd	r31, Z+3	; 0x03
-    3024:	e0 2d       	mov	r30, r0
-    3026:	b8 01       	movw	r22, r16
-    3028:	c7 01       	movw	r24, r14
-    302a:	09 95       	icall
-    302c:	a1 96       	adiw	r28, 0x21	; 33
-    302e:	0f b6       	in	r0, 0x3f	; 63
-    3030:	f8 94       	cli
-    3032:	de bf       	out	0x3e, r29	; 62
-    3034:	0f be       	out	0x3f, r0	; 63
-    3036:	cd bf       	out	0x3d, r28	; 61
-    3038:	df 91       	pop	r29
-    303a:	cf 91       	pop	r28
-    303c:	1f 91       	pop	r17
-    303e:	0f 91       	pop	r16
-    3040:	ff 90       	pop	r15
-    3042:	ef 90       	pop	r14
-    3044:	bf 90       	pop	r11
-    3046:	af 90       	pop	r10
-    3048:	9f 90       	pop	r9
-    304a:	8f 90       	pop	r8
-    304c:	08 95       	ret
+00002fe0 <Print::printNumber(unsigned long, unsigned char)>:
+    2fe0:	8f 92       	push	r8
+    2fe2:	9f 92       	push	r9
+    2fe4:	af 92       	push	r10
+    2fe6:	bf 92       	push	r11
+    2fe8:	ef 92       	push	r14
+    2fea:	ff 92       	push	r15
+    2fec:	0f 93       	push	r16
+    2fee:	1f 93       	push	r17
+    2ff0:	cf 93       	push	r28
+    2ff2:	df 93       	push	r29
+    2ff4:	cd b7       	in	r28, 0x3d	; 61
+    2ff6:	de b7       	in	r29, 0x3e	; 62
+    2ff8:	a1 97       	sbiw	r28, 0x21	; 33
+    2ffa:	0f b6       	in	r0, 0x3f	; 63
+    2ffc:	f8 94       	cli
+    2ffe:	de bf       	out	0x3e, r29	; 62
+    3000:	0f be       	out	0x3f, r0	; 63
+    3002:	cd bf       	out	0x3d, r28	; 61
+    3004:	7c 01       	movw	r14, r24
+    3006:	fa 01       	movw	r30, r20
+    3008:	cb 01       	movw	r24, r22
+    300a:	19 a2       	std	Y+33, r1	; 0x21
+    300c:	22 30       	cpi	r18, 0x02	; 2
+    300e:	08 f4       	brcc	.+2      	; 0x3012 <Print::printNumber(unsigned long, unsigned char)+0x32>
+    3010:	2a e0       	ldi	r18, 0x0A	; 10
+    3012:	82 2e       	mov	r8, r18
+    3014:	91 2c       	mov	r9, r1
+    3016:	b1 2c       	mov	r11, r1
+    3018:	a1 2c       	mov	r10, r1
+    301a:	8e 01       	movw	r16, r28
+    301c:	0f 5d       	subi	r16, 0xDF	; 223
+    301e:	1f 4f       	sbci	r17, 0xFF	; 255
+    3020:	08 c0       	rjmp	.+16     	; 0x3032 <Print::printNumber(unsigned long, unsigned char)+0x52>
+    3022:	60 5d       	subi	r22, 0xD0	; 208
+    3024:	d8 01       	movw	r26, r16
+    3026:	6e 93       	st	-X, r22
+    3028:	8d 01       	movw	r16, r26
+    302a:	23 2b       	or	r18, r19
+    302c:	24 2b       	or	r18, r20
+    302e:	25 2b       	or	r18, r21
+    3030:	89 f0       	breq	.+34     	; 0x3054 <Print::printNumber(unsigned long, unsigned char)+0x74>
+    3032:	bf 01       	movw	r22, r30
+    3034:	a5 01       	movw	r20, r10
+    3036:	94 01       	movw	r18, r8
+    3038:	0e 94 da 19 	call	0x33b4	; 0x33b4 <__udivmodsi4>
+    303c:	f9 01       	movw	r30, r18
+    303e:	ca 01       	movw	r24, r20
+    3040:	6a 30       	cpi	r22, 0x0A	; 10
+    3042:	7c f3       	brlt	.-34     	; 0x3022 <Print::printNumber(unsigned long, unsigned char)+0x42>
+    3044:	69 5c       	subi	r22, 0xC9	; 201
+    3046:	d8 01       	movw	r26, r16
+    3048:	6e 93       	st	-X, r22
+    304a:	8d 01       	movw	r16, r26
+    304c:	23 2b       	or	r18, r19
+    304e:	24 2b       	or	r18, r20
+    3050:	25 2b       	or	r18, r21
+    3052:	79 f7       	brne	.-34     	; 0x3032 <Print::printNumber(unsigned long, unsigned char)+0x52>
+    3054:	90 e0       	ldi	r25, 0x00	; 0
+    3056:	80 e0       	ldi	r24, 0x00	; 0
+    3058:	10 97       	sbiw	r26, 0x00	; 0
+    305a:	89 f0       	breq	.+34     	; 0x307e <Print::printNumber(unsigned long, unsigned char)+0x9e>
+    305c:	fd 01       	movw	r30, r26
+    305e:	01 90       	ld	r0, Z+
+    3060:	00 20       	and	r0, r0
+    3062:	e9 f7       	brne	.-6      	; 0x305e <Print::printNumber(unsigned long, unsigned char)+0x7e>
+    3064:	31 97       	sbiw	r30, 0x01	; 1
+    3066:	af 01       	movw	r20, r30
+    3068:	4a 1b       	sub	r20, r26
+    306a:	5b 0b       	sbc	r21, r27
+    306c:	d7 01       	movw	r26, r14
+    306e:	ed 91       	ld	r30, X+
+    3070:	fc 91       	ld	r31, X
+    3072:	02 80       	ldd	r0, Z+2	; 0x02
+    3074:	f3 81       	ldd	r31, Z+3	; 0x03
+    3076:	e0 2d       	mov	r30, r0
+    3078:	b8 01       	movw	r22, r16
+    307a:	c7 01       	movw	r24, r14
+    307c:	09 95       	icall
+    307e:	a1 96       	adiw	r28, 0x21	; 33
+    3080:	0f b6       	in	r0, 0x3f	; 63
+    3082:	f8 94       	cli
+    3084:	de bf       	out	0x3e, r29	; 62
+    3086:	0f be       	out	0x3f, r0	; 63
+    3088:	cd bf       	out	0x3d, r28	; 61
+    308a:	df 91       	pop	r29
+    308c:	cf 91       	pop	r28
+    308e:	1f 91       	pop	r17
+    3090:	0f 91       	pop	r16
+    3092:	ff 90       	pop	r15
+    3094:	ef 90       	pop	r14
+    3096:	bf 90       	pop	r11
+    3098:	af 90       	pop	r10
+    309a:	9f 90       	pop	r9
+    309c:	8f 90       	pop	r8
+    309e:	08 95       	ret
 
-0000304e <Print::print(long, int)>:
-    304e:	cf 92       	push	r12
-    3050:	df 92       	push	r13
-    3052:	ef 92       	push	r14
-    3054:	ff 92       	push	r15
-    3056:	0f 93       	push	r16
-    3058:	1f 93       	push	r17
-    305a:	cf 93       	push	r28
-    305c:	df 93       	push	r29
-    305e:	21 15       	cp	r18, r1
-    3060:	31 05       	cpc	r19, r1
-    3062:	81 f0       	breq	.+32     	; 0x3084 <Print::print(long, int)+0x36>
-    3064:	2a 30       	cpi	r18, 0x0A	; 10
-    3066:	31 05       	cpc	r19, r1
-    3068:	19 f4       	brne	.+6      	; 0x3070 <Print::print(long, int)+0x22>
-    306a:	2a e0       	ldi	r18, 0x0A	; 10
-    306c:	77 fd       	sbrc	r23, 7
-    306e:	1a c0       	rjmp	.+52     	; 0x30a4 <Print::print(long, int)+0x56>
-    3070:	df 91       	pop	r29
-    3072:	cf 91       	pop	r28
-    3074:	1f 91       	pop	r17
-    3076:	0f 91       	pop	r16
-    3078:	ff 90       	pop	r15
-    307a:	ef 90       	pop	r14
-    307c:	df 90       	pop	r13
-    307e:	cf 90       	pop	r12
-    3080:	0c 94 c7 17 	jmp	0x2f8e	; 0x2f8e <Print::printNumber(unsigned long, unsigned char)>
-    3084:	dc 01       	movw	r26, r24
-    3086:	ed 91       	ld	r30, X+
-    3088:	fc 91       	ld	r31, X
-    308a:	01 90       	ld	r0, Z+
-    308c:	f0 81       	ld	r31, Z
-    308e:	e0 2d       	mov	r30, r0
-    3090:	64 2f       	mov	r22, r20
-    3092:	df 91       	pop	r29
-    3094:	cf 91       	pop	r28
-    3096:	1f 91       	pop	r17
-    3098:	0f 91       	pop	r16
-    309a:	ff 90       	pop	r15
-    309c:	ef 90       	pop	r14
-    309e:	df 90       	pop	r13
-    30a0:	cf 90       	pop	r12
-    30a2:	09 94       	ijmp
-    30a4:	6a 01       	movw	r12, r20
-    30a6:	7b 01       	movw	r14, r22
-    30a8:	ec 01       	movw	r28, r24
-    30aa:	e8 81       	ld	r30, Y
-    30ac:	f9 81       	ldd	r31, Y+1	; 0x01
-    30ae:	01 90       	ld	r0, Z+
-    30b0:	f0 81       	ld	r31, Z
-    30b2:	e0 2d       	mov	r30, r0
-    30b4:	6d e2       	ldi	r22, 0x2D	; 45
-    30b6:	09 95       	icall
-    30b8:	8c 01       	movw	r16, r24
-    30ba:	44 27       	eor	r20, r20
-    30bc:	55 27       	eor	r21, r21
-    30be:	ba 01       	movw	r22, r20
-    30c0:	4c 19       	sub	r20, r12
-    30c2:	5d 09       	sbc	r21, r13
-    30c4:	6e 09       	sbc	r22, r14
-    30c6:	7f 09       	sbc	r23, r15
-    30c8:	2a e0       	ldi	r18, 0x0A	; 10
-    30ca:	ce 01       	movw	r24, r28
-    30cc:	0e 94 c7 17 	call	0x2f8e	; 0x2f8e <Print::printNumber(unsigned long, unsigned char)>
-    30d0:	80 0f       	add	r24, r16
-    30d2:	91 1f       	adc	r25, r17
-    30d4:	df 91       	pop	r29
-    30d6:	cf 91       	pop	r28
-    30d8:	1f 91       	pop	r17
-    30da:	0f 91       	pop	r16
-    30dc:	ff 90       	pop	r15
-    30de:	ef 90       	pop	r14
-    30e0:	df 90       	pop	r13
-    30e2:	cf 90       	pop	r12
-    30e4:	08 95       	ret
-
-000030e6 <Print::print(int, int)>:
-    30e6:	9a 01       	movw	r18, r20
-    30e8:	ab 01       	movw	r20, r22
-    30ea:	77 0f       	add	r23, r23
-    30ec:	66 0b       	sbc	r22, r22
-    30ee:	77 0b       	sbc	r23, r23
-    30f0:	0c 94 27 18 	jmp	0x304e	; 0x304e <Print::print(long, int)>
-
-000030f4 <Print::print(unsigned long, int)>:
-    30f4:	21 15       	cp	r18, r1
-    30f6:	31 05       	cpc	r19, r1
-    30f8:	41 f4       	brne	.+16     	; 0x310a <Print::print(unsigned long, int)+0x16>
-    30fa:	dc 01       	movw	r26, r24
-    30fc:	ed 91       	ld	r30, X+
-    30fe:	fc 91       	ld	r31, X
+000030a0 <Print::print(long, int)>:
+    30a0:	cf 92       	push	r12
+    30a2:	df 92       	push	r13
+    30a4:	ef 92       	push	r14
+    30a6:	ff 92       	push	r15
+    30a8:	0f 93       	push	r16
+    30aa:	1f 93       	push	r17
+    30ac:	cf 93       	push	r28
+    30ae:	df 93       	push	r29
+    30b0:	21 15       	cp	r18, r1
+    30b2:	31 05       	cpc	r19, r1
+    30b4:	81 f0       	breq	.+32     	; 0x30d6 <Print::print(long, int)+0x36>
+    30b6:	2a 30       	cpi	r18, 0x0A	; 10
+    30b8:	31 05       	cpc	r19, r1
+    30ba:	19 f4       	brne	.+6      	; 0x30c2 <Print::print(long, int)+0x22>
+    30bc:	2a e0       	ldi	r18, 0x0A	; 10
+    30be:	77 fd       	sbrc	r23, 7
+    30c0:	1a c0       	rjmp	.+52     	; 0x30f6 <Print::print(long, int)+0x56>
+    30c2:	df 91       	pop	r29
+    30c4:	cf 91       	pop	r28
+    30c6:	1f 91       	pop	r17
+    30c8:	0f 91       	pop	r16
+    30ca:	ff 90       	pop	r15
+    30cc:	ef 90       	pop	r14
+    30ce:	df 90       	pop	r13
+    30d0:	cf 90       	pop	r12
+    30d2:	0c 94 f0 17 	jmp	0x2fe0	; 0x2fe0 <Print::printNumber(unsigned long, unsigned char)>
+    30d6:	dc 01       	movw	r26, r24
+    30d8:	ed 91       	ld	r30, X+
+    30da:	fc 91       	ld	r31, X
+    30dc:	01 90       	ld	r0, Z+
+    30de:	f0 81       	ld	r31, Z
+    30e0:	e0 2d       	mov	r30, r0
+    30e2:	64 2f       	mov	r22, r20
+    30e4:	df 91       	pop	r29
+    30e6:	cf 91       	pop	r28
+    30e8:	1f 91       	pop	r17
+    30ea:	0f 91       	pop	r16
+    30ec:	ff 90       	pop	r15
+    30ee:	ef 90       	pop	r14
+    30f0:	df 90       	pop	r13
+    30f2:	cf 90       	pop	r12
+    30f4:	09 94       	ijmp
+    30f6:	6a 01       	movw	r12, r20
+    30f8:	7b 01       	movw	r14, r22
+    30fa:	ec 01       	movw	r28, r24
+    30fc:	e8 81       	ld	r30, Y
+    30fe:	f9 81       	ldd	r31, Y+1	; 0x01
     3100:	01 90       	ld	r0, Z+
     3102:	f0 81       	ld	r31, Z
     3104:	e0 2d       	mov	r30, r0
-    3106:	64 2f       	mov	r22, r20
-    3108:	09 94       	ijmp
-    310a:	0c 94 c7 17 	jmp	0x2f8e	; 0x2f8e <Print::printNumber(unsigned long, unsigned char)>
+    3106:	6d e2       	ldi	r22, 0x2D	; 45
+    3108:	09 95       	icall
+    310a:	8c 01       	movw	r16, r24
+    310c:	44 27       	eor	r20, r20
+    310e:	55 27       	eor	r21, r21
+    3110:	ba 01       	movw	r22, r20
+    3112:	4c 19       	sub	r20, r12
+    3114:	5d 09       	sbc	r21, r13
+    3116:	6e 09       	sbc	r22, r14
+    3118:	7f 09       	sbc	r23, r15
+    311a:	2a e0       	ldi	r18, 0x0A	; 10
+    311c:	ce 01       	movw	r24, r28
+    311e:	0e 94 f0 17 	call	0x2fe0	; 0x2fe0 <Print::printNumber(unsigned long, unsigned char)>
+    3122:	80 0f       	add	r24, r16
+    3124:	91 1f       	adc	r25, r17
+    3126:	df 91       	pop	r29
+    3128:	cf 91       	pop	r28
+    312a:	1f 91       	pop	r17
+    312c:	0f 91       	pop	r16
+    312e:	ff 90       	pop	r15
+    3130:	ef 90       	pop	r14
+    3132:	df 90       	pop	r13
+    3134:	cf 90       	pop	r12
+    3136:	08 95       	ret
 
-0000310e <Print::print(unsigned char, int)>:
-    310e:	9a 01       	movw	r18, r20
-    3110:	46 2f       	mov	r20, r22
-    3112:	50 e0       	ldi	r21, 0x00	; 0
-    3114:	70 e0       	ldi	r23, 0x00	; 0
-    3116:	60 e0       	ldi	r22, 0x00	; 0
-    3118:	0c 94 7a 18 	jmp	0x30f4	; 0x30f4 <Print::print(unsigned long, int)>
+00003138 <Print::print(int, int)>:
+    3138:	9a 01       	movw	r18, r20
+    313a:	ab 01       	movw	r20, r22
+    313c:	77 0f       	add	r23, r23
+    313e:	66 0b       	sbc	r22, r22
+    3140:	77 0b       	sbc	r23, r23
+    3142:	0c 94 50 18 	jmp	0x30a0	; 0x30a0 <Print::print(long, int)>
 
-0000311c <Print::print(unsigned int, int)>:
-    311c:	9a 01       	movw	r18, r20
-    311e:	ab 01       	movw	r20, r22
-    3120:	70 e0       	ldi	r23, 0x00	; 0
-    3122:	60 e0       	ldi	r22, 0x00	; 0
-    3124:	0c 94 7a 18 	jmp	0x30f4	; 0x30f4 <Print::print(unsigned long, int)>
+00003146 <Print::print(unsigned long, int)>:
+    3146:	21 15       	cp	r18, r1
+    3148:	31 05       	cpc	r19, r1
+    314a:	41 f4       	brne	.+16     	; 0x315c <Print::print(unsigned long, int)+0x16>
+    314c:	dc 01       	movw	r26, r24
+    314e:	ed 91       	ld	r30, X+
+    3150:	fc 91       	ld	r31, X
+    3152:	01 90       	ld	r0, Z+
+    3154:	f0 81       	ld	r31, Z
+    3156:	e0 2d       	mov	r30, r0
+    3158:	64 2f       	mov	r22, r20
+    315a:	09 94       	ijmp
+    315c:	0c 94 f0 17 	jmp	0x2fe0	; 0x2fe0 <Print::printNumber(unsigned long, unsigned char)>
 
-00003128 <__vector_23>:
-    3128:	1f 92       	push	r1
-    312a:	0f 92       	push	r0
-    312c:	0f b6       	in	r0, 0x3f	; 63
-    312e:	0f 92       	push	r0
-    3130:	11 24       	eor	r1, r1
-    3132:	2f 93       	push	r18
-    3134:	3f 93       	push	r19
-    3136:	8f 93       	push	r24
-    3138:	9f 93       	push	r25
-    313a:	af 93       	push	r26
-    313c:	bf 93       	push	r27
-    313e:	80 91 3b 05 	lds	r24, 0x053B	; 0x80053b <timer0_millis>
-    3142:	90 91 3c 05 	lds	r25, 0x053C	; 0x80053c <timer0_millis+0x1>
-    3146:	a0 91 3d 05 	lds	r26, 0x053D	; 0x80053d <timer0_millis+0x2>
-    314a:	b0 91 3e 05 	lds	r27, 0x053E	; 0x80053e <timer0_millis+0x3>
-    314e:	30 91 3a 05 	lds	r19, 0x053A	; 0x80053a <timer0_fract>
-    3152:	23 e0       	ldi	r18, 0x03	; 3
-    3154:	23 0f       	add	r18, r19
-    3156:	2d 37       	cpi	r18, 0x7D	; 125
-    3158:	68 f1       	brcs	.+90     	; 0x31b4 <__vector_23+0x8c>
-    315a:	26 e8       	ldi	r18, 0x86	; 134
-    315c:	23 0f       	add	r18, r19
-    315e:	02 96       	adiw	r24, 0x02	; 2
-    3160:	a1 1d       	adc	r26, r1
-    3162:	b1 1d       	adc	r27, r1
-    3164:	20 93 3a 05 	sts	0x053A, r18	; 0x80053a <timer0_fract>
-    3168:	80 93 3b 05 	sts	0x053B, r24	; 0x80053b <timer0_millis>
-    316c:	90 93 3c 05 	sts	0x053C, r25	; 0x80053c <timer0_millis+0x1>
-    3170:	a0 93 3d 05 	sts	0x053D, r26	; 0x80053d <timer0_millis+0x2>
-    3174:	b0 93 3e 05 	sts	0x053E, r27	; 0x80053e <timer0_millis+0x3>
-    3178:	80 91 3f 05 	lds	r24, 0x053F	; 0x80053f <timer0_overflow_count>
-    317c:	90 91 40 05 	lds	r25, 0x0540	; 0x800540 <timer0_overflow_count+0x1>
-    3180:	a0 91 41 05 	lds	r26, 0x0541	; 0x800541 <timer0_overflow_count+0x2>
-    3184:	b0 91 42 05 	lds	r27, 0x0542	; 0x800542 <timer0_overflow_count+0x3>
-    3188:	01 96       	adiw	r24, 0x01	; 1
-    318a:	a1 1d       	adc	r26, r1
-    318c:	b1 1d       	adc	r27, r1
-    318e:	80 93 3f 05 	sts	0x053F, r24	; 0x80053f <timer0_overflow_count>
-    3192:	90 93 40 05 	sts	0x0540, r25	; 0x800540 <timer0_overflow_count+0x1>
-    3196:	a0 93 41 05 	sts	0x0541, r26	; 0x800541 <timer0_overflow_count+0x2>
-    319a:	b0 93 42 05 	sts	0x0542, r27	; 0x800542 <timer0_overflow_count+0x3>
-    319e:	bf 91       	pop	r27
-    31a0:	af 91       	pop	r26
-    31a2:	9f 91       	pop	r25
-    31a4:	8f 91       	pop	r24
-    31a6:	3f 91       	pop	r19
-    31a8:	2f 91       	pop	r18
-    31aa:	0f 90       	pop	r0
-    31ac:	0f be       	out	0x3f, r0	; 63
-    31ae:	0f 90       	pop	r0
-    31b0:	1f 90       	pop	r1
-    31b2:	18 95       	reti
-    31b4:	01 96       	adiw	r24, 0x01	; 1
-    31b6:	a1 1d       	adc	r26, r1
-    31b8:	b1 1d       	adc	r27, r1
-    31ba:	d4 cf       	rjmp	.-88     	; 0x3164 <__vector_23+0x3c>
+00003160 <Print::print(unsigned char, int)>:
+    3160:	9a 01       	movw	r18, r20
+    3162:	46 2f       	mov	r20, r22
+    3164:	50 e0       	ldi	r21, 0x00	; 0
+    3166:	70 e0       	ldi	r23, 0x00	; 0
+    3168:	60 e0       	ldi	r22, 0x00	; 0
+    316a:	0c 94 a3 18 	jmp	0x3146	; 0x3146 <Print::print(unsigned long, int)>
 
-000031bc <delay>:
-    31bc:	8f 92       	push	r8
-    31be:	9f 92       	push	r9
-    31c0:	af 92       	push	r10
-    31c2:	bf 92       	push	r11
-    31c4:	cf 92       	push	r12
-    31c6:	df 92       	push	r13
-    31c8:	ef 92       	push	r14
-    31ca:	ff 92       	push	r15
-    31cc:	4b 01       	movw	r8, r22
-    31ce:	5c 01       	movw	r10, r24
-    31d0:	9f b7       	in	r25, 0x3f	; 63
-    31d2:	f8 94       	cli
-    31d4:	c0 90 3f 05 	lds	r12, 0x053F	; 0x80053f <timer0_overflow_count>
-    31d8:	d0 90 40 05 	lds	r13, 0x0540	; 0x800540 <timer0_overflow_count+0x1>
-    31dc:	e0 90 41 05 	lds	r14, 0x0541	; 0x800541 <timer0_overflow_count+0x2>
-    31e0:	f0 90 42 05 	lds	r15, 0x0542	; 0x800542 <timer0_overflow_count+0x3>
-    31e4:	86 b5       	in	r24, 0x26	; 38
-    31e6:	a8 9b       	sbis	0x15, 0	; 21
-    31e8:	07 c0       	rjmp	.+14     	; 0x31f8 <delay+0x3c>
-    31ea:	8f 3f       	cpi	r24, 0xFF	; 255
-    31ec:	29 f0       	breq	.+10     	; 0x31f8 <delay+0x3c>
-    31ee:	2f ef       	ldi	r18, 0xFF	; 255
-    31f0:	c2 1a       	sub	r12, r18
-    31f2:	d2 0a       	sbc	r13, r18
-    31f4:	e2 0a       	sbc	r14, r18
-    31f6:	f2 0a       	sbc	r15, r18
-    31f8:	9f bf       	out	0x3f, r25	; 63
-    31fa:	fe 2c       	mov	r15, r14
-    31fc:	ed 2c       	mov	r14, r13
-    31fe:	dc 2c       	mov	r13, r12
-    3200:	cc 24       	eor	r12, r12
-    3202:	c8 0e       	add	r12, r24
-    3204:	d1 1c       	adc	r13, r1
-    3206:	e1 1c       	adc	r14, r1
-    3208:	f1 1c       	adc	r15, r1
-    320a:	cc 0c       	add	r12, r12
-    320c:	dd 1c       	adc	r13, r13
-    320e:	ee 1c       	adc	r14, r14
-    3210:	ff 1c       	adc	r15, r15
-    3212:	cc 0c       	add	r12, r12
-    3214:	dd 1c       	adc	r13, r13
-    3216:	ee 1c       	adc	r14, r14
-    3218:	ff 1c       	adc	r15, r15
-    321a:	81 14       	cp	r8, r1
-    321c:	91 04       	cpc	r9, r1
-    321e:	a1 04       	cpc	r10, r1
-    3220:	b1 04       	cpc	r11, r1
-    3222:	09 f4       	brne	.+2      	; 0x3226 <delay+0x6a>
-    3224:	3e c0       	rjmp	.+124    	; 0x32a2 <delay+0xe6>
-    3226:	0e 94 b0 19 	call	0x3360	; 0x3360 <yield>
-    322a:	3f b7       	in	r19, 0x3f	; 63
-    322c:	f8 94       	cli
-    322e:	80 91 3f 05 	lds	r24, 0x053F	; 0x80053f <timer0_overflow_count>
-    3232:	90 91 40 05 	lds	r25, 0x0540	; 0x800540 <timer0_overflow_count+0x1>
-    3236:	a0 91 41 05 	lds	r26, 0x0541	; 0x800541 <timer0_overflow_count+0x2>
-    323a:	b0 91 42 05 	lds	r27, 0x0542	; 0x800542 <timer0_overflow_count+0x3>
-    323e:	26 b5       	in	r18, 0x26	; 38
-    3240:	a8 9b       	sbis	0x15, 0	; 21
-    3242:	05 c0       	rjmp	.+10     	; 0x324e <delay+0x92>
-    3244:	2f 3f       	cpi	r18, 0xFF	; 255
-    3246:	19 f0       	breq	.+6      	; 0x324e <delay+0x92>
-    3248:	01 96       	adiw	r24, 0x01	; 1
-    324a:	a1 1d       	adc	r26, r1
-    324c:	b1 1d       	adc	r27, r1
-    324e:	3f bf       	out	0x3f, r19	; 63
-    3250:	ba 2f       	mov	r27, r26
-    3252:	a9 2f       	mov	r26, r25
-    3254:	98 2f       	mov	r25, r24
-    3256:	88 27       	eor	r24, r24
-    3258:	82 0f       	add	r24, r18
-    325a:	91 1d       	adc	r25, r1
-    325c:	a1 1d       	adc	r26, r1
-    325e:	b1 1d       	adc	r27, r1
-    3260:	88 0f       	add	r24, r24
-    3262:	99 1f       	adc	r25, r25
-    3264:	aa 1f       	adc	r26, r26
-    3266:	bb 1f       	adc	r27, r27
-    3268:	88 0f       	add	r24, r24
-    326a:	99 1f       	adc	r25, r25
-    326c:	aa 1f       	adc	r26, r26
-    326e:	bb 1f       	adc	r27, r27
-    3270:	8c 19       	sub	r24, r12
-    3272:	9d 09       	sbc	r25, r13
-    3274:	ae 09       	sbc	r26, r14
-    3276:	bf 09       	sbc	r27, r15
-    3278:	88 3e       	cpi	r24, 0xE8	; 232
-    327a:	93 40       	sbci	r25, 0x03	; 3
-    327c:	a1 05       	cpc	r26, r1
-    327e:	b1 05       	cpc	r27, r1
-    3280:	90 f2       	brcs	.-92     	; 0x3226 <delay+0x6a>
-    3282:	81 e0       	ldi	r24, 0x01	; 1
-    3284:	88 1a       	sub	r8, r24
-    3286:	91 08       	sbc	r9, r1
-    3288:	a1 08       	sbc	r10, r1
-    328a:	b1 08       	sbc	r11, r1
-    328c:	28 ee       	ldi	r18, 0xE8	; 232
-    328e:	c2 0e       	add	r12, r18
-    3290:	23 e0       	ldi	r18, 0x03	; 3
-    3292:	d2 1e       	adc	r13, r18
-    3294:	e1 1c       	adc	r14, r1
-    3296:	f1 1c       	adc	r15, r1
-    3298:	81 14       	cp	r8, r1
-    329a:	91 04       	cpc	r9, r1
-    329c:	a1 04       	cpc	r10, r1
-    329e:	b1 04       	cpc	r11, r1
-    32a0:	21 f6       	brne	.-120    	; 0x322a <delay+0x6e>
-    32a2:	ff 90       	pop	r15
-    32a4:	ef 90       	pop	r14
-    32a6:	df 90       	pop	r13
-    32a8:	cf 90       	pop	r12
-    32aa:	bf 90       	pop	r11
-    32ac:	af 90       	pop	r10
-    32ae:	9f 90       	pop	r9
-    32b0:	8f 90       	pop	r8
-    32b2:	08 95       	ret
+0000316e <Print::print(unsigned int, int)>:
+    316e:	9a 01       	movw	r18, r20
+    3170:	ab 01       	movw	r20, r22
+    3172:	70 e0       	ldi	r23, 0x00	; 0
+    3174:	60 e0       	ldi	r22, 0x00	; 0
+    3176:	0c 94 a3 18 	jmp	0x3146	; 0x3146 <Print::print(unsigned long, int)>
 
-000032b4 <init>:
-    32b4:	78 94       	sei
-    32b6:	84 b5       	in	r24, 0x24	; 36
-    32b8:	82 60       	ori	r24, 0x02	; 2
-    32ba:	84 bd       	out	0x24, r24	; 36
-    32bc:	84 b5       	in	r24, 0x24	; 36
-    32be:	81 60       	ori	r24, 0x01	; 1
-    32c0:	84 bd       	out	0x24, r24	; 36
-    32c2:	85 b5       	in	r24, 0x25	; 37
-    32c4:	82 60       	ori	r24, 0x02	; 2
-    32c6:	85 bd       	out	0x25, r24	; 37
-    32c8:	85 b5       	in	r24, 0x25	; 37
-    32ca:	81 60       	ori	r24, 0x01	; 1
-    32cc:	85 bd       	out	0x25, r24	; 37
-    32ce:	ee e6       	ldi	r30, 0x6E	; 110
-    32d0:	f0 e0       	ldi	r31, 0x00	; 0
-    32d2:	80 81       	ld	r24, Z
-    32d4:	81 60       	ori	r24, 0x01	; 1
-    32d6:	80 83       	st	Z, r24
-    32d8:	e1 e8       	ldi	r30, 0x81	; 129
-    32da:	f0 e0       	ldi	r31, 0x00	; 0
-    32dc:	10 82       	st	Z, r1
-    32de:	80 81       	ld	r24, Z
-    32e0:	82 60       	ori	r24, 0x02	; 2
-    32e2:	80 83       	st	Z, r24
-    32e4:	80 81       	ld	r24, Z
-    32e6:	81 60       	ori	r24, 0x01	; 1
-    32e8:	80 83       	st	Z, r24
-    32ea:	e0 e8       	ldi	r30, 0x80	; 128
-    32ec:	f0 e0       	ldi	r31, 0x00	; 0
-    32ee:	80 81       	ld	r24, Z
-    32f0:	81 60       	ori	r24, 0x01	; 1
-    32f2:	80 83       	st	Z, r24
-    32f4:	e1 e9       	ldi	r30, 0x91	; 145
-    32f6:	f0 e0       	ldi	r31, 0x00	; 0
-    32f8:	80 81       	ld	r24, Z
-    32fa:	82 60       	ori	r24, 0x02	; 2
-    32fc:	80 83       	st	Z, r24
-    32fe:	80 81       	ld	r24, Z
-    3300:	81 60       	ori	r24, 0x01	; 1
-    3302:	80 83       	st	Z, r24
-    3304:	e0 e9       	ldi	r30, 0x90	; 144
-    3306:	f0 e0       	ldi	r31, 0x00	; 0
-    3308:	80 81       	ld	r24, Z
-    330a:	81 60       	ori	r24, 0x01	; 1
-    330c:	80 83       	st	Z, r24
-    330e:	e1 ec       	ldi	r30, 0xC1	; 193
-    3310:	f0 e0       	ldi	r31, 0x00	; 0
-    3312:	80 81       	ld	r24, Z
-    3314:	84 60       	ori	r24, 0x04	; 4
-    3316:	80 83       	st	Z, r24
-    3318:	80 81       	ld	r24, Z
-    331a:	82 60       	ori	r24, 0x02	; 2
-    331c:	80 83       	st	Z, r24
-    331e:	80 81       	ld	r24, Z
-    3320:	81 60       	ori	r24, 0x01	; 1
-    3322:	80 83       	st	Z, r24
-    3324:	e3 ec       	ldi	r30, 0xC3	; 195
-    3326:	f0 e0       	ldi	r31, 0x00	; 0
-    3328:	80 81       	ld	r24, Z
-    332a:	81 60       	ori	r24, 0x01	; 1
-    332c:	80 83       	st	Z, r24
-    332e:	e0 ec       	ldi	r30, 0xC0	; 192
-    3330:	f0 e0       	ldi	r31, 0x00	; 0
-    3332:	80 81       	ld	r24, Z
-    3334:	82 60       	ori	r24, 0x02	; 2
-    3336:	80 83       	st	Z, r24
-    3338:	e2 ec       	ldi	r30, 0xC2	; 194
-    333a:	f0 e0       	ldi	r31, 0x00	; 0
-    333c:	80 81       	ld	r24, Z
-    333e:	81 60       	ori	r24, 0x01	; 1
-    3340:	80 83       	st	Z, r24
-    3342:	ea e7       	ldi	r30, 0x7A	; 122
-    3344:	f0 e0       	ldi	r31, 0x00	; 0
-    3346:	80 81       	ld	r24, Z
-    3348:	84 60       	ori	r24, 0x04	; 4
-    334a:	80 83       	st	Z, r24
-    334c:	80 81       	ld	r24, Z
-    334e:	82 60       	ori	r24, 0x02	; 2
-    3350:	80 83       	st	Z, r24
-    3352:	80 81       	ld	r24, Z
-    3354:	81 60       	ori	r24, 0x01	; 1
-    3356:	80 83       	st	Z, r24
-    3358:	80 81       	ld	r24, Z
-    335a:	80 68       	ori	r24, 0x80	; 128
-    335c:	80 83       	st	Z, r24
-    335e:	08 95       	ret
+0000317a <__vector_23>:
+    317a:	1f 92       	push	r1
+    317c:	0f 92       	push	r0
+    317e:	0f b6       	in	r0, 0x3f	; 63
+    3180:	0f 92       	push	r0
+    3182:	11 24       	eor	r1, r1
+    3184:	2f 93       	push	r18
+    3186:	3f 93       	push	r19
+    3188:	8f 93       	push	r24
+    318a:	9f 93       	push	r25
+    318c:	af 93       	push	r26
+    318e:	bf 93       	push	r27
+    3190:	80 91 3b 05 	lds	r24, 0x053B	; 0x80053b <timer0_millis>
+    3194:	90 91 3c 05 	lds	r25, 0x053C	; 0x80053c <timer0_millis+0x1>
+    3198:	a0 91 3d 05 	lds	r26, 0x053D	; 0x80053d <timer0_millis+0x2>
+    319c:	b0 91 3e 05 	lds	r27, 0x053E	; 0x80053e <timer0_millis+0x3>
+    31a0:	30 91 3a 05 	lds	r19, 0x053A	; 0x80053a <timer0_fract>
+    31a4:	23 e0       	ldi	r18, 0x03	; 3
+    31a6:	23 0f       	add	r18, r19
+    31a8:	2d 37       	cpi	r18, 0x7D	; 125
+    31aa:	68 f1       	brcs	.+90     	; 0x3206 <__vector_23+0x8c>
+    31ac:	26 e8       	ldi	r18, 0x86	; 134
+    31ae:	23 0f       	add	r18, r19
+    31b0:	02 96       	adiw	r24, 0x02	; 2
+    31b2:	a1 1d       	adc	r26, r1
+    31b4:	b1 1d       	adc	r27, r1
+    31b6:	20 93 3a 05 	sts	0x053A, r18	; 0x80053a <timer0_fract>
+    31ba:	80 93 3b 05 	sts	0x053B, r24	; 0x80053b <timer0_millis>
+    31be:	90 93 3c 05 	sts	0x053C, r25	; 0x80053c <timer0_millis+0x1>
+    31c2:	a0 93 3d 05 	sts	0x053D, r26	; 0x80053d <timer0_millis+0x2>
+    31c6:	b0 93 3e 05 	sts	0x053E, r27	; 0x80053e <timer0_millis+0x3>
+    31ca:	80 91 3f 05 	lds	r24, 0x053F	; 0x80053f <timer0_overflow_count>
+    31ce:	90 91 40 05 	lds	r25, 0x0540	; 0x800540 <timer0_overflow_count+0x1>
+    31d2:	a0 91 41 05 	lds	r26, 0x0541	; 0x800541 <timer0_overflow_count+0x2>
+    31d6:	b0 91 42 05 	lds	r27, 0x0542	; 0x800542 <timer0_overflow_count+0x3>
+    31da:	01 96       	adiw	r24, 0x01	; 1
+    31dc:	a1 1d       	adc	r26, r1
+    31de:	b1 1d       	adc	r27, r1
+    31e0:	80 93 3f 05 	sts	0x053F, r24	; 0x80053f <timer0_overflow_count>
+    31e4:	90 93 40 05 	sts	0x0540, r25	; 0x800540 <timer0_overflow_count+0x1>
+    31e8:	a0 93 41 05 	sts	0x0541, r26	; 0x800541 <timer0_overflow_count+0x2>
+    31ec:	b0 93 42 05 	sts	0x0542, r27	; 0x800542 <timer0_overflow_count+0x3>
+    31f0:	bf 91       	pop	r27
+    31f2:	af 91       	pop	r26
+    31f4:	9f 91       	pop	r25
+    31f6:	8f 91       	pop	r24
+    31f8:	3f 91       	pop	r19
+    31fa:	2f 91       	pop	r18
+    31fc:	0f 90       	pop	r0
+    31fe:	0f be       	out	0x3f, r0	; 63
+    3200:	0f 90       	pop	r0
+    3202:	1f 90       	pop	r1
+    3204:	18 95       	reti
+    3206:	01 96       	adiw	r24, 0x01	; 1
+    3208:	a1 1d       	adc	r26, r1
+    320a:	b1 1d       	adc	r27, r1
+    320c:	d4 cf       	rjmp	.-88     	; 0x31b6 <__vector_23+0x3c>
 
-00003360 <yield>:
-    3360:	08 95       	ret
+0000320e <delay>:
+    320e:	8f 92       	push	r8
+    3210:	9f 92       	push	r9
+    3212:	af 92       	push	r10
+    3214:	bf 92       	push	r11
+    3216:	cf 92       	push	r12
+    3218:	df 92       	push	r13
+    321a:	ef 92       	push	r14
+    321c:	ff 92       	push	r15
+    321e:	4b 01       	movw	r8, r22
+    3220:	5c 01       	movw	r10, r24
+    3222:	9f b7       	in	r25, 0x3f	; 63
+    3224:	f8 94       	cli
+    3226:	c0 90 3f 05 	lds	r12, 0x053F	; 0x80053f <timer0_overflow_count>
+    322a:	d0 90 40 05 	lds	r13, 0x0540	; 0x800540 <timer0_overflow_count+0x1>
+    322e:	e0 90 41 05 	lds	r14, 0x0541	; 0x800541 <timer0_overflow_count+0x2>
+    3232:	f0 90 42 05 	lds	r15, 0x0542	; 0x800542 <timer0_overflow_count+0x3>
+    3236:	86 b5       	in	r24, 0x26	; 38
+    3238:	a8 9b       	sbis	0x15, 0	; 21
+    323a:	07 c0       	rjmp	.+14     	; 0x324a <delay+0x3c>
+    323c:	8f 3f       	cpi	r24, 0xFF	; 255
+    323e:	29 f0       	breq	.+10     	; 0x324a <delay+0x3c>
+    3240:	2f ef       	ldi	r18, 0xFF	; 255
+    3242:	c2 1a       	sub	r12, r18
+    3244:	d2 0a       	sbc	r13, r18
+    3246:	e2 0a       	sbc	r14, r18
+    3248:	f2 0a       	sbc	r15, r18
+    324a:	9f bf       	out	0x3f, r25	; 63
+    324c:	fe 2c       	mov	r15, r14
+    324e:	ed 2c       	mov	r14, r13
+    3250:	dc 2c       	mov	r13, r12
+    3252:	cc 24       	eor	r12, r12
+    3254:	c8 0e       	add	r12, r24
+    3256:	d1 1c       	adc	r13, r1
+    3258:	e1 1c       	adc	r14, r1
+    325a:	f1 1c       	adc	r15, r1
+    325c:	cc 0c       	add	r12, r12
+    325e:	dd 1c       	adc	r13, r13
+    3260:	ee 1c       	adc	r14, r14
+    3262:	ff 1c       	adc	r15, r15
+    3264:	cc 0c       	add	r12, r12
+    3266:	dd 1c       	adc	r13, r13
+    3268:	ee 1c       	adc	r14, r14
+    326a:	ff 1c       	adc	r15, r15
+    326c:	81 14       	cp	r8, r1
+    326e:	91 04       	cpc	r9, r1
+    3270:	a1 04       	cpc	r10, r1
+    3272:	b1 04       	cpc	r11, r1
+    3274:	09 f4       	brne	.+2      	; 0x3278 <delay+0x6a>
+    3276:	3e c0       	rjmp	.+124    	; 0x32f4 <delay+0xe6>
+    3278:	0e 94 d9 19 	call	0x33b2	; 0x33b2 <yield>
+    327c:	3f b7       	in	r19, 0x3f	; 63
+    327e:	f8 94       	cli
+    3280:	80 91 3f 05 	lds	r24, 0x053F	; 0x80053f <timer0_overflow_count>
+    3284:	90 91 40 05 	lds	r25, 0x0540	; 0x800540 <timer0_overflow_count+0x1>
+    3288:	a0 91 41 05 	lds	r26, 0x0541	; 0x800541 <timer0_overflow_count+0x2>
+    328c:	b0 91 42 05 	lds	r27, 0x0542	; 0x800542 <timer0_overflow_count+0x3>
+    3290:	26 b5       	in	r18, 0x26	; 38
+    3292:	a8 9b       	sbis	0x15, 0	; 21
+    3294:	05 c0       	rjmp	.+10     	; 0x32a0 <delay+0x92>
+    3296:	2f 3f       	cpi	r18, 0xFF	; 255
+    3298:	19 f0       	breq	.+6      	; 0x32a0 <delay+0x92>
+    329a:	01 96       	adiw	r24, 0x01	; 1
+    329c:	a1 1d       	adc	r26, r1
+    329e:	b1 1d       	adc	r27, r1
+    32a0:	3f bf       	out	0x3f, r19	; 63
+    32a2:	ba 2f       	mov	r27, r26
+    32a4:	a9 2f       	mov	r26, r25
+    32a6:	98 2f       	mov	r25, r24
+    32a8:	88 27       	eor	r24, r24
+    32aa:	82 0f       	add	r24, r18
+    32ac:	91 1d       	adc	r25, r1
+    32ae:	a1 1d       	adc	r26, r1
+    32b0:	b1 1d       	adc	r27, r1
+    32b2:	88 0f       	add	r24, r24
+    32b4:	99 1f       	adc	r25, r25
+    32b6:	aa 1f       	adc	r26, r26
+    32b8:	bb 1f       	adc	r27, r27
+    32ba:	88 0f       	add	r24, r24
+    32bc:	99 1f       	adc	r25, r25
+    32be:	aa 1f       	adc	r26, r26
+    32c0:	bb 1f       	adc	r27, r27
+    32c2:	8c 19       	sub	r24, r12
+    32c4:	9d 09       	sbc	r25, r13
+    32c6:	ae 09       	sbc	r26, r14
+    32c8:	bf 09       	sbc	r27, r15
+    32ca:	88 3e       	cpi	r24, 0xE8	; 232
+    32cc:	93 40       	sbci	r25, 0x03	; 3
+    32ce:	a1 05       	cpc	r26, r1
+    32d0:	b1 05       	cpc	r27, r1
+    32d2:	90 f2       	brcs	.-92     	; 0x3278 <delay+0x6a>
+    32d4:	81 e0       	ldi	r24, 0x01	; 1
+    32d6:	88 1a       	sub	r8, r24
+    32d8:	91 08       	sbc	r9, r1
+    32da:	a1 08       	sbc	r10, r1
+    32dc:	b1 08       	sbc	r11, r1
+    32de:	28 ee       	ldi	r18, 0xE8	; 232
+    32e0:	c2 0e       	add	r12, r18
+    32e2:	23 e0       	ldi	r18, 0x03	; 3
+    32e4:	d2 1e       	adc	r13, r18
+    32e6:	e1 1c       	adc	r14, r1
+    32e8:	f1 1c       	adc	r15, r1
+    32ea:	81 14       	cp	r8, r1
+    32ec:	91 04       	cpc	r9, r1
+    32ee:	a1 04       	cpc	r10, r1
+    32f0:	b1 04       	cpc	r11, r1
+    32f2:	21 f6       	brne	.-120    	; 0x327c <delay+0x6e>
+    32f4:	ff 90       	pop	r15
+    32f6:	ef 90       	pop	r14
+    32f8:	df 90       	pop	r13
+    32fa:	cf 90       	pop	r12
+    32fc:	bf 90       	pop	r11
+    32fe:	af 90       	pop	r10
+    3300:	9f 90       	pop	r9
+    3302:	8f 90       	pop	r8
+    3304:	08 95       	ret
 
-00003362 <__udivmodsi4>:
-    3362:	a1 e2       	ldi	r26, 0x21	; 33
-    3364:	1a 2e       	mov	r1, r26
-    3366:	aa 1b       	sub	r26, r26
-    3368:	bb 1b       	sub	r27, r27
-    336a:	fd 01       	movw	r30, r26
-    336c:	0d c0       	rjmp	.+26     	; 0x3388 <__udivmodsi4_ep>
+00003306 <init>:
+    3306:	78 94       	sei
+    3308:	84 b5       	in	r24, 0x24	; 36
+    330a:	82 60       	ori	r24, 0x02	; 2
+    330c:	84 bd       	out	0x24, r24	; 36
+    330e:	84 b5       	in	r24, 0x24	; 36
+    3310:	81 60       	ori	r24, 0x01	; 1
+    3312:	84 bd       	out	0x24, r24	; 36
+    3314:	85 b5       	in	r24, 0x25	; 37
+    3316:	82 60       	ori	r24, 0x02	; 2
+    3318:	85 bd       	out	0x25, r24	; 37
+    331a:	85 b5       	in	r24, 0x25	; 37
+    331c:	81 60       	ori	r24, 0x01	; 1
+    331e:	85 bd       	out	0x25, r24	; 37
+    3320:	ee e6       	ldi	r30, 0x6E	; 110
+    3322:	f0 e0       	ldi	r31, 0x00	; 0
+    3324:	80 81       	ld	r24, Z
+    3326:	81 60       	ori	r24, 0x01	; 1
+    3328:	80 83       	st	Z, r24
+    332a:	e1 e8       	ldi	r30, 0x81	; 129
+    332c:	f0 e0       	ldi	r31, 0x00	; 0
+    332e:	10 82       	st	Z, r1
+    3330:	80 81       	ld	r24, Z
+    3332:	82 60       	ori	r24, 0x02	; 2
+    3334:	80 83       	st	Z, r24
+    3336:	80 81       	ld	r24, Z
+    3338:	81 60       	ori	r24, 0x01	; 1
+    333a:	80 83       	st	Z, r24
+    333c:	e0 e8       	ldi	r30, 0x80	; 128
+    333e:	f0 e0       	ldi	r31, 0x00	; 0
+    3340:	80 81       	ld	r24, Z
+    3342:	81 60       	ori	r24, 0x01	; 1
+    3344:	80 83       	st	Z, r24
+    3346:	e1 e9       	ldi	r30, 0x91	; 145
+    3348:	f0 e0       	ldi	r31, 0x00	; 0
+    334a:	80 81       	ld	r24, Z
+    334c:	82 60       	ori	r24, 0x02	; 2
+    334e:	80 83       	st	Z, r24
+    3350:	80 81       	ld	r24, Z
+    3352:	81 60       	ori	r24, 0x01	; 1
+    3354:	80 83       	st	Z, r24
+    3356:	e0 e9       	ldi	r30, 0x90	; 144
+    3358:	f0 e0       	ldi	r31, 0x00	; 0
+    335a:	80 81       	ld	r24, Z
+    335c:	81 60       	ori	r24, 0x01	; 1
+    335e:	80 83       	st	Z, r24
+    3360:	e1 ec       	ldi	r30, 0xC1	; 193
+    3362:	f0 e0       	ldi	r31, 0x00	; 0
+    3364:	80 81       	ld	r24, Z
+    3366:	84 60       	ori	r24, 0x04	; 4
+    3368:	80 83       	st	Z, r24
+    336a:	80 81       	ld	r24, Z
+    336c:	82 60       	ori	r24, 0x02	; 2
+    336e:	80 83       	st	Z, r24
+    3370:	80 81       	ld	r24, Z
+    3372:	81 60       	ori	r24, 0x01	; 1
+    3374:	80 83       	st	Z, r24
+    3376:	e3 ec       	ldi	r30, 0xC3	; 195
+    3378:	f0 e0       	ldi	r31, 0x00	; 0
+    337a:	80 81       	ld	r24, Z
+    337c:	81 60       	ori	r24, 0x01	; 1
+    337e:	80 83       	st	Z, r24
+    3380:	e0 ec       	ldi	r30, 0xC0	; 192
+    3382:	f0 e0       	ldi	r31, 0x00	; 0
+    3384:	80 81       	ld	r24, Z
+    3386:	82 60       	ori	r24, 0x02	; 2
+    3388:	80 83       	st	Z, r24
+    338a:	e2 ec       	ldi	r30, 0xC2	; 194
+    338c:	f0 e0       	ldi	r31, 0x00	; 0
+    338e:	80 81       	ld	r24, Z
+    3390:	81 60       	ori	r24, 0x01	; 1
+    3392:	80 83       	st	Z, r24
+    3394:	ea e7       	ldi	r30, 0x7A	; 122
+    3396:	f0 e0       	ldi	r31, 0x00	; 0
+    3398:	80 81       	ld	r24, Z
+    339a:	84 60       	ori	r24, 0x04	; 4
+    339c:	80 83       	st	Z, r24
+    339e:	80 81       	ld	r24, Z
+    33a0:	82 60       	ori	r24, 0x02	; 2
+    33a2:	80 83       	st	Z, r24
+    33a4:	80 81       	ld	r24, Z
+    33a6:	81 60       	ori	r24, 0x01	; 1
+    33a8:	80 83       	st	Z, r24
+    33aa:	80 81       	ld	r24, Z
+    33ac:	80 68       	ori	r24, 0x80	; 128
+    33ae:	80 83       	st	Z, r24
+    33b0:	08 95       	ret
 
-0000336e <__udivmodsi4_loop>:
-    336e:	aa 1f       	adc	r26, r26
-    3370:	bb 1f       	adc	r27, r27
-    3372:	ee 1f       	adc	r30, r30
-    3374:	ff 1f       	adc	r31, r31
-    3376:	a2 17       	cp	r26, r18
-    3378:	b3 07       	cpc	r27, r19
-    337a:	e4 07       	cpc	r30, r20
-    337c:	f5 07       	cpc	r31, r21
-    337e:	20 f0       	brcs	.+8      	; 0x3388 <__udivmodsi4_ep>
-    3380:	a2 1b       	sub	r26, r18
-    3382:	b3 0b       	sbc	r27, r19
-    3384:	e4 0b       	sbc	r30, r20
-    3386:	f5 0b       	sbc	r31, r21
+000033b2 <yield>:
+    33b2:	08 95       	ret
 
-00003388 <__udivmodsi4_ep>:
-    3388:	66 1f       	adc	r22, r22
-    338a:	77 1f       	adc	r23, r23
-    338c:	88 1f       	adc	r24, r24
-    338e:	99 1f       	adc	r25, r25
-    3390:	1a 94       	dec	r1
-    3392:	69 f7       	brne	.-38     	; 0x336e <__udivmodsi4_loop>
-    3394:	60 95       	com	r22
-    3396:	70 95       	com	r23
-    3398:	80 95       	com	r24
-    339a:	90 95       	com	r25
-    339c:	9b 01       	movw	r18, r22
-    339e:	ac 01       	movw	r20, r24
-    33a0:	bd 01       	movw	r22, r26
-    33a2:	cf 01       	movw	r24, r30
-    33a4:	08 95       	ret
+000033b4 <__udivmodsi4>:
+    33b4:	a1 e2       	ldi	r26, 0x21	; 33
+    33b6:	1a 2e       	mov	r1, r26
+    33b8:	aa 1b       	sub	r26, r26
+    33ba:	bb 1b       	sub	r27, r27
+    33bc:	fd 01       	movw	r30, r26
+    33be:	0d c0       	rjmp	.+26     	; 0x33da <__udivmodsi4_ep>
 
-000033a6 <__tablejump2__>:
-    33a6:	ee 0f       	add	r30, r30
-    33a8:	ff 1f       	adc	r31, r31
-    33aa:	05 90       	lpm	r0, Z+
-    33ac:	f4 91       	lpm	r31, Z
-    33ae:	e0 2d       	mov	r30, r0
-    33b0:	09 94       	ijmp
+000033c0 <__udivmodsi4_loop>:
+    33c0:	aa 1f       	adc	r26, r26
+    33c2:	bb 1f       	adc	r27, r27
+    33c4:	ee 1f       	adc	r30, r30
+    33c6:	ff 1f       	adc	r31, r31
+    33c8:	a2 17       	cp	r26, r18
+    33ca:	b3 07       	cpc	r27, r19
+    33cc:	e4 07       	cpc	r30, r20
+    33ce:	f5 07       	cpc	r31, r21
+    33d0:	20 f0       	brcs	.+8      	; 0x33da <__udivmodsi4_ep>
+    33d2:	a2 1b       	sub	r26, r18
+    33d4:	b3 0b       	sbc	r27, r19
+    33d6:	e4 0b       	sbc	r30, r20
+    33d8:	f5 0b       	sbc	r31, r21
 
-000033b2 <_exit>:
-    33b2:	f8 94       	cli
+000033da <__udivmodsi4_ep>:
+    33da:	66 1f       	adc	r22, r22
+    33dc:	77 1f       	adc	r23, r23
+    33de:	88 1f       	adc	r24, r24
+    33e0:	99 1f       	adc	r25, r25
+    33e2:	1a 94       	dec	r1
+    33e4:	69 f7       	brne	.-38     	; 0x33c0 <__udivmodsi4_loop>
+    33e6:	60 95       	com	r22
+    33e8:	70 95       	com	r23
+    33ea:	80 95       	com	r24
+    33ec:	90 95       	com	r25
+    33ee:	9b 01       	movw	r18, r22
+    33f0:	ac 01       	movw	r20, r24
+    33f2:	bd 01       	movw	r22, r26
+    33f4:	cf 01       	movw	r24, r30
+    33f6:	08 95       	ret
 
-000033b4 <__stop_program>:
-    33b4:	ff cf       	rjmp	.-2      	; 0x33b4 <__stop_program>
+000033f8 <__tablejump2__>:
+    33f8:	ee 0f       	add	r30, r30
+    33fa:	ff 1f       	adc	r31, r31
+    33fc:	05 90       	lpm	r0, Z+
+    33fe:	f4 91       	lpm	r31, Z
+    3400:	e0 2d       	mov	r30, r0
+    3402:	09 94       	ijmp
+
+00003404 <_exit>:
+    3404:	f8 94       	cli
+
+00003406 <__stop_program>:
+    3406:	ff cf       	rjmp	.-2      	; 0x3406 <__stop_program>

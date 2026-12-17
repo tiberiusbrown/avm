@@ -63,10 +63,6 @@ bool sprite_effects()
 }
 
 // These two workloads intentionally time the compatibility fallbacks on AVM.
-#ifdef __AVM__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wuser-defined-warnings"
-#endif
 bool separate_masks()
 {
     arduboy.fillScreen(WHITE);
@@ -86,6 +82,3 @@ bool raw_bitmaps()
     benchmark_break();
     return arduboy.getPixel(0, 7) && !arduboy.getPixel(6, 7);
 }
-#ifdef __AVM__
-#pragma clang diagnostic pop
-#endif

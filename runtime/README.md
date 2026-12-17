@@ -334,7 +334,8 @@ interpreter with the `eeprom_program` service for updates.
   2× sprites from the original 5-column glyphs, preserving the 12×16 character
   cell. Larger and inverted glyphs draw scaled bitmap runs into the framebuffer.
 - `print` accepts RAM C strings, `F()` strings, characters, integers,
-  and `double`. AVM's formatter handles bases 2, 8, 10, and 16 and
+  and `double`. It copies flash strings through a 16-byte RAM buffer.
+  AVM's formatter handles bases 2, 8, 10, and 16 and
   fixed-point floating output. Floating precision is clamped to 0–9 places
   and rounding and special values follow AVM's formatter. Other bases from
   2 through 36 use guest integer conversion.

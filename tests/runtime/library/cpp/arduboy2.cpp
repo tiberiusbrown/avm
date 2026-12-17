@@ -303,6 +303,28 @@ const uint8_t PROGMEM paged_mask[] = {
     return 0;
 }
 
+[[gnu::noinline]] static int check_flash_print()
+{
+    arduboy.clear();
+    arduboy.setTextSize(1);
+    arduboy.setTextWrap(false);
+    CHECK(arduboy.print(F("")) == 0 && arduboy.getCursorX() == 0);
+    CHECK(arduboy.print(F("1234567890123456")) == 16 && arduboy.getCursorX() == 96);
+
+    arduboy.clear();
+    CHECK(arduboy.print(F("123456789012345\r\nL")) == 18);
+    CHECK(arduboy.getCursorX() == 6 && arduboy.getCursorY() == 8);
+    CHECK(arduboy.getPixel(0, 8) && !arduboy.getPixel(5, 15));
+
+    arduboy.clear();
+    arduboy.setTextRawMode(true);
+    CHECK(arduboy.print(F("                \xdb")) == 17);
+    CHECK(arduboy.getCursorX() == 102 && arduboy.getCursorY() == 0);
+    CHECK(arduboy.getBuffer()[96] == 0xff && arduboy.getBuffer()[101] == 0);
+    arduboy.setTextRawMode(false);
+    return 0;
+}
+
 [[gnu::noinline]] static int check_text_and_display()
 {
     arduboy.clear();
@@ -372,7 +394,8 @@ extern "C" int avm_test_main()
 {
     if(check_graphics() || check_shape_edges() || check_bitmap_pages() ||
        check_filled_shapes() || check_clipped_lines() || check_shape_sprites() ||
-       check_text_and_display() || check_raw_text() || check_double_size_text())
+       check_text_and_display() || check_raw_text() || check_double_size_text() ||
+       check_flash_print())
         return 1;
 
     arduboy.setFrameRate(100);

@@ -123,7 +123,7 @@ LOAD /home/brown/avm/build/interp/interp.o
 .rela.plt
  *(.rela.plt)
 
-.text           0x0000000000000000     0x6dcc
+.text           0x0000000000000000     0x6dd8
  *(.vectors)
  *(.vectors)
  *(.progmem.gcc*)
@@ -170,14 +170,14 @@ LOAD /home/brown/avm/build/interp/interp.o
  *(.init9)
  *(.init9)
  *(.text)
- .text          0x0000000000000000     0x6dcc /home/brown/avm/build/interp/interp.o
+ .text          0x0000000000000000     0x6dd8 /home/brown/avm/build/interp/interp.o
                 0x0000000000000000                __vectors
                 0x0000000000000200                primary_table
                 0x0000000000000200                abvm_interp
-                0x000000000000430c                draw_bitmap_seek_func
-                0x0000000000006dcc                . = ALIGN (0x2)
+                0x0000000000004318                draw_bitmap_seek_func
+                0x0000000000006dd8                . = ALIGN (0x2)
  *(.text.*)
-                0x0000000000006dcc                . = ALIGN (0x2)
+                0x0000000000006dd8                . = ALIGN (0x2)
  *(.fini9)
  *(.fini9)
  *(.fini8)
@@ -198,9 +198,9 @@ LOAD /home/brown/avm/build/interp/interp.o
  *(.fini1)
  *(.fini0)
  *(.fini0)
-                0x0000000000006dcc                _etext = .
+                0x0000000000006dd8                _etext = .
 
-.data           0x0000000000800a0b        0x1 load address 0x0000000000006dcc
+.data           0x0000000000800a0b        0x1 load address 0x0000000000006dd8
                 [!provide]                        PROVIDE (__data_start, .)
  *(.data)
  *(.data*)
@@ -219,8 +219,8 @@ LOAD /home/brown/avm/build/interp/interp.o
  *(.bss*)
  *(COMMON)
                 [!provide]                        PROVIDE (__bss_end, .)
-                0x0000000000006dcc                __data_load_start = LOADADDR (.data)
-                0x0000000000006dcd                __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x0000000000006dd8                __data_load_start = LOADADDR (.data)
+                0x0000000000006dd9                __data_load_end = (__data_load_start + SIZEOF (.data))
 
 .noinit         0x0000000000800a0c        0x0
                 [!provide]                        PROVIDE (__noinit_start, .)

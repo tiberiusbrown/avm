@@ -24,11 +24,11 @@ Numerical semantics and precision policy are described in the [math runtime guid
 
 ## Arduboy2 AVM and native AVR comparison
 
-`avm_bench_run` builds the same [16 Arduboy2 workloads](arduboy2/workloads.inc)
+`avm_bench_run` builds the same [17 Arduboy2 workloads](arduboy2/workloads.inc)
 against the AVM runtime wrapper and against the native AVR library. The cases
 cover input edges, enemy behavior, physics, particles, tile and sprite
 rendering, fallback bitmap paths, HUD graphics, numeric and scaled text,
-display transfer, and a combined frame.
+fullscreen fill, display transfer, and a combined frame.
 
 The native build uses `avr-g++ -O2` for the ATmega32U4 with
 [Arduboy2 6.0.0](https://downloads.arduino.cc/libraries/github.com/MLXXXp/Arduboy2-6.0.0.zip) and
@@ -48,8 +48,9 @@ Each result subtracts its own adjacent-break overhead. Measurements exclude
 boot, workload setup, and result checks. Interrupts are disabled after boot
 to keep the comparison independent of timer interrupt phase.
 
-The report is written to `build/bench/results/cycles_arduboy2.md`. Ratios
-above 1 mean the AVM case took more cycles. The
+The report is written to `build/bench/results/cycles_arduboy2.md` and sorts
+workloads by descending AVM / AVR cycle ratio. Ratios above 1 mean the AVM
+case took more cycles. The
 [reference report](reference/cycles_arduboy2.md) and both disassemblies
 are refreshed by `avm_bench_update`.
 

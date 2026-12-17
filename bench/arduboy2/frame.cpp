@@ -48,3 +48,15 @@ bool game_frame()
     benchmark_break();
     return player_x == 51 && points == 3 && arduboy.getPixel(51, 40);
 }
+
+bool framebuffer_fill()
+{
+    arduboy.clear();
+    benchmark_break();
+    arduboy.fillScreen(WHITE);
+    benchmark_break();
+    for(uint16_t i = 0; i < sizeof(Arduboy2::sBuffer); ++i)
+        if(arduboy.getBuffer()[i] != 0xff)
+            return false;
+    return true;
+}

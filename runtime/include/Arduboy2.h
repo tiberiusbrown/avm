@@ -26,6 +26,8 @@
 #define HEX 16
 
 #define AVM_ARDUBOY2_UNAVAILABLE(message) __attribute__((unavailable(message)))
+#define AVM_ARDUBOY2_GUEST_WARNING(condition, message) \
+    __attribute__((diagnose_if(condition, message, "warning")))
 
 class String;
 class Printable;
@@ -137,35 +139,48 @@ public:
     static void display() { avm_display(false); }
     static void display(bool clear) { avm_display(clear); }
     static void clear();
-    static void fillScreen(uint8_t color = WHITE);
-    static void drawPixel(int16_t x, int16_t y, uint8_t color = WHITE);
-    static uint8_t getPixel(uint8_t x, uint8_t y);
+    static void fillScreen(uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "fillScreen with inversion renders in AVM guest code");
+    static void drawPixel(int16_t x, int16_t y, uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(true,
+            "drawPixel renders in AVM guest code. Use native sprite or rectangle drawing for groups of pixels");
+    static uint8_t getPixel(uint8_t x, uint8_t y)
+        AVM_ARDUBOY2_GUEST_WARNING(true,
+            "getPixel reads the framebuffer in AVM guest code. Use getBuffer for bulk reads");
     static void drawFastHLine(int16_t x, int16_t y, uint8_t w, uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "drawFastHLine with inversion renders in AVM guest code")
     {
         fillRect(x, y, w, 1, color);
     }
     static void drawFastVLine(int16_t x, int16_t y, uint8_t h, uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "drawFastVLine with inversion renders in AVM guest code")
     {
         fillRect(x, y, 1, h, color);
     }
     static void drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
-                         uint8_t color = WHITE);
+                         uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(true,
+            "drawLine renders in AVM guest code. Use drawFastHLine or drawFastVLine for solid axis-aligned lines");
     static void drawRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
-                         uint8_t color = WHITE);
+                         uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "drawRect with inversion renders in AVM guest code");
     static void fillRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
-                         uint8_t color = WHITE);
-    static void drawCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE);
-    static void fillCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE);
+                         uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(color > WHITE, "fillRect with inversion renders in AVM guest code");
+    static void drawCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(true,
+            "drawCircle renders in AVM guest code. Use a sprite for frequently drawn circles");
+    static void fillCircle(int16_t x, int16_t y, uint8_t r, uint8_t color = WHITE)
+        AVM_ARDUBOY2_GUEST_WARNING(true,
+            "fillCircle renders in AVM guest code. Use a sprite for frequently drawn circles");
     static void drawBitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
                            uint8_t w, uint8_t h, uint8_t color = WHITE)
-        __attribute__((diagnose_if(true,
-            "drawBitmap renders in AVM guest code; add a sprite header and use Sprites::drawSelfMasked or Sprites::drawErase for frequent draws",
-            "warning")));
+        AVM_ARDUBOY2_GUEST_WARNING(true,
+            "drawBitmap renders in AVM guest code; add a sprite header and use Sprites::drawSelfMasked or Sprites::drawErase for frequent draws");
     static void drawSlowXYBitmap(int16_t x, int16_t y, const uint8_t PROGMEM *bitmap,
                                  uint8_t w, uint8_t h, uint8_t color = WHITE)
-        __attribute__((diagnose_if(true,
-            "drawSlowXYBitmap renders in AVM guest code; convert the asset to page-major Sprites format for frequent draws",
-            "warning")));
+        AVM_ARDUBOY2_GUEST_WARNING(true,
+            "drawSlowXYBitmap renders in AVM guest code; convert the asset to page-major Sprites format for frequent draws");
 
     static bool collide(Point point, Rect rect);
     static bool collide(Rect a, Rect b);
@@ -269,7 +284,9 @@ public:
     static constexpr uint8_t getLineSpacing(uint8_t = 1) { return 0; }
 
     static void drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t bg,
-                         uint8_t size);
+                         uint8_t size)
+        AVM_ARDUBOY2_GUEST_WARNING(size && (size > 1 || color > WHITE || bg > WHITE),
+            "drawChar with scaling or inversion renders in AVM guest code");
     size_t write(uint8_t c);
     size_t write(const uint8_t *buffer, size_t size);
     size_t write(const char *str) { return print(str); }
@@ -316,5 +333,6 @@ private:
 };
 
 #undef AVM_ARDUBOY2_UNAVAILABLE
+#undef AVM_ARDUBOY2_GUEST_WARNING
 
 #endif

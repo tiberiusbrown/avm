@@ -270,13 +270,16 @@ and `SpritesB` share the AVM sprite implementation, using the
 Keep unused bits in the final page of masked or erase sprites zero. For
 interleaved plus-mask assets, each image bit must be covered by its mask.
 `drawBitmap` accepts a page-major bitmap without a dimension header.
+It and `drawExternalMask` blend complete bytes within each framebuffer page.
 `drawSlowXYBitmap` accepts packed, most-significant-bit-first rows.
-The compiler warns for `drawExternalMask`, `drawBitmap`, and
-`drawSlowXYBitmap` because these methods render in guest code. For frequent
+The compiler emits `-Wuser-defined-warnings` for guest drawing paths.
+These include per-pixel access, `drawLine`, `drawCircle`, `fillCircle`,
+`drawExternalMask`, `drawBitmap`, and `drawSlowXYBitmap`. When the arguments
+are known at compile time, it also warns for inverted screen fills, rectangles,
+or fast lines, and for scaled or inverted `drawChar`. Black and white fills
+and size-1 black and white glyphs use native drawing. For frequent sprite
 draws, use the native sprite modes and convert separate masks to interleaved
-image/mask bytes for `drawPlusMask`. The warnings use
-`-Wuser-defined-warnings`. Scaled text also runs in guest code, using native
-rectangle drawing for its bitmap spans.
+image/mask bytes for `drawPlusMask`.
 
 ### Arduboy2 limitations
 

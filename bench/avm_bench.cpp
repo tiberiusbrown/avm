@@ -440,38 +440,51 @@ void run_arduboy2_comparison(options_t const& options)
     if(!avm_baseline || !avr_baseline)
         throw std::runtime_error("Arduboy2 baseline must be nonzero on both platforms");
 
+    struct Result {
+        std::string_view label;
+        std::uint64_t avr_cycles, avm_cycles;
+    };
+    std::vector<Result> results;
+    for(auto const& workload : workloads) {
+        auto measure = [&](absim::arduboy_t& device, std::string_view target,
+                           std::uint64_t baseline) {
+            const auto begin = arduboy2_break(device, target, "before " + std::string(workload.label));
+            set_arduboy2_buttons(device, workload.buttons);
+            const auto end = arduboy2_break(device, target, workload.label);
+            set_arduboy2_buttons(device, 0);
+            if(end <= begin || end - begin <= baseline)
+                throw std::runtime_error(std::string(target) + " invalid interval for " +
+                                         std::string(workload.label));
+            return end - begin - baseline;
+        };
+        results.push_back({workload.label, measure(*avr, "AVR", avr_baseline),
+                           measure(*avm, "AVM", avm_baseline)});
+    }
+    arduboy2_break(*avm, "AVM", "final workload validation");
+    arduboy2_break(*avr, "AVR", "final workload validation");
+
+    auto ratio = [](Result const& result) {
+        return double(result.avm_cycles) / double(result.avr_cycles);
+    };
+    std::stable_sort(results.begin(), results.end(), [&](Result const& a, Result const& b) {
+        return ratio(a) > ratio(b);
+    });
+
     std::ostringstream report;
     report << "# Arduboy2 cycle comparison\n\n"
            << "Elapsed ATmega32U4 cycles in Ardens after subtracting adjacent-break overhead. "
            << "AVM uses the SDK wrapper (" AVM_BENCH_OPT_LEVEL "), and native AVR uses "
            << "Arduboy2 6.0.0 with Arduino AVR Core 1.8.6 (avr-g++ -O2). "
            << "Boot, workload setup, and result checks are outside the timed intervals. "
-           << "Interrupts are disabled after boot.\n\n"
+           << "Interrupts are disabled after boot. Rows are sorted by descending AVM / AVR ratio.\n\n"
            << "Break overhead was " << avm_baseline << " AVM cycles and " << avr_baseline
            << " native AVR cycles.\n\n"
            << "| Workload | Native AVR cycles | AVM cycles | AVM / AVR |\n"
            << "| --- | ---: | ---: | ---: |\n" << std::fixed << std::setprecision(2);
 
-    auto measure = [](absim::arduboy_t& device, std::string_view target,
-                      std::string_view workload, std::uint8_t buttons,
-                      std::uint64_t baseline) {
-        const auto begin = arduboy2_break(device, target, "before " + std::string(workload));
-        set_arduboy2_buttons(device, buttons);
-        const auto end = arduboy2_break(device, target, workload);
-        set_arduboy2_buttons(device, 0);
-        if(end <= begin || end - begin <= baseline)
-            throw std::runtime_error(std::string(target) + " invalid interval for " + std::string(workload));
-        return end - begin - baseline;
-    };
-
-    for(auto const& workload : workloads) {
-        const auto native = measure(*avr, "AVR", workload.label, workload.buttons, avr_baseline);
-        const auto interpreted = measure(*avm, "AVM", workload.label, workload.buttons, avm_baseline);
-        report << "| " << workload.label << " | " << native << " | " << interpreted
-               << " | " << double(interpreted) / double(native) << "x |\n";
-    }
-    arduboy2_break(*avm, "AVM", "final workload validation");
-    arduboy2_break(*avr, "AVR", "final workload validation");
+    for(auto const& result : results)
+        report << "| " << result.label << " | " << result.avr_cycles << " | " << result.avm_cycles
+               << " | " << ratio(result) << "x |\n";
 
     auto output = open_output(options.arduboy2_output);
     output << report.str();

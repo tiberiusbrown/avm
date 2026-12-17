@@ -15,6 +15,7 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Input press and action dispatch | 179 | 2307 | 12.89x |
 | Triangle outlines | 41456 | 504202 | 12.16x |
 | Axis-aligned and diagonal lines | 25489 | 216049 | 8.48x |
+| Floating-point platform movement | 20186 | 126360 | 6.26x |
 | Filled triangles | 122414 | 539776 | 4.41x |
 | Lines, circles and health bars | 57371 | 139279 | 2.43x |
 | Rounded rectangle outlines | 32989 | 79584 | 2.41x |

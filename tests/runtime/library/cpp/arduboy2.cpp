@@ -196,6 +196,63 @@ const uint8_t PROGMEM paged_mask[] = {
     arduboy.clear();
     arduboy.fillTriangle(INT16_MIN, INT16_MIN, INT16_MAX, INT16_MIN, INT16_MAX, INT16_MAX);
     CHECK(arduboy.getPixel(5, 5) && !arduboy.getPixel(4, 5) && arduboy.getPixel(127, 63));
+    arduboy.clear();
+    arduboy.fillTriangle(3, -5, 10, -2, 3, 8);
+    CHECK(arduboy.getPixel(3, 0) && arduboy.getPixel(9, 0) && !arduboy.getPixel(10, 0));
+    CHECK(arduboy.getPixel(8, 1) && !arduboy.getPixel(9, 1) && arduboy.getPixel(3, 8));
+    return 0;
+}
+
+[[gnu::noinline]] static int check_clipped_lines()
+{
+    static const Point endpoints[][2] = {
+        {{-9, -6}, {110, 47}}, {{110, 47}, {-9, -6}},
+        {{30, 75}, {10, -10}}, {{10, -10}, {30, 75}},
+        {{130, 1}, {-6, 60}}, {{-6, 60}, {130, 1}},
+    };
+    for(const auto &line : endpoints) {
+        arduboy.clear();
+        const Point a = line[0], b = line[1];
+        arduboy.drawLine(a.x, a.y, b.x, b.y);
+        const int16_t dx = a.x < b.x ? b.x - a.x : a.x - b.x;
+        const int16_t dy = a.y < b.y ? b.y - a.y : a.y - b.y;
+        const bool steep = dy > dx;
+        const int16_t major = steep ? dy : dx, minor = steep ? dx : dy;
+        for(int16_t i = 0; i <= major; ++i) {
+            const int16_t offset = (int32_t(i) * minor + major / 2) / major;
+            const int16_t x = a.x + (a.x > b.x ? -1 : 1) * (steep ? offset : i);
+            const int16_t y = a.y + (a.y > b.y ? -1 : 1) * (steep ? i : offset);
+            arduboy.drawPixel(x, y, INVERT);
+        }
+        for(uint8_t byte : Arduboy2::sBuffer)
+            CHECK(byte == 0);
+    }
+    arduboy.drawLine(INT16_MIN, INT16_MIN, INT16_MAX, INT16_MAX);
+    CHECK(arduboy.getPixel(0, 0) && arduboy.getPixel(63, 63) && !arduboy.getPixel(64, 63));
+    return 0;
+}
+
+[[gnu::noinline]] static int check_shape_sprites()
+{
+    static const uint8_t radii[] = {1, 3, 4, 5, 8, 12, 16, 17};
+    static const uint8_t colors[] = {WHITE, INVERT, INVERT, BLACK};
+    for(uint8_t radius : radii) {
+        arduboy.clear();
+        const uint8_t size = 2 * radius + 8;
+        // The XOR paths rasterize the same shape in guest code. Compare entire
+        // framebuffers with the native sprite paths, including clipped edges.
+        for(uint8_t i = 0; i < sizeof(colors); ++i) {
+            const uint8_t color = colors[i];
+            arduboy.drawCircle(-1, 2, radius, color);
+            arduboy.fillCircle(60, 20, radius, color);
+            arduboy.drawRoundRect(110, -3, size, size, radius, color);
+            arduboy.fillRoundRect(96, 40, size, size, radius, color);
+            if(!(i & 1u))
+                continue;
+            for(uint8_t byte : Arduboy2::sBuffer)
+                CHECK(byte == 0);
+        }
+    }
     return 0;
 }
 
@@ -289,7 +346,8 @@ const uint8_t PROGMEM paged_mask[] = {
 extern "C" int avm_test_main()
 {
     if(check_graphics() || check_shape_edges() || check_bitmap_pages() ||
-       check_filled_shapes() || check_text_and_display() || check_raw_text())
+       check_filled_shapes() || check_clipped_lines() || check_shape_sprites() ||
+       check_text_and_display() || check_raw_text())
         return 1;
 
     arduboy.setFrameRate(100);

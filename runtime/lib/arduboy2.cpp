@@ -1,4 +1,5 @@
 #include <Arduboy2.h>
+#include "arduboy2_shape_sprites.h"
 
 // Compatibility implementations can call other annotated entry points.
 #pragma clang diagnostic ignored "-Wuser-defined-warnings"
@@ -27,25 +28,54 @@ uint8_t &pixel_byte(uint8_t x, uint8_t y)
 }
 
 template<bool steep>
-void draw_line(int16_t x, int16_t y, int16_t sx, int16_t sy,
+void draw_line(int16_t x, int16_t y, int16_t end_x, int16_t sx, int16_t sy,
                uint16_t major, uint16_t minor, uint8_t color)
 {
-    // This bias advances the minor axis on a tie, in either direction.
-    uint16_t error = uint16_t(major - 1u) / 2u;
-    for(uint16_t remaining = major;; --remaining) {
+    constexpr int16_t limit = steep ? HEIGHT : WIDTH;
+    const int16_t first = x < 0 ? 0 : (x >= limit ? limit - 1 : x);
+    const int16_t last = end_x < 0 ? 0 : (end_x >= limit ? limit - 1 : end_x);
+    // Skip the offscreen major-axis steps without changing the line's phase.
+    // The half-length bias advances the minor axis on ties in either direction.
+    auto span = [=](int16_t start, int16_t end, int16_t row) {
+        const int16_t low = sx > 0 ? start : end;
+        const uint8_t size = (sx > 0 ? end - start : start - end) + 1;
         if constexpr(steep)
-            Arduboy2Base::drawPixel(y, x, color);
+            Arduboy2Base::drawFastVLine(row, low, size, color);
         else
-            Arduboy2Base::drawPixel(x, y, color);
-        if(!remaining)
+            Arduboy2Base::drawFastHLine(low, row, size, color);
+    };
+    if(!minor) {
+        span(first, last, y);
+        return;
+    }
+
+    uint16_t error = major / 2u;
+    if(first != x) {
+        const uint16_t skipped = sx > 0 ? uint16_t(first) - uint16_t(x)
+                                       : uint16_t(x) - uint16_t(first);
+        const uint32_t phase = uint32_t(skipped) * minor + error;
+        const uint16_t offset = phase / major;
+        y = sy > 0 ? uint16_t(y) + offset : uint16_t(y) - offset;
+        error = phase % major;
+    }
+
+    x = first;
+    int16_t run = first;
+    const uint16_t wrap = major - minor;
+    for(;;) {
+        if(x == last) {
+            span(run, x, y);
             return;
-        x += sx;
-        if(error < minor) {
-            y += sy;
-            error = major - (minor - error);
-        } else {
-            error -= minor;
         }
+        if(error >= wrap) {
+            span(run, x, y);
+            run = x + sx;
+            y += sy;
+            error -= wrap;
+        } else {
+            error += minor;
+        }
+        x += sx;
     }
 }
 }
@@ -222,10 +252,12 @@ void Arduboy2Base::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
     const uint16_t dy = y0 < y1 ? uint16_t(y1) - uint16_t(y0) : uint16_t(y0) - uint16_t(y1);
     const int16_t sx = x0 < x1 ? 1 : -1;
     const int16_t sy = y0 < y1 ? 1 : -1;
+    if(color > INVERT)
+        color = WHITE;
     if(dx >= dy)
-        draw_line<false>(x0, y0, sx, sy, dx, dy, color);
+        draw_line<false>(x0, y0, x1, sx, sy, dx, dy, color);
     else
-        draw_line<true>(y0, x0, sy, sx, dy, dx, color);
+        draw_line<true>(y0, x0, y1, sy, sx, dy, dx, color);
 }
 
 void Arduboy2Base::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
@@ -237,29 +269,30 @@ void Arduboy2Base::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
 }
 
 namespace {
-uint8_t corner_radius(uint8_t w, uint8_t h, uint8_t radius)
+using namespace arduboy2_shapes;
+
+template<bool corner>
+const uint8_t PROGMEM *shape_sprite(const SpriteBank<corner> PROGMEM &bank, uint8_t radius)
 {
-    const uint8_t limit = (w < h ? w : h) / 2;
-    return radius < limit ? radius : limit;
+    return bank.bytes + bank.offsets[radius - 1];
 }
 
-// Track the first octant of a midpoint circle. Closing an outer column
-// reports its greatest extent so a filled shape can write each pixel once.
-template<class Inner, class Outer>
-void walk_corner(uint8_t radius, Inner inner, Outer outer)
+void draw_shape_sprite(int16_t x, int16_t y, const uint8_t PROGMEM *sprite,
+                       uint8_t frame, uint8_t color)
 {
-    int16_t x = 0, y = radius;
-    int16_t error = 1 - y;
-    while(x < y) {
-        if(error >= 0) {
-            outer(y, x);
-            error -= 2 * --y;
-        }
-        ++x;
-        error += 2 * x + 1;
-        if(x <= y)
-            inner(x, y);
-    }
+    if(color == WHITE)
+        Sprites::drawSelfMasked(x, y, sprite, frame);
+    else
+        Sprites::drawErase(x, y, sprite, frame);
+}
+
+void draw_corner_sprites(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t radius,
+                         const uint8_t PROGMEM *sprite, uint8_t color)
+{
+    draw_shape_sprite(x, y, sprite, 0, color);
+    draw_shape_sprite(x + w - radius, y, sprite, 1, color);
+    draw_shape_sprite(x, y + h - radius, sprite, 2, color);
+    draw_shape_sprite(x + w - radius, y + h - radius, sprite, 3, color);
 }
 
 void triangle_span(int16_t a, int16_t b, int16_t y, uint8_t color)
@@ -273,15 +306,42 @@ void triangle_span(int16_t a, int16_t b, int16_t y, uint8_t color)
     Arduboy2Base::drawFastHLine(start, y, end - start + 1, color);
 }
 
-int16_t edge_x(Point top, Point bottom, int16_t y)
-{
-    const int32_t dx = int32_t(bottom.x) - top.x;
-    const uint16_t distance = dx < 0 ? -dx : dx;
-    const uint16_t advance = uint16_t(y) - uint16_t(top.y);
-    const uint16_t height = uint16_t(bottom.y) - uint16_t(top.y);
-    const uint16_t offset = (uint32_t(distance) * advance) / height;
-    return dx < 0 ? int32_t(top.x) - offset : int32_t(top.x) + offset;
-}
+struct TriangleEdge {
+    uint16_t x, step, remainder, wrap;
+    uint16_t error = 0;
+    int16_t direction;
+
+    TriangleEdge(Point top, Point bottom, int16_t row)
+        : x(top.x), direction(bottom.x < top.x ? -1 : 1)
+    {
+        const uint16_t distance = direction < 0 ? uint16_t(top.x) - uint16_t(bottom.x)
+                                                : uint16_t(bottom.x) - uint16_t(top.x);
+        const uint16_t height = uint16_t(bottom.y) - uint16_t(top.y);
+        step = distance / height;
+        remainder = distance % height;
+        wrap = height - remainder;
+        if(row != top.y) {
+            const uint32_t phase = uint32_t(distance) * uint16_t(uint16_t(row) - uint16_t(top.y));
+            const uint16_t offset = phase / height;
+            x = direction < 0 ? x - offset : x + offset;
+            error = phase % height;
+        }
+        if(direction < 0)
+            step = 0u - step;
+    }
+
+    void advance()
+    {
+        x += step;
+        // Compare before adding to avoid overflowing the 16-bit remainder.
+        if(error >= wrap) {
+            error -= wrap;
+            x += direction;
+        } else {
+            error += remainder;
+        }
+    }
+};
 }
 
 void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
@@ -302,6 +362,13 @@ void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
     drawFastHLine(left, y + h - 1, w - 2 * radius, color);
     drawFastVLine(x, top, h - 2 * radius, color);
     drawFastVLine(x + w - 1, top, h - 2 * radius, color);
+
+    if(radius == 1)
+        return;
+    if(color <= WHITE && radius <= sprite_radius_limit) {
+        draw_corner_sprites(x, y, w, h, radius, shape_sprite(corner_outlines, radius), color);
+        return;
+    }
 
     auto corners = [=](int16_t dx, int16_t dy) {
         drawPixel(left - dx, top - dy, color);
@@ -331,6 +398,13 @@ void Arduboy2Base::fillRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
     const int16_t top = y + radius;
     const uint8_t middle = h - 2 * radius;
     fillRect(left, y, w - 2 * radius, h, color);
+
+    if(color <= WHITE && filled_corner_uses_sprite(radius)) {
+        fillRect(x, top, radius, middle, color);
+        fillRect(x + w - radius, top, radius, middle, color);
+        draw_corner_sprites(x, y, w, h, radius, shape_sprite(filled_corners, radius), color);
+        return;
+    }
 
     auto sides = [=](int16_t dx, int16_t dy) {
         drawFastVLine(left - dx, top - dy, middle + 2 * dy, color);
@@ -365,12 +439,22 @@ void Arduboy2Base::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
 
     const int16_t first = top.y < 0 ? 0 : top.y;
     const int16_t last = bottom.y >= HEIGHT ? HEIGHT - 1 : bottom.y;
-    for(int16_t row = first; row <= last; ++row) {
-        const int16_t a = edge_x(top, bottom, row);
-        const int16_t b = row < middle.y || middle.y == bottom.y
-            ? edge_x(top, middle, row) : edge_x(middle, bottom, row);
-        triangle_span(a, b, row, color);
+    TriangleEdge long_edge(top, bottom, first);
+    auto rasterize = [&](Point a, Point b, int16_t row, int16_t end) {
+        TriangleEdge short_edge(a, b, row);
+        for(; row <= end; ++row) {
+            triangle_span(long_edge.x, short_edge.x, row, color);
+            long_edge.advance();
+            short_edge.advance();
+        }
+    };
+    if(first < middle.y || middle.y == bottom.y) {
+        const int16_t upper_end = middle.y == bottom.y ? middle.y : middle.y - 1;
+        rasterize(top, middle, first, last < upper_end ? last : upper_end);
     }
+    const int16_t lower_start = first < middle.y ? middle.y : first;
+    if(middle.y != bottom.y && lower_start <= last)
+        rasterize(middle, bottom, lower_start, last);
 }
 
 void Arduboy2Base::drawCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t color)
@@ -380,6 +464,10 @@ void Arduboy2Base::drawCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t co
         return;
     if(!radius) {
         drawPixel(cx, cy, color);
+        return;
+    }
+    if(color <= WHITE && radius <= sprite_radius_limit) {
+        draw_shape_sprite(cx - radius, cy - radius, shape_sprite(circle_outlines, radius), 0, color);
         return;
     }
 
@@ -411,6 +499,11 @@ void Arduboy2Base::fillCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t co
     if(cx < -int16_t(radius) || cx >= WIDTH + radius ||
        cy < -int16_t(radius) || cy >= HEIGHT + radius)
         return;
+
+    if(color <= WHITE && radius && radius <= sprite_radius_limit) {
+        draw_shape_sprite(cx - radius, cy - radius, shape_sprite(filled_circles, radius), 0, color);
+        return;
+    }
 
     uint16_t x_squared = uint16_t(radius) * radius;
     uint16_t remaining = x_squared;

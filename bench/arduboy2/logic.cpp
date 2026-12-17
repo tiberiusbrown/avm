@@ -3,6 +3,7 @@
 namespace {
 volatile uint8_t input_result;
 volatile uint16_t logic_result;
+volatile float platform_float_result;
 volatile uint8_t start_x = 30;
 
 struct Actor {
@@ -79,6 +80,29 @@ bool platform_physics()
     logic_result = uint16_t(x + y);
     benchmark_break();
     return logic_result == 6406;
+}
+
+bool platform_physics_float()
+{
+    // Express the fixed-point case in pixels. The six-bit fractions are
+    // exactly representable in binary32.
+    float x = start_x, y = 42.0f;
+    float vx = 108.0f / 64.0f, vy = -250.0f / 64.0f;
+    const Rect platform(0, 49, 128, 8);
+    benchmark_break();
+    for(uint8_t tick = 0; tick < 24; ++tick) {
+        x += vx;
+        y += vy;
+        vy += 34.0f / 64.0f;
+        vx -= vx > 24.0f / 64.0f ? 3.0f / 64.0f : 0.0f;
+        if(vy > 0 && arduboy.collide(Rect(int16_t(x), int16_t(y), 6, 7), platform)) {
+            y = platform.y - 7;
+            vy = 0;
+        }
+    }
+    platform_float_result = x + y;
+    benchmark_break();
+    return platform_float_result == 6406.0f / 64.0f;
 }
 
 bool particle_update()

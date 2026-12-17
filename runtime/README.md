@@ -281,6 +281,18 @@ and size-1 black and white glyphs use native drawing. For frequent sprite
 draws, use the native sprite modes and convert separate masks to interleaved
 image/mask bytes for `drawPlusMask`.
 
+The unit ID, unit name, and three boot-logo flags use the device's internal
+EEPROM at the native Arduboy2 offsets. Allocate
+`ARDUBOY_UNIT_NAME_BUFFER_SIZE` bytes for `readUnitName`. AVM stores and
+reports the logo flags independently of its startup sequence.
+
+`<avr/eeprom.h>` provides `eeprom_read_byte` and `eeprom_update_byte`.
+Their pointer arguments encode EEPROM byte offsets. Sketch storage starts at
+`EEPROM_STORAGE_SPACE_START` and runs through `E2END`. These bytes are shared
+with native sketches and other AVM games on the same device. Per-game save data
+uses the separate FX sector through `avm_save` and `avm_load`. Use an
+interpreter with the `eeprom_program` service for updates.
+
 ### Arduboy2 limitations
 
 - Text uses AVM's printable ASCII 5×7 bitmap with a 6×8 character cell.
@@ -294,14 +306,13 @@ image/mask bytes for `drawPlusMask`.
   2 through 36 use guest integer conversion.
 - AVM supplies its own startup, storage, and audio. `begin()` omits the
   native logo and hardware setup sequence. `audio.off()` mutes the AVM
-  mixer and `audio.on()` restores its gain. Use `avm_save` and `avm_load`
-  for persistent settings.
+  mixer and `audio.on()` restores its gain. Audio mute is managed separately
+  from Arduboy2's EEPROM settings.
 - Unsupported wrapper methods produce compiler errors with porting guidance.
-  These include system EEPROM, bootloader and logo functions, direct SPI and
+  These include bootloader and logo functions, direct SPI and
   display painting, RGB LEDs, CPU load reporting, raw text, compressed
-  bitmaps, rounded rectangles, and triangles. The SDK supplies no Arduino
-  core, `Print` inheritance, or AVR hardware libraries. Port calls to
-  Arduino libraries and direct hardware registers separately.
+  bitmaps, rounded rectangles, and triangles. Code that uses Arduino libraries
+  or `Print` inheritance needs separate porting.
 
 ## Startup variants
 

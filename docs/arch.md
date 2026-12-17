@@ -2108,7 +2108,8 @@ have no generic LLVM representation.
 | `0x3C` | `get_system_display_type` | None | Display type in `r4` | System query |
 | `0x3D` | `debug_printfv` | `r6 = RAM format`, `r2 = va_list cursor` | signed count or `-1` in `r4` | AS0 format/argument reads, including window format and `%s` pointers, indirect AS0/AS1 reads, `%n` AS0 writes; observable debug output |
 | `0x3E` | `draw_tilemap` | `r4 = x`, `r5 = y`, `r6 = map`, `r7 = rows << 8 \| cols`, `r2 = stride`, `r0 = flags` | None | Data-space (RAM or window) map, selected-sprite and program-space reads; framebuffer reads and writes |
-| `0x3F-0xFF` | Reserved | — | — | — |
+| `0x3F` | `eeprom_program` | Prepared native EEPROM controller registers | None | Starts an internal EEPROM write |
+| `0x40-0xFF` | Reserved | — | — | — |
 
 Every defined service preserves:
 
@@ -4044,6 +4045,16 @@ public constants do not select the firmware's build configuration.
 Each service defines the complete `r4`, preserves every other general-purpose
 register, `CC`, and `SP`, and has no guest-memory or externally observable
 effects. The compiler may eliminate, common, or speculate these queries.
+
+### 49.32. Internal EEPROM programming
+
+`SYS 0x3F` (`D7 3F`) starts programming the byte selected by the
+ATmega32U4's `EEAR` and `EEDR` registers. The caller waits for `EEPE`
+to clear and selects the address, data, and programming mode via the
+platform-mapped low data space. The service sets `EEMPE` and `EEPE` with
+native interrupts masked so both writes fit the four-cycle hardware window.
+It preserves guest registers, `CC`, and `SP` and returns while programming
+is in progress. [ATmega32U4 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf#page=22)
 
 ---
 

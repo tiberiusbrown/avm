@@ -843,6 +843,7 @@
 #define SYS_GET_SYSTEM_DISPLAY_TYPE     0x3C
 #define SYS_DEBUG_PRINTFV                0x3D
 #define SYS_DRAW_TILEMAP                 0x3E
+#define SYS_EEPROM_PROGRAM              0x3F
 
 #define SPRITE_MODE_OVERWRITE    0
 #define SPRITE_MODE_PLUS_MASK    1
@@ -3678,7 +3679,7 @@ sys_decode_func:
     sei
 
 sys_dispatch_func:
-    cpi  PRIMARY_OPCODE, SYS_DRAW_TILEMAP+1
+    cpi  PRIMARY_OPCODE, SYS_EEPROM_PROGRAM+1
     brsh invalid_syscall_func
     add  r30, PRIMARY_OPCODE
     adc  r31, ZERO
@@ -3804,6 +3805,7 @@ sys_dispatch_table:
     sys_entries 3,   sys_system_info_func
     sys_entries 1,   sys_debug_printfv_func
     sys_entries 1,   sys_draw_tilemap_func
+    sys_entries 1,   sys_eeprom_program_func
 sys_dispatch_table_end:
 
 .if SYS_DEBUG_PRINTFV != 0x3D
@@ -3812,8 +3814,11 @@ sys_dispatch_table_end:
 .if SYS_DRAW_TILEMAP != 0x3E
     .error "tile map drawing must occupy entry 0x3E"
 .endif
+.if SYS_EEPROM_PROGRAM != 0x3F
+    .error "EEPROM programming must occupy entry 0x3F"
+.endif
 
-.if (sys_dispatch_table_end - sys_dispatch_table) != ((SYS_DRAW_TILEMAP+1) * 2)
+.if (sys_dispatch_table_end - sys_dispatch_table) != ((SYS_EEPROM_PROGRAM+1) * 2)
     .error "SYS dispatch table must contain exactly the defined service entries"
 .endif
 
@@ -3861,6 +3866,15 @@ sys_draw_filled_rect_func:
 
 sys_draw_tilemap_func:
     jmp   sys_draw_tilemap_impl
+
+sys_eeprom_program_func:
+    ; The guest selects the EEPROM address and data with the controller idle.
+    ; Only this four-cycle enable sequence needs native execution.
+    cli
+    sbi   EECR, EEMPE
+    sbi   EECR, EEPE
+    sei
+    rjmp  cluster_tail_18
 
 ; The six contiguous platform/persistence services share one far dispatcher,
 ; minimizing movement of the range-constrained interpreter core.

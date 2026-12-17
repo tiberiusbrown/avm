@@ -61,6 +61,7 @@ avm_fixture(runtime/library/c/wchar_string_indirect.c KIND C SUITE core OPT_LEVE
 avm_fixture(runtime/library/c/wchar_time.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/c/wchar_time_indirect.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/c/wctype.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
+avm_fixture(runtime/library/cpp/arduboy2.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/cpp/assert_failure.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECTED runtime/library/cpp/assert_failure_output.txt CXX_INCLUDE runtime/library/c/assert_failure.c CXX_LINKAGE DECLARE)
 avm_fixture(runtime/library/cpp/atomic_interrupts.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/cpp/atomic_operations.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)

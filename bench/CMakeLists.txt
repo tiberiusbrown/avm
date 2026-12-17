@@ -277,8 +277,9 @@ avm_add_check(avm_instruction_mix_tests_run
 
 endif()
 
-# avm_bench itself is a normal build target; this target additionally runs the
-# test suite, instruction benchmark image, and every C and C++ benchmark.
+add_subdirectory(arduboy2)
+
+# Run the compiled workloads, instruction timing and mix, and Arduboy2 comparison.
 add_custom_target(avm_bench_run
     COMMAND "$<TARGET_FILE:avm_bench>"
     COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/benchmark_metadata.py"
@@ -289,6 +290,7 @@ add_custom_target(avm_bench_run
         avm_bench
         avm_bench_images
         avm_instruction_mix
+        avm_arduboy2_bench_run
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     COMMENT "Measuring AVM instruction timing and compiled workloads"
     USES_TERMINAL

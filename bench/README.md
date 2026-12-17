@@ -8,7 +8,7 @@ build/avm_bench --c-only --filter '^math_(sin|cos)' --c-output build/bench/selec
 cmake --build build --config RelWithDebInfo --parallel --target avm_bench_run
 ```
 
-All measurements default to `build/bench/results/`, and listings to `build/bench/disassembly/`. `avm_bench_run` runs instruction timing, compiled workloads and representative instruction-mix measurement. It does not run the test suite or diagnostic compilations. `avm_bench_mir` generates diagnostic dumps separately.
+All measurements default to `build/bench/results/`, and listings to `build/bench/disassembly/`. `avm_bench_run` runs instruction timing, compiled workloads, representative instruction-mix measurement, and the Arduboy2 AVM/AVR comparison. It does not run the test suite or diagnostic compilations. `avm_bench_mir` generates diagnostic dumps separately.
 
 The serial and parallel runners produce ordered results and reuse isolated emulator sessions. Use `--jobs N` to control concurrency and `--list` to inspect a filtered selection without building its images. The shared instruction-mix selection lives in `instruction_mix_benchmarks.txt`.
 
@@ -21,6 +21,37 @@ cmake --build build --config RelWithDebInfo --target avm_bench_update
 This retains per-workload disassemblies and updates the cycle and instruction-mix reports. Review these changes alongside the implementation; ordinary benchmark execution leaves references untouched. The ISA cycle baseline is [reference/cycles_instruction.txt](reference/cycles_instruction.txt).
 
 Numerical semantics and precision policy are described in the [math runtime guide](../runtime/lib/math/README.md). Candidate-generation and research report scripts live under `tools/research/math/`; their working results belong under `build/research/`.
+
+## Arduboy2 AVM and native AVR comparison
+
+`avm_bench_run` builds the same [16 Arduboy2 workloads](arduboy2/workloads.inc)
+against the AVM runtime wrapper and against the native AVR library. The cases
+cover input edges, enemy behavior, physics, particles, tile and sprite
+rendering, fallback bitmap paths, HUD graphics, numeric and scaled text,
+display transfer, and a combined frame.
+
+The native build uses `avr-g++ -O2` for the ATmega32U4 with
+[Arduboy2 6.0.0](https://downloads.arduino.cc/libraries/github.com/MLXXXp/Arduboy2-6.0.0.zip) and
+[Arduino AVR Core 1.8.6](https://github.com/arduino/ArduinoCore-avr/tree/1.8.6).
+CMake downloads the pinned source archives into
+`build/arduboy2-bench-downloads/` on the first comparison build. It reuses
+the verified archives on subsequent builds. Run just the comparison with
+
+```sh
+cmake --build build --config RelWithDebInfo --parallel --target avm_arduboy2_bench_run
+```
+
+Ardens runs both images on the same emulated hardware and applies the same
+button transitions at the timing boundaries. A common header emits
+`avm_debug_break()` on AVM and an inline `break` instruction on native AVR.
+Each result subtracts its own adjacent-break overhead. Measurements exclude
+boot, workload setup, and result checks. Interrupts are disabled after boot
+to keep the comparison independent of timer interrupt phase.
+
+The report is written to `build/bench/results/cycles_arduboy2.md`. Ratios
+above 1 mean the AVM case took more cycles. The
+[reference report](reference/cycles_arduboy2.md) and both disassemblies
+are refreshed by `avm_bench_update`.
 
 ## Shorter synthesis interrupt and stopped muted voices
 

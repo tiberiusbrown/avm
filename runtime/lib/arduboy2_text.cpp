@@ -1,0 +1,160 @@
+#include <Arduboy2.h>
+#include <stdio.h>
+
+int16_t Arduboy2::cursor_x;
+int16_t Arduboy2::cursor_y;
+uint8_t Arduboy2::text_color = WHITE;
+uint8_t Arduboy2::text_background = BLACK;
+uint8_t Arduboy2::text_size = 1;
+bool Arduboy2::text_wrap;
+
+void Arduboy2::begin()
+{
+    Arduboy2Base::begin();
+    setCursor(0, 0);
+}
+
+void Arduboy2::clear()
+{
+    Arduboy2Base::clear();
+    setCursor(0, 0);
+}
+
+void Arduboy2::drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t bg,
+                       uint8_t size)
+{
+    if(!size || x >= WIDTH || y >= HEIGHT || x <= -6 * size || y <= -8 * size)
+        return;
+
+    const auto *font = AVM_FONT_5X7;
+    if(c < ' ' || c > '~')
+        c = '?';
+    const uint8_t frame = c - font->glyph_first;
+    // The first glyph's offset points just past the shared sprite header.
+    const uint16_t first = font->data[4] | (uint16_t(font->data[5]) << 8);
+    const auto *sprite = font->data + first - 2;
+    if(size == 1 && color <= WHITE && bg <= WHITE) {
+        if(bg != color)
+            fillRect(x, y, 6, 8, bg);
+        if(color == WHITE)
+            Sprites::drawSelfMasked(x, y, sprite, frame);
+        else
+            Sprites::drawErase(x, y, sprite, frame);
+        return;
+    }
+
+    // Draw the scaled sprite in vertical runs of the same color. Clip each
+    // run to fit the byte-sized dimensions of the native rectangle services.
+    const auto *image = sprite + 2 + 5 * frame;
+    for(uint8_t col = 0; col < 6; ++col) {
+        const uint8_t bits = col < 5 ? image[col] : 0;
+        uint8_t row = 0;
+        while(row < 8) {
+            const bool foreground = (bits >> row) & 1u;
+            const int16_t top = y + row * size;
+            do {
+                ++row;
+            } while(row < 8 && bool((bits >> row) & 1u) == foreground);
+            if(!foreground && bg == color)
+                continue;
+            const int16_t bottom = y + row * size;
+            const int16_t clipped_top = top < 0 ? 0 : top;
+            const int16_t clipped_bottom = bottom > HEIGHT ? HEIGHT : bottom;
+            if(clipped_top < clipped_bottom)
+                fillRect(x + col * size, clipped_top, size, clipped_bottom - clipped_top,
+                         foreground ? color : bg);
+        }
+    }
+}
+
+size_t Arduboy2::write(uint8_t c)
+{
+    if(c == '\r')
+        return 1;
+
+    if(c == '\n' || (text_wrap && cursor_x > WIDTH - 5 * text_size)) {
+        cursor_x = 0;
+        cursor_y = uint16_t(cursor_y) + 8u * text_size;
+    }
+    if(c != '\n') {
+        drawChar(cursor_x, cursor_y, c, text_color, text_background, text_size);
+        cursor_x = uint16_t(cursor_x) + 6u * text_size;
+    }
+    return 1;
+}
+
+size_t Arduboy2::write(const uint8_t *buffer, size_t size)
+{
+    for(size_t i = 0; i < size; ++i)
+        write(buffer[i]);
+    return size;
+}
+
+size_t Arduboy2::print(const char *str)
+{
+    size_t count = 0;
+    while(*str)
+        count += write(*str++);
+    return count;
+}
+
+size_t Arduboy2::print(const char PROGMEM *str)
+{
+    size_t count = 0;
+    while(*str)
+        count += write(*str++);
+    return count;
+}
+
+size_t Arduboy2::print(long value, int base)
+{
+    if(base != DEC)
+        return print((unsigned long)value, base);
+
+    char text[12];
+    const int count = snprintf_P(text, sizeof(text), F("%ld"), value);
+    return count < 0 ? 0 : write(reinterpret_cast<const uint8_t *>(text), count);
+}
+
+size_t Arduboy2::print(unsigned long value, int base)
+{
+    if(!base)
+        return write((uint8_t)value);
+    if(base < 2 || base > 36)
+        base = DEC;
+
+    char text[33];
+    const char PROGMEM *format;
+    switch(base) {
+    case BIN: format = F("%lb"); break;
+    case OCT: format = F("%lo"); break;
+    case DEC: format = F("%lu"); break;
+    case HEX: format = F("%lX"); break;
+    default: {
+        // AVM's formatter has no conversion specifier for other radices.
+        size_t pos = sizeof(text);
+        do {
+            const uint8_t digit = value % (unsigned int)base;
+            text[--pos] = digit < 10 ? '0' + digit : 'A' + (digit - 10);
+            value /= (unsigned int)base;
+        } while(value);
+        return write(reinterpret_cast<const uint8_t *>(text + pos), sizeof(text) - pos);
+    }
+    }
+
+    const int count = snprintf_P(text, sizeof(text), format, value);
+    return count < 0 ? 0 : write(reinterpret_cast<const uint8_t *>(text), count);
+}
+
+size_t Arduboy2::print(double value, int digits)
+{
+    // A binary32 value can have 39 whole digits. Leave room for a minus
+    // sign, decimal point, nine fractional digits, and the terminator.
+    char text[51];
+    if(digits < 0)
+        digits = 0;
+    if(digits > 9)
+        digits = 9;
+    const int count = snprintf_P(text, sizeof(text), F("%.*f"), digits, value);
+    return count < 0 ? 0 : write(reinterpret_cast<const uint8_t *>(text), count);
+}

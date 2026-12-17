@@ -111,6 +111,9 @@ const uint8_t PROGMEM paged_mask[] = {
           !arduboy.getPixel(11, 12) && !arduboy.getPixel(12, 14));
     arduboy.fillCircle(-253, 30, 255);
     CHECK(arduboy.getPixel(2, 30) && !arduboy.getPixel(2, 31) && arduboy.getPixel(1, 31));
+    arduboy.drawTriangle(20, 10, 28, 10, 20, 18);
+    CHECK(arduboy.getPixel(24, 10) && arduboy.getPixel(24, 14) && arduboy.getPixel(20, 14));
+    CHECK(!arduboy.getPixel(22, 12));
     return 0;
 }
 
@@ -159,6 +162,65 @@ const uint8_t PROGMEM paged_mask[] = {
     return 0;
 }
 
+[[gnu::noinline]] static int check_filled_shapes()
+{
+    arduboy.clear();
+    arduboy.drawRoundRect(10, 10, 10, 8, 2, INVERT);
+    CHECK(arduboy.getPixel(11, 10) && arduboy.getPixel(10, 11));
+    CHECK(arduboy.getPixel(18, 17) && arduboy.getPixel(19, 16));
+    CHECK(!arduboy.getPixel(10, 10) && !arduboy.getPixel(11, 11));
+    arduboy.clear();
+    arduboy.fillRoundRect(10, 10, 10, 8, 2, INVERT);
+    CHECK(arduboy.getPixel(11, 10) && arduboy.getPixel(10, 11) && arduboy.getPixel(11, 11));
+    CHECK(arduboy.getPixel(14, 14) && !arduboy.getPixel(10, 10));
+    arduboy.fillRoundRect(10, 10, 10, 8, 2, INVERT);
+    CHECK(!arduboy.getPixel(11, 10) && !arduboy.getPixel(10, 11) && !arduboy.getPixel(14, 14));
+    arduboy.fillRoundRect(-2, -2, 10, 8, 255);
+    CHECK(arduboy.getPixel(3, 2) && !arduboy.getPixel(8, 2));
+    arduboy.drawRoundRect(20, 20, 1, 1, 3, INVERT);
+    CHECK(arduboy.getPixel(20, 20));
+    arduboy.drawRoundRect(21, 20, 2, 2, 1, INVERT);
+    CHECK(arduboy.getPixel(21, 20) && arduboy.getPixel(22, 21));
+    arduboy.fillRoundRect(24, 20, 2, 2, 1, INVERT);
+    CHECK(arduboy.getPixel(24, 20) && arduboy.getPixel(25, 21));
+
+    arduboy.clear();
+    arduboy.fillTriangle(15, 24, 21, 24, 18, 19, INVERT);
+    CHECK(arduboy.getPixel(18, 19) && arduboy.getPixel(18, 22));
+    CHECK(arduboy.getPixel(15, 24) && arduboy.getPixel(21, 24) && !arduboy.getPixel(14, 24));
+    arduboy.fillTriangle(3, 28, 7, 28, 5, 30);
+    CHECK(arduboy.getPixel(3, 28) && arduboy.getPixel(7, 28) && arduboy.getPixel(5, 30));
+    arduboy.fillTriangle(INT16_MIN, 32, INT16_MAX, 32, 0, 32);
+    CHECK(arduboy.getPixel(0, 32) && arduboy.getPixel(127, 32));
+
+    arduboy.clear();
+    arduboy.fillTriangle(INT16_MIN, INT16_MIN, INT16_MAX, INT16_MIN, INT16_MAX, INT16_MAX);
+    CHECK(arduboy.getPixel(5, 5) && !arduboy.getPixel(4, 5) && arduboy.getPixel(127, 63));
+    return 0;
+}
+
+[[gnu::noinline]] static int check_raw_text()
+{
+    arduboy.clear();
+    arduboy.setTextSize(1);
+    arduboy.setTextWrap(false);
+    CHECK(!arduboy.getTextRawMode());
+    arduboy.setTextRawMode(true);
+    CHECK(arduboy.getTextRawMode());
+    const auto *buffer = arduboy.getBuffer();
+    CHECK(arduboy.write('\n') == 1 && arduboy.write('\r') == 1);
+    CHECK(arduboy.write(uint8_t(0xdb)) == 1 && arduboy.getCursorX() == 18 && arduboy.getCursorY() == 0);
+    CHECK(buffer[0] == 0xff && buffer[1] == 0xe7 && buffer[2] == 0xdb && buffer[5] == 0);
+    CHECK(buffer[6] == 0x40 && buffer[7] == 0x7f && buffer[8] == 0x05 && buffer[11] == 0);
+    CHECK(buffer[12] == 0xff && buffer[16] == 0xff && buffer[17] == 0);
+    arduboy.drawChar(24, 0, 0xdb, WHITE, BLACK, 2);
+    CHECK(arduboy.getPixel(33, 15) && !arduboy.getPixel(34, 15));
+    arduboy.setTextRawMode(false);
+    CHECK(arduboy.write('\r') == 1 && arduboy.getCursorX() == 18);
+    CHECK(arduboy.write('\n') == 1 && arduboy.getCursorX() == 0 && arduboy.getCursorY() == 8);
+    return 0;
+}
+
 [[gnu::noinline]] static int check_text_and_display()
 {
     arduboy.clear();
@@ -200,6 +262,12 @@ const uint8_t PROGMEM paged_mask[] = {
     for(uint8_t x = 0; x < 66; ++x)
         CHECK(buffer[5 * WIDTH + x] == buffer[6 * WIDTH + x]);
 
+    CHECK(!arduboy.getTextRawMode());
+    arduboy.setCursor(0, 32);
+    CHECK(arduboy.print(1.25L, 2) == 4);
+    for(uint8_t x = 42; x < 66; ++x)
+        CHECK(buffer[4 * WIDTH + x - 42] == buffer[6 * WIDTH + x]);
+
     arduboy.displayOff();
     arduboy.sendLCDCommand(0xe3);
     arduboy.flipVertical(true);
@@ -220,12 +288,13 @@ const uint8_t PROGMEM paged_mask[] = {
 
 extern "C" int avm_test_main()
 {
-    if(check_graphics() || check_shape_edges() || check_bitmap_pages() || check_text_and_display())
+    if(check_graphics() || check_shape_edges() || check_bitmap_pages() ||
+       check_filled_shapes() || check_text_and_display() || check_raw_text())
         return 1;
 
     arduboy.setFrameRate(100);
     const uint16_t start = avm_millis();
-    while(!arduboy.nextFrame()) {}
+    while(!arduboy.nextFrameDEV()) {}
     CHECK((uint16_t)(avm_millis() - start) >= 9);
     CHECK(arduboy.frameCount == 1 && !arduboy.everyXFrames(2));
     while(!arduboy.nextFrame()) {}

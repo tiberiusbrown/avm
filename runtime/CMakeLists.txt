@@ -234,6 +234,8 @@ endfunction()
 
 avm_runtime_cxx(arduboy2 lib/arduboy2.cpp)
 avm_runtime_cxx(arduboy2_eeprom lib/arduboy2_eeprom.cpp)
+avm_runtime_cxx(arduboy2_font lib/arduboy2_font.cpp)
+avm_runtime_cxx(arduboy2_logo lib/arduboy2_logo.cpp)
 avm_runtime_cxx(arduboy2_text lib/arduboy2_text.cpp)
 avm_runtime_cxx(cxxabi lib/cxxabi.cpp)
 

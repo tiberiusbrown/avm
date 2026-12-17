@@ -1,12 +1,17 @@
 #include <Arduboy2.h>
 #include <stdio.h>
 
+#include "font_5x7_layout.h"
+
+extern const uint8_t PROGMEM arduboy2_raw_font[];
+
 int16_t Arduboy2::cursor_x;
 int16_t Arduboy2::cursor_y;
 uint8_t Arduboy2::text_color = WHITE;
 uint8_t Arduboy2::text_background = BLACK;
 uint8_t Arduboy2::text_size = 1;
 bool Arduboy2::text_wrap;
+bool Arduboy2::text_raw;
 
 void Arduboy2::begin()
 {
@@ -20,20 +25,40 @@ void Arduboy2::clear()
     setCursor(0, 0);
 }
 
+void Arduboy2::bootLogoExtra()
+{
+    char name[ARDUBOY_UNIT_NAME_BUFFER_SIZE];
+    if(!readShowUnitNameFlag() || !readUnitName(name))
+        return;
+
+    setCursor(50, 56);
+    const bool raw = text_raw;
+    text_raw = true;
+    print(name);
+    text_raw = raw;
+    display();
+    delayShort(1000);
+}
+
 void Arduboy2::drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t bg,
                        uint8_t size)
 {
-    if(!size || x >= WIDTH || y >= HEIGHT || x <= -6 * size || y <= -8 * size)
+    if(!size || x >= WIDTH || y >= HEIGHT)
         return;
 
-    const auto *font = AVM_FONT_5X7;
-    if(c < ' ' || c > '~')
-        c = '?';
-    const uint8_t frame = c - ' ';
-    // The first glyph's offset points just past the shared sprite header.
-    const uint16_t first = font->data[4] | (uint16_t(font->data[5]) << 8);
-    const auto *sprite = font->data + first - 2;
+    auto *sprite = arduboy2_raw_font;
+    uint8_t frame = c;
+    if(!text_raw) {
+        if(c < ' ' || c > '~')
+            c = '?';
+        frame = c - AVM_FONT_5X7_FIRST;
+        // The default font carries a sprite header immediately before its images.
+        sprite = _avm_font_5x7_storage + offsetof(avm_font_t, data) +
+                 AVM_FONT_5X7_IMAGE_BASE - 2;
+    }
     if(size == 1 && color <= WHITE && bg <= WHITE) {
+        if(x <= -6 || y <= -8)
+            return;
         if(bg != color)
             fillRect(x, y, 6, 8, bg);
         if(color == WHITE)
@@ -42,6 +67,9 @@ void Arduboy2::drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t 
             Sprites::drawErase(x, y, sprite, frame);
         return;
     }
+
+    if(x <= -6 * size || y <= -8 * size)
+        return;
 
     // Solid black and white can paint the background in one native call.
     // Inverted colors must still paint each pixel at most once.
@@ -93,14 +121,15 @@ void Arduboy2::drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t 
 
 size_t Arduboy2::write(uint8_t c)
 {
-    if(c == '\r')
+    if(c == '\r' && !text_raw)
         return 1;
 
-    if(c == '\n' || (text_wrap && cursor_x > WIDTH - 5 * text_size)) {
+    const bool newline = c == '\n' && !text_raw;
+    if(newline || (text_wrap && cursor_x > WIDTH - 5 * text_size)) {
         cursor_x = 0;
         cursor_y = uint16_t(cursor_y) + 8u * text_size;
     }
-    if(c != '\n') {
+    if(!newline) {
         drawChar(cursor_x, cursor_y, c, text_color, text_background, text_size);
         cursor_x = uint16_t(cursor_x) + 6u * text_size;
     }

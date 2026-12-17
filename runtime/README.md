@@ -255,6 +255,29 @@ memory, the frame counter, and text settings are shared across instances.
 `begin()` clears the framebuffer and starts with a 16 ms frame duration.
 Frame rates below 4 Hz clamp to 4 Hz.
 
+Several compatibility methods emit `-Wuser-defined-warnings`:
+
+- `nextFrameDEV()` uses the same frame pacing and counter as `nextFrame()`.
+  Frame overrun LEDs are unavailable on AVM.
+- `beginDoFirst()` starts AVM frame timing, presents the existing framebuffer,
+  and restores the EEPROM mute setting through `audio.begin()`. Native
+  startup button actions are unavailable. `audio.saveOnOff()` stores the
+  current mute state in the native Arduboy2 EEPROM byte.
+- `bootLogoShell()` animates a caller-provided logo and honors the stored
+  logo flag and Right-button skip. `bootLogoExtra()` draws the saved unit
+  name when its flag is set. The animation runs without LED effects.
+  Call `bootLogo()`, one of the four sprite variants, or `bootLogoText()`
+  explicitly to show a logo. The `Arduboy2` methods also show the saved unit
+  name after a completed animation. The bitmap and sprite assets are available
+  as `arduboy_logo` and `arduboy_logo_sprite`.
+- `drawTriangle()` draws its three edges with `drawLine()`.
+  `drawRoundRect()` and `fillRoundRect()` clip the shape to the screen and
+  clamp the corner radius to half the shorter side. `fillTriangle()` fills
+  clipped scanlines for vertices in any order. These paths warn about guest
+  rasterization.
+  `print(long double)` forwards to `print(double)` with the same precision
+  on AVM.
+
 The display helpers send OLED commands for inversion, all-pixels-on,
 horizontal and vertical flips, and display on/off. These commands leave
 the guest framebuffer intact. Display on/off toggles the panel without the
@@ -295,24 +318,25 @@ interpreter with the `eeprom_program` service for updates.
 
 ### Arduboy2 limitations
 
-- Text uses AVM's printable ASCII 5×7 bitmap with a 6×8 character cell.
+- Normal text uses AVM's printable ASCII 5×7 bitmap with a 6×8 character cell.
   Other bytes use `?`, apart from the normal newline and carriage-return
-  handling. Size-1 glyphs use native sprites for black or white text.
-  Larger and inverted glyphs draw scaled bitmap runs into the framebuffer.
+  handling. `setTextRawMode(true)` selects Arduboy2's 256-glyph CP437 sprite
+  font and draws newline and carriage return as glyphs. Both modes use native
+  sprites for size-1 black or white text. Larger and inverted glyphs draw
+  scaled bitmap runs into the framebuffer.
 - `print` accepts RAM C strings, `F()` strings, characters, integers,
   and `double`. AVM's formatter handles bases 2, 8, 10, and 16 and
   fixed-point floating output. Floating precision is clamped to 0–9 places
   and rounding and special values follow AVM's formatter. Other bases from
   2 through 36 use guest integer conversion.
-- AVM supplies its own startup, storage, and audio. `begin()` omits the
-  native logo and hardware setup sequence. `audio.off()` mutes the AVM
-  mixer and `audio.on()` restores its gain. Audio mute is managed separately
-  from Arduboy2's EEPROM settings.
+- `begin()` uses AVM startup and keeps the current mixer gain.
+  `audio.off()` mutes the mixer and `audio.on()` restores its gain.
 - Unsupported wrapper methods produce compiler errors with porting guidance.
-  These include bootloader and logo functions, direct SPI and
-  display painting, RGB LEDs, CPU load reporting, raw text, compressed
-  bitmaps, rounded rectangles, and triangles. Code that uses Arduino libraries
-  or `Print` inheritance needs separate porting.
+  These include bootloader functions, the compressed Arduboy logo, direct SPI,
+  RGB LEDs, CPU load reporting, and compressed bitmaps.
+  `paintScreen()` and `blank()`
+  require direct display writes that preserve the framebuffer. Code that uses
+  Arduino libraries or `Print` inheritance needs separate porting.
 
 ## Startup variants
 

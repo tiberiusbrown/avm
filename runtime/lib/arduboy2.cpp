@@ -1,6 +1,6 @@
 #include <Arduboy2.h>
 
-// The compatibility renderers deliberately call the guest pixel primitive.
+// Compatibility implementations can call other annotated entry points.
 #pragma clang diagnostic ignored "-Wuser-defined-warnings"
 
 namespace {
@@ -80,6 +80,35 @@ void Arduboy2Base::begin()
     boot();
     frameCount = 0;
     clear();
+}
+
+void Arduboy2Base::beginDoFirst()
+{
+    boot();
+    display();
+    audio.begin();
+}
+
+bool Arduboy2Base::bootLogoShell(void (&drawLogo)(int16_t))
+{
+    return animateBootLogo(drawLogo, 15);
+}
+
+bool Arduboy2Base::animateBootLogo(void (&drawLogo)(int16_t), uint8_t frame_delay)
+{
+    if(!readShowBootLogoFlag())
+        return false;
+
+    for(int16_t y = -15; y <= 24; ++y) {
+        if(pressed(RIGHT_BUTTON))
+            return false;
+        display(CLEAR_BUFFER);
+        drawLogo(y);
+        display();
+        delayShort(frame_delay);
+    }
+    delayShort(400);
+    return true;
 }
 
 bool Arduboy2Base::nextFrame()
@@ -197,6 +226,151 @@ void Arduboy2Base::drawLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
         draw_line<false>(x0, y0, sx, sy, dx, dy, color);
     else
         draw_line<true>(y0, x0, sy, sx, dy, dx, color);
+}
+
+void Arduboy2Base::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
+                               int16_t x2, int16_t y2, uint8_t color)
+{
+    drawLine(x0, y0, x1, y1, color);
+    drawLine(x1, y1, x2, y2, color);
+    drawLine(x2, y2, x0, y0, color);
+}
+
+namespace {
+uint8_t corner_radius(uint8_t w, uint8_t h, uint8_t radius)
+{
+    const uint8_t limit = (w < h ? w : h) / 2;
+    return radius < limit ? radius : limit;
+}
+
+// Track the first octant of a midpoint circle. Closing an outer column
+// reports its greatest extent so a filled shape can write each pixel once.
+template<class Inner, class Outer>
+void walk_corner(uint8_t radius, Inner inner, Outer outer)
+{
+    int16_t x = 0, y = radius;
+    int16_t error = 1 - y;
+    while(x < y) {
+        if(error >= 0) {
+            outer(y, x);
+            error -= 2 * --y;
+        }
+        ++x;
+        error += 2 * x + 1;
+        if(x <= y)
+            inner(x, y);
+    }
+}
+
+void triangle_span(int16_t a, int16_t b, int16_t y, uint8_t color)
+{
+    const int16_t left = a < b ? a : b;
+    const int16_t right = a < b ? b : a;
+    if(left >= WIDTH || right < 0)
+        return;
+    const int16_t start = left < 0 ? 0 : left;
+    const int16_t end = right >= WIDTH ? WIDTH - 1 : right;
+    Arduboy2Base::drawFastHLine(start, y, end - start + 1, color);
+}
+
+int16_t edge_x(Point top, Point bottom, int16_t y)
+{
+    const int32_t dx = int32_t(bottom.x) - top.x;
+    const uint16_t distance = dx < 0 ? -dx : dx;
+    const uint16_t advance = uint16_t(y) - uint16_t(top.y);
+    const uint16_t height = uint16_t(bottom.y) - uint16_t(top.y);
+    const uint16_t offset = (uint32_t(distance) * advance) / height;
+    return dx < 0 ? int32_t(top.x) - offset : int32_t(top.x) + offset;
+}
+}
+
+void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
+                                uint8_t radius, uint8_t color)
+{
+    const Bounds bounds = clip(x, y, w, h);
+    if(bounds.left >= bounds.right || bounds.top >= bounds.bottom)
+        return;
+    radius = corner_radius(w, h, radius);
+    if(!radius || w == 2 || h == 2) {
+        drawRect(x, y, w, h, color);
+        return;
+    }
+
+    const int16_t left = x + radius, right = x + w - radius - 1;
+    const int16_t top = y + radius, bottom = y + h - radius - 1;
+    drawFastHLine(left, y, w - 2 * radius, color);
+    drawFastHLine(left, y + h - 1, w - 2 * radius, color);
+    drawFastVLine(x, top, h - 2 * radius, color);
+    drawFastVLine(x + w - 1, top, h - 2 * radius, color);
+
+    auto corners = [=](int16_t dx, int16_t dy) {
+        drawPixel(left - dx, top - dy, color);
+        drawPixel(right + dx, top - dy, color);
+        drawPixel(left - dx, bottom + dy, color);
+        drawPixel(right + dx, bottom + dy, color);
+    };
+    walk_corner(radius, [&](int16_t dx, int16_t dy) {
+        corners(dx, dy);
+        if(dx != dy)
+            corners(dy, dx);
+    }, [](int16_t, int16_t) {});
+}
+
+void Arduboy2Base::fillRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h,
+                                uint8_t radius, uint8_t color)
+{
+    const Bounds bounds = clip(x, y, w, h);
+    if(bounds.left >= bounds.right || bounds.top >= bounds.bottom)
+        return;
+    radius = corner_radius(w, h, radius);
+    if(!radius || w == 2) {
+        fillRect(x, y, w, h, color);
+        return;
+    }
+    const int16_t left = x + radius, right = x + w - radius - 1;
+    const int16_t top = y + radius;
+    const uint8_t middle = h - 2 * radius;
+    fillRect(left, y, w - 2 * radius, h, color);
+
+    auto sides = [=](int16_t dx, int16_t dy) {
+        drawFastVLine(left - dx, top - dy, middle + 2 * dy, color);
+        drawFastVLine(right + dx, top - dy, middle + 2 * dy, color);
+    };
+    walk_corner(radius, sides, sides);
+}
+
+void Arduboy2Base::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,
+                                int16_t x2, int16_t y2, uint8_t color)
+{
+    Point top(x0, y0), middle(x1, y1), bottom(x2, y2);
+    auto order = [](Point &a, Point &b) {
+        if(a.y > b.y) {
+            const Point first = a;
+            a = b;
+            b = first;
+        }
+    };
+    order(top, middle);
+    order(middle, bottom);
+    order(top, middle);
+    if(top.y >= HEIGHT || bottom.y < 0)
+        return;
+
+    if(top.y == bottom.y) {
+        const int16_t left = x0 < x1 ? x0 : x1;
+        const int16_t right = x0 > x1 ? x0 : x1;
+        triangle_span(left < x2 ? left : x2, right > x2 ? right : x2, top.y, color);
+        return;
+    }
+
+    const int16_t first = top.y < 0 ? 0 : top.y;
+    const int16_t last = bottom.y >= HEIGHT ? HEIGHT - 1 : bottom.y;
+    for(int16_t row = first; row <= last; ++row) {
+        const int16_t a = edge_x(top, bottom, row);
+        const int16_t b = row < middle.y || middle.y == bottom.y
+            ? edge_x(top, middle, row) : edge_x(middle, bottom, row);
+        triangle_span(a, b, row, color);
+    }
 }
 
 void Arduboy2Base::drawCircle(int16_t cx, int16_t cy, uint8_t radius, uint8_t color)

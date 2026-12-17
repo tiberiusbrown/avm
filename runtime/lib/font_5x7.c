@@ -16,14 +16,7 @@
 
 #include <avm.h>
 
-enum {
-    AVM_FONT_5X7_FIRST = 0x20,
-    AVM_FONT_5X7_COUNT = 0x7f - AVM_FONT_5X7_FIRST,
-    AVM_FONT_5X7_GLYPH_BYTES = 7,
-    AVM_FONT_5X7_IMAGE_BYTES = 5,
-    AVM_FONT_5X7_IMAGE_BASE =
-        AVM_FONT_5X7_COUNT * AVM_FONT_5X7_GLYPH_BYTES + 2,
-};
+#include "font_5x7_layout.h"
 
 #define AVM_U16_LE(value)                                                     \
         (uint8_t)((value) & 0xffu),                                           \

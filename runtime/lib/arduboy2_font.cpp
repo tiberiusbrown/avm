@@ -72,9 +72,9 @@ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 */
-#include <avm/pgmspace.h>
+#include "arduboy2_font.h"
 
-extern const uint8_t PROGMEM arduboy2_raw_font[] = {
+extern constexpr uint8_t PROGMEM arduboy2_raw_font[] = {
     5, 8,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x3e, 0x5b, 0x4f, 0x5b, 0x3e,
     0x3e, 0x6b, 0x4f, 0x6b, 0x3e, 0x1c, 0x3e, 0x7c, 0x3e, 0x1c,
@@ -207,3 +207,36 @@ extern const uint8_t PROGMEM arduboy2_raw_font[] = {
 };
 
 static_assert(sizeof(arduboy2_raw_font) == 2 + 256 * 5);
+
+namespace {
+constexpr uint8_t ascii_columns[] = {
+#include "font_5x7_columns.inc"
+};
+static_assert(sizeof(ascii_columns) == AVM_FONT_5X7_COUNT * 5);
+
+template<unsigned glyphs, class ReadColumn>
+constexpr Arduboy2Font2x<glyphs> double_glyphs(ReadColumn read_column)
+{
+    Arduboy2Font2x<glyphs> font{{10, 16}};
+    for(unsigned glyph = 0; glyph < glyphs; ++glyph) {
+        for(unsigned col = 0; col < 5; ++col) {
+            const uint8_t source = read_column(glyph * 5 + col);
+            uint16_t doubled = 0;
+            for(unsigned bit = 0; bit < 8; ++bit)
+                if(source & (1u << bit))
+                    doubled |= 3u << (2 * bit);
+            // Each frame contains two ten-byte pages. Duplicate each column
+            // horizontally after duplicating its bits vertically.
+            const unsigned offset = 2 + glyph * 20 + col * 2;
+            font.bytes[offset] = font.bytes[offset + 1] = uint8_t(doubled);
+            font.bytes[offset + 10] = font.bytes[offset + 11] = uint8_t(doubled >> 8);
+        }
+    }
+    return font;
+}
+}
+
+constexpr Arduboy2Font2x<AVM_FONT_5X7_COUNT> PROGMEM arduboy2_ascii_font_2x =
+    double_glyphs<AVM_FONT_5X7_COUNT>([](unsigned index) { return ascii_columns[index]; });
+constexpr Arduboy2Font2x<256> PROGMEM arduboy2_raw_font_2x =
+    double_glyphs<256>([](unsigned index) { return arduboy2_raw_font[index + 2]; });

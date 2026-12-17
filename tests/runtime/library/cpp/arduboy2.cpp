@@ -278,6 +278,31 @@ const uint8_t PROGMEM paged_mask[] = {
     return 0;
 }
 
+[[gnu::noinline]] static int check_double_size_text()
+{
+    for(uint8_t raw = 0; raw < 2; ++raw) {
+        arduboy.setTextRawMode(raw);
+        const uint8_t glyph = raw ? '\n' : 'A';
+        // Compare the native sprites to the guest inversion path with
+        // unaligned glyphs clipped at opposite corners of the screen.
+        arduboy.clear();
+        arduboy.drawChar(-3, -5, glyph, WHITE, WHITE, 2);
+        arduboy.drawChar(121, 55, glyph, WHITE, WHITE, 2);
+        arduboy.drawChar(-3, -5, glyph, INVERT, INVERT, 2);
+        arduboy.drawChar(121, 55, glyph, INVERT, INVERT, 2);
+        for(uint8_t byte : Arduboy2::sBuffer)
+            CHECK(byte == 0);
+
+        arduboy.fillScreen(WHITE);
+        arduboy.drawChar(8, 7, glyph, BLACK, BLACK, 2);
+        arduboy.drawChar(8, 7, glyph, INVERT, INVERT, 2);
+        for(uint8_t byte : Arduboy2::sBuffer)
+            CHECK(byte == 0xff);
+    }
+    arduboy.setTextRawMode(false);
+    return 0;
+}
+
 [[gnu::noinline]] static int check_text_and_display()
 {
     arduboy.clear();
@@ -347,7 +372,7 @@ extern "C" int avm_test_main()
 {
     if(check_graphics() || check_shape_edges() || check_bitmap_pages() ||
        check_filled_shapes() || check_clipped_lines() || check_shape_sprites() ||
-       check_text_and_display() || check_raw_text())
+       check_text_and_display() || check_raw_text() || check_double_size_text())
         return 1;
 
     arduboy.setFrameRate(100);

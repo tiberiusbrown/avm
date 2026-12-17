@@ -1,9 +1,7 @@
 #include <Arduboy2.h>
 #include <stdio.h>
 
-#include "font_5x7_layout.h"
-
-extern const uint8_t PROGMEM arduboy2_raw_font[];
+#include "arduboy2_font.h"
 
 int16_t Arduboy2::cursor_x;
 int16_t Arduboy2::cursor_y;
@@ -65,6 +63,19 @@ void Arduboy2::drawChar(int16_t x, int16_t y, uint8_t c, uint8_t color, uint8_t 
             Sprites::drawSelfMasked(x, y, sprite, frame);
         else
             Sprites::drawErase(x, y, sprite, frame);
+        return;
+    }
+
+    if(size == 2 && color <= WHITE && bg <= WHITE) {
+        if(x <= -12 || y <= -16)
+            return;
+        const auto *scaled = text_raw ? arduboy2_raw_font_2x.bytes : arduboy2_ascii_font_2x.bytes;
+        if(bg != color)
+            fillRect(x, y, 12, 16, bg);
+        if(color == WHITE)
+            Sprites::drawSelfMasked(x, y, scaled, frame);
+        else
+            Sprites::drawErase(x, y, scaled, frame);
         return;
     }
 

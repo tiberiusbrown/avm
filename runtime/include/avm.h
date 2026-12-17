@@ -247,21 +247,23 @@ void avm_set_random_seed(uint16_t seed);
 void avm_init_random_seed(void);
 uint16_t avm_random(void);
 
-/* Persistent save data */
+/* Persistent save data in the game's FX save sector.
+   Pass a nonempty buffer entirely within guest RAM. Load returns false and
+   leaves the buffer untouched when no record of the requested size exists. */
 
-AVM_SYS_INLINE void avm_save(void)
+AVM_SYS_INLINE void avm_save(const void *buffer, size_t size)
 {
-    __avm_save();
+    __avm_save(buffer, size);
 }
 
-AVM_SYS_INLINE bool avm_load(void)
+AVM_SYS_INLINE bool avm_load(void *buffer, size_t size)
 {
-    return __avm_load();
+    return __avm_load(buffer, size);
 }
 
-AVM_SYS_INLINE bool avm_save_exists(void)
+AVM_SYS_INLINE bool avm_save_exists(size_t size)
 {
-    return __avm_save_exists();
+    return __avm_save_exists(size);
 }
 
 /* Text drawing */

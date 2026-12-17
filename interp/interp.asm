@@ -45,7 +45,7 @@
 
 
 ;; SRAM:
-;;     0x0100–0x04FF  static storage (.saved + .data, including zero-initialized bytes)
+;;     0x0100–0x04FF  static storage (.data, including zero-initialized bytes)
 ;;     0x0500–0x08FF  framebuffer
 ;;     0x0900–0x09FF  VM stack
 ;;     0x0A00-0x0A03  FX image/save page
@@ -760,8 +760,7 @@
 #define AVM_HEADER_MAGIC1       0x56
 #define AVM_HEADER_MAGIC2       0x4D
 #define AVM_HEADER_MAGIC3       0x01
-#define AVM_RUNTIME_VERSION_MIN      0x04
-#define AVM_RUNTIME_VERSION          0x05
+#define AVM_RUNTIME_VERSION          0x06
 
 ; Fatal trap context at physical SRAM 0x0200 (see runtime/include/avm/trap.h).
 #define AVM_TRAP_CONTEXT_ADDR        0x0200
@@ -769,7 +768,6 @@
 #define AVM_TRAP_REASON_INVALID_PRIMARY  2
 #define AVM_TRAP_REASON_INVALID_SECONDARY 3
 #define AVM_HEADER_DATA_SIZE_OFFSET 0x08
-#define AVM_HEADER_SAVE_SIZE_OFFSET 0x0A
 #define AVM_DATA_IMAGE_OFFSET         0x0100
 
 ; The mandatory eight-byte image tail occupies the final eight bytes of the
@@ -7771,9 +7769,8 @@ startup_read_header:
 
     ; One coarse compatibility byte covers the ISA, ABI, and runtime services.
     rcall fx_startup_read_byte
-    subi r30, AVM_RUNTIME_VERSION_MIN
-    cpi  r30, AVM_RUNTIME_VERSION - AVM_RUNTIME_VERSION_MIN + 1
-    brsh startup_invalid_image
+    cpi  r30, AVM_RUNTIME_VERSION
+    brne startup_invalid_image
 
     ; entryPoint, packed little-endian 24-bit image-relative address.
     rcall fx_startup_read_byte
@@ -7783,7 +7780,7 @@ startup_read_header:
     rcall fx_startup_read_byte
     mov  VM_PCH, r30
 
-    ; dataSize at header offset 0x08. This is the complete .saved + .data
+    ; dataSize at header offset 0x08. This is the complete .data
     ; image size, including bytes whose initial value is zero. It is also the
     ; number of bytes copied from image offset 0x0100 to SRAM address 0x0100.
     rcall fx_startup_read_byte
@@ -7791,43 +7788,15 @@ startup_read_header:
     rcall fx_startup_read_byte
     mov  r25, r30
 
-    ; saveSize at header offset 0x0A. Startup uses it only for validation;
-    ; persistence services reread it from the image header on every call.
-    rcall fx_startup_read_byte
-    mov  r20, r30
-    rcall fx_startup_read_byte
-    mov  r21, r30
-
-    ; trapEntry at header offset 0x0C is read when a fatal trap is taken, so
-    ; startup keeps no copy of it. End this header stream here.
+    ; Trap entry and the remaining header fields are read on demand.
     fx_disable
 
-    ; saveSize <= dataSize because the saved region is part of the data image
-    ; copied into SRAM.
-    cp   r24, r20
-    cpc  r25, r21
-    brlo startup_invalid_image
-1:
-
-    ; dataSize <= 1024. Values below 0x0400 are accepted; 0x0400 itself is
-    ; accepted only when the low byte is zero.
+    ; Accept at most 1024 bytes of static initializers.
     cpi  r25, 0x04
-    brlo 1f
+    brlo startup_copy_data
     brne startup_invalid_image
-2:
     tst  r24
-    brne startup_invalid_image
-1:
-
-    ; A nonzero save request requires either a keyed flashcart save page or the
-    ; development layout with a final 4 KiB save sector. The preceding checks
-    ; already imply saveSize <= 1024. Both saveSize bytes are dead after this test.
-    or   r20, r21
     breq startup_copy_data
-    lds  r26, data_startup_flags
-    sbrs r26, STARTUP_SAVE_PAGE_VALID
-    rjmp startup_invalid_image
-    rjmp startup_copy_data
 
     ; Rejected image. This halt sits here so that every header check reaches it
     ; with a short branch.
@@ -11150,11 +11119,10 @@ sys_system_info_impl:
 ;   uint16_t saveSize, little-endian
 ;   uint8_t  data[saveSize]
 ;
-; Records are valid only when their size equals the current image header's
-; saveSize. The final two sector bytes remain erased. SAVE appends a record,
-; erasing the sector first when the next record does not fit or the first
-; nonmatching header is not erased. LOAD walks all matching records and leaves
-; the newest one in data_globals. SAVE_EXISTS tests only the first header.
+; The final two sector bytes remain erased. SAVE appends a record, erasing
+; the sector first when the next record does not fit or the first nonmatching
+; header is not erased. LOAD copies the newest complete record of the
+; requested size from the matching prefix. SAVE_EXISTS tests the first header.
 ;
 ; The long services terminate the speculative bytecode SPI transfer, perform
 ; blocking flash transactions, then restart the bytecode stream at VM_PC.
@@ -11290,9 +11258,9 @@ sys_persistence_dispatch_table_end:
     .error "persistence SYS dispatch table must contain three one-word entries"
 .endif
 
-; Persistence services use only native scratch registers r0:r1 and r24-r31.
-; They therefore do not need to save any architectural registers. load() and
-; save_exists() use VM_R4 only for their specified return value.
+; Persistence services preserve guest registers except for the Boolean
+; result in r4 from LOAD and SAVE_EXISTS. SAVE and LOAD take a RAM buffer in
+; r4 and byte count in r5. SAVE_EXISTS takes the byte count in r4.
 
 save_fx_transfer:
     out   SPDR, r30
@@ -11300,38 +11268,32 @@ save_fx_transfer:
     in    r30, SPDR
     ret
 
-; Open the save log for reading at sector offset zero. Returns C=1, with no
-; read open, when the game has no save page or its header's saveSize is zero.
-; Otherwise returns C=0 with r1:r0 = saveSize (the little-endian value at
-; image-relative header offset 0x0A) and the log read command open.
-; Clobbers r24-r27, r30, r31.
+; Validate the nonempty guest RAM range [r4, r4 + r5) before opening
+; the save log. Return C=1 if the range or save page is invalid.
+fx_save_open_buffer_func:
+    cpi   VM_R4H, hi8(data_globals)
+    brlo  .Lfx_save_open_none
+    movw  r26, VM_R4L
+    add   r26, VM_R5L
+    adc   r27, VM_R5H
+    brcs  .Lfx_save_open_none
+    ldi   r30, lo8(data_page_data)
+    ldi   r31, hi8(data_page_data)
+    cp    r30, r26
+    cpc   r31, r27
+    brlo  .Lfx_save_open_none
+    movw  r0, VM_R5L
+
+; Open the save log at sector offset zero. r1:r0 is the nonzero length.
+; Returns C=1 with no read open when there is no page or length is zero.
+; Clobbers r24, r25, r30, and r31.
 fx_save_open_log_func:
-    lds   r24, data_startup_flags
-    sbrs  r24, STARTUP_SAVE_PAGE_VALID
-    rjmp  .Lfx_save_open_none
-    ldi   r26, AVM_HEADER_SAVE_SIZE_OFFSET
-    lds   r27, data_page_data+0
-    lds   r24, data_page_data+1
-
-    fx_disable
-    fx_enable
-    ldi   r30, SFC_READ
-    rcall save_fx_transfer
-    mov   r30, r24
-    rcall save_fx_transfer
-    mov   r30, r27
-    rcall save_fx_transfer
-    mov   r30, r26
-    rcall save_fx_transfer
-
-    rcall save_fx_transfer
-    mov   r0, r30
-    rcall save_fx_transfer
-    mov   r1, r30
-    fx_disable
     mov   r24, r0
     or    r24, r1
     breq  .Lfx_save_open_none
+    lds   r24, data_startup_flags
+    sbrs  r24, STARTUP_SAVE_PAGE_VALID
+    rjmp  .Lfx_save_open_none
     clr   r24
     clr   r25
     ldi   r30, SFC_READ
@@ -11419,7 +11381,7 @@ fx_save_record_fits_func:
     cpc   r31, r27
     ret
 
-; void save(void)
+; void save(const void *buffer, uint16_t size)
 ;
 ; Register allocation:
 ;   r1:r0    saveSize, then remaining payload bytes
@@ -11428,7 +11390,7 @@ fx_save_record_fits_func:
 ;   r30:r31  blocking SPI scratch
 sys_save_impl:
     ; Scan the append log sequentially from sector offset zero.
-    rcall fx_save_open_log_func
+    rcall fx_save_open_buffer_func
     brcc  .Lsys_save_scan_header
     rjmp  .Lsys_save_done
 
@@ -11482,8 +11444,7 @@ sys_save_impl:
 
     ; Write the two-byte little-endian size header before repurposing r1:r0 as
     ; the payload counter. Reopen the page if either header byte lands at 0xFF.
-    ldi   r26, lo8(data_globals)
-    ldi   r27, hi8(data_globals)
+    movw  r26, VM_R4L
     rcall fx_save_begin_program_page_func
 
     mov   r30, r0
@@ -11534,17 +11495,16 @@ sys_save_impl:
     fx_disable
     jmp   seek_and_dispatch_func_disabled
 
-; bool load(void), returned canonically as 0 or 1 in r4.
+; bool load(void *buffer, uint16_t size), returned canonically as 0 or 1 in r4.
 ;
 ; Register allocation:
 ;   r1:r0    saveSize
 ;   r25:r24  current save-sector offset
 ;   r27:r26  header/end, then SRAM destination pointer X
-;   r17:r16  payload count and final result register
 ;   SREG.T   whether at least one complete record was loaded
 sys_load_impl:
     clt
-    rcall fx_save_open_log_func
+    rcall fx_save_open_buffer_func
     brcs  .Lsys_load_done
 
 .Lsys_load_header:
@@ -11559,18 +11519,18 @@ sys_load_impl:
     rcall fx_save_record_end_func
     rcall fx_save_record_fits_func
     brcs  .Lsys_load_done
-    movw  r24, r26
-
-    ; Every matching record overwrites the saved prefix, leaving the newest.
-    ldi   r26, lo8(data_globals)
-    ldi   r27, hi8(data_globals)
-    movw  r16, r0
+    ; Every matching record overwrites the buffer, leaving the newest.
+    push  r26
+    push  r27
+    movw  r26, VM_R4L
+    movw  r24, r0
 .Lsys_load_payload:
     rcall save_fx_transfer
     st    X+, r30
-    sub   r16, ONE
-    sbc   r17, ZERO
+    sbiw  r24, 1
     brne  .Lsys_load_payload
+    pop   r25
+    pop   r24
     set
 
     ; Stop if there is no room for another complete two-byte header.
@@ -11587,7 +11547,7 @@ sys_load_impl:
     clr   VM_R4H
     jmp   seek_and_dispatch_func_disabled
 
-; bool save_exists(void), returned canonically as 0 or 1 in r4.
+; bool save_exists(uint16_t size), returned canonically as 0 or 1 in r4.
 ;
 ; Register allocation:
 ;   r1:r0    saveSize
@@ -11596,6 +11556,12 @@ sys_load_impl:
 ;   SREG.T   comparison result
 sys_save_exists_impl:
     clt
+    movw  r0, VM_R4L
+    ldi   r26, lo8(data_page_data - data_globals)
+    ldi   r27, hi8(data_page_data - data_globals)
+    cp    r26, r0
+    cpc   r27, r1
+    brlo  .Lsys_save_exists_done
     rcall fx_save_open_log_func
     brcs  .Lsys_save_exists_done
     rcall save_fx_transfer

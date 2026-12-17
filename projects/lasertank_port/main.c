@@ -1,7 +1,7 @@
 #include "game.h"
 
 Game game;
-Save save __attribute__((section(".saved"))) = {
+Save save = {
     .tile_animation = true, .animation_frames = 2, .sound = true,
 };
 
@@ -47,13 +47,13 @@ void mark_completed(void)
         return;
     uint16_t index = level_sets[game.set].first + game.level;
     save.completed[index >> 3] |= 1u << (index & 7);
-    avm_save();
+    avm_save(&save, sizeof(save));
 }
 
 __attribute__((preserve_none)) void setup(void)
 {
     avm_set_frame_rate(FRAME_RATE);
-    avm_load();
+    avm_load(&save, sizeof(save));
     if (save.selected_set >= NUM_SETS)
         save.selected_set = 0;
     if (save.tile_size >= NUM_SIZES)

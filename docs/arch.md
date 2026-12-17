@@ -231,28 +231,12 @@ described in section 9.1.
 Layout:
 
 ```text
-0x0100                       start of .saved
-0x0100 + saveSize            start of .data
+0x0100                       start of .data
 0x0100 + dataSize            first byte after static storage
 ```
 
-Definitions:
-
-```text
-saveSize         = size of the persistent .saved prefix
-dataSize         = total size of .saved + .data
-ordinaryDataSize = dataSize - saveSize
-```
-
-Required:
-
-```text
-0 <= saveSize <= dataSize <= 1024
-```
-
-All `.saved` bytes are contiguous and precede all ordinary `.data` bytes.
-A zero-initialized global contributes explicit zero initializer bytes to its
-own section.
+`dataSize` is the byte size of `.data` and must be between 0 and 1024.
+Zero-initialized globals contribute explicit zero initializer bytes.
 
 The framebuffer occupies:
 
@@ -472,7 +456,7 @@ A 64-bit integer occupies four 16-bit registers or is lowered through runtime he
 
 The architecture reserves no separate heap region. The standard runtime provides
 `malloc`, `calloc`, `realloc`, and `free` using unused static RAM immediately
-after the final `.saved` and `.data` storage, up to the exclusive boundary
+after the final `.data` storage, up to the exclusive boundary
 `0x0500`. The default linker defines the storage-free, hidden absolute symbol
 `__avm_heap_start` at `0x0100 + dataSize`, including any termination reservations
 and the allocator's own state. Custom linker scripts must supply this boundary.
@@ -2105,9 +2089,9 @@ have no generic LLVM representation.
 | `0x29` | `buttons` | None | zero-extended button mask in `r4` | Button input |
 | `0x2A` | `idle` | None | None | Processor sleep until the next millisecond tick |
 | `0x2B` | `generate_random_seed` | None | `r4` | ADC and Timer0 reads |
-| `0x2C` | `save` | None | None | Image-header read; persistent-storage read, erase, and write; saved-prefix read |
-| `0x2D` | `load` | None | canonical Boolean in `r4` | Image-header and persistent-storage reads; saved-prefix write on success |
-| `0x2E` | `save_exists` | None | canonical Boolean in `r4` | Image-header and persistent-storage reads |
+| `0x2C` | `save` | `r4 = buffer`, `r5 = size` | None | Buffer read and persistent-storage read, erase, and write |
+| `0x2D` | `load` | `r4 = buffer`, `r5 = size` | canonical Boolean in `r4` | Persistent-storage read and buffer write on success |
+| `0x2E` | `save_exists` | `r4 = size` | canonical Boolean in `r4` | Persistent-storage read |
 | `0x2F` | `vsnprintf` | `r4 = dst`, `r5 = size`, `r6 = RAM format`, `r2 = va_list cursor` | signed count or `-1` in `r4` | Data-space reads and writes; possible program-space reads; the format and `%s` arguments may be AS0 window pointers |
 | `0x30` | `vsnprintf_P` | `r4 = dst`, `r5 = size`, `q3 = program format`, `r2 = va_list cursor` | signed count or `-1` in `r4` | Data-space reads and writes; program-space reads |
 | `0x31` | `set_text_font` | `q2 = program font` | None | Program-space header read; selected-font state update |
@@ -3167,82 +3151,48 @@ Encodings:
 | `0x2D` | `D7 2D` | `load` |
 | `0x2E` | `D7 2E` | `save_exists` |
 
-The services take no arguments. `save` has no result. `load` and `save_exists`
-return a canonical Boolean:
+Both `save` and `load` take a data pointer in `r4` and an unsigned byte
+count in `r5`. `save_exists` takes the byte count in `r4`. `save` has no
+result. `load` and `save_exists` return a canonical Boolean in all 16 bits
+of `r4`.
 
-```text
-r4 = 0x0000  false
-r4 = 0x0001  true
-```
-
-In particular, both services clear `high8(r4)`.
-
-Each invocation rereads the little-endian `saveSize` field from image-header
-offset `0x0A`. Implementations MUST NOT require a cached SRAM copy of this
-field. The program-visible save source and destination range is:
-
-```text
-[0x0100, 0x0100 + saveSize)
-```
-
-When `saveSize == 0`, `save` is a no-op and the two Boolean services return
-false.
+The full half-open buffer range `[buffer, buffer + size)` must lie in guest
+RAM at `[0x0100, 0x0A00)`. An invalid buffer, an unavailable save sector,
+or a zero size makes `save` a no-op and `load` return false.
+`save_exists` returns false for an unavailable save sector or a size outside
+1 through 2304 bytes.
 
 #### Persistent record format
 
-The selected persistent-storage erase sector contains an append-only sequence
-of records:
-
-```text
-record offset + 0: saveSize low byte
-record offset + 1: saveSize high byte
-record offset + 2: saveSize payload bytes
-```
-
-The record size is therefore an unsigned little-endian 16-bit value. A record
-belongs to the current image exactly when its stored size equals the image
-header's current `saveSize`.
-
-The Arduboy runtime uses one 4,096-byte erase sector and leaves its
-final two bytes erased. A record is eligible for storage only when:
-
-```text
-recordOffset + 2 + saveSize <= 4094
-```
+The 4,096-byte FX save sector contains an append-only log. Each record starts
+with a little-endian 16-bit size followed by that many payload bytes. A record
+matches when its stored size equals the requested byte count. The last two
+bytes of the sector remain erased, so a record must end at or before offset
+4094, exclusive.
 
 #### `save`
 
-`save` appends a new record containing the current saved-prefix bytes. It scans
-matching records from sector offset zero. At the first nonmatching header:
-
-- an erased `0xFFFF` header with sufficient remaining space is the append
-  position;
-- any other header, or insufficient remaining space, causes the sector to be
-  erased and the new record to be written at offset zero.
-
-Programming is split at physical 256-byte flash-page boundaries. The service
-does not return until all erase or program operations have completed.
+`save` scans matching records from sector offset zero and appends the buffer
+contents at the first erased header with sufficient space. If the next
+header is programmed with a different size or the record would exceed the
+limit, the service erases the sector and writes at offset zero. Programming
+splits at 256-byte flash-page boundaries. The service waits for flash
+operations to finish before returning.
 
 #### `load`
 
-`load` scans matching records from sector offset zero and copies each matching
-payload to the saved-prefix range. Consequently, after at least one matching
-record, the newest matching record remains loaded and the service returns true.
-If the first record does not match, the service returns false and does not
-modify the saved-prefix range.
-
-`load` never modifies bytes at or above `0x0100 + saveSize`.
+`load` copies the newest complete record from the matching prefix into the
+given buffer and returns true. If no complete record matches, it returns
+false and leaves the buffer unchanged.
 
 #### `save_exists`
 
-`save_exists` returns true exactly when the first record header equals the
-current image's `saveSize`. It does not copy payload data and does not scan later
-records.
+`save_exists` tests whether the first record header equals the requested
+size. It reads only the header.
 
-The persistence services access externally retained state. They MUST NOT be
-removed, duplicated, speculated, common-subexpression eliminated, or reordered
-relative to one another. `save` reads the saved-prefix range; `load` may write
-that range; `save_exists` does not access AVM data memory.
+These services access externally retained state. Compilers must preserve the
+order of persistence calls and of buffer accesses that alias a call's
+reads or writes.
 
 ### 49.27. Formatted-output services
 
@@ -4142,6 +4092,48 @@ Clang's generic `__attribute__((address_space(1)))` spelling or a target header
 alias such as `__flash`. Dereferencing an address-space-one pointer lowers to
 the corresponding native `LDP*` load. Stores through address-space-one pointers
 are invalid and MUST be diagnosed.
+
+### 51.1. Known frontend gaps for program-space objects (non-normative)
+
+A `constexpr` object declared in address space one (the `PROGMEM` spelling of
+`avm_rpg`, or `__flash`) can be read in a constant expression, and the reads are
+folded like any other: a scalar or a member of a struct, indexed by a constant or by a loop
+variable inside a `constexpr` function. Clang rejects the operations below, which
+all need a whole object in the default address space or a reference to it. This
+is a tracked gap in the frontend and its handling of address-space-qualified
+class objects, not a limit of the architecture. The checks are by `avm-clang -std=c++20
+-fsyntax-only`, on a table of three-byte aggregates (`struct Pos { uint8_t area, x, y; }`
+with a defaulted `operator==`) declared `inline constexpr Pos PROGMEM SPOTS[2]`.
+
+| Operation on a program-space `Pos` | Result |
+|---|---|
+| `SPOTS[1].x`, `ROWS[i].mask`, `BYTES[i]` in a `static_assert` or a `constexpr` loop | Works |
+| `Pos{SPOTS[0].area, SPOTS[0].x, SPOTS[0].y}` | Works |
+| `Pos p = SPOTS[0]`, `return SPOTS[0]`, or copying a member aggregate such as `ROWS[0].pos` | Error: `no matching constructor for initialization of 'Pos'` |
+| `for(Pos p : SPOTS)`, or passing an element to a by-value `Pos` parameter | The same error, from the copy |
+| `SPOTS[0] == other`, `!=`, and every other defaulted or user operator that takes `const T&` | Error: `invalid operands to binary expression ('PROGMEM Pos const' and 'const Pos')` |
+| Passing an element to a `const Pos&` parameter | Error: `no matching function for call` |
+| Calling a `const` member function on an element, `FN.get()` | Error: `cannot initialize object parameter of type 'const Fn' with an expression of type 'PROGMEM Fn const'` |
+| `inline constexpr Pos PROGMEM ONE = PLAIN;` | Error: `no matching constructor` |
+| `inline constexpr Pos PROGMEM MORE[2] = {PLAIN, PLAIN};` | Error: `no viable conversion from 'const Pos' to 'uint8_t'`, since brace elision then tries to initialize the first field (with `-Wmissing-braces`, "suggest braces around initialization of subobject") |
+| `inline constexpr Pos PROGMEM ONE{PLAIN.area, PLAIN.x, PLAIN.y};`, or `{{23, 13, 1}, {23, 7, 7}}` | Works |
+| `inline constexpr Row PROGMEM ROW = {PLAIN, 3};`, a struct whose member is a `Pos` | Works: only a whole object or an array element of the class type fails |
+| `constexpr PackedBeams PROGMEM B = make();`, an initializer that is a prvalue of the same type | Works |
+
+The common cause is that the implicit copy and move constructors, the defaulted
+comparison operators and every member function take `this` or a `const T&` in the
+default address space, and Clang will not bind an address-space-one lvalue to it. Two
+changes would remove every error above: let a reference or `this` of the class type bind
+to an object in address space one when the callee only reads it (for example by
+instantiating the implicit members once per address space, as OpenCL C++ does), or let an
+address-space-one lvalue of class type be copied out by value, as a scalar already can.
+
+Until then, code that tabulates structured data in program space reads it a field at
+a time, compares fields rather than objects, and spells out each element with braces.
+A table that is only read at compile time, such as the mirror room's mirrors, plates and
+blocks (`projects/avm_rpg/src/logic/mirror_room.h`), can be a plain `constexpr` object:
+nothing indexes it at run time, so the compiler emits no storage for it. A table that is
+indexed at run time must be program-resident and must be read field by field.
 
 ## 52. LLVM data layout
 
@@ -5182,9 +5174,9 @@ generic LLVM intrinsic.
 | `llvm.avm.buttons()` | `SYS 0x29` through `SYS_BUTTONS` | None | `r4 = zero-extended mask` |
 | `llvm.avm.idle()` | `SYS 0x2A` through `SYS_IDLE` | None | None |
 | `llvm.avm.generate.random.seed()` | `SYS 0x2B` through `SYS_GENERATE_RANDOM_SEED` | None | `r4` |
-| `llvm.avm.save()` | `SYS 0x2C` through `SYS_SAVE` | None | None |
-| `llvm.avm.load()` | `SYS 0x2D` through `SYS_LOAD` | None | `r4 = canonical Boolean` |
-| `llvm.avm.save.exists()` | `SYS 0x2E` through `SYS_SAVE_EXISTS` | None | `r4 = canonical Boolean` |
+| `llvm.avm.save(ptr,i16)` | `SYS 0x2C` through `SYS_SAVE` | `r4 = buffer`, `r5 = size` | None |
+| `llvm.avm.load(ptr,i16)` | `SYS 0x2D` through `SYS_LOAD` | `r4 = buffer`, `r5 = size` | `r4 = canonical Boolean` |
+| `llvm.avm.save.exists(i16)` | `SYS 0x2E` through `SYS_SAVE_EXISTS` | `r4 = size` | `r4 = canonical Boolean` |
 | `llvm.avm.vsnprintf(ptr,i16,ptr,ptr)` | `SYS 0x2F` through `SYS_VSNPRINTF` | `r4 = dst`, `r5 = size`, `r6 = format`, `r2 = ap` | tied `r4 = signed result` |
 | `llvm.avm.vsnprintf.p(ptr,i16,p1,ptr)` | `SYS 0x30` through `SYS_VSNPRINTF_P` | `r4 = dst`, `r5 = size`, `q3 = format`, `r2 = ap` | tied `r4 = signed result` |
 | `llvm.avm.set.text.font(p1)` | `SYS 0x31` through `SYS_SET_TEXT_FONT` | `q2 = font` | None |
@@ -5372,11 +5364,11 @@ management point. None of these services may be speculated, duplicated, or
 common-subexpression eliminated.
 
 `save`, `load`, and `save_exists` are mutually ordered externally observable
-persistent-storage operations. `save` reads the saved-prefix range, `load` may
+persistent-storage operations. `save` reads the buffer, `load` may
 write it, and `save_exists` has no AVM-memory effect. None may be removed,
 duplicated, speculated, or reordered relative to another persistence service.
 They also remain ordered relative to AVM memory operations that may alias the
-saved-prefix range when applicable.
+buffer when applicable.
 
 The floating-point math intrinsics are deterministic, have no observable memory effects,
 set neither `errno` nor floating-point exception state, and have no observable
@@ -5500,9 +5492,9 @@ uint32_t __avm_millis32(void);
 uint8_t  __avm_buttons(void);
 void     __avm_idle(void);
 uint16_t __avm_generate_random_seed(void);
-void     __avm_save(void);
-bool     __avm_load(void);
-bool     __avm_save_exists(void);
+void     __avm_save(const void *buffer, size_t size);
+bool     __avm_load(void *buffer, size_t size);
+bool     __avm_save_exists(size_t size);
 
 int __avm_vsnprintf(
     char *restrict dst, size_t size,
@@ -5828,8 +5820,7 @@ mixed-registry static bookkeeping. Explicit section-start overrides
 also bypass default allocation. The capacity option configures the default AVM
 layout, not user-supplied SECTIONS allocation expressions.
 
-Persistent AS0 global variables are placed in `.saved` or `.saved.*`. Other
-writable AS0 global objects are placed in `.data` or `.data.*`. Immutable AS0
+Writable AS0 global objects are placed in `.data` or `.data.*`. Immutable AS0
 global objects and string literals are placed in `.flash` or `.flash.*` (section
 9.1). A source-level `const` qualifier never changes the address space because an
 unqualified C pointer must still be able to address the object.
@@ -5837,11 +5828,10 @@ unqualified C pointer must still be able to address the object.
 Functions are placed in `.text`. Data objects explicitly declared in AS1 are
 placed in `.rodata` or `.rodata.*` and are accessed through 24-bit program
 pointers and `LDP*`; they are not writable. The frontend or runtime headers MAY
-provide target-specific attributes or macros for selecting persistent AS0
-storage and AS1 program storage, but the LLVM address space and ELF section
+provide target-specific attributes or macros for selecting AS1 program storage, but the LLVM address space and ELF section
 contracts are authoritative.
 
-Zero-initialized AS0 globals in either `.saved` or `.data` are emitted with
+Zero-initialized AS0 globals in `.data` are emitted with
 explicit zero initializer bytes.
 
 ### 60.1. Flash-resident RTTI
@@ -6341,7 +6331,6 @@ Required directives include:
 ```text
 .text
 .rodata
-.saved
 .data
 .section
 .globl
@@ -6477,7 +6466,6 @@ For an allocated section, these flags are mutually exclusive and identify the AV
 |---|---|---|---|
 | `.text` | `SHT_PROGBITS` | `SHF_ALLOC | SHF_EXECINSTR | SHF_AVM_PROGSPACE` | Program |
 | `.rodata` | `SHT_PROGBITS` | `SHF_ALLOC | SHF_AVM_PROGSPACE` | Program |
-| `.saved` | `SHT_PROGBITS` | `SHF_ALLOC | SHF_WRITE | SHF_AVM_DATASPACE` | Data |
 | `.data` | `SHT_PROGBITS` | `SHF_ALLOC | SHF_WRITE | SHF_AVM_DATASPACE` | Data |
 | `.flash` | `SHT_PROGBITS` | `SHF_ALLOC | SHF_AVM_DATASPACE` (no `SHF_WRITE`, `SHF_EXECINSTR`, or `SHF_AVM_PROGSPACE`) | Data, flash window at VMA `0x0B00` |
 | `.init_array` | `SHT_INIT_ARRAY` | `SHF_ALLOC | SHF_AVM_PROGSPACE` | Program |
@@ -6507,8 +6495,7 @@ element     = packed 24-bit function pointer
 relocation  = R_AVM_PROG24
 ```
 
-`.saved` and `.saved.*` contain persistent global objects. `.data` and `.data.*`
-contain ordinary global objects. Both initialized and language-level
+`.data` and `.data.*` contain writable static objects. Both initialized and language-level
 zero-initialized objects use `SHT_PROGBITS`; zero-initialized objects contribute
 explicit zero bytes.
 
@@ -6516,8 +6503,7 @@ explicit zero bytes.
 `.flash` inputs into one output section whose VMA is `0x0B00`. Its bytes are
 stored once at image offset `0x0500`, and its size may not exceed `0xF500` bytes.
 
-A linked image merges all live `.saved` inputs before all live `.data` inputs.
-The complete `.saved` range is therefore one contiguous prefix beginning at
+A linked image merges all live `.data` inputs into one output section at
 data address `0x0100`.
 
 Allocated AVM data-space `SHT_NOBITS` sections are unsupported.
@@ -6708,12 +6694,11 @@ The linker must:
 4. Honor explicit symbol and section alignment.
 5. Insert no range veneer when a 24-bit absolute form can express the target.
 6. Relax marked calls, jumps, and conditional transfers.
-7. Lay out all live `.saved` input sections as one contiguous data-space prefix beginning at `0x0100`.
-8. Lay out all live ordinary `.data` input sections immediately after `.saved`.
-8a. Lay out all live `.flash` input sections as one window section at VMA `0x0B00`, and reject it if it exceeds `0xF500` bytes.
+7. Lay out all live `.data` input sections in one contiguous data-space range beginning at `0x0100`.
+8. Lay out all live `.flash` input sections as one window section at VMA `0x0B00`, and reject it if it exceeds `0xF500` bytes.
 9. Materialize language-level zero-initialized globals as explicit zero bytes; do not create a runtime `.bss`.
-10. Emit the complete `.saved + .data` initializer prefix into the linked program image.
-11. Record both `saveSize` and total `dataSize` in the runtime header.
+10. Emit the complete `.data` initializer into the linked program image.
+11. Record `dataSize` in the runtime header.
 12. Synthesize the runtime header and tail.
 13. Validate encodings, aliases, relocations, section ordering, and address ranges.
 14. Fill required padding bytes.
@@ -6726,8 +6711,7 @@ The executable image is a flat little-endian binary:
 
 ```text
 0x000000-0x0000FF                           fixed header
-0x000100-0x000100+saveSize-1                .saved default initializer
-0x000100+saveSize-0x000100+dataSize-1       ordinary .data initializer
+0x000100-0x000100+dataSize-1                .data initializer
 0x000500-0x000500+flashSize-1               .flash window bytes, when present
 ...-programStart-1                          0xFF padding
 programStart-...                            program-space contents
@@ -6745,8 +6729,7 @@ file offset    = logical program address
 fileSize mod 0x100 = 0
 ```
 
-Here `dataSize` is the total byte count of `.saved + .data`, not merely the
-ordinary `.data` suffix, and it excludes `.flash`. Every static byte, including
+Here `dataSize` counts the bytes in `.data`. Every static byte, including
 every language-level zero-initialized byte, occupies one initializer byte in the
 flat image. The default layout places `.text` at `align_up(programStart, text
 alignment)`. Program-space code therefore starts after the flash image bytes
@@ -6784,8 +6767,8 @@ The header is exactly 256 bytes.
 | `0x00` | 4 | `magic` | `41 56 4D 01` |
 | `0x04` | 1 | `runtimeVersion` | Execution-contract version |
 | `0x05` | 3 | `entryPoint` | Logical runtime entry address |
-| `0x08` | 2 | `dataSize` | Total `.saved + .data` initializer bytes |
-| `0x0A` | 2 | `saveSize` | Persistent prefix bytes within `dataSize` |
+| `0x08` | 2 | `dataSize` | `.data` initializer bytes |
+| `0x0A` | 2 | `reserved` | Must be zero |
 | `0x0C` | 3 | `trapEntry` | Final linked image-relative byte address of `__avm_trap_entry`; zero means no guest trap handler |
 | `0x0F` | 3 | `crashInfo` | Final linked image-relative address of the `AVD1` crash metadata block; zero means none |
 | `0x12` | 234 | `reserved` | Must be zero |
@@ -6802,9 +6785,8 @@ ELF has no usable function or source-line data, and when the packer runs with
 `--no-crash-info`. The interpreter does not cache it. The guest reads it from
 program memory at offset `0x0F` when a fatal trap is reported.
 
-`runtimeVersion` is 5. Version 4 adds `crashInfo` at `0x0F`. Version 5
-adds the three-byte absolute SRAM instructions. The interpreter accepts
-versions 4 and 5.
+The interpreter requires `runtimeVersion` 6, which passes save buffers
+explicitly and reserves the former size field at offset `0x0A`.
 
 ### 69.1. Fatal trap dispatch
 
@@ -6860,7 +6842,7 @@ an otherwise valid image.
 The block is appended after the executable payload. Its start is
 `alignTo(payloadEnd, 4)`, which becomes the value of `crashInfo`. It lies before
 the eight-byte tail and does not overlap any section. Unused bytes are `0xFF`.
-The block is never placed in `.data`, `.saved`, or the runtime archive.
+The block is never placed in `.data` or the runtime archive.
 
 #### Layout
 
@@ -8202,7 +8184,7 @@ A loader or runtime validates at least:
 ```text
 header magic
 supported runtimeVersion
-0 <= saveSize <= dataSize <= 1024
+0 <= dataSize <= 1024
 valid entry point
 ```
 
@@ -8216,43 +8198,27 @@ PC = entryPoint
 
 Static initialization is:
 
-1. Copy all `dataSize` initializer bytes, including the `.saved` prefix, from
+1. Copy all `dataSize` initializer bytes from
    program address `0x000100` to data address `0x0100`.
 2. Clear the complete framebuffer at data addresses `0x0500-0x08FF` to zero.
 3. Update the configured physical display from the cleared framebuffer before
    beginning guest execution.
 
-Startup does not automatically restore persistent storage. A program invokes
-`load` explicitly when it wants to replace the default `.saved` initializer
-with the newest compatible persistent record.
-
-No static-storage clearing pass is performed because all static bytes have
-explicit initializer bytes. The framebuffer clear is a separate platform
-initialization step and does not alter `.saved` or `.data`.
+A program calls `load` with its RAM buffer to restore a persistent record.
+All static bytes have explicit initializers and the loader copies them
+before clearing the framebuffer.
 
 General-purpose registers are unspecified at raw image entry unless a higher-level runtime ABI states otherwise.
 
 ## 71.1. Persistent save storage
 
-The persistent program-visible range is exactly:
+The persistence services operate on caller-supplied RAM buffers as described
+in Section 49.26. The application owns the saved payload layout and version.
 
-```text
-data address 0x0100 through 0x0100 + saveSize - 1
-```
-
-It corresponds to the linked `.saved` section and is always a contiguous prefix
-of static storage.
-
-The `save` service persists exactly those `saveSize` bytes. The `load`
-service restores exactly those bytes and does not modify the following ordinary
-`.data` range. Until `load` succeeds, the image's `.saved` initializer remains
-the program-visible value. This permits both explicitly initialized and zero-
-initialized saved global variables.
-
-The persistent record stores `saveSize` as an unsigned little-endian 16-bit
-value followed immediately by the payload. A packer or storage backend MAY
-reserve a larger physical erase unit, but bytes beyond `saveSize` are not part
-of the program-visible save object.
+The packager includes a 4,096-byte erased `fxsave.bin` and the associated
+`flashsave` metadata in an `.arduboy` file when final executable AVM code
+contains a `save`, `load`, or `save_exists` instruction. With raw output,
+`--development` appends an erased save sector after the image tail.
 
 ---
 
@@ -8306,7 +8272,7 @@ runtimeVersion   complete execution-contract revision
 The fixed-register FF ISA uses:
 
 ```text
-runtimeVersion = 5
+runtimeVersion = 6
 EF_AVM_ABI_V2 = 2
 ```
 
@@ -8314,7 +8280,8 @@ Version 3 adds the header `trapEntry` field and the fatal-trap contract in
 Section 69.1. Version 4 adds the header `crashInfo` field and the crash metadata
 in Section 69.2, which the packer includes by default. Version 5 adds compact
 absolute SRAM encodings without changing the calling convention, ELF ABI flag
-`EF_AVM_ABI_V2`, image magic, header size, or tail format.
+`EF_AVM_ABI_V2`, image magic, header size, or tail format. Version 6 adds the RAM-buffer
+arguments to the persistence services and keeps the flash record format.
 
 `runtimeVersion` covers:
 
@@ -8414,8 +8381,8 @@ Startup:
 
 Image:
     256-byte header
-    saveSize and total dataSize fields
-    contiguous .saved + .data initializer at 0x000100
+    dataSize field
+    .data initializer at 0x000100
     mandatory 8-byte tail
     unsigned 16-bit imagePageCount
     maximum file size 0xFFFF00 bytes

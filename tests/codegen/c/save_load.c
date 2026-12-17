@@ -1,3 +1,4 @@
+#include <avm.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -5,19 +6,13 @@
 
 #if defined(__clang__) || defined(__GNUC__)
 #define NOINLINE __attribute__((noinline))
-#define SAVED __attribute__((section(".saved")))
 #else
 #define NOINLINE
-#define SAVED
 #endif
-
-extern void __avm_save(void);
-extern bool __avm_load(void);
-extern bool __avm_save_exists(void);
 
 enum { SAVED_BYTES = 64 };
 
-static SAVED uint8_t saved_state[SAVED_BYTES];
+static uint8_t saved_state[SAVED_BYTES];
 static uint16_t ordinary_data = 0x1357;
 
 static uint8_t pattern_byte(uint8_t version, uint16_t index)
@@ -41,17 +36,17 @@ static bool check_saved(uint8_t version)
 
 static NOINLINE void call_save(void)
 {
-    __avm_save();
+    avm_save(saved_state, sizeof(saved_state));
 }
 
 static NOINLINE bool call_load(void)
 {
-    return __avm_load();
+    return avm_load(saved_state, sizeof(saved_state));
 }
 
 static NOINLINE bool call_save_exists(void)
 {
-    return __avm_save_exists();
+    return avm_save_exists(sizeof(saved_state));
 }
 
 int avm_test_main(void)
@@ -66,11 +61,22 @@ int avm_test_main(void)
     call_save();
     const bool exists_after_first_save = call_save_exists();
 
+    uint8_t stack_buffer[SAVED_BYTES + 2];
+    stack_buffer[0] = 0x39;
+    stack_buffer[SAVED_BYTES + 1] = 0x93;
+    bool stack_restored = avm_load(stack_buffer + 1, SAVED_BYTES);
+    for(uint16_t i = 0; i < SAVED_BYTES; ++i)
+        stack_restored &= stack_buffer[i + 1] == pattern_byte(0x11, i);
+    stack_restored &= stack_buffer[0] == 0x39 && stack_buffer[SAVED_BYTES + 1] == 0x93;
+
     fill_saved(0x22);
+    const bool mismatch_unchanged = !avm_save_exists(SAVED_BYTES - 1) &&
+        !avm_load(saved_state, SAVED_BYTES - 1) && check_saved(0x22);
     ordinary_data = 0x369c;
     const bool load_first = call_load();
     const bool first_restored = check_saved(0x11);
-    const bool ordinary_first_unchanged = ordinary_data == 0x369c;
+    const bool ordinary_first_unchanged =
+        ordinary_data == 0x369c && stack_restored && mismatch_unchanged;
 
     /* A 64-byte payload uses 66 bytes per record. Seventy additional saves
        cross the 4 KiB sector limit and exercise erase/restart behavior. */
@@ -80,6 +86,8 @@ int avm_test_main(void)
         call_save();
     }
 
+    /* An out-of-range source must leave the log intact. */
+    avm_save((const void *)(uintptr_t)0x09ff, SAVED_BYTES);
     fill_saved(0xee);
     ordinary_data = 0xbeef;
     const bool exists_after_rollover = call_save_exists();

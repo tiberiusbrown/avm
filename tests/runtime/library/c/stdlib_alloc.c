@@ -4,7 +4,7 @@
 
 extern const unsigned char __avm_heap_start;
 static volatile unsigned char pattern[7] = {11,22,33,44,55,66,77};
-static volatile unsigned char saved[3] __attribute__((section(".saved"))) = {81,82,83};
+static volatile unsigned char initialized[3] = {81,82,83};
 static void *(*volatile alloc_call)(size_t) = malloc;
 static void *(*volatile zero_call)(size_t,size_t) = calloc;
 static void *(*volatile resize_call)(void *,size_t) = realloc;
@@ -26,7 +26,7 @@ int avm_test_main(void) {
     unsigned i, j;
     volatile uintptr_t start = (uintptr_t)&__avm_heap_start;
     CHECK(start >= (uintptr_t)pattern + sizeof pattern);
-    CHECK(start >= (uintptr_t)saved + sizeof saved);
+    CHECK(start >= (uintptr_t)initialized + sizeof initialized);
     release_call(NULL);
     CHECK(!alloc_call(0) && !alloc_call(1023) && !alloc_call(SIZE_MAX));
     for(i=0;i<5;++i) {
@@ -111,6 +111,6 @@ int avm_test_main(void) {
     CHECK(bytes(a,0x500-start-2,0x5a)); free(a);
     a=(unsigned char *)malloc(0x500-start-2); CHECK(a && (uintptr_t)a==start+2); free(a);
     for(i=0;i<7;++i) CHECK(pattern[i]==11*(i+1));
-    CHECK(saved[0]==81 && saved[1]==82 && saved[2]==83);
+    CHECK(initialized[0]==81 && initialized[1]==82 && initialized[2]==83);
     return 0;
 }

@@ -26,7 +26,7 @@ struct TiledFramebufferRasterizer {
 
 using Rasterizer = avm_trap_long_name_fixture::TiledFramebufferRasterizer<128, 64>;
 
-extern "C" int main() {
+int main() {
     avm_trap_location_t *location = (avm_trap_location_t *)0x0300;
     char *short_text = (char *)0x0320;
     __avm_trap_lookup((uint32_t)&Rasterizer::trap_site, location);

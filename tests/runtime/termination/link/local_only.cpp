@@ -1,4 +1,3 @@
-extern "C" int main();
 struct G {
     ~G() { asm volatile("" : : "r"(this) : "memory"); }
 };

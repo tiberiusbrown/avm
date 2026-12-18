@@ -78,7 +78,7 @@ avm_fixture(runtime/math/c/math_tgammaf_accuracy.c KIND C SUITE core OPT_LEVELS 
 avm_fixture(runtime/math/c/math_trig_regressions.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/math/c/math_truncf.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/math/c/tgmath_complex.c KIND C SUITE core OPT_LEVELS ALL COMPILE_OPTIONS -std=c99 -pedantic-errors EXPECT_PASS)
-avm_fixture(runtime/math/c/tgmath_real.c KIND C SUITE core OPT_LEVELS ALL COMPILE_OPTIONS -std=c99 -pedantic-errors EXPECT_PASS)
+avm_fixture(runtime/math/c/tgmath_real.c KIND C SUITE core OPT_LEVELS ALL COMPILE_OPTIONS -std=c99 -pedantic-errors -Wno-absolute-value EXPECT_PASS)
 avm_fixture(runtime/math/cpp/fenv.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/math/cpp/math_c23.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS CXX_INCLUDE runtime/math/c/math_c23.c CXX_LINKAGE NONE)
 avm_fixture(runtime/math/cpp/math_c99_classify.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)

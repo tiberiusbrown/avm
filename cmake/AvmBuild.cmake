@@ -11,7 +11,6 @@ set(AVM_TARGET_TRIPLE "avm-unknown-arduboyfx")
 set(AVM_OPT_LEVEL "-O2" CACHE STRING
     "Optimization level used for AVM runtime, tests, and benchmarks")
 set(AVM_COMMON_COMPILE_OPTIONS
-    -ffreestanding
     -fomit-frame-pointer
     -fno-stack-protector
     -funwind-tables

@@ -360,7 +360,7 @@ interpreter with the `eeprom_program` service for updates.
 
 ## Startup variants
 
-- `crt0.o` runs `.init_array`, calls `int main(void)`, runs `.fini_array` in
+- `crt0.o` runs `.init_array`, calls `main`, runs `.fini_array` in
   reverse order, and halts if `main` returns.
 - `crt0_test.o` runs the same constructor and destructor sequence around
   `avm_test_main`, writes `P\n` for zero or `F\n` otherwise, requests
@@ -400,8 +400,10 @@ and a development image:
 ```
 
 The native driver defaults to `avm-unknown-arduboyfx`, discovers the build or
-installed sysroot relative to its executable, and uses freestanding AVM
-compile defaults. For C++, exceptions, RTTI, thread-safe statics, and
+installed sysroot relative to its executable, and compiles as a hosted
+implementation (`__STDC_HOSTED__ == 1`) by default. See
+[Hosted and freestanding compilation](#hosted-and-freestanding-compilation).
+For C++, exceptions, RTTI, thread-safe statics, and
 `__cxa_atexit` are disabled by default. An explicit `-fexceptions` enables the
 catch-all runtime in [C++ exceptions](#c-exceptions), and the default language
 mode is `-std=c++23`. The SDK supplies Clang's target-independent builtin headers and
@@ -411,6 +413,28 @@ A link adds the selected startup object, `libavm.a`,
 --development`. Explicit Clang options can override compile defaults.
 `--sysroot=PATH` selects another AVM sysroot. Standard `-c`, `-S`, `-E`,
 `-fsyntax-only`, `-M`, and `-MM` actions produce no image.
+
+### Hosted and freestanding compilation
+
+`main` has its standard meaning. In C++ it needs no `extern "C"` (Clang warns
+if it has one), and falling off the end returns 0. Both `int main(void)` and
+`int main(int argc, char *argv[])` work. There is no command line, so `argc` is
+0 and `argv[0]` is null. The compiler sets them inside `main`, and a `main`
+without parameters costs nothing extra.
+
+The compiler also treats the C library names as builtins:
+
+- Calls can be inlined, replaced, or removed. For example, `printf("hi\n")`
+  becomes `puts`, a loop can become `memcpy` or `memmove`, `floorf` and similar
+  become native instructions, and an allocation whose pointer is never used can
+  be deleted.
+- `printf` and `scanf` format strings are checked at compile time.
+- A replaced loop can need more stack, because registers are saved around the
+  new call.
+
+`-fno-builtin` turns all of this off and keeps the standard `main`.
+`-ffreestanding` also removes the special meaning of `main`, which then needs
+`extern "C"` in C++.
 
 The same driver also supports a separate compile and link:
 
@@ -476,15 +500,14 @@ Use `-L`, `-l`, `-Wl,`, and `-Xlinker` for linking. Use
 `--avm-entry=SYMBOL` for a custom entry, `--avm-image=PATH` to choose the
 image path, or `--avm-no-image` to keep only the ELF. `-nostartfiles` and
 `-nodefaultlibs` disable the respective defaults; `-nostdlib` disables both.
-C++ entry functions such as `main`, `setup`, and `loop` must use
-`extern "C"` linkage.
+C++ entry functions `setup` and `loop` must use `extern "C"` linkage. `main`
+must not.
 
 The equivalent manual commands are:
 
 ```sh
 <build>/llvm-build/bin/clang \
   --target=avm-unknown-arduboyfx \
-  -ffreestanding \
   -fno-stack-protector \
   -isystem <build>/avm-sysroot/include \
   -c main.c \
@@ -1003,8 +1026,8 @@ failures use `EIO`. `perror` writes the current error message to stderr and
 retains no other standard stream. `FOPEN_MAX` is an interface constant and
 does not promise working file storage.
 
-This API coverage does not establish hosted C99 conformance. Compilation
-remains freestanding (`__STDC_HOSTED__ == 0`); filesystem guarantees, buffered
+This API coverage does not establish hosted C99 conformance, although
+compilation is hosted by default. Filesystem guarantees, buffered
 streams, wide stream orientation/I/O, and the hosted execution requirements
 remain tracked in `docs/c23-compliance-gaps.md`.
 

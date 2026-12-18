@@ -17,9 +17,8 @@ Part I contains the requirements for **freestanding C23 compliance**. Part II co
 
 ### Hosted execution environment and implementation limits
 
-- [ ] **Hosted program startup:** Support both `int main(void)` and `int main(int argc, char *argv[])`, with the required `argc`/`argv` guarantees, rather than only no-argument startup.
 - [ ] **Hosted termination status:** Preserve the success/failure status semantics of returning from `main`, `exit`, `_Exit`, and C11 `quick_exit`; AVM currently discards termination status.
-- [ ] **Hosted environment selection:** Supply a truthful hosted compilation/runtime mode (`__STDC_HOSTED__ == 1`) with the full hosted contract. The SDK defaults to freestanding mode.
+- [ ] **Hosted contract:** The SDK compiles as hosted (`__STDC_HOSTED__ == 1`) by default, but does not yet meet the full hosted contract that this advertises.
 
 ### Floating-point library extensions
 

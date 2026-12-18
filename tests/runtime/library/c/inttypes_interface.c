@@ -46,7 +46,7 @@ STATIC_CHECK(sizeof(SCNb8) == sizeof("hhb") && sizeof(SCNbLEAST8) == sizeof("hhb
              sizeof(SCNbFAST8) == sizeof("hhb"), "8-bit binary scan types");
 STATIC_CHECK(sizeof(SCNb16) == sizeof("b") && sizeof(SCNbPTR) == sizeof("b"),
              "16-bit and pointer binary scan types");
-STATIC_CHECK(sizeof(SCNbLEAST16) == sizeof("hb") && sizeof(SCNbFAST16) == sizeof("hb"),
+STATIC_CHECK(sizeof(SCNbLEAST16) == sizeof("b") && sizeof(SCNbFAST16) == sizeof("b"),
              "least and fast 16-bit binary scan types");
 STATIC_CHECK(sizeof(SCNb32) == sizeof("lb") && sizeof(SCNbLEAST32) == sizeof("lb") &&
              sizeof(SCNbFAST32) == sizeof("lb"), "32-bit binary scan types");

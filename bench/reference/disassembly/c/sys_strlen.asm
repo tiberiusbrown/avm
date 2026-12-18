@@ -4,6 +4,7 @@ sys_strlen.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
+ b3                    push16	r3
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -15,8 +16,8 @@ Disassembly of section .text:
  f0 6b 80              st32	[r0], q2
  c4 00 62              ldi16	r4, 0x6200
  a5                    xor	r5, r5
- f0 06 01 02           ldi16	r2, 0x201
- f1 2a                 mov	r6, r2
+ f0 07 01 02           ldi16	r3, 0x201
+ f1 2b                 mov	r6, r3
  f7 54                 st16	[r6+], r4
  59                    st8	[r6], r5
  af                    xor	r7, r7
@@ -27,17 +28,14 @@ Disassembly of section .text:
  c2 20                 ldi8	r6, 0x20
  d7 11                 sys	memset
  f0 bd 2f              stm8	[0x22f], r7
- c4 00 01              ldi16	r4, 0x100
- c5 00 01              ldi16	r5, 0x100
- c2 65                 ldi8	r6, 0x65
-<L0>:
- f6 0e                 st8	[r5+], r6
- f4 b4                 dec16	r4
- f6 2c                 tst16	r4
- d1 f8                 brne8	-0x8 <L0>
+ f0 06 00 01           ldi16	r2, 0x100
+ f1 22                 mov	r4, r2
+ c1 65                 ldi8	r5, 0x65
+ c6 00 01              ldi16	r6, 0x100
+ d7 11                 sys	memset
  f0 bd 00              stm8	[0x200], r7
  d7 01                 sys	debug_break
- f1 22                 mov	r4, r2
+ f1 23                 mov	r4, r3
  d7 1a                 sys	strlen
  04                    mov	r5, r4
  c4 02 02              ldi16	r4, 0x202
@@ -49,7 +47,7 @@ Disassembly of section .text:
  f1 21                 mov	r4, r1
  d7 1a                 sys	strlen
  14                    add	r5, r4
- c4 00 01              ldi16	r4, 0x100
+ f1 22                 mov	r4, r2
  d7 1a                 sys	strlen
  14                    add	r5, r4
  f0 f5 04              stm16	[0x204], r5
@@ -58,6 +56,7 @@ Disassembly of section .text:
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
+ bb                    pop16	r3
  ef                    ret
 
 <memset>:

@@ -87,7 +87,8 @@ def main():
 
     sections, symbols = linked('local_only')
     assert symbols.get('__avm_atexit_count', (0, 0, 0))[0] == 0
-    assert sections['.data'][5] == 8, sections['.data']
+    # Destructor slot 5, registry cursor 2, the object, and its guard.
+    assert sections['.data'][5] == 9, sections['.data']
     report('local_only')
     sections, symbols = linked('globals_only')
     assert symbols.get('__avm_atexit_count', (0, 0, 0))[0] == 0

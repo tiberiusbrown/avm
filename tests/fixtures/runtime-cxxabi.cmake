@@ -1,7 +1,9 @@
 # Fixture sources, variants and expected results. Paths are relative to tests/.
+# -fno-builtin: fixtures that observe the allocator, whose calls a hosted
+# compilation may otherwise elide or assume to succeed.
 avm_fixture(runtime/cxxabi/c/eh_context_sp.c KIND C SUITE eh OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/cxxabi/c/eh_row_lookup.c KIND C SUITE eh OPT_LEVELS ALL EXPECT_PASS)
-avm_fixture(runtime/cxxabi/cpp/eh_allocation_failure.cpp KIND CXX SUITE eh OPT_LEVELS O0 O2 COMPILE_OPTIONS -fexceptions EXPECTED runtime/cxxabi/cpp/eh_allocation_failure_output.txt)
+avm_fixture(runtime/cxxabi/cpp/eh_allocation_failure.cpp KIND CXX SUITE eh OPT_LEVELS O0 O2 COMPILE_OPTIONS -fno-builtin -fexceptions EXPECTED runtime/cxxabi/cpp/eh_allocation_failure_output.txt)
 avm_fixture(runtime/cxxabi/cpp/eh_block_validation.cpp KIND CXX SUITE eh OPT_LEVELS O0 O2 COMPILE_OPTIONS -fexceptions EXPECT_PASS)
 avm_fixture(runtime/cxxabi/cpp/eh_call8.cpp KIND CXX SUITE eh OPT_LEVELS O0 O2 COMPILE_OPTIONS -fexceptions EXPECT_PASS)
 avm_fixture(runtime/cxxabi/cpp/eh_catch_all.cpp KIND CXX SUITE eh OPT_LEVELS O0 O2 COMPILE_OPTIONS -fexceptions EXPECT_PASS)

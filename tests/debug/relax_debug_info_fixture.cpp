@@ -54,7 +54,7 @@ static uint8_t relax_debug_outer(uint8_t seed)
     return static_cast<uint8_t>(total + tail);
 }
 
-extern "C" int main()
+int main()
 {
     volatile uint8_t input = 6;
     uint8_t seed = input;

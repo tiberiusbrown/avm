@@ -241,21 +241,20 @@ uintmax_t wcstoumax(const wchar_t*, wchar_t**, int);
 #define SCNxPTR __UINTPTR_FMTx__
 
 /* C23 binary input conversions for the b conversion of fscanf and fwscanf.
- * The modifiers name each type's pointer target: the least and fast 16-bit
- * types are unsigned short, so they use h, while uint16_t and uintptr_t are
- * unsigned int. */
+ * The modifiers name each type's pointer target: uint16_t, the least and fast
+ * 16-bit types, and uintptr_t are all unsigned int. */
 #define SCNb8 "hhb"
 #define SCNb16 "b"
 #define SCNb32 "lb"
 #define SCNb64 "llb"
 
 #define SCNbLEAST8 SCNb8
-#define SCNbLEAST16 "hb"
+#define SCNbLEAST16 SCNb16
 #define SCNbLEAST32 SCNb32
 #define SCNbLEAST64 SCNb64
 
 #define SCNbFAST8 SCNb8
-#define SCNbFAST16 "hb"
+#define SCNbFAST16 SCNb16
 #define SCNbFAST32 SCNb32
 #define SCNbFAST64 SCNb64
 

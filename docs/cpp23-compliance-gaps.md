@@ -45,8 +45,8 @@ Part I contains requirements for **freestanding C++23 conformance**. Part II con
 
 ### Hosted execution environment and library availability
 
-- [ ] **Hosted mode:** Provide a truthful hosted C++23 compilation/runtime configuration (`__STDC_HOSTED__ == 1`) with the complete hosted language and library contract; AVM currently defaults to freestanding compilation.
-- [ ] **Hosted program entry and termination:** Support the standard `main` forms with required `argc`/`argv` guarantees and observable normal/abnormal termination status, including the requirements shared with the hosted C runtime.
+- [ ] **Hosted contract:** The SDK compiles as hosted (`__STDC_HOSTED__ == 1`) by default, but does not yet meet the complete hosted C++23 language and library contract that this advertises.
+- [ ] **Hosted termination status:** Provide observable normal/abnormal termination status, including the requirements shared with the hosted C runtime.
 - [ ] **Hosted concurrency:** Provide a conforming threading execution model and runtime needed by hosted C++ concurrency and memory-model guarantees, rather than assuming the freestanding single-threaded AVM model suffices.
 - [ ] **Standard library distribution:** Complete and validate the hosted C++23 header set, with declarations, overloads, namespaces, feature-test macros, ABI, linkage, and behavior; the AVM SDK currently ships only a configured freestanding libc++ subset.
 

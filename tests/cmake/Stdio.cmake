@@ -8,7 +8,7 @@ foreach(opt IN LISTS AVM_TEST_OPT_LEVELS)
         avm_add_object(OUTPUT "${obj}"
             SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/stdio_linkage/${name}.c"
             LANGUAGE C INCLUDE_DIRS "${AVM_SYSROOT_DIR}/include"
-            COMPILE_OPTIONS "-${opt}" DEPENDS avm_sysroot)
+            COMPILE_OPTIONS "-${opt}" -Wno-format-security DEPENDS avm_sysroot)
         avm_add_image(OBJECTS "${obj}" ENTRY _start GC_SECTIONS
             OUTPUT_ELF "${stdio_linkage_dir}/${name}.elf"
             OUTPUT_IMAGE "${stdio_linkage_dir}/${name}.bin"

@@ -57,7 +57,7 @@ avm_add_image(
     ENTRY _start
 )
 
-# Each source in bench/c is a complete freestanding program with exactly one
+# Each source in bench/c is a complete program with exactly one
 # pair of __avm_debug_break() calls around the code being measured.
 file(GLOB_RECURSE AVM_BENCH_C_SOURCES CONFIGURE_DEPENDS
     "${AVM_BENCH_C_DIR}/*.c")

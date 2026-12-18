@@ -1,3 +1,7 @@
+# The runtime implements the functions that hosted code generation assumes, so it
+# is built freestanding: a loop inside memset must not become a call to memset.
+list(APPEND AVM_COMMON_COMPILE_OPTIONS -ffreestanding)
+
 set(AVM_RUNTIME_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 set(AVM_RUNTIME_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}")
 set(AVM_RUNTIME_OBJECT_DIR "${AVM_RUNTIME_BUILD_DIR}/objects")

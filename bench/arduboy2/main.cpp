@@ -9,7 +9,7 @@ static_assert(RIGHT_BUTTON == 0x40 && A_BUTTON == 0x08,
 #include "workloads.inc"
 #undef WORKLOAD
 
-extern "C" int main()
+int main()
 {
 #ifndef __AVM__
     init();

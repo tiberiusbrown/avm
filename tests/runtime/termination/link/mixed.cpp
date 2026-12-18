@@ -1,6 +1,6 @@
-extern "C" int main();
 #include <stdlib.h>
 struct G { ~G(); };
 G::~G() { asm volatile("" : : "r"(this) : "memory"); }
 G g;
-int main() { return atexit(+[]{}); }
+// An empty handler would be deleted along with its registration.
+int main() { return atexit(+[]{ asm volatile(""); }); }

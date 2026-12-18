@@ -19,7 +19,7 @@ static uint16_t debug_far(DebugPair const& pair,
     return local;
 }
 
-extern "C" int main()
+int main()
 {
     DebugPair pair{3, 4};
     uint16_t result = debug_far(pair, debug_cpp_pattern);

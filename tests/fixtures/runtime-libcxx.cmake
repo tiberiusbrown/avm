@@ -1,9 +1,11 @@
 # Fixture sources, variants and expected results. Paths are relative to tests/.
+# -fno-builtin: fixtures that observe the allocator, whose calls a hosted
+# compilation may otherwise elide or assume to succeed.
 avm_fixture(runtime/libcxx/cpp/libcxx_algorithms.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/libcxx/cpp/libcxx_c_headers.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/libcxx/cpp/libcxx_container_growth.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/libcxx/cpp/libcxx_containers.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
-avm_fixture(runtime/libcxx/cpp/libcxx_cstdlib.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
+avm_fixture(runtime/libcxx/cpp/libcxx_cstdlib.cpp KIND CXX SUITE core OPT_LEVELS ALL COMPILE_OPTIONS -fno-builtin EXPECT_PASS)
 avm_fixture(runtime/libcxx/cpp/libcxx_deque_growth.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/libcxx/cpp/libcxx_deque_insert.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/libcxx/cpp/libcxx_deque_storage.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)

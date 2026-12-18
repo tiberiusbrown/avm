@@ -1,4 +1,6 @@
 # Fixture sources, variants and expected results. Paths are relative to tests/.
+# -fno-builtin: fixtures that observe the allocator, whose calls a hosted
+# compilation may otherwise elide or assume to succeed.
 avm_fixture(runtime/library/c/assert_failure.c KIND C SUITE core OPT_LEVELS ALL EXPECTED runtime/library/c/assert_failure_output.txt)
 avm_fixture(runtime/library/c/atomic64.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/c/atomic_layout.c KIND C SUITE core OPT_LEVELS ALL
@@ -21,8 +23,8 @@ avm_fixture(runtime/library/c/signal_abort_ignore.c KIND C SUITE core OPT_LEVELS
 avm_fixture(runtime/library/c/signal_basic.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/c/signal_default.c KIND C SUITE core OPT_LEVELS ALL EXPECTED runtime/library/c/signal_default_output.txt)
 avm_fixture(runtime/library/c/stdlib_aligned_alloc.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
-avm_fixture(runtime/library/c/stdlib_alloc.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
-avm_fixture(runtime/library/c/stdlib_alloc_tight.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
+avm_fixture(runtime/library/c/stdlib_alloc.c KIND C SUITE core OPT_LEVELS ALL COMPILE_OPTIONS -fno-builtin EXPECT_PASS)
+avm_fixture(runtime/library/c/stdlib_alloc_tight.c KIND C SUITE core OPT_LEVELS ALL COMPILE_OPTIONS -fno-builtin EXPECT_PASS)
 avm_fixture(runtime/library/c/stdlib_conversion.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/c/stdlib_environment.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(runtime/library/c/stdlib_float.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)

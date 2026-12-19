@@ -170,6 +170,7 @@ if(AVM_NEEDS_ARDENS)
     elseif(APPLE)
         list(APPEND avm_lldb_plugins Platform/MacOSX DynamicLoader/MacOSX-DYLD
             ObjectFile/Mach-O ObjectContainer/Universal-Mach-O
+            ObjectContainer/Mach-O-Fileset DynamicLoader/Darwin-Kernel
             Register/Darwin SymbolVendor/MacOSX SymbolLocator/DebugSymbols)
     elseif(WIN32)
         list(APPEND avm_lldb_plugins Platform/Windows Process/Windows/Common

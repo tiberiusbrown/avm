@@ -794,6 +794,10 @@ When the pointer is in a lower register, the three-byte `F0` cold fallback forms
 
 ## 9. `F0`: bounded 1-word cold-form veneer table
 
+For `78-7F`, X addresses the first byte at SP plus an unsigned displacement
+and Z supplies the pair offset into the register file. Four byte transfers
+take 66 cycles for LDSP32 and 67 for STSP32, including dispatch.
+
 The veneer table covers secondaries below `0x6E`. The decoder routes
 `6E` and `6F` to ENTER and LEAVE, with an unsigned local byte count.
 ENTER checks the address below all four saves and locals before writing

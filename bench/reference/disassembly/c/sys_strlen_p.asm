@@ -5,23 +5,23 @@ Disassembly of section .text:
 
 <avm_test_main>:
  d7 01                 sys	debug_break
- c6 47 0d              ldi16	r6, 0xd47
+ c6 ae 0c              ldi16	r6, 0xcae
  c3 00                 ldi8	r7, 0x0
  d7 15                 sys	strlen_p
  04                    mov	r5, r4
- c6 48 0d              ldi16	r6, 0xd48
+ c6 af 0c              ldi16	r6, 0xcaf
  c3 00                 ldi8	r7, 0x0
  d7 15                 sys	strlen_p
  14                    add	r5, r4
- c6 4a 0d              ldi16	r6, 0xd4a
+ c6 b1 0c              ldi16	r6, 0xcb1
  c3 00                 ldi8	r7, 0x0
  d7 15                 sys	strlen_p
  14                    add	r5, r4
- c6 53 0d              ldi16	r6, 0xd53
+ c6 ba 0c              ldi16	r6, 0xcba
  c3 00                 ldi8	r7, 0x0
  d7 15                 sys	strlen_p
  14                    add	r5, r4
- c6 74 0d              ldi16	r6, 0xd74
+ c6 db 0c              ldi16	r6, 0xcdb
  c3 00                 ldi8	r7, 0x0
  d7 15                 sys	strlen_p
  14                    add	r5, r4

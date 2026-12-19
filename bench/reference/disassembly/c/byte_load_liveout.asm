@@ -51,7 +51,7 @@ Disassembly of section .text:
  f0 6e 00              enter	0x0
  08                    mov	r6, r4
  af                    xor	r7, r7
- f0 06 c3 0d           ldi16	r2, 0xdc3
+ f0 06 2a 0d           ldi16	r2, 0xd2a
  f0 03 00              ldi8	r3, 0x0
  f7 67                 add32	q1, q3
  c6 03 01              ldi16	r6, 0x103

@@ -18,7 +18,7 @@ Disassembly of section .text:
  10                    add	r4, r4
  f1 14                 mov	r2, r4
  f1 1f                 mov	r3, r7
- f0 04 2c 0f           ldi16	r0, 0xf2c
+ f0 04 87 0e           ldi16	r0, 0xe87
  f0 01 00              ldi8	r1, 0x0
  f7 64                 add32	q1, q0
  f0 68 04              ldp32	q0, [q1+]
@@ -52,7 +52,7 @@ Disassembly of section .text:
  f1 2a                 mov	r6, r2
  f2 2b                 add	r6, r3
  f0 6a cc              ld32	q3, [r6]
- e1 62 0a              call16	fmodf
+ e1 c9 09              call16	fmodf
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
@@ -116,28 +116,24 @@ Disassembly of section .text:
  ff 08                 fabs	q0
  f2 42                 sub	r2, r2
  f0 07 80 7f           ldi16	r3, 0x7f80
- f0 38 04              stsp16	[sp+0x4], r0
- f0 39 06              stsp16	[sp+0x6], r1
+ f0 7c 04              stsp32	[sp+0x4], q0
  f0 69 40              cmp32	q1, q0
- d2 e6                 brult8	-0x1a <L0>
+ d2 e9                 brult8	-0x17 <L0>
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff 7f           ldi16	r1, 0x7fff
  f9 18                 and	r0, r6
  f9 3c                 and	r1, r7
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 7c 00              stsp32	[sp+0x0], q0
  f0 69 40              cmp32	q1, q0
- d2 cf                 brult8	-0x31 <L0>
- f0 30 04              ldsp16	r0, [sp+0x4]
- f0 31 06              ldsp16	r1, [sp+0x6]
+ d2 d5                 brult8	-0x2b <L0>
+ f0 78 04              ldsp32	q0, [sp+0x4]
  f0 69 04              cmp32	q0, q1
- d0 0f                 breq8	0xf <L2>
+ d0 0c                 breq8	0xc <L2>
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
- f0 32 00              ldsp16	r2, [sp+0x0]
- f0 33 02              ldsp16	r3, [sp+0x2]
+ f0 79 00              ldsp32	q1, [sp+0x0]
  f0 69 40              cmp32	q1, q0
- d1 b5                 brne8	-0x4b <L0>
+ d1 c1                 brne8	-0x3f <L0>
 <L2>:
  f0 00 21              ldi8	r0, 0x21
  f0 e1 04              stm16	[0x204], r0

@@ -7,7 +7,7 @@ Disassembly of section .text:
  f0 6e 04              enter	0x4
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 00 0e           ldi16	r2, 0xe00
+ f0 06 59 0d           ldi16	r2, 0xd59
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -20,7 +20,7 @@ Disassembly of section .text:
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
  f0 16 00              leasp	r6, 0x0
- e1 59 0a              call16	modff
+ e1 c0 09              call16	modff
  f0 6b 82              st32	[r1], q2
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
@@ -78,8 +78,7 @@ Disassembly of section .text:
 <L1>:
  c3 85                 ldi8	r7, 0x85
  3e                    cmp	r7, r6
- f0 3a 06              stsp16	[sp+0x6], r2
- f0 3b 08              stsp16	[sp+0x8], r3
+ f0 7d 06              stsp32	[sp+0x6], q1
  d2 0b                 brult8	0xb <L2>
  ca 81                 addi.s8	r6, -0x7f
  c3 7f                 ldi8	r7, 0x7f
@@ -96,8 +95,7 @@ Disassembly of section .text:
 <L3>:
  f1 06                 mov	r0, r6
  f1 0f                 mov	r1, r7
- f4 6a                 stsp16	[sp+0xa], r6
- f4 73                 stsp16	[sp+0xc], r7
+ f0 7f 0a              stsp32	[sp+0xa], q3
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
  f9 c2                 xor	r6, r0
@@ -106,23 +104,19 @@ Disassembly of section .text:
  8d                    and	r7, r5
  f0 30 00              ldsp16	r0, [sp+0x0]
  f0 6b c0              st32	[r0], q3
- f0 30 0a              ldsp16	r0, [sp+0xa]
- f0 31 0c              ldsp16	r1, [sp+0xc]
+ f0 78 0a              ldsp32	q0, [sp+0xa]
  f9 10                 and	r0, r4
  f9 34                 and	r1, r5
- f0 38 0a              stsp16	[sp+0xa], r0
- f0 39 0c              stsp16	[sp+0xc], r1
+ f0 7c 0a              stsp32	[sp+0xa], q0
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
- f0 32 0a              ldsp16	r2, [sp+0xa]
- f0 33 0c              ldsp16	r3, [sp+0xc]
+ f0 79 0a              ldsp32	q1, [sp+0xa]
  f0 69 40              cmp32	q1, q0
  d0 05                 breq8	0x5 <L4>
  ff 01                 fsub
  f0 6f 0e              leave	0xe
 <L4>:
- f4 18                 ldsp16	r4, [sp+0x6]
- f4 21                 ldsp16	r5, [sp+0x8]
+ f0 7a 06              ldsp32	q2, [sp+0x6]
  f0 6f 0e              leave	0xe
 
 <__avm_umulhisi3>:

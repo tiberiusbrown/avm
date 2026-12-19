@@ -124,8 +124,8 @@ SYMBOL TABLE:
 00000000 g     F .text.stdc_first_leading_one_ul	00000014 stdc_first_leading_one_ul
 00000000 g     F .text.stdc_first_trailing_zero_ul	0000003e stdc_first_trailing_zero_ul
 00000000 g     F .text.stdc_first_trailing_one_ul	00000030 stdc_first_trailing_one_ul
-00000000 g     F .text.stdc_count_zeros_ul	00000045 stdc_count_zeros_ul
-00000000 g     F .text.stdc_count_ones_ul	00000044 stdc_count_ones_ul
+00000000 g     F .text.stdc_count_zeros_ul	0000003f stdc_count_zeros_ul
+00000000 g     F .text.stdc_count_ones_ul	0000003e stdc_count_ones_ul
 00000000 g     F .text.stdc_has_single_bit_ul	00000028 stdc_has_single_bit_ul
 00000000 g     F .text.stdc_bit_width_ul	00000009 stdc_bit_width_ul
 00000000 g     F .text.stdc_bit_floor_ul	00000029 stdc_bit_floor_ul
@@ -145,7 +145,7 @@ SYMBOL TABLE:
 00000000 g     F .text.stdc_bit_width_ull	0000003e stdc_bit_width_ull
 00000000 g     F .text.stdc_bit_floor_ull	00000065 stdc_bit_floor_ull
 00000000         *UND*	00000000 __avm_ashldi3
-00000000 g     F .text.stdc_bit_ceil_ull	0000008e stdc_bit_ceil_ull
+00000000 g     F .text.stdc_bit_ceil_ull	00000087 stdc_bit_ceil_ull
 
 Disassembly of section .text.stdc_leading_zeros_uc:
 
@@ -3907,18 +3907,16 @@ Disassembly of section .text.stdc_count_zeros_ul:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_count_zeros_ul
-		R_AVM_FAR24	.text.stdc_count_zeros_ul+0x40
+		R_AVM_FAR24	.text.stdc_count_zeros_ul+0x3a
 <L0>:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff ff           ldi16	r3, 0xffff
- f0 3a 00              stsp16	[sp+0x0], r2
- f0 3b 02              stsp16	[sp+0x2], r3
+ f0 7d 00              stsp32	[sp+0x0], q1
  f0 38 04              stsp16	[sp+0x4], r0
  f2 67                 mov32	q1, q3
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f7 6c                 add32	q3, q0
  f0 30 04              ldsp16	r0, [sp+0x4]
  82                    and	r4, r6
@@ -3929,7 +3927,7 @@ Disassembly of section .text.stdc_count_zeros_ul:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_count_zeros_ul
-		R_AVM_FAR24	.text.stdc_count_zeros_ul+0x1f
+		R_AVM_FAR24	.text.stdc_count_zeros_ul+0x1c
 <L1>:
  f1 20                 mov	r4, r0
  f0 6f 06              leave	0x6
@@ -3945,18 +3943,16 @@ Disassembly of section .text.stdc_count_ones_ul:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_count_ones_ul
-		R_AVM_FAR24	.text.stdc_count_ones_ul+0x3f
+		R_AVM_FAR24	.text.stdc_count_ones_ul+0x39
 <L0>:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff ff           ldi16	r3, 0xffff
- f0 3a 00              stsp16	[sp+0x0], r2
- f0 3b 02              stsp16	[sp+0x2], r3
+ f0 7d 00              stsp32	[sp+0x0], q1
  f0 38 04              stsp16	[sp+0x4], r0
  f2 67                 mov32	q1, q3
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f7 6c                 add32	q3, q0
  f0 30 04              ldsp16	r0, [sp+0x4]
  82                    and	r4, r6
@@ -3967,7 +3963,7 @@ Disassembly of section .text.stdc_count_ones_ul:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_count_ones_ul
-		R_AVM_FAR24	.text.stdc_count_ones_ul+0x1e
+		R_AVM_FAR24	.text.stdc_count_ones_ul+0x1b
 <L1>:
  f1 20                 mov	r4, r0
  f0 6f 06              leave	0x6
@@ -4709,8 +4705,7 @@ Disassembly of section .text.stdc_bit_ceil_ull:
  f8 11                 cset.ult	r1
  aa                    xor	r6, r6
  f2 30                 sub	r0, r0
- f0 3a 04              stsp16	[sp+0x4], r2
- f0 3b 06              stsp16	[sp+0x6], r3
+ f0 7d 04              stsp32	[sp+0x4], q1
  f0 69 4c              cmp32	q1, q3
  f1 10                 mov	r2, r0
  fb 11                 cmov.eq	r2, r1
@@ -4718,7 +4713,7 @@ Disassembly of section .text.stdc_bit_ceil_ull:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_bit_ceil_ull
-		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x2b
+		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x28
 <L0>:
  c0 01                 ldi8	r4, 0x1
  a5                    xor	r5, r5
@@ -4728,12 +4723,10 @@ Disassembly of section .text.stdc_bit_ceil_ull:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff ff           ldi16	r3, 0xffff
  f7 66                 add32	q1, q2
- f0 3a 00              stsp16	[sp+0x0], r2
- f0 3b 02              stsp16	[sp+0x2], r3
+ f0 7d 00              stsp32	[sp+0x0], q1
  02                    mov	r4, r6
  a5                    xor	r5, r5
- f4 12                 ldsp16	r6, [sp+0x4]
- f4 1b                 ldsp16	r7, [sp+0x6]
+ f0 7b 04              ldsp32	q3, [sp+0x4]
  f7 7e                 sub32	q3, q2
  f0 01 3f              ldi8	r1, 0x3f
  d6 fe                 adjsp	-0x2
@@ -4751,7 +4744,7 @@ Disassembly of section .text.stdc_bit_ceil_ull:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_bit_ceil_ull
-		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x79
+		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x72
 <L1>:
  f4 b1                 dec16	r1
  f4 a8                 inc16	r0
@@ -4760,12 +4753,12 @@ Disassembly of section .text.stdc_bit_ceil_ull:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_bit_ceil_ull
-		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x4b
+		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x44
 <L2>:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	stdc_bit_ceil_ull
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x7d
+		R_AVM_FAR24	.text.stdc_bit_ceil_ull+0x76
  c0 40                 ldi8	r4, 0x40
  f2 50                 sub	r4, r0
  d6 fe                 adjsp	-0x2

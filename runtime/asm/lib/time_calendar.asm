@@ -10,11 +10,11 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.__avm_time_floor	0000001c __avm_time_floor
 00000000         *UND*	00000000 __avm_divmodsi4
-00000000 g     F .text.__avm_time_days	000000ca __avm_time_days
+00000000 g     F .text.__avm_time_days	000000c8 __avm_time_days
 00000000         *UND*	00000000 __avm_mulsi3
 00000000         *UND*	00000000 __avm_divsi3
-00000000 g     F .text.__avm_time_civil	0000012d __avm_time_civil
-00000000 g     F .text.__avm_time_split	00000320 __avm_time_split
+00000000 g     F .text.__avm_time_civil	00000129 __avm_time_civil
+00000000 g     F .text.__avm_time_split	000002ef __avm_time_split
 00000000         *UND*	00000000 __avm_divmoddi4
 00000000         *UND*	00000000 __avm_modsi3
 00000000         *UND*	00000000 __avm_udivmodsi4
@@ -106,8 +106,7 @@ Disassembly of section .text.__avm_time_days:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_mulsi3
  f7 69                 add32	q2, q1
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  c6 70 fe              ldi16	r6, 0xfe70
  c7 ff ff              ldi16	r7, 0xffff
  f2 68                 mov32	q2, q0
@@ -125,8 +124,7 @@ Disassembly of section .text.__avm_time_days:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_mulsi3
  f2 62                 mov32	q0, q2
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f7 62                 add32	q0, q2
  f1 23                 mov	r4, r3
  fa bf                 asr16i	r4, 0xf
@@ -180,8 +178,7 @@ Disassembly of section .text.__avm_time_civil:
  fa df                 asr16i	r6, 0xf
  0e                    mov	r7, r6
  f7 6b                 add32	q2, q3
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  c6 4f c5              ldi16	r6, 0xc54f
  c7 fd ff              ldi16	r7, 0xfffd
  e3 00 00 00           callf	__avm_time_civil
@@ -254,8 +251,7 @@ Disassembly of section .text.__avm_time_civil:
  f7 62                 add32	q0, q2
  c6 90 01              ldi16	r6, 0x190
  af                    xor	r7, r7
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  e3 00 00 00           callf	__avm_time_civil
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_mulsi3
@@ -276,8 +272,7 @@ Disassembly of section .text.__avm_time_civil:
  e3 00 00 00           callf	__avm_time_civil
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_divsi3
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  c2 99                 ldi8	r6, 0x99
  af                    xor	r7, r7
  e3 00 00 00           callf	__avm_time_civil
@@ -302,8 +297,7 @@ Disassembly of section .text.__avm_time_civil:
  f7 62                 add32	q0, q2
  20                    ldsp16	r4, [sp+0x0]
  f0 6b 08              st32	[r4], q0
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f7 6e                 add32	q3, q2
  f4 20                 ldsp16	r4, [sp+0x8]
  f0 6b c8              st32	[r4], q3
@@ -345,35 +339,30 @@ Disassembly of section .text.__avm_time_split:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x53
+		R_AVM_FAR24	.text.__avm_time_split+0x4f
 <L0>:
- f0 3a 2a              stsp16	[sp+0x2a], r2
- f0 3b 2c              stsp16	[sp+0x2c], r3
- f4 60                 stsp16	[sp+0x8], r4
- f4 69                 stsp16	[sp+0xa], r5
+ f0 7d 2a              stsp32	[sp+0x2a], q1
+ f0 7e 08              stsp32	[sp+0x8], q2
  e2 00 00 00           jmpf	__avm_time_split
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_time_split+0x7c
+		R_AVM_FAR24	.text.__avm_time_split+0x74
  f0 04 80 51           ldi16	r0, 0x5180
  f0 01 01              ldi8	r1, 0x1
  f7 64                 add32	q1, q0
- f0 3a 2a              stsp16	[sp+0x2a], r2
- f0 3b 2c              stsp16	[sp+0x2c], r3
+ f0 7d 2a              stsp32	[sp+0x2a], q1
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
  f0 69 80              cmp32	q2, q0
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff ff           ldi16	r1, 0xffff
  f7 68                 add32	q2, q0
- f4 60                 stsp16	[sp+0x8], r4
- f4 69                 stsp16	[sp+0xa], r5
+ f0 7e 08              stsp32	[sp+0x8], q2
  f8 04                 cset.eq	r4
  a5                    xor	r5, r5
  f7 7e                 sub32	q3, q2
  c4 ff d2              ldi16	r4, 0xd2ff
  c5 ce fe              ldi16	r5, 0xfece
- f0 32 08              ldsp16	r2, [sp+0x8]
- f0 33 0a              ldsp16	r3, [sp+0xa]
+ f0 79 08              ldsp32	q1, [sp+0x8]
  f7 69                 add32	q2, q1
  f0 04 ff a5           ldi16	r0, 0xa5ff
  f0 05 9d fd           ldi16	r1, 0xfd9d
@@ -394,15 +383,14 @@ Disassembly of section .text.__avm_time_split:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x31d
+		R_AVM_FAR24	.text.__avm_time_split+0x2ec
 <L1>:
  d6 fe                 adjsp	-0x2
  f0 14 1c              leasp	r4, 0x1c
  50                    stsp16	[sp+0x0], r4
  f0 06 6c fa           ldi16	r2, 0xfa6c
  f0 03 0a              ldi8	r3, 0xa
- f4 28                 ldsp16	r4, [sp+0xa]
- f4 31                 ldsp16	r5, [sp+0xc]
+ f0 7a 0a              ldsp32	q2, [sp+0xa]
  f7 66                 add32	q1, q2
  c6 b1 3a              ldi16	r6, 0x3ab1
  c3 02                 ldi8	r7, 0x2
@@ -416,8 +404,7 @@ Disassembly of section .text.__avm_time_split:
  fa df                 asr16i	r6, 0xf
  0e                    mov	r7, r6
  f7 6b                 add32	q2, q3
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  c6 4f c5              ldi16	r6, 0xc54f
  c7 fd ff              ldi16	r7, 0xfffd
  e3 00 00 00           callf	__avm_time_split
@@ -478,8 +465,7 @@ Disassembly of section .text.__avm_time_split:
  e3 00 00 00           callf	__avm_time_split
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_divsi3
- f4 70                 stsp16	[sp+0xc], r4
- f4 79                 stsp16	[sp+0xe], r5
+ f0 7e 0c              stsp32	[sp+0xc], q2
  c6 93 fe              ldi16	r6, 0xfe93
  c7 ff ff              ldi16	r7, 0xffff
  e3 00 00 00           callf	__avm_time_split
@@ -508,20 +494,17 @@ Disassembly of section .text.__avm_time_split:
  f0 07 ff ff           ldi16	r3, 0xffff
  c2 03                 ldi8	r6, 0x3
  af                    xor	r7, r7
- f0 38 1e              stsp16	[sp+0x1e], r0
- f0 39 20              stsp16	[sp+0x20], r1
+ f0 7c 1e              stsp32	[sp+0x1e], q0
  f0 69 08              cmp32	q0, q2
  fd 16                 cmov.slt	r2, r6
  fd 1f                 cmov.slt	r3, r7
  f2 63                 mov32	q0, q3
  c6 90 01              ldi16	r6, 0x190
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  e3 00 00 00           callf	__avm_time_split
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_mulsi3
- f4 32                 ldsp16	r6, [sp+0xc]
- f4 3b                 ldsp16	r7, [sp+0xe]
+ f0 7b 0c              ldsp32	q3, [sp+0xc]
  f7 6b                 add32	q2, q3
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
@@ -534,8 +517,7 @@ Disassembly of section .text.__avm_time_split:
  f7 6e                 add32	q3, q2
  c4 94 78              ldi16	r4, 0x7894
  c5 ff ff              ldi16	r5, 0xffff
- f4 52                 stsp16	[sp+0x4], r6
- f4 5b                 stsp16	[sp+0x6], r7
+ f0 7f 04              stsp32	[sp+0x4], q3
  f7 6b                 add32	q2, q3
  aa                    xor	r6, r6
  c7 ff ff              ldi16	r7, 0xffff
@@ -544,12 +526,11 @@ Disassembly of section .text.__avm_time_split:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x31d
+		R_AVM_FAR24	.text.__avm_time_split+0x2ec
 <L2>:
  c0 04                 ldi8	r4, 0x4
  a5                    xor	r5, r5
- f4 22                 ldsp16	r6, [sp+0x8]
- f4 2b                 ldsp16	r7, [sp+0xa]
+ f0 7b 08              ldsp32	q3, [sp+0x8]
  f7 6b                 add32	q2, q3
  c2 07                 ldi8	r6, 0x7
  af                    xor	r7, r7
@@ -562,8 +543,7 @@ Disassembly of section .text.__avm_time_split:
  af                    xor	r7, r7
  f0 69 8c              cmp32	q2, q3
  fd 23                 cmov.slt	r4, r3
- f0 3c 14              stsp16	[sp+0x14], r4
- f0 3d 16              stsp16	[sp+0x16], r5
+ f0 7e 14              stsp32	[sp+0x14], q2
  c2 99                 ldi8	r6, 0x99
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
@@ -578,15 +558,13 @@ Disassembly of section .text.__avm_time_split:
  e3 00 00 00           callf	__avm_time_split
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_divsi3
- f0 3c 10              stsp16	[sp+0x10], r4
- f0 3d 12              stsp16	[sp+0x12], r5
+ f0 7e 10              stsp32	[sp+0x10], q2
  d6 fe                 adjsp	-0x2
  f0 14 28              leasp	r4, 0x28
  50                    stsp16	[sp+0x0], r4
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
- f0 32 06              ldsp16	r2, [sp+0x6]
- f0 33 08              ldsp16	r3, [sp+0x8]
+ f0 79 06              ldsp32	q1, [sp+0x6]
  f7 69                 add32	q2, q1
  70                    stsp16	[sp+0x2], r4
  f4 51                 stsp16	[sp+0x4], r5
@@ -600,30 +578,25 @@ Disassembly of section .text.__avm_time_split:
  d6 fe                 adjsp	-0x2
  f0 14 24              leasp	r4, 0x24
  50                    stsp16	[sp+0x0], r4
- f0 36 20              ldsp16	r6, [sp+0x20]
- f0 37 22              ldsp16	r7, [sp+0x22]
- f0 34 12              ldsp16	r4, [sp+0x12]
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f0 7b 20              ldsp32	q3, [sp+0x20]
+ f0 7a 12              ldsp32	q2, [sp+0x12]
  f7 6e                 add32	q3, q2
  f0 35 2a              ldsp16	r5, [sp+0x2a]
  01                    mov	r4, r5
  fa bf                 asr16i	r4, 0xf
  04                    mov	r5, r4
  f7 62                 add32	q0, q2
- f0 38 20              stsp16	[sp+0x20], r0
- f0 39 22              stsp16	[sp+0x22], r1
+ f0 7c 20              stsp32	[sp+0x20], q0
  c4 94 f8              ldi16	r4, 0xf894
  f2 22                 add	r4, r2
  f0 3c 12              stsp16	[sp+0x12], r4
  c0 01                 ldi8	r4, 0x1
  a5                    xor	r5, r5
  f7 6b                 add32	q2, q3
- f4 58                 stsp16	[sp+0x6], r4
- f4 61                 stsp16	[sp+0x8], r5
+ f0 7e 06              stsp32	[sp+0x6], q2
  c2 3c                 ldi8	r6, 0x3c
  af                    xor	r7, r7
- f0 30 2c              ldsp16	r0, [sp+0x2c]
- f0 31 2e              ldsp16	r1, [sp+0x2e]
+ f0 78 2c              ldsp32	q0, [sp+0x2c]
  f2 68                 mov32	q2, q0
  e3 00 00 00           callf	__avm_time_split
 		R_AVM_RELAX	*ABS*
@@ -649,8 +622,7 @@ Disassembly of section .text.__avm_time_split:
  ee 96 2a              st16	[r3+10], r4
  c6 70 fe              ldi16	r6, 0xfe70
  c7 ff ff              ldi16	r7, 0xffff
- f0 30 1e              ldsp16	r0, [sp+0x1e]
- f0 31 20              ldsp16	r1, [sp+0x20]
+ f0 78 1e              ldsp32	q0, [sp+0x1e]
  f2 68                 mov32	q2, q0
  e3 00 00 00           callf	__avm_time_split
 		R_AVM_RELAX	*ABS*
@@ -669,8 +641,7 @@ Disassembly of section .text.__avm_time_split:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_mulsi3
  f2 62                 mov32	q0, q2
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
+ f0 7a 08              ldsp32	q2, [sp+0x8]
  f7 62                 add32	q0, q2
  f0 34 22              ldsp16	r4, [sp+0x22]
  ee 96 20              st16	[r3+0], r4
@@ -684,13 +655,12 @@ Disassembly of section .text.__avm_time_split:
 		R_AVM_FAR24	__avm_mulsi3
  f2 66                 mov32	q1, q2
  f7 64                 add32	q1, q0
- f4 10                 ldsp16	r4, [sp+0x4]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f0 36 18              ldsp16	r6, [sp+0x18]
  ee 9c 26              st16	[r6+6], r4
- f0 34 14              ldsp16	r4, [sp+0x14]
+ f0 7a 14              ldsp32	q2, [sp+0x14]
  ee 9c 2c              st16	[r6+12], r4
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f1 21                 mov	r4, r1
  fa bf                 asr16i	r4, 0xf
  a5                    xor	r5, r5

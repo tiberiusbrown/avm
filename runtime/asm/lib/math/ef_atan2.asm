@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_atan2.c
 00000000 l    d  .text.atan2f	00000000 .text.atan2f
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.atan2f	0000025e atan2f
+00000000 g     F .text.atan2f	0000025b atan2f
 
 Disassembly of section .text.atan2f:
 
@@ -20,7 +20,7 @@ Disassembly of section .text.atan2f:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x255
+		R_AVM_FAR24	.text.atan2f+0x252
 <L0>:
  f2 6a                 mov32	q3, q0
  ff 0b                 fabs	q3
@@ -30,16 +30,15 @@ Disassembly of section .text.atan2f:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x59
+		R_AVM_FAR24	.text.atan2f+0x56
 <L1>:
- f0 3a 04              stsp16	[sp+0x4], r2
- f0 3b 06              stsp16	[sp+0x6], r3
+ f0 7d 04              stsp32	[sp+0x4], q1
  ff 09                 fabs	q1
  f0 69 48              cmp32	q1, q2
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x79
+		R_AVM_FAR24	.text.atan2f+0x76
 <L2>:
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
@@ -47,7 +46,7 @@ Disassembly of section .text.atan2f:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x90
+		R_AVM_FAR24	.text.atan2f+0x8d
 <L3>:
  f0 39 02              stsp16	[sp+0x2], r1
  c6 c9 3f              ldi16	r6, 0x3fc9
@@ -59,7 +58,7 @@ Disassembly of section .text.atan2f:
  08                    mov	r6, r4
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x208
+		R_AVM_FAR24	.text.atan2f+0x205
  c4 00 80              ldi16	r4, 0x8000
  f9 84                 and	r4, r1
  a5                    xor	r5, r5
@@ -91,19 +90,19 @@ Disassembly of section .text.atan2f:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0xa2
+		R_AVM_FAR24	.text.atan2f+0x9f
 <L4>:
  f0 39 02              stsp16	[sp+0x2], r1
  aa                    xor	r6, r6
  af                    xor	r7, r7
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x208
+		R_AVM_FAR24	.text.atan2f+0x205
  f0 69 4c              cmp32	q1, q3
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0xed
+		R_AVM_FAR24	.text.atan2f+0xea
 <L5>:
  f2 69                 mov32	q2, q1
  ff 03                 fdiv
@@ -114,14 +113,14 @@ Disassembly of section .text.atan2f:
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x131
+		R_AVM_FAR24	.text.atan2f+0x12e
 <L6>:
  c5 7f 3e              ldi16	r5, 0x3e7f
  34                    cmp	r5, r4
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x191
+		R_AVM_FAR24	.text.atan2f+0x18e
 <L7>:
  f0 39 02              stsp16	[sp+0x2], r1
  f2 69                 mov32	q2, q1
@@ -134,7 +133,7 @@ Disassembly of section .text.atan2f:
  ff 02                 fmul
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x1fc
+		R_AVM_FAR24	.text.atan2f+0x1f9
  02                    mov	r4, r6
  07                    mov	r5, r7
  f2 6b                 mov32	q3, q1
@@ -146,7 +145,7 @@ Disassembly of section .text.atan2f:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x161
+		R_AVM_FAR24	.text.atan2f+0x15e
 <L8>:
  f0 39 02              stsp16	[sp+0x2], r1
  c5 7f 3e              ldi16	r5, 0x3e7f
@@ -154,7 +153,7 @@ Disassembly of section .text.atan2f:
  d8 04                 bruge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x1b7
+		R_AVM_FAR24	.text.atan2f+0x1b4
 <L9>:
  f2 69                 mov32	q2, q1
  f2 6b                 mov32	q3, q1
@@ -166,13 +165,13 @@ Disassembly of section .text.atan2f:
  ff 02                 fmul
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x206
+		R_AVM_FAR24	.text.atan2f+0x203
  c5 3f 3f              ldi16	r5, 0x3f3f
  34                    cmp	r5, r4
  d8 04                 bruge8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x1da
+		R_AVM_FAR24	.text.atan2f+0x1d7
 <L10>:
  f0 39 02              stsp16	[sp+0x2], r1
  aa                    xor	r6, r6
@@ -182,14 +181,14 @@ Disassembly of section .text.atan2f:
  ff 15 05 a1 71 d1 3d c3 37 9c 3c ed 79 a5 be fd 17 38 3f 5e 00 0f 3f  fpoly	5, 0.102267511, 0.019069558, -0.323195845, 0.719116032, 0.558599353
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x1fc
+		R_AVM_FAR24	.text.atan2f+0x1f9
  f0 39 02              stsp16	[sp+0x2], r1
  c5 3f 3f              ldi16	r5, 0x3f3f
  34                    cmp	r5, r4
  d8 04                 bruge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atan2f
-		R_AVM_FAR24	.text.atan2f+0x232
+		R_AVM_FAR24	.text.atan2f+0x22f
 <L11>:
  aa                    xor	r6, r6
  c7 20 bf              ldi16	r7, 0xbf20
@@ -198,7 +197,7 @@ Disassembly of section .text.atan2f:
  ff 15 05 a1 71 d1 3d c3 37 9c 3c ed 79 a5 be fd 17 38 3f 5e 00 0f 3f  fpoly	5, 0.102267511, 0.019069558, -0.323195845, 0.719116032, 0.558599353
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x206
+		R_AVM_FAR24	.text.atan2f+0x203
  f0 39 02              stsp16	[sp+0x2], r1
  aa                    xor	r6, r6
  c7 c0 be              ldi16	r7, 0xbec0
@@ -207,7 +206,7 @@ Disassembly of section .text.atan2f:
  ff 15 05 29 9e 3f 3e ad d1 05 be 09 8f 93 be 92 70 60 3f c7 b0 b7 3e  fpoly	5, 0.187126771, -0.130682662, -0.288200647, 0.876717686, 0.358770579
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x1fc
+		R_AVM_FAR24	.text.atan2f+0x1f9
  aa                    xor	r6, r6
  c7 c0 be              ldi16	r7, 0xbec0
  f2 69                 mov32	q2, q1
@@ -215,7 +214,7 @@ Disassembly of section .text.atan2f:
  ff 15 05 29 9e 3f 3e ad d1 05 be 09 8f 93 be 92 70 60 3f c7 b0 b7 3e  fpoly	5, 0.187126771, -0.130682662, -0.288200647, 0.876717686, 0.358770579
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x206
+		R_AVM_FAR24	.text.atan2f+0x203
  f0 39 02              stsp16	[sp+0x2], r1
  aa                    xor	r6, r6
  c7 60 bf              ldi16	r7, 0xbf60
@@ -229,7 +228,7 @@ Disassembly of section .text.atan2f:
  ff 01                 fsub
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 79 04              ldsp32	q1, [sp+0x4]
  c4 db 0f              ldi16	r4, 0xfdb
  c5 49 40              ldi16	r5, 0x4049
  ff 01                 fsub
@@ -237,7 +236,7 @@ Disassembly of section .text.atan2f:
  fd 34                 cmov.slt	r6, r4
  fd 3d                 cmov.slt	r7, r5
  c4 00 80              ldi16	r4, 0x8000
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f9 84                 and	r4, r1
  ff 0b                 fabs	q3
  f2 63                 mov32	q0, q3
@@ -256,7 +255,7 @@ Disassembly of section .text.atan2f:
  ff 15 05 d6 da b4 3c 79 68 9e 3d 96 b6 8f be 42 fe 10 3f 3f 05 38 3f  fpoly	5, 0.0220770054, 0.0773477033, -0.280689895, 0.566379666, 0.718830049
  e2 00 00 00           jmpf	atan2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atan2f+0x206
+		R_AVM_FAR24	.text.atan2f+0x203
  f2 68                 mov32	q2, q0
  f2 6b                 mov32	q3, q1
  ff 00                 fadd

@@ -9,7 +9,7 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.log2f	000000f1 log2f
 00000000         *UND*	00000000 __avm_errno
-00000000 g     F .text.fminf	0000006e fminf
+00000000 g     F .text.fminf	0000006a fminf
 00000000 g     F .text.fmaxf	0000006d fmaxf
 
 Disassembly of section .text.log2f:
@@ -167,8 +167,7 @@ Disassembly of section .text.fminf:
  f2 62                 mov32	q0, q2
  f9 19                 or	r0, r6
  f9 3d                 or	r1, r7
- f0 38 04              stsp16	[sp+0x4], r0
- f0 39 06              stsp16	[sp+0x6], r1
+ f0 7c 04              stsp32	[sp+0x4], q0
  f9 40                 and	r2, r0
  f9 64                 and	r3, r1
  f2 30                 sub	r0, r0
@@ -177,7 +176,7 @@ Disassembly of section .text.fminf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fminf
-		R_AVM_FAR24	.text.fminf+0x67
+		R_AVM_FAR24	.text.fminf+0x64
 <L2>:
  f2 67                 mov32	q1, q3
  ff 14                 fcmp
@@ -186,8 +185,7 @@ Disassembly of section .text.fminf:
  fb 1d                 cmov.eq	r3, r5
  f2 69                 mov32	q2, q1
  f0 6f 08              leave	0x8
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f0 6f 08              leave	0x8
 
 Disassembly of section .text.fmaxf:

@@ -11,8 +11,7 @@ Disassembly of section .text:
  d7 01                 sys	debug_break
  f2 63                 mov32	q0, q3
 <L0>:
- f4 52                 stsp16	[sp+0x4], r6
- f4 5b                 stsp16	[sp+0x6], r7
+ f0 7f 04              stsp32	[sp+0x4], q3
  f4 60                 stsp16	[sp+0x8], r4
  c1 07                 ldi8	r5, 0x7
  81                    and	r4, r5
@@ -28,8 +27,7 @@ Disassembly of section .text:
  ff 02                 fmul
  50                    stsp16	[sp+0x0], r4
  75                    stsp16	[sp+0x2], r5
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f2 6b                 mov32	q3, q1
  ff 00                 fadd
  08                    mov	r6, r4
@@ -47,7 +45,7 @@ Disassembly of section .text:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 ac                 inc16	r4
  cc 20                 cmpi.s8	r4, 0x20
- d1 bf                 brne8	-0x41 <L0>
+ d1 c1                 brne8	-0x3f <L0>
  c4 20 01              ldi16	r4, 0x120
  f0 6b c8              st32	[r4], q3
  c4 24 01              ldi16	r4, 0x124

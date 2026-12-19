@@ -19,7 +19,7 @@ Disassembly of section .text:
  f6 2e                 tst16	r6
  d1 f1                 brne8	-0xf <L0>
  c4 02 01              ldi16	r4, 0x102
- c6 54 0e              ldi16	r6, 0xe54
+ c6 bb 0d              ldi16	r6, 0xdbb
  c3 00                 ldi8	r7, 0x0
  c1 10                 ldi8	r5, 0x10
  d7 10                 sys	memcpy_p

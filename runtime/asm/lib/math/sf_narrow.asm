@@ -4,7 +4,7 @@ math_sf_narrow.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_narrow.c
 00000000 l    d  .text.fadd	00000000 .text.fadd
-00000000 l     F .text.unlikely.avm_narrow_report	00000085 avm_narrow_report
+00000000 l     F .text.unlikely.avm_narrow_report	00000082 avm_narrow_report
 00000000 l    d  .text.faddl	00000000 .text.faddl
 00000000 l    d  .text.daddl	00000000 .text.daddl
 00000000 l    d  .text.fsub	00000000 .text.fsub
@@ -470,15 +470,14 @@ Disassembly of section .text.unlikely.avm_narrow_report:
  f9 a4                 and	r5, r1
  f0 30 0f              ldsp16	r0, [sp+0xf]
  f0 31 11              ldsp16	r1, [sp+0x11]
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 7c 00              stsp32	[sp+0x0], q0
  f0 00 01              ldi8	r0, 0x1
  f0 05 80 7f           ldi16	r1, 0x7f80
  f0 69 80              cmp32	q2, q0
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x55
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x52
 <L0>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 7f 7f              ldi16	r5, 0x7f7f
@@ -486,7 +485,7 @@ Disassembly of section .text.unlikely.avm_narrow_report:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x80
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x7d
 <L1>:
  c4 ff 7f              ldi16	r4, 0x7fff
  3f                    ldsp16	r7, [sp+0x2]
@@ -496,19 +495,19 @@ Disassembly of section .text.unlikely.avm_narrow_report:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x80
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x7d
 <L2>:
  c2 22                 ldi8	r6, 0x22
  e2 00 00 00           jmpf	avm_narrow_report
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x7c
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x79
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  f0 69 8c              cmp32	q2, q3
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x80
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x7d
 <L3>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff 7f              ldi16	r5, 0x7fff
@@ -522,7 +521,7 @@ Disassembly of section .text.unlikely.avm_narrow_report:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x80
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x7d
 <L4>:
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6

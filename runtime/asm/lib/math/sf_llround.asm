@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_llround.c
 00000000 l    d  .text.llroundf	00000000 .text.llroundf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.llroundf	000000e5 llroundf
+00000000 g     F .text.llroundf	000000dd llroundf
 00000000         *UND*	00000000 __avm_ashlsi3
 00000000         *UND*	00000000 __avm_lshrsi3
 00000000         *UND*	00000000 __avm_errno
@@ -25,7 +25,7 @@ Disassembly of section .text.llroundf:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llroundf
-		R_AVM_FAR24	.text.llroundf+0xc4
+		R_AVM_FAR24	.text.llroundf+0xbc
 <L0>:
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff 4e           ldi16	r1, 0x4eff
@@ -40,8 +40,7 @@ Disassembly of section .text.llroundf:
  fa df                 asr16i	r6, 0xf
  0e                    mov	r7, r6
  f0 6f 08              leave	0x8
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  c0 7f                 ldi8	r4, 0x7f
  83                    and	r4, r7
  c1 80                 ldi8	r5, 0x80
@@ -56,7 +55,7 @@ Disassembly of section .text.llroundf:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llroundf
-		R_AVM_FAR24	.text.llroundf+0x71
+		R_AVM_FAR24	.text.llroundf+0x70
 <L2>:
  c6 6a ff              ldi16	r6, 0xff6a
  20                    ldsp16	r4, [sp+0x0]
@@ -79,7 +78,7 @@ Disassembly of section .text.llroundf:
  f2 66                 mov32	q1, q2
  e2 00 00 00           jmpf	llroundf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.llroundf+0x84
+		R_AVM_FAR24	.text.llroundf+0x83
  c6 4a ff              ldi16	r6, 0xff4a
  20                    ldsp16	r4, [sp+0x0]
  12                    add	r4, r6
@@ -94,13 +93,12 @@ Disassembly of section .text.llroundf:
  f2 39                 sub	r1, r1
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f0 69 c8              cmp32	q3, q2
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llroundf
-		R_AVM_FAR24	.text.llroundf+0x9e
+		R_AVM_FAR24	.text.llroundf+0x9c
 <L3>:
  f2 6b                 mov32	q3, q1
  f2 68                 mov32	q2, q0
@@ -110,15 +108,13 @@ Disassembly of section .text.llroundf:
  f0 69 08              cmp32	q0, q2
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 7c 00              stsp32	[sp+0x0], q0
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff ff           ldi16	r1, 0xffff
  fb 70                 cmov.ne	r6, r0
  fb 79                 cmov.ne	r7, r1
  f7 7d                 sub32	q3, q1
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f7 78                 sub32	q2, q0
  f0 6f 08              leave	0x8
  aa                    xor	r6, r6
@@ -132,7 +128,7 @@ Disassembly of section .text.llroundf:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llroundf
-		R_AVM_FAR24	.text.llroundf+0xc1
+		R_AVM_FAR24	.text.llroundf+0xb9
 <L4>:
  f0 00 21              ldi8	r0, 0x21
  f0 58 00 00           stm16	[0x0], r0

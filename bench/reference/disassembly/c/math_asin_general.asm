@@ -7,7 +7,7 @@ Disassembly of section .text:
  f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 0d 0e           ldi16	r2, 0xe0d
+ f0 06 74 0d           ldi16	r2, 0xd74
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -19,7 +19,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
- e1 54 0a              call16	asinf
+ e1 bb 09              call16	asinf
  f0 6b 82              st32	[r1], q2
  f4 a8                 inc16	r0
  f0 0c 20              cmpi.s8	r0, 0x20
@@ -103,7 +103,7 @@ Disassembly of section .text:
  ff 01                 fsub
 <L1>:
  c6 00 80              ldi16	r6, 0x8000
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f9 c4                 and	r6, r1
  96                    or	r5, r6
  f0 6f 04              leave	0x4

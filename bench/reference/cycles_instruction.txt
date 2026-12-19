@@ -400,6 +400,8 @@
    62   LDSP8U r0,[SP+32] (cold)
    64   LDSP8S r0,[SP+32] (cold)
    60   STSP8 [SP+32],r0 (cold)
+   66   LDSP32 q0,[SP+32]
+   67   STSP32 [SP+32],q3
    54   LDSP16 r0,[SP+32] (cold)
    54   STSP16 [SP+32],r0 (cold)
    72   LDM8U r0,0x0600

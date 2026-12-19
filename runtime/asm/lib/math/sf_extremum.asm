@@ -4,7 +4,7 @@ math_sf_extremum.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_extremum.c
 00000000 l    d  .text.fmaximumf	00000000 .text.fmaximumf
-00000000 l     F .text.unlikely.avm_extremum_nan	0000008c avm_extremum_nan
+00000000 l     F .text.unlikely.avm_extremum_nan	00000087 avm_extremum_nan
 00000000 l    d  .text.fminimumf	00000000 .text.fminimumf
 00000000 l    d  .text.fmaximum_magf	00000000 .text.fmaximum_magf
 00000000 l    d  .text.fminimum_magf	00000000 .text.fminimum_magf
@@ -16,11 +16,11 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.fmaximumf	0000006b fmaximumf
 00000000 g     F .text.fminimumf	0000006b fminimumf
-00000000 g     F .text.fmaximum_magf	00000099 fmaximum_magf
+00000000 g     F .text.fmaximum_magf	00000090 fmaximum_magf
 00000000 g     F .text.fminimum_magf	0000007e fminimum_magf
 00000000 g     F .text.fmaximum_numf	0000006c fmaximum_numf
 00000000 g     F .text.fminimum_numf	0000006c fminimum_numf
-00000000 g     F .text.fmaximum_mag_numf	0000009a fmaximum_mag_numf
+00000000 g     F .text.fmaximum_mag_numf	00000091 fmaximum_mag_numf
 00000000 g     F .text.fminimum_mag_numf	0000007f fminimum_mag_numf
 
 Disassembly of section .text.fmaximumf:
@@ -167,10 +167,9 @@ Disassembly of section .text.fmaximum_magf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_magf
-		R_AVM_FAR24	.text.fmaximum_magf+0x87
+		R_AVM_FAR24	.text.fmaximum_magf+0x7e
 <L0>:
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f9 40                 and	r2, r0
  f9 64                 and	r3, r1
  f0 00 01              ldi8	r0, 0x1
@@ -179,13 +178,13 @@ Disassembly of section .text.fmaximum_magf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_magf
-		R_AVM_FAR24	.text.fmaximum_magf+0x87
+		R_AVM_FAR24	.text.fmaximum_magf+0x7e
 <L1>:
  f0 69 c4              cmp32	q3, q1
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_magf
-		R_AVM_FAR24	.text.fmaximum_magf+0x6f
+		R_AVM_FAR24	.text.fmaximum_magf+0x66
 <L2>:
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
@@ -193,17 +192,15 @@ Disassembly of section .text.fmaximum_magf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_magf
-		R_AVM_FAR24	.text.fmaximum_magf+0x7c
+		R_AVM_FAR24	.text.fmaximum_magf+0x73
 <L3>:
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f2 6a                 mov32	q3, q0
  ff 14                 fcmp
  ce 01                 cmpi.s8	r6, 0x1
  fb 04                 cmov.eq	r0, r4
  fb 0d                 cmov.eq	r1, r5
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 7c 00              stsp32	[sp+0x0], q0
  f1 20                 mov	r4, r0
  f1 25                 mov	r5, r1
  f0 6f 04              leave	0x4
@@ -214,7 +211,7 @@ Disassembly of section .text.fmaximum_magf:
  fc 3d                 cmov.ult	r7, r5
  e2 00 00 00           jmpf	fmaximum_magf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fmaximum_magf+0x80
+		R_AVM_FAR24	.text.fmaximum_magf+0x77
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
  88                    and	r6, r4
@@ -454,10 +451,9 @@ Disassembly of section .text.fmaximum_mag_numf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_mag_numf
-		R_AVM_FAR24	.text.fmaximum_mag_numf+0x87
+		R_AVM_FAR24	.text.fmaximum_mag_numf+0x7e
 <L0>:
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f9 40                 and	r2, r0
  f9 64                 and	r3, r1
  f0 00 01              ldi8	r0, 0x1
@@ -466,13 +462,13 @@ Disassembly of section .text.fmaximum_mag_numf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_mag_numf
-		R_AVM_FAR24	.text.fmaximum_mag_numf+0x87
+		R_AVM_FAR24	.text.fmaximum_mag_numf+0x7e
 <L1>:
  f0 69 c4              cmp32	q3, q1
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_mag_numf
-		R_AVM_FAR24	.text.fmaximum_mag_numf+0x6f
+		R_AVM_FAR24	.text.fmaximum_mag_numf+0x66
 <L2>:
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
@@ -480,17 +476,15 @@ Disassembly of section .text.fmaximum_mag_numf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaximum_mag_numf
-		R_AVM_FAR24	.text.fmaximum_mag_numf+0x7c
+		R_AVM_FAR24	.text.fmaximum_mag_numf+0x73
 <L3>:
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f2 6a                 mov32	q3, q0
  ff 14                 fcmp
  ce 01                 cmpi.s8	r6, 0x1
  fb 04                 cmov.eq	r0, r4
  fb 0d                 cmov.eq	r1, r5
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 7c 00              stsp32	[sp+0x0], q0
  f1 20                 mov	r4, r0
  f1 25                 mov	r5, r1
  f0 6f 04              leave	0x4
@@ -501,7 +495,7 @@ Disassembly of section .text.fmaximum_mag_numf:
  fc 3d                 cmov.ult	r7, r5
  e2 00 00 00           jmpf	fmaximum_mag_numf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fmaximum_mag_numf+0x80
+		R_AVM_FAR24	.text.fmaximum_mag_numf+0x77
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
  88                    and	r6, r4
@@ -601,8 +595,7 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
 
 <avm_extremum_nan>:
  f0 6e 0a              enter	0xa
- f4 5a                 stsp16	[sp+0x6], r6
- f4 63                 stsp16	[sp+0x8], r7
+ f0 7f 06              stsp32	[sp+0x6], q3
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff 7f           ldi16	r1, 0x7fff
  08                    mov	r6, r4
@@ -614,7 +607,7 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x5a
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x56
 <L0>:
  50                    stsp16	[sp+0x0], r4
  75                    stsp16	[sp+0x2], r5
@@ -628,12 +621,11 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
  c2 01                 ldi8	r6, 0x1
  c7 80 7f              ldi16	r7, 0x7f80
  f0 69 8c              cmp32	q2, q3
- f0 32 06              ldsp16	r2, [sp+0x6]
- f0 33 08              ldsp16	r3, [sp+0x8]
+ f0 79 06              ldsp32	q1, [sp+0x6]
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x71
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x6d
 <L1>:
  f9 08                 and	r0, r2
  f9 2c                 and	r1, r3
@@ -641,21 +633,21 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x71
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x6d
 <L2>:
  c2 40                 ldi8	r6, 0x40
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
  e2 00 00 00           jmpf	avm_extremum_nan
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x6c
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x68
  f0 00 01              ldi8	r0, 0x1
  f0 05 80 7f           ldi16	r1, 0x7f80
  f0 69 c0              cmp32	q3, q0
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x80
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x7c
 <L3>:
  c2 40                 ldi8	r6, 0x40
  99                    or	r6, r5
@@ -671,8 +663,7 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
  fb 6b                 cmov.ne	r5, r3
  f0 6f 0a              leave	0xa
  c0 40                 ldi8	r4, 0x40
- f4 1a                 ldsp16	r6, [sp+0x6]
- f4 23                 ldsp16	r7, [sp+0x8]
+ f0 7b 06              ldsp32	q3, [sp+0x6]
  93                    or	r4, r7
  04                    mov	r5, r4
  02                    mov	r4, r6

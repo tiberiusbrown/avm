@@ -37,8 +37,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  d7 01                 sys	debug_break
 <L1>:
- f4 52                 stsp16	[sp+0x4], r6
- f4 5b                 stsp16	[sp+0x6], r7
+ f0 7f 04              stsp32	[sp+0x4], q3
  50                    stsp16	[sp+0x0], r4
  c5 00 01              ldi16	r5, 0x100
  11                    add	r4, r5
@@ -67,8 +66,7 @@ Disassembly of section .text:
  ff 00                 fadd
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  ff 00                 fadd
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -79,7 +77,7 @@ Disassembly of section .text:
  25                    ldsp16	r5, [sp+0x0]
  34                    cmp	r5, r4
  01                    mov	r4, r5
- d1 b5                 brne8	-0x4b <L1>
+ d1 b7                 brne8	-0x49 <L1>
  c4 80 01              ldi16	r4, 0x180
  f0 6b c8              st32	[r4], q3
  d7 01                 sys	debug_break

@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_iseqsig.c
 00000000 l    d  .text.__avm_iseqsigf	00000000 .text.__avm_iseqsigf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__avm_iseqsigf	0000004b __avm_iseqsigf
+00000000 g     F .text.__avm_iseqsigf	00000048 __avm_iseqsigf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.__avm_iseqsigf:
@@ -15,8 +15,7 @@ Disassembly of section .text.__avm_iseqsigf:
  f2 66                 mov32	q1, q2
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff 7f              ldi16	r5, 0x7fff
- f0 3a 00              stsp16	[sp+0x0], r2
- f0 3b 02              stsp16	[sp+0x2], r3
+ f0 7d 00              stsp32	[sp+0x0], q1
  f9 50                 and	r2, r4
  f9 74                 and	r3, r5
  f2 30                 sub	r0, r0
@@ -25,7 +24,7 @@ Disassembly of section .text.__avm_iseqsigf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_iseqsigf
-		R_AVM_FAR24	.text.__avm_iseqsigf+0x41
+		R_AVM_FAR24	.text.__avm_iseqsigf+0x3e
 <L0>:
  82                    and	r4, r6
  87                    and	r5, r7
@@ -35,7 +34,7 @@ Disassembly of section .text.__avm_iseqsigf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_iseqsigf
-		R_AVM_FAR24	.text.__avm_iseqsigf+0x41
+		R_AVM_FAR24	.text.__avm_iseqsigf+0x3e
 <L1>:
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]

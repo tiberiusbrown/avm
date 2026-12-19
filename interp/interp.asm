@@ -3279,7 +3279,7 @@ f0_paged_end:
 ; Both trap paths leave VM_PC at the byte count for the crash record.
 f0_frame_decode:
     cpi   SECONDARY_OPCODE, 0x70
-    brsh  f0_frame_invalid
+    brsh  f0_pair
     sbrc  SECONDARY_OPCODE, 0
     rjmp  f0_leave_frame
 
@@ -3341,9 +3341,48 @@ f0_leave_frame:
 
 f0_frame_overflow:
     rjmp  stack_overflow_func
-f0_frame_invalid:
+
+; F0 78..7F: bit 2 selects a store. Each pair occupies four consecutive
+; native register bytes. The guest SP in Y is never updated.
+f0_pair:
+    cpi   SECONDARY_OPCODE, 0x78
+    brsh  .Lf0_pair_valid
     rjmp  invalid_secondary_instruction_func
-f0_frame_end:
+.Lf0_pair_valid:
+    mov   r30, SECONDARY_OPCODE
+    andi  r30, 3
+    lsl   r30
+    lsl   r30
+    clr   r31
+    add   VM_PCL, ONE
+    adc   VM_PCM, ZERO
+    adc   VM_PCH, ZERO
+    in    r0, SPDR
+    out   SPDR, ZERO
+    movw  r26, VM_SP
+    add   r26, r0
+    adc   r27, ZERO
+    sbrc  SECONDARY_OPCODE, 2
+    rjmp  f0_stpair
+    ld    r0, X+
+    std   Z+8, r0
+    ld    r0, X+
+    std   Z+9, r0
+    ld    r0, X+
+    std   Z+10, r0
+    ld    r0, X
+    std   Z+11, r0
+    rjmp  cluster_tail_18
+f0_stpair:
+    ldd   r0, Z+8
+    st    X+, r0
+    ldd   r0, Z+9
+    st    X+, r0
+    ldd   r0, Z+10
+    st    X+, r0
+    ldd   r0, Z+11
+    st    X, r0
+    rjmp  cluster_tail_18
 
 ; Post-table migration scaffolding
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

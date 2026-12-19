@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_llrint.c
 00000000 l    d  .text.llrintf	00000000 .text.llrintf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.llrintf	0000011f llrintf
+00000000 g     F .text.llrintf	0000011d llrintf
 00000000         *UND*	00000000 __avm_ashlsi3
 00000000         *UND*	00000000 __avm_lshrsi3
 00000000         *UND*	00000000 __avm_errno
@@ -56,7 +56,7 @@ Disassembly of section .text.llrintf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llrintf
-		R_AVM_FAR24	.text.llrintf+0x100
+		R_AVM_FAR24	.text.llrintf+0xfe
 <L1>:
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff 4e              ldi16	r7, 0x4eff
@@ -85,7 +85,7 @@ Disassembly of section .text.llrintf:
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llrintf
-		R_AVM_FAR24	.text.llrintf+0xdd
+		R_AVM_FAR24	.text.llrintf+0xdb
 <L3>:
  c4 6a ff              ldi16	r4, 0xff6a
  12                    add	r4, r6
@@ -99,7 +99,7 @@ Disassembly of section .text.llrintf:
  50                    stsp16	[sp+0x0], r4
  75                    stsp16	[sp+0x2], r5
  c0 b6                 ldi8	r4, 0xb6
- f4 12                 ldsp16	r6, [sp+0x4]
+ f0 7b 04              ldsp32	q3, [sp+0x4]
  22                    sub	r4, r6
  08                    mov	r6, r4
  af                    xor	r7, r7
@@ -116,7 +116,7 @@ Disassembly of section .text.llrintf:
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llrintf
-		R_AVM_FAR24	.text.llrintf+0xfb
+		R_AVM_FAR24	.text.llrintf+0xf9
 <L4>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -132,8 +132,7 @@ Disassembly of section .text.llrintf:
  fb 70                 cmov.ne	r6, r0
  fb 79                 cmov.ne	r7, r1
  f7 7d                 sub32	q3, q1
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f7 78                 sub32	q2, q0
  f0 6f 08              leave	0x8
  c4 4a ff              ldi16	r4, 0xff4a
@@ -152,7 +151,7 @@ Disassembly of section .text.llrintf:
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llrintf
-		R_AVM_FAR24	.text.llrintf+0xb9
+		R_AVM_FAR24	.text.llrintf+0xba
 <L5>:
  f2 6b                 mov32	q3, q1
  f0 6f 08              leave	0x8
@@ -166,7 +165,7 @@ Disassembly of section .text.llrintf:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llrintf
-		R_AVM_FAR24	.text.llrintf+0xda
+		R_AVM_FAR24	.text.llrintf+0xd8
 <L6>:
  f0 00 21              ldi8	r0, 0x21
  f0 58 00 00           stm16	[0x0], r0

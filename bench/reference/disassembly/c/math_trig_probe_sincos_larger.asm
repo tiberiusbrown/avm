@@ -20,7 +20,7 @@ Disassembly of section .text:
  f0 6a 88              ld32	q2, [r4]
  f0 16 04              leasp	r6, 0x4
  f0 17 00              leasp	r7, 0x0
- e1 6f 0a              call16	sincosf
+ e1 d6 09              call16	sincosf
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
  f4 10                 ldsp16	r4, [sp+0x4]

@@ -143,8 +143,7 @@ Disassembly of section .text:
  f1 28                 mov	r6, r0
  ca 04                 addi.s8	r6, 0x4
  f0 6a 4c              ld32	q1, [r6]
- f0 3a 0a              stsp16	[sp+0xa], r2
- f0 3b 0c              stsp16	[sp+0xc], r3
+ f0 7d 0a              stsp32	[sp+0xa], q1
  f0 6a c0              ld32	q3, [r0]
  f0 6a 08              ld32	q0, [r4]
  f0 69 c0              cmp32	q3, q0
@@ -173,21 +172,19 @@ Disassembly of section .text:
  f0 6a 08              ld32	q0, [r4]
  f0 6a 8a              ld32	q2, [r5]
  f0 6a 4c              ld32	q1, [r6]
- f0 3a 0e              stsp16	[sp+0xe], r2
- f0 3b 10              stsp16	[sp+0x10], r3
+ f0 7d 0e              stsp32	[sp+0xe], q1
  f0 6a 4e              ld32	q1, [r7]
  f0 69 40              cmp32	q1, q0
  f8 26                 cset.slt	r6
  5a                    stsp16	[sp+0x0], r6
- f4 3a                 ldsp16	r6, [sp+0xe]
- f0 37 10              ldsp16	r7, [sp+0x10]
+ f0 7b 0e              ldsp32	q3, [sp+0xe]
  f0 69 c8              cmp32	q3, q2
  f8 16                 cset.ult	r6
  f0 69 04              cmp32	q0, q1
  2f                    ldsp16	r7, [sp+0x0]
  fb 3e                 cmov.eq	r7, r6
  5f                    stsp16	[sp+0x0], r7
- f4 33                 ldsp16	r7, [sp+0xc]
+ f0 7b 0a              ldsp32	q3, [sp+0xa]
  0b                    mov	r6, r7
  fa 9f                 lsr16i	r6, 0xf
  f4 23                 ldsp16	r7, [sp+0x8]
@@ -199,8 +196,7 @@ Disassembly of section .text:
  1b                    add	r6, r7
  f9 0a                 xor	r0, r2
  f9 2e                 xor	r1, r3
- f0 32 0e              ldsp16	r2, [sp+0xe]
- f0 33 10              ldsp16	r3, [sp+0x10]
+ f0 79 0e              ldsp32	q1, [sp+0xe]
  f9 8a                 xor	r4, r2
  f9 ae                 xor	r5, r3
  f9 81                 or	r4, r0
@@ -217,11 +213,11 @@ Disassembly of section .text:
  f0 08 08              addi.s8	r0, 0x8
  f4 af                 inc16	r7
  cf 0b                 cmpi.s8	r7, 0xb
- db 48 ff              brne16	-0xb8 <L1>
+ db 52 ff              brne16	-0xae <L1>
  f0 35 12              ldsp16	r5, [sp+0x12]
  f4 ad                 inc16	r5
  cd 20                 cmpi.s8	r5, 0x20
- db 32 ff              brne16	-0xce <L0>
+ db 3c ff              brne16	-0xc4 <L0>
  f0 f8 00              stm16	[0x100], r6
  d7 01                 sys	debug_break
  a0                    xor	r4, r4

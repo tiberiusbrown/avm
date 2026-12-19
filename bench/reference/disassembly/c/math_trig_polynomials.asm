@@ -106,8 +106,7 @@ Disassembly of section .text:
  f0 6b 8c              st32	[r6], q2
  d7 01                 sys	debug_break
 <L0>:
- f0 38 02              stsp16	[sp+0x2], r0
- f0 39 04              stsp16	[sp+0x4], r1
+ f0 7c 02              stsp32	[sp+0x2], q0
  50                    stsp16	[sp+0x0], r4
  c5 04 01              ldi16	r5, 0x104
  11                    add	r4, r5
@@ -141,7 +140,7 @@ Disassembly of section .text:
  c8 04                 addi.s8	r4, 0x4
  c1 80                 ldi8	r5, 0x80
  31                    cmp	r4, r5
- d1 a5                 brne8	-0x5b <L0>
+ d1 a8                 brne8	-0x58 <L0>
  c4 00 01              ldi16	r4, 0x100
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break

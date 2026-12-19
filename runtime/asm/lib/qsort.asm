@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 qsort.c
 00000000 l    d  .text.qsort	00000000 .text.qsort
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.qsort	000001ae qsort
+00000000 g     F .text.qsort	000001a0 qsort
 
 Disassembly of section .text.qsort:
 
@@ -15,19 +15,18 @@ Disassembly of section .text.qsort:
  f1 0c                 mov	r1, r4
  f0 34 1d              ldsp16	r4, [sp+0x1d]
  f0 1d 1f              ldsp8u	r5, [sp+0x1f]
- f4 78                 stsp16	[sp+0xe], r4
- f0 3d 10              stsp16	[sp+0x10], r5
+ f0 7e 0e              stsp32	[sp+0xe], q2
  cf 02                 cmpi.s8	r7, 0x2
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x1ab
+		R_AVM_FAR24	.text.qsort+0x19d
 <L0>:
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x1ab
+		R_AVM_FAR24	.text.qsort+0x19d
 <L1>:
  f1 07                 mov	r0, r7
  f4 b0                 dec16	r0
@@ -42,13 +41,13 @@ Disassembly of section .text.qsort:
  5a                    stsp16	[sp+0x0], r6
  e2 00 00 00           jmpf	qsort
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.qsort+0x45
+		R_AVM_FAR24	.text.qsort+0x43
  f4 28                 ldsp16	r4, [sp+0xa]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0xd0
+		R_AVM_FAR24	.text.qsort+0xc8
 <L2>:
  f4 b4                 dec16	r4
  f4 21                 ldsp16	r5, [sp+0x8]
@@ -58,7 +57,7 @@ Disassembly of section .text.qsort:
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x3b
+		R_AVM_FAR24	.text.qsort+0x39
 <L3>:
  f1 1d                 mov	r3, r5
  fe 1e                 mul16	r3, r6
@@ -71,7 +70,7 @@ Disassembly of section .text.qsort:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x87
+		R_AVM_FAR24	.text.qsort+0x82
 <L4>:
  f1 22                 mov	r4, r2
  fe 26                 mul16	r4, r6
@@ -80,8 +79,7 @@ Disassembly of section .text.qsort:
  75                    stsp16	[sp+0x2], r5
  fe 2e                 mul16	r5, r6
  f2 25                 add	r5, r1
- f0 30 0e              ldsp16	r0, [sp+0xe]
- f0 31 10              ldsp16	r1, [sp+0x10]
+ f0 78 0e              ldsp32	q0, [sp+0xe]
  e8                    callp	q0
  f4 11                 ldsp16	r5, [sp+0x4]
  f6 2c                 tst16	r4
@@ -89,10 +87,9 @@ Disassembly of section .text.qsort:
  fd 14                 cmov.slt	r2, r4
  e2 00 00 00           jmpf	qsort
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.qsort+0x8f
+		R_AVM_FAR24	.text.qsort+0x87
  f1 25                 mov	r5, r1
- f0 30 0e              ldsp16	r0, [sp+0xe]
- f0 31 10              ldsp16	r1, [sp+0x10]
+ f0 78 0e              ldsp32	q0, [sp+0xe]
  f0 3a 02              stsp16	[sp+0x2], r2
  20                    ldsp16	r4, [sp+0x0]
  fe 14                 mul16	r2, r4
@@ -107,7 +104,7 @@ Disassembly of section .text.qsort:
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x3b
+		R_AVM_FAR24	.text.qsort+0x39
 <L5>:
  02                    mov	r4, r6
  ed a6 20              ld8u	r5, [r3+0]
@@ -119,7 +116,7 @@ Disassembly of section .text.qsort:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0xac
+		R_AVM_FAR24	.text.qsort+0xa4
 <L6>:
  f4 20                 ldsp16	r4, [sp+0x8]
  35                    ldsp16	r5, [sp+0x2]
@@ -127,17 +124,17 @@ Disassembly of section .text.qsort:
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x53
+		R_AVM_FAR24	.text.qsort+0x51
 <L7>:
  e2 00 00 00           jmpf	qsort
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.qsort+0x3b
+		R_AVM_FAR24	.text.qsort+0x39
  f1 16                 mov	r2, r6
  fe 10                 mul16	r2, r0
  f4 30                 ldsp16	r4, [sp+0xc]
  e2 00 00 00           jmpf	qsort
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.qsort+0xf0
+		R_AVM_FAR24	.text.qsort+0xe8
  f0 32 0a              ldsp16	r2, [sp+0xa]
  f2 46                 sub	r2, r6
  f4 30                 ldsp16	r4, [sp+0xc]
@@ -148,7 +145,7 @@ Disassembly of section .text.qsort:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x1ab
+		R_AVM_FAR24	.text.qsort+0x19d
 <L8>:
  f1 1c                 mov	r3, r4
  f0 38 0c              stsp16	[sp+0xc], r0
@@ -166,7 +163,7 @@ Disassembly of section .text.qsort:
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0xf8
+		R_AVM_FAR24	.text.qsort+0xf0
 <L9>:
  f0 3a 0a              stsp16	[sp+0xa], r2
  f1 03                 mov	r0, r3
@@ -177,7 +174,7 @@ Disassembly of section .text.qsort:
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0xda
+		R_AVM_FAR24	.text.qsort+0xd2
 <L10>:
  f4 8c                 lsr16.1	r4
  f4 58                 stsp16	[sp+0x6], r4
@@ -195,7 +192,7 @@ Disassembly of section .text.qsort:
  d2 04                 brult8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x15f
+		R_AVM_FAR24	.text.qsort+0x154
 <L11>:
  f1 22                 mov	r4, r2
  fe 26                 mul16	r4, r6
@@ -204,8 +201,7 @@ Disassembly of section .text.qsort:
  75                    stsp16	[sp+0x2], r5
  fe 2e                 mul16	r5, r6
  17                    add	r5, r7
- f0 30 0e              ldsp16	r0, [sp+0xe]
- f0 31 10              ldsp16	r1, [sp+0x10]
+ f0 78 0e              ldsp32	q0, [sp+0xe]
  e8                    callp	q0
  f4 13                 ldsp16	r7, [sp+0x4]
  f6 2c                 tst16	r4
@@ -213,9 +209,8 @@ Disassembly of section .text.qsort:
  fd 14                 cmov.slt	r2, r4
  e2 00 00 00           jmpf	qsort
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.qsort+0x165
- f0 30 0e              ldsp16	r0, [sp+0xe]
- f0 31 10              ldsp16	r1, [sp+0x10]
+		R_AVM_FAR24	.text.qsort+0x157
+ f0 78 0e              ldsp32	q0, [sp+0xe]
  f0 3a 02              stsp16	[sp+0x2], r2
  20                    ldsp16	r4, [sp+0x0]
  fe 14                 mul16	r2, r4
@@ -229,7 +224,7 @@ Disassembly of section .text.qsort:
  d3 04                 brslt8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0xda
+		R_AVM_FAR24	.text.qsort+0xd2
 <L12>:
  02                    mov	r4, r6
  ed a6 20              ld8u	r5, [r3+0]
@@ -241,23 +236,23 @@ Disassembly of section .text.qsort:
  d0 04                 breq8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x17f
+		R_AVM_FAR24	.text.qsort+0x171
 <L13>:
  35                    ldsp16	r5, [sp+0x2]
  f5 24                 cmp	r5, r0
  d2 04                 brult8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0xda
+		R_AVM_FAR24	.text.qsort+0xd2
 <L14>:
  f4 18                 ldsp16	r4, [sp+0x6]
  31                    cmp	r4, r5
  d2 04                 brult8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	qsort
-		R_AVM_FAR24	.text.qsort+0x12b
+		R_AVM_FAR24	.text.qsort+0x123
 <L15>:
  e2 00 00 00           jmpf	qsort
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.qsort+0xda
+		R_AVM_FAR24	.text.qsort+0xd2
  f0 6f 12              leave	0x12

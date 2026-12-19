@@ -38,8 +38,7 @@ Disassembly of section .text:
  a0                    xor	r4, r4
  f2 30                 sub	r0, r0
  f0 05 00 3f           ldi16	r1, 0x3f00
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 7c 00              stsp32	[sp+0x0], q0
  d7 01                 sys	debug_break
  04                    mov	r5, r4
 <L1>:

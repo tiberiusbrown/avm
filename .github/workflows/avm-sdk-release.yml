@@ -158,6 +158,9 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" build
 
       # ---- Windows (MSVC, static CRT so no redistributable is required).
+      # Only C++ goes through sccache: Ardens's miniz adds /Zi to its C flags,
+      # which sccache cannot cache (it fails to find the PDB), and C is a tiny
+      # share of the build.
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
       - name: Build SDK package (Windows)
@@ -168,7 +171,7 @@ jobs:
             -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded \
             -DAVM_PREBUILT_INTERPRETER_DIR="${RUNNER_TEMP//\\//}/interpreter" \
             -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl \
-            -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+            -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
           cmake --build build --target avm_sdk_package
           sccache --show-stats
 
@@ -188,7 +191,9 @@ jobs:
         shell: bash
         run: |
           set -eu
-          package=$(ls build/avm-sdk-*.tar.xz build/avm-sdk-*.zip | head -n 1)
+          # Exactly one archive exists: .tar.xz on Unix, .zip on Windows.
+          package=$(find build -maxdepth 1 \( -name 'avm-sdk-*.tar.xz' -o -name 'avm-sdk-*.zip' \) | head -n 1)
+          [ -n "$package" ] || { echo "no SDK archive found in build/" >&2; exit 1; }
           ext=${package##*/}; ext=${ext#*.}
           version=${GITHUB_REF_NAME}
           [ "$GITHUB_REF_TYPE" = tag ] || version=${GITHUB_SHA::8}

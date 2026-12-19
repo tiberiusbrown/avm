@@ -86,7 +86,7 @@ SYMBOL TABLE:
 00000000 g     F .text.rootnf	000001bc rootnf
 00000000         *UND*	00000000 cbrtf
 00000000         *UND*	00000000 sqrtf
-00000000 g     F .text.compoundnf	000003f6 compoundnf
+00000000 g     F .text.compoundnf	000003f0 compoundnf
 00000000 g     F .text.rsqrtf	0000002f rsqrtf
 00000000 g     F .text.sinpi	00000004 sinpi
 00000000 g     F .text.sinpil	00000004 sinpil
@@ -1832,7 +1832,7 @@ Disassembly of section .text.compoundnf:
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	compoundnf
-		R_AVM_FAR24	.text.compoundnf+0x267
+		R_AVM_FAR24	.text.compoundnf+0x261
 <L8>:
  f4 10                 ldsp16	r4, [sp+0x4]
  a5                    xor	r5, r5
@@ -1852,7 +1852,7 @@ Disassembly of section .text.compoundnf:
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	compoundnf
-		R_AVM_FAR24	.text.compoundnf+0x267
+		R_AVM_FAR24	.text.compoundnf+0x261
 <L9>:
  a0                    xor	r4, r4
  f4 32                 ldsp16	r6, [sp+0xc]
@@ -1874,10 +1874,8 @@ Disassembly of section .text.compoundnf:
  f0 36 14              ldsp16	r6, [sp+0x14]
  f0 37 16              ldsp16	r7, [sp+0x16]
  ff 03                 fdiv
- f2 39                 sub	r1, r1
- f0 36 10              ldsp16	r6, [sp+0x10]
  f0 37 12              ldsp16	r7, [sp+0x12]
- f0 69 c0              cmp32	q3, q0
+ cf 00                 cmpi.s8	r7, 0x0
  f0 30 14              ldsp16	r0, [sp+0x14]
  f0 31 16              ldsp16	r1, [sp+0x16]
  fd 04                 cmov.slt	r0, r4
@@ -1906,7 +1904,7 @@ Disassembly of section .text.compoundnf:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	compoundnf
-		R_AVM_FAR24	.text.compoundnf+0x1c1
+		R_AVM_FAR24	.text.compoundnf+0x1bb
 <L10>:
  03                    mov	r4, r7
  10                    add	r4, r4
@@ -1915,7 +1913,7 @@ Disassembly of section .text.compoundnf:
  d1 04                 brne8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	compoundnf
-		R_AVM_FAR24	.text.compoundnf+0x24b
+		R_AVM_FAR24	.text.compoundnf+0x245
 <L11>:
  c4 ff 7f              ldi16	r4, 0x7fff
  83                    and	r4, r7
@@ -1924,7 +1922,7 @@ Disassembly of section .text.compoundnf:
  d8 04                 bruge8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	compoundnf
-		R_AVM_FAR24	.text.compoundnf+0x24b
+		R_AVM_FAR24	.text.compoundnf+0x245
 <L12>:
  f4 52                 stsp16	[sp+0x4], r6
  f4 5b                 stsp16	[sp+0x6], r7
@@ -1988,7 +1986,7 @@ Disassembly of section .text.compoundnf:
  d2 04                 brult8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	compoundnf
-		R_AVM_FAR24	.text.compoundnf+0x3d4
+		R_AVM_FAR24	.text.compoundnf+0x3ce
 <L14>:
  aa                    xor	r6, r6
  c7 80 3f              ldi16	r7, 0x3f80
@@ -1997,7 +1995,7 @@ Disassembly of section .text.compoundnf:
  d3 04                 brslt8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	compoundnf
-		R_AVM_FAR24	.text.compoundnf+0x3d4
+		R_AVM_FAR24	.text.compoundnf+0x3ce
 <L15>:
  aa                    xor	r6, r6
  c7 00 40              ldi16	r7, 0x4000

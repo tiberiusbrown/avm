@@ -27,7 +27,7 @@ Disassembly of section .text:
 <L1>:
  f4 aa                 inc16	r2
  f0 0e 40              cmpi.s8	r2, 0x40
- da 8f 00              breq16	0x8f <L8>
+ da 8d 00              breq16	0x8d <L8>
 <L2>:
  f0 07 02 01           ldi16	r3, 0x102
  c2 80                 ldi8	r6, 0x80
@@ -50,7 +50,7 @@ Disassembly of section .text:
  cc 02                 cmpi.s8	r4, 0x2
  d9 20                 brsge8	0x20 <L5>
  f4 a4                 tst8	r4
- d0 3d                 breq8	0x3d <L6>
+ d0 3b                 breq8	0x3b <L6>
  f4 41                 stsp16	[sp+0x0], r5
  cc 01                 cmpi.s8	r4, 0x1
  d1 da                 brne8	-0x26 <L3>
@@ -69,10 +69,9 @@ Disassembly of section .text:
  d4 b4                 jmp8	-0x4c <L1>
 <L5>:
  f4 41                 stsp16	[sp+0x0], r5
- cc 02                 cmpi.s8	r4, 0x2
  d0 2d                 breq8	0x2d <L7>
  cc 03                 cmpi.s8	r4, 0x3
- d1 ba                 brne8	-0x46 <L3>
+ d1 bc                 brne8	-0x44 <L3>
  c0 04                 ldi8	r4, 0x4
  a5                    xor	r5, r5
  f4 a7                 tst8	r7
@@ -85,8 +84,8 @@ Disassembly of section .text:
  07                    mov	r5, r7
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 b8                 brne8	-0x48 <L4>
- d4 93                 jmp8	-0x6d <L1>
+ d1 ba                 brne8	-0x46 <L4>
+ d4 95                 jmp8	-0x6b <L1>
 <L6>:
  17                    add	r5, r7
  f0 00 01              ldi8	r0, 0x1
@@ -95,8 +94,8 @@ Disassembly of section .text:
  f2 50                 sub	r4, r0
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 a6                 brne8	-0x5a <L4>
- d4 81                 jmp8	-0x7f <L1>
+ d1 a8                 brne8	-0x58 <L4>
+ d4 83                 jmp8	-0x7d <L1>
 <L7>:
  c1 30                 ldi8	r5, 0x30
  87                    and	r5, r7
@@ -108,8 +107,8 @@ Disassembly of section .text:
  27                    sub	r5, r7
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 8f                 brne8	-0x71 <L4>
- e0 69 ff              jmp16	-151 <L1>
+ d1 91                 brne8	-0x6f <L4>
+ e0 6b ff              jmp16	-149 <L1>
 <L8>:
  f1 74                 zext8	r4
  a4                    xor	r5, r4

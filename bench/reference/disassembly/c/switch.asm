@@ -21,7 +21,7 @@ Disassembly of section .text:
  04                    mov	r5, r4
  f1 23                 mov	r4, r3
  f1 74                 zext8	r4
- d5 59                 call8	sparse_dispatch
+ d5 55                 call8	sparse_dispatch
  04                    mov	r5, r4
  f4 a9                 inc16	r1
  f0 0b 25              addi.s8	r3, 0x25
@@ -43,25 +43,23 @@ Disassembly of section .text:
  cc 02                 cmpi.s8	r4, 0x2
  d9 14                 brsge8	0x14 <L1>
  f4 a4                 tst8	r4
- d1 23                 brne8	0x23 <L3>
+ d1 1f                 brne8	0x1f <L3>
  f4 ad                 inc16	r5
  01                    mov	r4, r5
  ef                    ret
 <L0>:
  cc 06                 cmpi.s8	r4, 0x6
- d9 11                 brsge8	0x11 <L2>
+ d9 0f                 brsge8	0xf <L2>
  cc 04                 cmpi.s8	r4, 0x4
- d1 1b                 brne8	0x1b <L4>
+ d1 17                 brne8	0x17 <L4>
  f4 8d                 lsr16.1	r5
  01                    mov	r4, r5
  ef                    ret
 <L1>:
- cc 02                 cmpi.s8	r4, 0x2
- d1 19                 brne8	0x19 <L5>
+ d1 17                 brne8	0x17 <L5>
  c4 aa 55              ldi16	r4, 0x55aa
- d4 1a                 jmp8	0x1a <L7>
+ d4 18                 jmp8	0x18 <L7>
 <L2>:
- cc 06                 cmpi.s8	r4, 0x6
  d1 13                 brne8	0x13 <L6>
  c4 7f 7f              ldi16	r4, 0x7f7f
  84                    and	r5, r4
@@ -89,8 +87,7 @@ Disassembly of section .text:
 
 <sparse_dispatch>:
  cc 40                 cmpi.s8	r4, 0x40
- d3 12                 brslt8	0x12 <L0>
- cc 40                 cmpi.s8	r4, 0x40
+ d3 10                 brslt8	0x10 <L0>
  d0 1c                 breq8	0x1c <L2>
  cc 7f                 cmpi.s8	r4, 0x7f
  d0 1c                 breq8	0x1c <L3>

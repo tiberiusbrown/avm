@@ -270,7 +270,6 @@ Disassembly of section .text:
  3e                    cmp	r7, r6
  f8 18                 cset.uge	r0
  f2 04                 add	r0, r4
- 3b                    cmp	r6, r7
  f8 04                 cset.eq	r4
  f2 20                 add	r4, r0
  f5 17                 cmp	r2, r7
@@ -278,10 +277,10 @@ Disassembly of section .text:
  1c                    add	r7, r4
  f4 ad                 inc16	r5
  f5 25                 cmp	r5, r1
- d1 d1                 brne8	-0x2f <L1>
+ d1 d2                 brne8	-0x2e <L1>
  f4 ab                 inc16	r3
  f0 0f 20              cmpi.s8	r3, 0x20
- d1 c7                 brne8	-0x39 <L0>
+ d1 c8                 brne8	-0x38 <L0>
  f0 fc 00              stm16	[0x100], r7
  d7 01                 sys	debug_break
  a0                    xor	r4, r4

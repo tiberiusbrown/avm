@@ -69,7 +69,7 @@ SYMBOL TABLE:
 00000000 g     F .text.strcoll	00000003 strcoll
 00000000 g     F .text.strxfrm	0000003a strxfrm
 00000000 g     F .text.strlen	00000003 strlen
-00000000 g     F .text.strerror	000000ae strerror
+00000000 g     F .text.strerror	000000aa strerror
 00000000         *UND*	00000000 strcpy_P
 00000000 g     F .text.strncpy	00000005 strncpy
 00000000 g     F .text.strncat	00000005 strncat
@@ -783,13 +783,13 @@ Disassembly of section .text.strerror:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0x7c
+		R_AVM_FAR24	.text.strerror+0x78
 <L2>:
  cc 09                 cmpi.s8	r4, 0x9
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0xa0
+		R_AVM_FAR24	.text.strerror+0x9c
 <L3>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.4
@@ -797,24 +797,24 @@ Disassembly of section .text.strerror:
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.4
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
+		R_AVM_FAR24	.text.strerror+0xa1
  cc 26                 cmpi.s8	r4, 0x26
  d3 04                 brslt8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0x63
+		R_AVM_FAR24	.text.strerror+0x61
 <L4>:
  cc 21                 cmpi.s8	r4, 0x21
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0x85
+		R_AVM_FAR24	.text.strerror+0x81
 <L5>:
  cc 22                 cmpi.s8	r4, 0x22
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0xa0
+		R_AVM_FAR24	.text.strerror+0x9c
 <L6>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.1
@@ -822,18 +822,17 @@ Disassembly of section .text.strerror:
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.1
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
- cc 16                 cmpi.s8	r4, 0x16
+		R_AVM_FAR24	.text.strerror+0xa1
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0x8e
+		R_AVM_FAR24	.text.strerror+0x8a
 <L7>:
  cc 1d                 cmpi.s8	r4, 0x1d
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0xa0
+		R_AVM_FAR24	.text.strerror+0x9c
 <L8>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.5
@@ -841,18 +840,17 @@ Disassembly of section .text.strerror:
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.5
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
- cc 26                 cmpi.s8	r4, 0x26
+		R_AVM_FAR24	.text.strerror+0xa1
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0x97
+		R_AVM_FAR24	.text.strerror+0x93
 <L9>:
  cc 54                 cmpi.s8	r4, 0x54
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strerror
-		R_AVM_FAR24	.text.strerror+0xa0
+		R_AVM_FAR24	.text.strerror+0x9c
 <L10>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.2
@@ -860,35 +858,35 @@ Disassembly of section .text.strerror:
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.2
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
+		R_AVM_FAR24	.text.strerror+0xa1
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.6
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
+		R_AVM_FAR24	.text.strerror+0xa1
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.0
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.0
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
+		R_AVM_FAR24	.text.strerror+0xa1
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.7
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.7
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
+		R_AVM_FAR24	.text.strerror+0xa1
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.3
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.3
  e2 00 00 00           jmpf	strerror
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strerror+0xa5
+		R_AVM_FAR24	.text.strerror+0xa1
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.8
  c3 00                 ldi8	r7, 0x0

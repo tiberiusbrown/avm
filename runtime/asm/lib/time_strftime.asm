@@ -4,7 +4,7 @@ time_strftime.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 time_strftime.c
 00000000 l    d  .text.strftime	00000000 .text.strftime
-00000000 l     F .text.conversion	0000067f conversion
+00000000 l     F .text.conversion	00000671 conversion
 00000000 l     F .text.emit	00000032 emit
 00000000 l    d  .text.emit	00000000 .text.emit
 00000000 l    d  .text.conversion	00000000 .text.conversion
@@ -217,43 +217,42 @@ Disassembly of section .text.conversion:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x8c
+		R_AVM_FAR24	.text.conversion+0x8a
 <L0>:
  cd 4d                 cmpi.s8	r5, 0x4d
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x173
+		R_AVM_FAR24	.text.conversion+0x171
 <L1>:
  cd 56                 cmpi.s8	r5, 0x56
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x21a
+		R_AVM_FAR24	.text.conversion+0x214
 <L2>:
  cd 53                 cmpi.s8	r5, 0x53
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x3ef
+		R_AVM_FAR24	.text.conversion+0x3e1
 <L3>:
- cd 53                 cmpi.s8	r5, 0x53
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x5e6
+		R_AVM_FAR24	.text.conversion+0x5d8
 <L4>:
  cd 54                 cmpi.s8	r5, 0x54
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x516
+		R_AVM_FAR24	.text.conversion+0x508
 <L5>:
  cd 55                 cmpi.s8	r5, 0x55
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L6>:
  ed b6 2c              ld16	r5, [r3+12]
  01                    mov	r4, r5
@@ -289,42 +288,42 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  cd 6e                 cmpi.s8	r5, 0x6e
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x1be
+		R_AVM_FAR24	.text.conversion+0x1ba
 <L7>:
  cd 67                 cmpi.s8	r5, 0x67
  d3 04                 brslt8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x29d
+		R_AVM_FAR24	.text.conversion+0x295
 <L8>:
  cd 64                 cmpi.s8	r5, 0x64
  d3 04                 brslt8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x4bf
+		R_AVM_FAR24	.text.conversion+0x4b1
 <L9>:
  cd 61                 cmpi.s8	r5, 0x61
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x266
+		R_AVM_FAR24	.text.conversion+0x25e
 <L10>:
  cd 62                 cmpi.s8	r5, 0x62
  d1 04                 brne8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x306
+		R_AVM_FAR24	.text.conversion+0x2fc
 <L11>:
  cd 63                 cmpi.s8	r5, 0x63
  d0 04                 breq8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L12>:
  f0 3b 00              stsp16	[sp+0x0], r3
  ed d6 2c              ld16	r6, [r3+12]
@@ -332,7 +331,7 @@ Disassembly of section .text.conversion:
  d2 04                 brult8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0xe8
+		R_AVM_FAR24	.text.conversion+0xe6
 <L13>:
  c1 0a                 ldi8	r5, 0xa
  02                    mov	r4, r6
@@ -366,7 +365,7 @@ Disassembly of section .text.conversion:
  d2 04                 brult8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x11e
+		R_AVM_FAR24	.text.conversion+0x11c
 <L14>:
  c1 0a                 ldi8	r5, 0xa
  e3 00 00 00           callf	conversion
@@ -435,36 +434,35 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  cd 44                 cmpi.s8	r5, 0x44
  d9 04                 brsge8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x24e
+		R_AVM_FAR24	.text.conversion+0x246
 <L15>:
  cd 47                 cmpi.s8	r5, 0x47
  d9 04                 brsge8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x381
+		R_AVM_FAR24	.text.conversion+0x373
 <L16>:
- cd 47                 cmpi.s8	r5, 0x47
  d1 04                 brne8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x48f
+		R_AVM_FAR24	.text.conversion+0x481
 <L17>:
  cd 48                 cmpi.s8	r5, 0x48
  d1 04                 brne8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x536
+		R_AVM_FAR24	.text.conversion+0x528
 <L18>:
  cd 49                 cmpi.s8	r5, 0x49
  d0 04                 breq8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L19>:
  ed b6 24              ld16	r5, [r3+4]
  d6 fd                 adjsp	-0x3
@@ -485,43 +483,42 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  cd 75                 cmpi.s8	r5, 0x75
  d9 04                 brsge8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x2b9
+		R_AVM_FAR24	.text.conversion+0x2b1
 <L20>:
  cd 78                 cmpi.s8	r5, 0x78
  d9 04                 brsge8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x4eb
+		R_AVM_FAR24	.text.conversion+0x4dd
 <L21>:
- cd 78                 cmpi.s8	r5, 0x78
  d1 04                 brne8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x524
+		R_AVM_FAR24	.text.conversion+0x516
 <L22>:
  cd 79                 cmpi.s8	r5, 0x79
  d1 04                 brne8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x5b9
+		R_AVM_FAR24	.text.conversion+0x5ab
 <L23>:
  cd 7a                 cmpi.s8	r5, 0x7a
  d0 04                 breq8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L24>:
  ed b6 30              ld16	r5, [r3+16]
  f6 2d                 tst16	r5
  d9 04                 brsge8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L25>:
  c1 2b                 ldi8	r5, 0x2b
  e3 00 00 00           callf	conversion
@@ -547,30 +544,29 @@ Disassembly of section .text.conversion:
  f1 25                 mov	r5, r1
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x555
+		R_AVM_FAR24	.text.conversion+0x547
  cd 58                 cmpi.s8	r5, 0x58
  d9 04                 brsge8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x43e
+		R_AVM_FAR24	.text.conversion+0x430
 <L26>:
- cd 58                 cmpi.s8	r5, 0x58
  d1 04                 brne8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x516
+		R_AVM_FAR24	.text.conversion+0x508
 <L27>:
  cd 59                 cmpi.s8	r5, 0x59
  d1 04                 brne8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x5a3
+		R_AVM_FAR24	.text.conversion+0x595
 <L28>:
  cd 5a                 cmpi.s8	r5, 0x5a
  d0 04                 breq8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L29>:
  c1 55                 ldi8	r5, 0x55
  e3 00 00 00           callf	conversion
@@ -584,31 +580,31 @@ Disassembly of section .text.conversion:
  c1 43                 ldi8	r5, 0x43
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x553
+		R_AVM_FAR24	.text.conversion+0x545
  cd 42                 cmpi.s8	r5, 0x42
  d3 04                 brslt8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x2d5
+		R_AVM_FAR24	.text.conversion+0x2cd
 <L30>:
  cd 25                 cmpi.s8	r5, 0x25
  d1 04                 brne8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x530
+		R_AVM_FAR24	.text.conversion+0x522
 <L31>:
  cd 41                 cmpi.s8	r5, 0x41
  d0 04                 breq8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L32>:
  ed d6 2c              ld16	r6, [r3+12]
  ce 07                 cmpi.s8	r6, 0x7
  d2 04                 brult8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L33>:
  f0 01 0a              ldi8	r1, 0xa
  c3 03                 ldi8	r7, 0x3
@@ -635,60 +631,59 @@ Disassembly of section .text.conversion:
  d6 02                 adjsp	0x2
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  cd 6a                 cmpi.s8	r5, 0x6a
  d3 04                 brslt8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x33a
+		R_AVM_FAR24	.text.conversion+0x330
 <L34>:
  cd 67                 cmpi.s8	r5, 0x67
  d1 04                 brne8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x48f
+		R_AVM_FAR24	.text.conversion+0x481
 <L35>:
  cd 68                 cmpi.s8	r5, 0x68
  d0 04                 breq8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L36>:
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x306
+		R_AVM_FAR24	.text.conversion+0x2fc
  cd 72                 cmpi.s8	r5, 0x72
  d3 04                 brslt8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x36b
+		R_AVM_FAR24	.text.conversion+0x35f
 <L37>:
  cd 6e                 cmpi.s8	r5, 0x6e
  d1 04                 brne8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x551
+		R_AVM_FAR24	.text.conversion+0x543
 <L38>:
  cd 70                 cmpi.s8	r5, 0x70
  d0 04                 breq8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L39>:
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x58f
- cd 42                 cmpi.s8	r5, 0x42
+		R_AVM_FAR24	.text.conversion+0x581
  d1 04                 brne8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x306
+		R_AVM_FAR24	.text.conversion+0x2fc
 <L40>:
  cd 43                 cmpi.s8	r5, 0x43
  d0 04                 breq8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L41>:
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7
@@ -710,13 +705,13 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  ed d6 28              ld16	r6, [r3+8]
  ce 0c                 cmpi.s8	r6, 0xc
  d2 04                 brult8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L42>:
  f0 01 03              ldi8	r1, 0x3
  c3 0a                 ldi8	r7, 0xa
@@ -742,18 +737,17 @@ Disassembly of section .text.conversion:
  d6 02                 adjsp	0x2
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
- cd 6a                 cmpi.s8	r5, 0x6a
+		R_AVM_FAR24	.text.conversion+0x66a
  d1 04                 brne8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x55d
+		R_AVM_FAR24	.text.conversion+0x54f
 <L43>:
  cd 6d                 cmpi.s8	r5, 0x6d
  d0 04                 breq8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L44>:
  ed b6 28              ld16	r5, [r3+8]
  d6 fd                 adjsp	-0x3
@@ -773,34 +767,33 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
- cd 72                 cmpi.s8	r5, 0x72
+		R_AVM_FAR24	.text.conversion+0x66a
  d1 04                 brne8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x57e
+		R_AVM_FAR24	.text.conversion+0x570
 <L45>:
  cd 74                 cmpi.s8	r5, 0x74
  d0 04                 breq8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L46>:
  c1 09                 ldi8	r5, 0x9
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x553
+		R_AVM_FAR24	.text.conversion+0x545
  cd 44                 cmpi.s8	r5, 0x44
  d1 04                 brne8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x524
+		R_AVM_FAR24	.text.conversion+0x516
 <L47>:
  cd 46                 cmpi.s8	r5, 0x46
  d0 04                 breq8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L48>:
  d6 fd                 adjsp	-0x3
  c1 04                 ldi8	r5, 0x4
@@ -852,18 +845,18 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  cd 4d                 cmpi.s8	r5, 0x4d
  d1 04                 brne8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x601
+		R_AVM_FAR24	.text.conversion+0x5f3
 <L49>:
  cd 52                 cmpi.s8	r5, 0x52
  d0 04                 breq8	0x4 <L50>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L50>:
  ed b6 24              ld16	r5, [r3+4]
  d6 fd                 adjsp	-0x3
@@ -899,18 +892,18 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  cd 56                 cmpi.s8	r5, 0x56
  d1 04                 brne8	0x4 <L51>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x48f
+		R_AVM_FAR24	.text.conversion+0x481
 <L51>:
  cd 57                 cmpi.s8	r5, 0x57
  d0 04                 breq8	0x4 <L52>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L52>:
  ed b6 2c              ld16	r5, [r3+12]
  c9 06                 addi.s8	r5, 0x6
@@ -948,7 +941,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  f0 3a 00              stsp16	[sp+0x0], r2
  f0 17 08              leasp	r7, 0x8
  f0 10 04              leasp	r0, 0x4
@@ -964,26 +957,26 @@ Disassembly of section .text.conversion:
  d1 04                 brne8	0x4 <L53>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x59b
+		R_AVM_FAR24	.text.conversion+0x58d
 <L53>:
  f0 0f 56              cmpi.s8	r3, 0x56
  d0 04                 breq8	0x4 <L54>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x63d
+		R_AVM_FAR24	.text.conversion+0x62f
 <L54>:
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x65c
+		R_AVM_FAR24	.text.conversion+0x64e
  09                    mov	r6, r5
  ca 9c                 addi.s8	r6, -0x64
  ce 02                 cmpi.s8	r6, 0x2
  d2 04                 brult8	0x4 <L55>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L55>:
  c2 30                 ldi8	r6, 0x30
  c3 20                 ldi8	r7, 0x20
@@ -1003,18 +996,18 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  cd 75                 cmpi.s8	r5, 0x75
  d1 04                 brne8	0x4 <L56>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x61c
+		R_AVM_FAR24	.text.conversion+0x60e
 <L56>:
  cd 77                 cmpi.s8	r5, 0x77
  d0 04                 breq8	0x4 <L57>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	conversion
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
 <L57>:
  ed b6 2c              ld16	r5, [r3+12]
  d6 fd                 adjsp	-0x3
@@ -1031,7 +1024,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  af                    xor	r7, r7
  f1 22                 mov	r4, r2
  f1 27                 mov	r5, r3
@@ -1041,7 +1034,7 @@ Disassembly of section .text.conversion:
 		R_AVM_FAR24	.text.hms
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  f1 22                 mov	r4, r2
  f1 27                 mov	r5, r3
  e3 00 00 00           callf	conversion
@@ -1049,11 +1042,11 @@ Disassembly of section .text.conversion:
 		R_AVM_FAR24	.text.date
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  c1 25                 ldi8	r5, 0x25
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x553
+		R_AVM_FAR24	.text.conversion+0x545
  ed b6 24              ld16	r5, [r3+4]
  d6 fd                 adjsp	-0x3
  c2 30                 ldi8	r6, 0x30
@@ -1069,7 +1062,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  c1 0a                 ldi8	r5, 0xa
  f1 22                 mov	r4, r2
  e3 00 00 00           callf	conversion
@@ -1077,7 +1070,7 @@ Disassembly of section .text.conversion:
 		R_AVM_FAR24	.text.emit
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  ed b6 2e              ld16	r5, [r3+14]
  d6 fd                 adjsp	-0x3
  c2 30                 ldi8	r6, 0x30
@@ -1096,7 +1089,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  c3 01                 ldi8	r7, 0x1
  f1 27                 mov	r5, r3
  0b                    mov	r6, r7
@@ -1115,12 +1108,12 @@ Disassembly of section .text.conversion:
 		R_AVM_FAR24	.text.ampm
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  f4 22                 ldsp16	r6, [sp+0x8]
  f4 2b                 ldsp16	r7, [sp+0xa]
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x65c
+		R_AVM_FAR24	.text.conversion+0x64e
  d6 fd                 adjsp	-0x3
  c1 30                 ldi8	r5, 0x30
  f1 39                 stsp8	[sp+0x2], r5
@@ -1133,7 +1126,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7
  f2 68                 mov32	q2, q0
@@ -1159,7 +1152,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  ed b6 20              ld16	r5, [r3+0]
  d6 fd                 adjsp	-0x3
  c2 30                 ldi8	r6, 0x30
@@ -1175,7 +1168,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  ed b6 22              ld16	r5, [r3+2]
  d6 fd                 adjsp	-0x3
  c2 30                 ldi8	r6, 0x30
@@ -1191,7 +1184,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  ed b6 2c              ld16	r5, [r3+12]
  d6 fd                 adjsp	-0x3
  c2 30                 ldi8	r6, 0x30
@@ -1210,7 +1203,7 @@ Disassembly of section .text.conversion:
  d6 03                 adjsp	0x3
  e2 00 00 00           jmpf	conversion
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.conversion+0x678
+		R_AVM_FAR24	.text.conversion+0x66a
  f0 30 08              ldsp16	r0, [sp+0x8]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  c2 64                 ldi8	r6, 0x64

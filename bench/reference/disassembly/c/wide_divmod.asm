@@ -202,7 +202,7 @@ Disassembly of section .text:
  f4 39                 ldsp16	r5, [sp+0xe]
  f0 36 14              ldsp16	r6, [sp+0x14]
  f0 37 16              ldsp16	r7, [sp+0x16]
- e1 09 0d              call16	__avm_divmoddi4
+ e1 01 0d              call16	__avm_divmoddi4
  d6 0a                 adjsp	0xa
  f9 c2                 xor	r6, r0
  f9 e6                 xor	r7, r1
@@ -372,7 +372,7 @@ Disassembly of section .text:
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff ff           ldi16	r1, 0xffff
  f2 64                 mov32	q1, q0
- e0 1c 01              jmp16	284 <L7>
+ e0 14 01              jmp16	276 <L7>
 <L0>:
  f0 3c 1c              stsp16	[sp+0x1c], r4
  f0 3d 1e              stsp16	[sp+0x1e], r5
@@ -415,7 +415,7 @@ Disassembly of section .text:
  f4 40                 stsp16	[sp+0x0], r4
  f4 b2                 dec16	r2
  f6 2a                 tst16	r2
- da a3 00              breq16	0xa3 <L6>
+ da 9b 00              breq16	0x9b <L6>
 <L4>:
  f0 3a 2a              stsp16	[sp+0x2a], r2
  f4 09                 ldsp16	r5, [sp+0x2]
@@ -448,11 +448,9 @@ Disassembly of section .text:
  f4 29                 ldsp16	r5, [sp+0xa]
  01                    mov	r4, r5
  fa 7f                 lsr16i	r4, 0xf
- f2 42                 sub	r2, r2
- f2 4b                 sub	r3, r3
  f0 36 18              ldsp16	r6, [sp+0x18]
  f0 37 1a              ldsp16	r7, [sp+0x1a]
- f0 69 c4              cmp32	q3, q1
+ cf 00                 cmpi.s8	r7, 0x0
  f2 67                 mov32	q1, q3
  f4 32                 ldsp16	r6, [sp+0xc]
  f4 3b                 ldsp16	r7, [sp+0xe]
@@ -469,24 +467,23 @@ Disassembly of section .text:
  f0 39 22              stsp16	[sp+0x22], r1
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  f0 35 1e              ldsp16	r5, [sp+0x1e]
- de 4e ff              brslt16	-0xb2 <L1>
+ de 53 ff              brslt16	-0xad <L1>
  f0 69 48              cmp32	q1, q2
  d8 09                 bruge8	0x9 <L5>
  f0 3a 18              stsp16	[sp+0x18], r2
  f0 3b 1a              stsp16	[sp+0x1a], r3
- e0 61 ff              jmp16	-159 <L2>
+ e0 66 ff              jmp16	-154 <L2>
 <L5>:
- f0 69 48              cmp32	q1, q2
- db 3a ff              brne16	-0xc6 <L1>
+ db 42 ff              brne16	-0xbe <L1>
  f0 30 26              ldsp16	r0, [sp+0x26]
  f0 31 28              ldsp16	r1, [sp+0x28]
  f0 69 c0              cmp32	q3, q0
- dd 2e ff              bruge16	-0xd2 <L1>
+ dd 36 ff              bruge16	-0xca <L1>
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 3c 18              stsp16	[sp+0x18], r4
  f0 3d 1a              stsp16	[sp+0x1a], r5
- e0 46 ff              jmp16	-186 <L3>
+ e0 4e ff              jmp16	-178 <L3>
 <L6>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -551,7 +548,7 @@ Disassembly of section .text:
  f4 40                 stsp16	[sp+0x0], r4
  f4 49                 stsp16	[sp+0x2], r5
  f2 63                 mov32	q0, q3
- e0 8f 02              jmp16	655 <L14>
+ e0 87 02              jmp16	647 <L14>
 <L1>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
@@ -646,12 +643,12 @@ Disassembly of section .text:
  fa 9f                 lsr16i	r6, 0xf
  f4 00                 ldsp16	r4, [sp+0x0]
  38                    cmp	r6, r4
- db 39 01              brne16	0x139 <L11>
+ db 31 01              brne16	0x131 <L11>
  f0 38 00              stsp16	[sp+0x0], r0
  f0 39 02              stsp16	[sp+0x2], r1
  f0 34 20              ldsp16	r4, [sp+0x20]
  f0 35 22              ldsp16	r5, [sp+0x22]
- e0 59 01              jmp16	345 <L12>
+ e0 51 01              jmp16	337 <L12>
 <L6>:
  c2 40                 ldi8	r6, 0x40
  f2 61                 mov32	q0, q1
@@ -732,9 +729,7 @@ Disassembly of section .text:
  fa 9f                 lsr16i	r6, 0xf
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
- f2 30                 sub	r0, r0
- f2 39                 sub	r1, r1
- f0 69 80              cmp32	q2, q0
+ cd 00                 cmpi.s8	r5, 0x0
  f0 30 20              ldsp16	r0, [sp+0x20]
  f0 31 22              ldsp16	r1, [sp+0x22]
  f7 6a                 add32	q2, q2
@@ -748,7 +743,7 @@ Disassembly of section .text:
  f4 5b                 stsp16	[sp+0x6], r7
  f0 32 30              ldsp16	r2, [sp+0x30]
  f0 33 32              ldsp16	r3, [sp+0x32]
- de 45 ff              brslt16	-0xbb <L7>
+ de 4a ff              brslt16	-0xb6 <L7>
  f4 02                 ldsp16	r6, [sp+0x0]
  f4 0b                 ldsp16	r7, [sp+0x2]
  f0 69 84              cmp32	q2, q1
@@ -759,10 +754,9 @@ Disassembly of section .text:
  f4 69                 stsp16	[sp+0xa], r5
  f0 3e 10              stsp16	[sp+0x10], r6
  f0 3f 12              stsp16	[sp+0x12], r7
- e0 5d ff              jmp16	-163 <L8>
+ e0 62 ff              jmp16	-158 <L8>
 <L10>:
- f0 69 84              cmp32	q2, q1
- db 23 ff              brne16	-0xdd <L7>
+ db 2b ff              brne16	-0xd5 <L7>
  f0 36 1c              ldsp16	r6, [sp+0x1c]
  f0 37 1e              ldsp16	r7, [sp+0x1e]
  f0 32 00              ldsp16	r2, [sp+0x0]
@@ -770,7 +764,7 @@ Disassembly of section .text:
  f0 69 4c              cmp32	q1, q3
  f0 32 30              ldsp16	r2, [sp+0x30]
  f0 33 32              ldsp16	r3, [sp+0x32]
- dd 0b ff              bruge16	-0xf5 <L7>
+ dd 13 ff              bruge16	-0xed <L7>
  f0 38 20              stsp16	[sp+0x20], r0
  f0 39 22              stsp16	[sp+0x22], r1
  f4 00                 ldsp16	r4, [sp+0x0]
@@ -779,7 +773,7 @@ Disassembly of section .text:
  f0 3d 12              stsp16	[sp+0x12], r5
  f0 3a 08              stsp16	[sp+0x8], r2
  f0 3b 0a              stsp16	[sp+0xa], r3
- e0 26 ff              jmp16	-218 <L8>
+ e0 2e ff              jmp16	-210 <L8>
 <L11>:
  f0 38 34              stsp16	[sp+0x34], r0
  f0 39 36              stsp16	[sp+0x36], r1

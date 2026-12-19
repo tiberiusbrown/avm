@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_acos.c
 00000000 l    d  .text.acosf	00000000 .text.acosf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.acosf	000000f2 acosf
+00000000 g     F .text.acosf	000000ed acosf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.acosf:
@@ -25,7 +25,7 @@ Disassembly of section .text.acosf:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acosf
-		R_AVM_FAR24	.text.acosf+0xc7
+		R_AVM_FAR24	.text.acosf+0xc2
 <L0>:
  a0                    xor	r4, r4
  c5 00 3f              ldi16	r5, 0x3f00
@@ -59,7 +59,7 @@ Disassembly of section .text.acosf:
  0d                    mov	r7, r5
  e2 00 00 00           jmpf	acosf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acosf+0xbe
+		R_AVM_FAR24	.text.acosf+0xb9
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  ff 01                 fsub
@@ -95,9 +95,7 @@ Disassembly of section .text.acosf:
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
  ff 01                 fsub
- f2 42                 sub	r2, r2
- f2 4b                 sub	r3, r3
- f0 69 04              cmp32	q0, q1
+ f6 29                 tst16	r1
  fd 34                 cmov.slt	r6, r4
  fd 3d                 cmov.slt	r7, r5
  02                    mov	r4, r6
@@ -114,7 +112,7 @@ Disassembly of section .text.acosf:
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acosf
-		R_AVM_FAR24	.text.acosf+0xe0
+		R_AVM_FAR24	.text.acosf+0xdb
 <L2>:
  c4 c0 7f              ldi16	r4, 0x7fc0
  f9 85                 or	r4, r1
@@ -122,7 +120,7 @@ Disassembly of section .text.acosf:
  0c                    mov	r7, r4
  e2 00 00 00           jmpf	acosf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acosf+0xbe
+		R_AVM_FAR24	.text.acosf+0xb9
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -132,4 +130,4 @@ Disassembly of section .text.acosf:
  0c                    mov	r7, r4
  e2 00 00 00           jmpf	acosf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acosf+0xbe
+		R_AVM_FAR24	.text.acosf+0xb9

@@ -78,7 +78,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f2 66                 mov32	q1, q2
  f7 74                 sub32	q1, q0
- f0 69 c8              cmp32	q3, q2
+ cf 00                 cmpi.s8	r7, 0x0
  f2 68                 mov32	q2, q0
  fd 22                 cmov.slt	r4, r2
  fd 2b                 cmov.slt	r5, r3
@@ -89,9 +89,7 @@ Disassembly of section .text:
  f2 39                 sub	r1, r1
  f7 63                 add32	q0, q3
  f7 74                 sub32	q1, q0
- f2 30                 sub	r0, r0
- f2 39                 sub	r1, r1
- f0 69 c0              cmp32	q3, q0
+ cf 00                 cmpi.s8	r7, 0x0
  fd 32                 cmov.slt	r6, r2
  fd 3b                 cmov.slt	r7, r3
  b8                    pop16	r0

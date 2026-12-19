@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_atan.c
 00000000 l    d  .text.atanf	00000000 .text.atanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.atanf	000001ac atanf
+00000000 g     F .text.atanf	000001a7 atanf
 
 Disassembly of section .text.atanf:
 
@@ -30,7 +30,7 @@ Disassembly of section .text.atanf:
  ff 00                 fadd
  e2 00 00 00           jmpf	atanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atanf+0x184
+		R_AVM_FAR24	.text.atanf+0x17f
  c0 01                 ldi8	r4, 0x1
  c5 80 3f              ldi16	r5, 0x3f80
  f0 69 48              cmp32	q1, q2
@@ -116,7 +116,7 @@ Disassembly of section .text.atanf:
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atanf
-		R_AVM_FAR24	.text.atanf+0x189
+		R_AVM_FAR24	.text.atanf+0x184
 <L7>:
  aa                    xor	r6, r6
  c7 20 bf              ldi16	r7, 0xbf20
@@ -155,9 +155,7 @@ Disassembly of section .text.atanf:
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 07                 fneg	q3
- f2 42                 sub	r2, r2
- f2 4b                 sub	r3, r3
- f0 69 04              cmp32	q0, q1
+ f6 29                 tst16	r1
  fd 26                 cmov.slt	r4, r6
  fd 2f                 cmov.slt	r5, r7
  b8                    pop16	r0

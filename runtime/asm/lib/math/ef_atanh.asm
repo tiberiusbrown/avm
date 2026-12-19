@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_atanh.c
 00000000 l    d  .text.atanhf	00000000 .text.atanhf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.atanhf	000000bb atanhf
+00000000 g     F .text.atanhf	000000b5 atanhf
 00000000         *UND*	00000000 log1pf
 00000000         *UND*	00000000 __avm_errno
 
@@ -83,15 +83,13 @@ Disassembly of section .text.atanhf:
  ef                    ret
  f0 00 21              ldi8	r0, 0x21
  f0 02 22              ldi8	r2, 0x22
- f0 69 c8              cmp32	q3, q2
  fb 02                 cmov.eq	r0, r2
  f0 58 00 00           stm16	[0x0], r0
 		R_AVM_RELAX_DATA16	__avm_errno
- f0 69 c8              cmp32	q3, q2
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atanhf
-		R_AVM_FAR24	.text.atanhf+0xb3
+		R_AVM_FAR24	.text.atanhf+0xad
 <L3>:
  c4 00 80              ldi16	r4, 0x8000
  f9 84                 and	r4, r1

@@ -6,6 +6,14 @@
 #include <errno.h>
 #include <math.h>
 
+/* Only the guest ABI needs a guaranteed tail transfer. Host compilers used
+   to check the same kernels need not support Clang's statement attribute. */
+#ifdef __AVM__
+#define AVM_MATH_MUSTTAIL __attribute__((musttail))
+#else
+#define AVM_MATH_MUSTTAIL
+#endif
+
 /* Error-path layout hints; the host reference build also supports MSVC. */
 #if defined(__clang__) || defined(__GNUC__)
 #define AVM_MATH_UNLIKELY(condition) __builtin_expect(!!(condition), 0)

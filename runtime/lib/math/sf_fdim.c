@@ -9,7 +9,7 @@ static __attribute__((noinline, cold)) float avm_fdim_special(float x, float y)
 float fdimf(float x, float y)
 {
     if (AVM_MATH_UNLIKELY(avm_math_high(x) >= 0x7f80U || avm_math_high(y) >= 0x7f80U))
-        __attribute__((musttail)) return avm_fdim_special(x, y);
+        AVM_MATH_MUSTTAIL return avm_fdim_special(x, y);
     /* Finite inputs: the zero branch cannot overflow, and no original
        operands need to stay live while classifying the subtraction. */
     if (x <= y) return 0.0f;

@@ -115,7 +115,7 @@ float __kernel_rem_pio2f(float x, int *quadrant)
     }
     /* Identical ABI: release the normal frame before allocating the wider
        product's frame. This also avoids a redundant guest CALL/RET pair. */
-    __attribute__((musttail)) return avm_reduce_extended(x,quadrant);
+    AVM_MATH_MUSTTAIL return avm_reduce_extended(x,quadrant);
 }
 
 /* Header callers have classified 1024 < abs(x) <= 100000. Share the strict
@@ -145,11 +145,11 @@ __attribute__((noinline)) float avm_rem_pio2f_medium(float x, int *quadrant)
        Compare exponents without another float multiply. */
     if (n&1) {
         if ((rb&0x7fffffffUL)<magnitude-(21UL<<23))
-            __attribute__((musttail)) return __kernel_rem_pio2f(x, quadrant);
+            AVM_MATH_MUSTTAIL return __kernel_rem_pio2f(x, quadrant);
     } else if (!(rb&0x7fffffffUL)) {
         /* Rare exact cancellation in the rounded low product must not
            lose the side of a multiple for sine/cosine or even tan. */
-        __attribute__((musttail)) return __kernel_rem_pio2f(x, quadrant);
+        AVM_MATH_MUSTTAIL return __kernel_rem_pio2f(x, quadrant);
     }
     if (bits>>31) { r=-r; n=-n; }
     *quadrant=n;

@@ -9171,10 +9171,6 @@ Disassembly of section .text:
  d6 c0                 adjsp	-0x40
  f1 05                 mov	r0, r5
  f1 0c                 mov	r1, r4
- f0 34 4b              ldsp16	r4, [sp+0x4b]
- f0 1d 4d              ldsp8u	r5, [sp+0x4d]
- f0 3c 14              stsp16	[sp+0x14], r4
- f0 3d 16              stsp16	[sp+0x16], r5
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 62 cc              ldp16	r6, [q3]
@@ -9188,15 +9184,19 @@ Disassembly of section .text:
  f3 12                 mulu8.w	r4, r6
  f4 78                 stsp16	[sp+0xe], r4
  f0 1d 4e              ldsp8u	r5, [sp+0x4e]
- e1 02 23              call16	__avm_umulhisi3
+ e1 0e 23              call16	__avm_umulhisi3
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
  f0 1d 4f              ldsp8u	r5, [sp+0x4f]
  f4 38                 ldsp16	r4, [sp+0xe]
- e1 f6 22              call16	__avm_umulhisi3
+ e1 02 23              call16	__avm_umulhisi3
  f4 78                 stsp16	[sp+0xe], r4
  f0 3d 10              stsp16	[sp+0x10], r5
  f1 21                 mov	r4, r1
+ f0 36 4b              ldsp16	r6, [sp+0x4b]
+ f0 1f 4d              ldsp8u	r7, [sp+0x4d]
+ f0 3e 14              stsp16	[sp+0x14], r6
+ f0 3f 16              stsp16	[sp+0x16], r7
  c2 7f                 ldi8	r6, 0x7f
  38                    cmp	r6, r4
  de 0f 02              brslt16	0x20f <L11>

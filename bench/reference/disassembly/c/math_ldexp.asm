@@ -10,7 +10,7 @@ Disassembly of section .text:
  b0                    push16	r0
  f0 04 f0 ff           ldi16	r0, 0xfff0
  d7 01                 sys	debug_break
- f0 06 a8 0e           ldi16	r2, 0xea8
+ f0 06 a7 0e           ldi16	r2, 0xea7
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:

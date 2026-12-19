@@ -359,8 +359,9 @@ the logical 24-bit value. Conversion from an integer to a program pointer uses
 the low 24 bits; register-container padding is unspecified until normalization
 is required.
 
-Data and program pointers belong to disjoint address spaces. Implicit conversion
-between them is forbidden. Explicit integer conversion is target-defined
+Data and program pointers belong to disjoint address spaces. Clang diagnoses
+conversions between the two, including casts between a function pointer and
+a data pointer. Null pointer constants remain valid for either space. Explicit integer conversion is target-defined
 subject to the logical-width rules above.
 
 
@@ -389,6 +390,9 @@ stored program pointers. Objects in ordinary 16-bit data memory must still fit
 within 65,535 bytes; the linker enforces the smaller physical RAM budgets.
 `size_t` and `ptrdiff_t` remain 16 bits, so whole-object sizes and pointer
 differences beyond their range must not be represented using those types.
+Clang diagnoses a constant `sizeof` result greater than 65,535 before it
+can wrap. An outer cast to a wider integer cannot change the type of
+`sizeof` itself.
 
 ## 14. Endianness and alignment
 
@@ -398,9 +402,11 @@ All scalar ABI alignments are one byte.
 
 Unaligned 16-, 24-, 32-, and 64-bit memory objects are permitted.
 
-The VM stack has one-byte alignment. The stack pointer and every frame object are byte-aligned, so a
-stack object that requests a larger alignment is given one-byte alignment instead. The backend relies on
-alignment to fold `sp + offset` into `sp | offset`, which is wrong for an unaligned stack pointer.
+The stack pointer has one-byte alignment. For an automatic object with
+explicit alignment `A`, the compiler reserves up to `A - 1` additional bytes
+and rounds the object's address up within the reservation. The fixed frame
+size includes this padding. No extra alignment is assumed for the frame base
+or required of the caller.
 
 ## 15. C and C++ data model
 
@@ -1778,7 +1784,9 @@ plain char      sign-extended because plain char is signed
 bool            16-bit value zero or one
 ```
 
-This rule applies to named nonvariadic arguments.
+This rule applies to named nonvariadic arguments. A bit-precise integer
+narrower than 16 bits extends from its declared sign bit or zero-extends
+from its declared width, according to signedness.
 
 A narrow stack argument occupies its ABI size rather than a complete register unit:
 
@@ -1786,13 +1794,23 @@ A narrow stack argument occupies its ABI size rather than a complete register un
 i8 / unsigned i8 / bool stack argument = 1 byte
 ```
 
-The callee performs any extension required for register computation after loading the stack byte.
+The callee performs any extension required for register computation after
+loading the stack byte. Stack arguments of type `_BitInt(N)` occupy exactly
+`ceil(N / 8)` bytes. The final register part must read or write only the
+remaining bytes in that slot. For example, a 41-bit argument transfers four
+bytes followed by two bytes.
 
 Default argument promotions apply before variadic arguments are classified, so variadic `char`, signed byte, unsigned byte, and `bool` arguments are passed as 16-bit `int`.
 
 ## 43. Aggregate ABI
 
-Zero-sized aggregates consume no register units or stack bytes unless the source language requires a distinct address.
+Zero-sized aggregates consume no register units or stack bytes unless the
+source language requires a distinct address.
+
+For C++ records that require indirect passing under the C++ ABI, the caller
+constructs the parameter and passes its 16-bit address. The callee uses that
+same object. This rule takes precedence over the size-based rules below,
+including for records of four bytes or less.
 
 ### 43.1. Direct aggregate arguments
 
@@ -1826,6 +1844,8 @@ The caller:
 The copy is valid for the duration of the call. The callee may modify its private copy, but modifications are not written back to the source object.
 
 LLVM should represent this as a `byval` pointer with one-byte ABI alignment.
+A callee that requires stronger alignment for an explicitly aligned record
+must ensure its private copy meets that requirement.
 
 ### 43.3. Aggregate returns
 
@@ -1985,7 +2005,13 @@ A backend may reserve a maximum outgoing area as an internal optimization if it 
 
 ### 47.5. Dynamic allocation and realignment
 
-Variable-sized `alloca` and C99 variable-length arrays allocate below the current 16-bit `SP`: `GETSP` reads the old pointer, subtraction reserves the requested byte count, and `SETSP` installs the resulting object base. Element counts are multiplied by element sizes using the source language's required arithmetic. All stack objects use one-byte alignment; arbitrary dynamic stack realignment is unsupported.
+Variable-sized `alloca` and C99 variable-length arrays allocate below the
+current 16-bit `SP`. `GETSP` reads the old pointer, subtraction reserves the
+requested byte count, and `SETSP` installs the new stack pointer. Element
+counts are multiplied by element sizes using the source language's required
+arithmetic. For a variable-length array with explicit alignment, the
+reservation also includes the padding described in Section 14. The array
+begins at the rounded address inside that reservation.
 
 Only functions requiring a frame pointer reserve `r3`. A function with variable-sized objects saves the incoming `r3` through the normal callee-saved convention and establishes `r3` after allocating its fixed frame. Fixed locals, spills, incoming arguments, and emergency scavenger slots remain relative to that stable base while `SP` changes. Ordinary functions retain frame-pointer omission without additional per-frame storage.
 
@@ -3332,8 +3358,8 @@ Accepted components are:
 flags:       -  +  space  #  0
 width:       decimal digits or *
 precision:   . followed by decimal digits, *, or no characters
-length:      hh  h  l  ll  j  z  t  L
-conversion:  c  s  S  d  i  u  o  x  X  p  P  f  F  e  E  g  G  a  A  n
+length:      hh  h  l  ll  j  z  t  L  wN  wfN
+conversion:  c  s  S  d  i  u  o  x  X  b  B  p  P  f  F  e  E  g  G  a  A  n
 ```
 
 `%lc` and `%ls` use AVM's fixed C locale: `wchar_t` is an unsigned byte,
@@ -3533,7 +3559,8 @@ zero emits an empty string without dereferencing the string pointer. Program-
 string pointer advancement for `%S` is modulo `2^24`.
 
 Formatting is byte-oriented and locale-independent. The supported language has
-no wide-character, positional-argument, or locale-specific conversion. `%n`
+no positional-argument or locale-specific conversion. `%lc` and `%ls` use
+the one-byte wide characters defined in Section 49.27.2. `%n`
 stores one byte for `hh`, two bytes for `h`, default, `z`, or `t`, four bytes
 for `l`, and eight bytes for `ll` or `j`. Stores are little-endian; wider
 stores zero-extend the shared 16-bit count. It counts logical bytes even when
@@ -4733,6 +4760,12 @@ and `ap` as the first stack argument at callee entry. Its wrapper loads that
 cursor to `r2`. These wrapper-entry rules do not change the fixed SYS interfaces
 in Section 49.27.
 
+Clang checks ordinary string literals and literals wrapped in
+`__builtin_avm_flash_string` in direct calls to the true-variadic formatting
+builtins. Format diagnostics check the number of arguments, the widths of
+promoted values, and the address spaces of pointer arguments. A dynamic
+format or an already packed `va_list` remains the caller's responsibility.
+
 The builtin format checker, when enabled, MUST implement the exact grammar from
 Section 49.27. It must interpret `%S` as a packed address-space-one character
 pointer and `%P` as a packed address-space-one pointer value. A generic host
@@ -4944,7 +4977,14 @@ The VM interface exposes:
 
 ### 57.1. Atomic operations
 
-Atomic operations are accepted for source compatibility.
+Atomic operations are accepted for source compatibility. Atomic scalar
+objects retain the size and byte alignment of their underlying type.
+Program and function pointers occupy three bytes in atomic storage.
+Loads, stores, exchanges and compare-exchanges on these pointers use
+the generic runtime helpers with a byte count of three. Atomic addition
+and subtraction on program-data pointers use a compare-exchange loop.
+C11 operations scale the offset by the element size. GNU builtins use
+byte offsets. Runtime helper arguments use the C ABI memory-order values.
 
 Because no concurrent AVM observer exists:
 
@@ -4970,7 +5010,8 @@ The target reports these sizes as always lock-free at any data-space alignment:
 4 bytes
 ```
 
-Eight-byte atomics are not reported as lock-free, and they call the runtime helpers described above.
+Three-byte and eight-byte atomics use the runtime helpers described above
+and are reported as non-lock-free.
 
 Atomic operations on platform-defined or externally observed memory do not gain additional hardware-atomic guarantees from this ABI.
 
@@ -5749,8 +5790,13 @@ vptr is a 24-bit AS1 pointer to the vtable address point. Every vtable
 component occupies three little-endian bytes: function entries and RTTI descriptor
 addresses hold 24-bit program addresses, and signed offsets use 24-bit
 two's-complement form. Virtual calls load function entries with `LDP24`.
-Virtual member-function pointers encode a byte offset in this three-byte
-layout. VTTs also reside in AS1 and contain 24-bit vtable address points.
+A member-function pointer contains a 24-bit field and a signed 16-bit
+`this` adjustment, with no padding. A virtual method in zero-based slot `i`
+uses `(i << 1) | 1` in the first field. Dispatch removes the tag and
+multiplies the slot index by three to find the entry. A nonvirtual member
+uses its full code address, whose low bit is zero because member functions
+are aligned to two bytes. A zero first field denotes a null member pointer.
+VTTs also reside in AS1 and contain 24-bit vtable address points.
 
 Startup runs `.init_array` entries before `main()` or sketch `setup()`.
 Clang emits nonlocal global object destructors into program-memory `.fini_array`
@@ -6463,7 +6509,7 @@ Required ELF header fields:
 ```text
 e_machine = EM_AVM = 0x4156
 e_version = EV_CURRENT
-e_flags   = EF_AVM_ABI_V2 = 0x00000002
+e_flags   = EF_AVM_ABI_V3 = 0x00000003
 ```
 
 Relocatable objects use `ET_REL`.
@@ -6579,6 +6625,8 @@ Relocation identifiers:
 | `10` | `R_AVM_DEBUG24` |
 | `11` | `R_AVM_PAGED_SRAM` |
 | `12` | `R_AVM_RELAX_DATA16` |
+| `13` | `R_AVM_ALIGN` |
+| `14` | `R_AVM_ALIGN_FILL` |
 
 ### 65.1. Relocation calculations
 
@@ -6597,6 +6645,8 @@ Relocation identifiers:
 | `R_AVM_DEBUG24` | `S + A` | 24-bit little-endian | `0..0xFFFFFF` |
 | `R_AVM_PAGED_SRAM` | `S + A` | Secondary low two bits contain the page minus one, followed by the low address byte | `0x0100..0x04FF` |
 | `R_AVM_RELAX_DATA16` | `S + A` | 16-bit little-endian address at instruction offset two | `0..0xFFFF` |
+| `R_AVM_ALIGN` | Alignment marker (Section 66.6) | None | — |
+| `R_AVM_ALIGN_FILL` | Padding value (Section 66.6) | None | — |
 
 Every overflow is a link error. Silent truncation is forbidden except for the explicitly extracting `PROG_LO16` and `PROG_HI8` relocations.
 
@@ -6607,6 +6657,11 @@ For instruction relocations, `P` is the primary opcode address.
 ## 66. Linker relaxation
 
 Relaxation is iterative and continues until section sizes stabilize.
+Range checks account for the size of the candidate instruction and the
+resulting location of its target, even across input sections. For a
+reference to a section symbol plus an offset, the linker translates the
+offset using the changes in the target section. This also applies to
+program pointers stored in a different section.
 
 The linker updates:
 
@@ -6690,7 +6745,8 @@ There is no five-byte inverse-condition-plus-`JMP16` relaxation form and no four
 
 The exact mnemonics `JMP8`, `JMP16`, `JMPF`, `CALL8`, `CALL16`, `CALLF`, `BREQ8`, `BRNE8`, `BRULT8`, `BRUGE8`, `BRSLT8`, `BRSGE8`, `BREQ16`, `BRNE16`, `BRULT16`, `BRUGE16`, `BRSLT16`, and `BRSGE16` never receive `R_AVM_RELAX` and are never widened or shrunk.
 
-A relocation overflow in an exact form is an error.
+A relocation overflow in an exact form is an error. Both relative and
+absolute control transfers require program-space targets.
 
 Indirect `JMPP` and `CALLP` are not relaxed.
 
@@ -6702,6 +6758,21 @@ Indirect `JMPP` and `CALLP` are not relaxed.
 form and applies `R_AVM_PAGED_SRAM` at the secondary opcode. Other addresses
 retain the four-byte encoding. Links with `--no-relax` or `--emit-relocs`
 retain the original instruction and relocation field.
+
+### 66.6. Alignment inside a section
+
+An alignment directive following a relaxable instruction can require a
+different amount of padding in the final image. The assembler preserves
+the original padding and emits `R_AVM_ALIGN` at its start, even when the
+original length is zero. A local symbol marks the original end of padding.
+For an aligned executable input section, a marker with symbol index zero
+records the section's zero-length entry boundary. A relocatable link
+preserves the marker if this becomes an internal boundary.
+The addend encodes the base-two alignment exponent in bits 0–4, the
+base-two fill width exponent in bits 5–6, and the maximum skip in bits
+7–31. An optional `R_AVM_ALIGN_FILL` supplies a nonzero fill pattern.
+The linker recalculates padding while choosing instruction sizes and
+preserves the original padding for unrelaxed and relocatable output.
 
 ## 67. Linker responsibilities
 
@@ -8292,7 +8363,7 @@ The fixed-register FF ISA uses:
 
 ```text
 runtimeVersion = 6
-EF_AVM_ABI_V2 = 2
+EF_AVM_ABI_V3 = 3
 ```
 
 Version 3 adds the header `trapEntry` field and the fatal-trap contract in
@@ -8312,12 +8383,14 @@ arguments to the persistence services and keeps the flash record format.
 - Startup contract.
 - Program-visible save behavior.
 
-The FF migration bumps runtimeVersion and ELF ABI flags to 2. Header/tail
-layout revisions remain 1. The interpreter rejects runtimeVersion 1 images;
-the linker rejects ABI 0/1 objects, and the image packer requires ABI 2.
-Rebuild all guest objects and images. Old FF bytes must never be silently
-reinterpreted. Future incompatible changes require another contract version
-and corresponding object ABI flag.
+ELF ABI 3 covers tagged virtual member slots, indirect C++ record arguments,
+packed atomics and alignment relocations. Rebuild guest objects, archives
+and LTO inputs together. The linker requires ABI 3 objects. Clang records
+the same version in the `avm.abi` LLVM module flag. AVM bitcode with the
+Clang `wchar_size` flag but no ABI flag is treated as legacy ABI 2.
+The image packer and debugger also accept already linked ABI 2 executables
+because the instruction set, interpreter services, runtime version and
+image layout are unchanged. The interpreter rejects runtimeVersion 1 images.
 
 ---
 
@@ -8389,7 +8462,7 @@ Assembly:
 
 ELF:
     EM_AVM = 0x4156
-    EF_AVM_ABI_V2 = 2
+    EF_AVM_ABI_V3 = 3
     SHT_RELA only
     R_AVM_PCREL8 and R_AVM_PCREL16
     24-bit absolute relocation and iterative relaxation

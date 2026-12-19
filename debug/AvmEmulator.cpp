@@ -4,6 +4,8 @@
 #include <absim_regs.hpp>
 #include <llvm/ADT/ArrayRef.h>
 #include <llvm/ADT/StringExtras.h>
+#include <llvm/BinaryFormat/ELF.h>
+#include <llvm/Support/Endian.h>
 #include <llvm/Support/SHA256.h>
 
 #include <algorithm>
@@ -56,14 +58,17 @@ std::string quoted(std::string const& json, char const* key) {
 
 uint32_t read_entry(fs::path const& path) {
   std::string bytes = read_file(path);
+  using namespace llvm::support;
   if (bytes.size() < 52 || bytes[0] != '\x7f' || bytes.substr(1, 3) != "ELF" ||
-      uint8_t(bytes[4]) != 1 || uint8_t(bytes[5]) != 1 ||
-      uint8_t(bytes[16]) != 2 || uint8_t(bytes[18]) != 0x56 ||
-      uint8_t(bytes[19]) != 0x41 || uint8_t(bytes[36]) != 2)
-    throw std::runtime_error("expected an AVM ABI-v2 ELF32LE executable");
-  uint32_t entry = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    entry |= uint32_t(uint8_t(bytes[24 + i])) << (i * 8);
+      uint8_t(bytes[4]) != llvm::ELF::ELFCLASS32 ||
+      uint8_t(bytes[5]) != llvm::ELF::ELFDATA2LSB ||
+      endian::read16le(bytes.data() + 16) != llvm::ELF::ET_EXEC ||
+      endian::read16le(bytes.data() + 18) != llvm::ELF::EM_AVM)
+    throw std::runtime_error("expected an AVM ELF32LE executable");
+  uint32_t const abi = endian::read32le(bytes.data() + 36);
+  if (abi != llvm::ELF::EF_AVM_ABI_V2 && abi != llvm::ELF::EF_AVM_ABI_V3)
+    throw std::runtime_error("unsupported AVM ELF ABI version");
+  uint32_t const entry = endian::read32le(bytes.data() + 24);
   if (entry > 0xffffff)
     throw std::runtime_error("AVM entry exceeds program address space");
   return entry;

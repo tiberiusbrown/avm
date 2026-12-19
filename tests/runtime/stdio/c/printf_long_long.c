@@ -186,7 +186,7 @@ NOINLINE static void narrow_widths(void)
     /* Promoted high bytes must be consumed but excluded from hh sign/zero
        tests. Narrow values now share the same SRAM engine as long long. */
     check(snprintf(buffer, sizeof(buffer), "%hhd|%hhu|%hhi|%d",
-                   0x5a80u, 0x5affu, 0x5a00u, -32768), "-128|255|0|-32768");
+                   0x5a80u, 0x5affu, 0x5a00u, INT_MIN), "-128|255|0|-32768");
     check(snprintf(buffer, sizeof(buffer), "%.0hhu|%#.0hho|%ld|%lu",
                    0x5a00u, 0x5a00u, (-2147483647L - 1), 4294967295UL),
           "|0|-2147483648|4294967295");

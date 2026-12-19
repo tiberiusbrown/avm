@@ -4466,9 +4466,9 @@ uint64_t __avm_adddi3(uint64_t, uint64_t);
 uint64_t __avm_subdi3(uint64_t, uint64_t);
 uint64_t __avm_muldi3(uint64_t, uint64_t);
 
-uint32_t __avm_ashlsi3(uint32_t, uint16_t);
-uint32_t __avm_lshrsi3(uint32_t, uint16_t);
-int32_t  __avm_ashrsi3(int32_t, uint16_t);
+uint32_t __avm_ashlsi3(uint32_t, uint32_t);
+uint32_t __avm_lshrsi3(uint32_t, uint32_t);
+int32_t  __avm_ashrsi3(int32_t, uint32_t);
 
 uint64_t __avm_ashldi3(uint64_t, uint16_t);
 uint64_t __avm_lshrdi3(uint64_t, uint16_t);
@@ -4476,6 +4476,10 @@ int64_t  __avm_ashrdi3(int64_t, uint16_t);
 ```
 
 The backend may use inline instruction sequences instead of these helpers whenever profitable.
+For ordinary LLVM `i32` shifts, only counts from 0 through 31 have defined
+results. Inline lowering can use the low five count bits. Explicit calls to
+the three 32-bit shift helpers inspect the full count and return zero for
+counts of 32 or more, except that arithmetic right shift returns the sign fill.
 
 ### 56.3. Floating-point compatibility helpers
 

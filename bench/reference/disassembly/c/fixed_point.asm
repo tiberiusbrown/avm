@@ -8,7 +8,7 @@ Disassembly of section .text:
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
- d6 fa                 adjsp	-0x6
+ d6 fe                 adjsp	-0x2
  f2 42                 sub	r2, r2
  f0 00 80              ldi8	r0, 0x80
  c6 38 ff              ldi16	r6, 0xff38
@@ -16,11 +16,11 @@ Disassembly of section .text:
  c5 00 f0              ldi16	r5, 0xf000
  c7 04 01              ldi16	r7, 0x104
  c4 00 01              ldi16	r4, 0x100
- f4 50                 stsp16	[sp+0x4], r4
+ f4 40                 stsp16	[sp+0x0], r4
  f0 03 07              ldi8	r3, 0x7
 <L0>:
  ee be 1c              st16	[r7-4], r5
- f4 10                 ldsp16	r4, [sp+0x4]
+ f4 00                 ldsp16	r4, [sp+0x0]
  14                    add	r5, r4
  f1 22                 mov	r4, r2
  ec 63                 urem16	r4, r3
@@ -39,68 +39,61 @@ Disassembly of section .text:
  d1 da                 brne8	-0x26 <L0>
  a5                    xor	r5, r5
  d7 01                 sys	debug_break
- f1 15                 mov	r2, r5
+ f1 0d                 mov	r1, r5
  d4 08                 jmp8	0x8 <L2>
 <L1>:
  f4 01                 ldsp16	r5, [sp+0x0]
  f4 ad                 inc16	r5
  cd 40                 cmpi.s8	r5, 0x40
- d0 64                 breq8	0x64 <L6>
+ d0 58                 breq8	0x58 <L5>
 <L2>:
  f4 41                 stsp16	[sp+0x0], r5
- c1 20                 ldi8	r5, 0x20
- f0 05 04 01           ldi16	r1, 0x104
- d4 17                 jmp8	0x17 <L5>
+ f0 03 20              ldi8	r3, 0x20
+ f0 06 04 01           ldi16	r2, 0x104
+ d4 17                 jmp8	0x17 <L4>
 <L3>:
- c4 00 80              ldi16	r4, 0x8000
- c5 ff ff              ldi16	r5, 0xffff
- f0 69 8c              cmp32	q2, q3
- fd 26                 cmov.slt	r4, r6
+ fa 98                 lsr16i	r6, 0x8
+ 04                    mov	r5, r4
+ fa 48                 lsl16i	r5, 0x8
+ 96                    or	r5, r6
+ c6 00 80              ldi16	r6, 0x8000
+ cc 80                 cmpi.s8	r4, -0x80
+ fd 2e                 cmov.slt	r5, r6
+ f2 0d                 add	r1, r5
+ f9 22                 xor	r1, r0
+ f4 b3                 dec16	r3
+ f4 a3                 tst8	r3
+ d0 d6                 breq8	-0x2a <L1>
 <L4>:
- f4 11                 ldsp16	r5, [sp+0x4]
- f2 14                 add	r2, r4
- f9 4e                 xor	r2, r3
- f4 b5                 dec16	r5
- f4 a5                 tst8	r5
- d0 d7                 breq8	-0x29 <L1>
-<L5>:
- f4 51                 stsp16	[sp+0x4], r5
- ed 92 1e              ld16	r4, [r1-2]
- ed 72 20              ld16	r3, [r1+0]
- f2 1c                 add	r3, r4
- ed 12 1c              ld16	r0, [r1-4]
- f2 03                 add	r0, r3
- ed 92 22              ld16	r4, [r1+2]
- f1 24                 mov	r5, r0
- e1 e5 0a              call16	__avm_mulhisi3
+ ed 94 1e              ld16	r4, [r2-2]
+ ed 14 20              ld16	r0, [r2+0]
+ f2 04                 add	r0, r4
+ ed b4 1c              ld16	r5, [r2-4]
+ f2 24                 add	r5, r0
+ ed 94 22              ld16	r4, [r2+2]
+ ee b4 1c              st16	[r2-4], r5
+ e1 d9 0a              call16	__avm_mulhisi3
  c2 80                 ldi8	r6, 0x80
  af                    xor	r7, r7
  f7 6e                 add32	q3, q2
- 02                    mov	r4, r6
- fa 78                 lsr16i	r4, 0x8
- f4 48                 stsp16	[sp+0x2], r4
+ ee 14 1e              st16	[r2-2], r0
+ f0 0a 08              addi.s8	r2, 0x8
  03                    mov	r4, r7
- 04                    mov	r5, r4
- fa 48                 lsl16i	r5, 0x8
- f4 0a                 ldsp16	r6, [sp+0x2]
- 96                    or	r5, r6
- ee 12 1c              st16	[r1-4], r0
- fa b8                 asr16i	r4, 0x8
- 09                    mov	r6, r5
- 0c                    mov	r7, r4
- ee 72 1e              st16	[r1-2], r3
- f0 09 08              addi.s8	r1, 0x8
- c4 ff 7f              ldi16	r4, 0x7fff
- a5                    xor	r5, r5
- f0 69 8c              cmp32	q2, q3
- d9 ab                 brsge8	-0x55 <L3>
- c4 ff 7f              ldi16	r4, 0x7fff
- d4 b1                 jmp8	-0x4f <L4>
-<L6>:
- f0 e9 00              stm16	[0x200], r2
+ c1 7f                 ldi8	r5, 0x7f
+ 34                    cmp	r5, r4
+ d9 c2                 brsge8	-0x3e <L3>
+ c5 ff 7f              ldi16	r5, 0x7fff
+ f2 0d                 add	r1, r5
+ f9 22                 xor	r1, r0
+ f4 b3                 dec16	r3
+ f4 a3                 tst8	r3
+ d1 cc                 brne8	-0x34 <L4>
+ d4 a0                 jmp8	-0x60 <L1>
+<L5>:
+ f0 e5 00              stm16	[0x200], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 06                 adjsp	0x6
+ d6 02                 adjsp	0x2
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2

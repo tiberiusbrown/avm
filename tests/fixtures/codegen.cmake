@@ -73,6 +73,7 @@ avm_fixture(codegen/c/select_expensive_operands.c KIND C SUITE core OPT_LEVELS A
 avm_fixture(codegen/c/shared_data_bases.c KIND C SUITE core OPT_LEVELS ALL EXPECTED codegen/c/shared_data_bases_output.txt)
 avm_fixture(codegen/c/shared_global_arrays.c KIND C SUITE core OPT_LEVELS ALL EXPECTED codegen/c/shared_global_arrays_output.txt)
 avm_fixture(codegen/c/shift32_helpers.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
+avm_fixture(codegen/c/shifted_clamp.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/sprite_cached_erase.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/sprite_cached_overwrite.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/sprite_cached_plus_mask.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)

@@ -18,7 +18,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.swscanf	00000000 .text.swscanf
 00000000 l    d  .text.wscanf	00000000 .text.wscanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.vswscanf	00000043 vswscanf
+00000000 g     F .text.vswscanf	00000042 vswscanf
 00000000         *UND*	00000000 __avm_vscan
 00000000 g     F .text.vfwscanf	00000091 vfwscanf
 00000000         *UND*	00000000 __avm_errno
@@ -27,7 +27,7 @@ SYMBOL TABLE:
 00000000 g     F .text.vwscanf	00000089 vwscanf
 00000000         *UND*	00000000 __avm_stdin
 00000000 g     F .text.fwscanf	0000009d fwscanf
-00000000 g     F .text.swscanf	0000004e swscanf
+00000000 g     F .text.swscanf	0000004d swscanf
 00000000 g     F .text.wscanf	0000008f wscanf
 
 Disassembly of section .text.vswscanf:
@@ -36,7 +36,7 @@ Disassembly of section .text.vswscanf:
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 60                 stsp16	[sp+0x8], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.wide_read
  f0 01 00              ldi8	r1, 0x0
@@ -44,7 +44,7 @@ Disassembly of section .text.vswscanf:
  f0 38 0c              stsp16	[sp+0xc], r0
  f0 29 0e              stsp8	[sp+0xe], r1
  f1 20                 mov	r4, r0
- f1 38                 stsp8	[sp+0x2], r4
+ f1 40                 stsp8	[sp+0x4], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.wide_unread
  f0 01 00              ldi8	r1, 0x0
@@ -52,15 +52,15 @@ Disassembly of section .text.vswscanf:
  f0 38 0f              stsp16	[sp+0xf], r0
  f0 29 11              stsp8	[sp+0x11], r1
  f1 20                 mov	r4, r0
- f1 44                 stsp8	[sp+0x5], r4
- f0 14 08              leasp	r4, 0x8
- 50                    stsp16	[sp+0x0], r4
+ f1 4c                 stsp8	[sp+0x7], r4
+ f0 14 00              leasp	r4, 0x0
+ 70                    stsp16	[sp+0x2], r4
  f4 68                 stsp16	[sp+0xa], r4
  f4 34                 ldsp16	r4, [sp+0xd]
- f4 4c                 stsp16	[sp+0x3], r4
+ f4 54                 stsp16	[sp+0x5], r4
  f0 34 10              ldsp16	r4, [sp+0x10]
- f4 58                 stsp16	[sp+0x6], r4
- f0 14 00              leasp	r4, 0x0
+ f4 60                 stsp16	[sp+0x8], r4
+ f0 14 02              leasp	r4, 0x2
  e3 00 00 00           callf	vswscanf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_vscan
@@ -392,8 +392,8 @@ Disassembly of section .text.swscanf:
  f0 35 1d              ldsp16	r5, [sp+0x1d]
  f0 34 1b              ldsp16	r4, [sp+0x1b]
  f0 16 1f              leasp	r6, 0x1f
- f4 62                 stsp16	[sp+0x8], r6
- f4 68                 stsp16	[sp+0xa], r4
+ f4 6a                 stsp16	[sp+0xa], r6
+ 50                    stsp16	[sp+0x0], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.wide_read
  f0 01 00              ldi8	r1, 0x0
@@ -401,7 +401,7 @@ Disassembly of section .text.swscanf:
  f0 38 0e              stsp16	[sp+0xe], r0
  f0 29 10              stsp8	[sp+0x10], r1
  f1 20                 mov	r4, r0
- f1 38                 stsp8	[sp+0x2], r4
+ f1 40                 stsp8	[sp+0x4], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.wide_unread
  f0 01 00              ldi8	r1, 0x0
@@ -409,15 +409,15 @@ Disassembly of section .text.swscanf:
  f0 38 11              stsp16	[sp+0x11], r0
  f0 29 13              stsp8	[sp+0x13], r1
  f1 20                 mov	r4, r0
- f1 44                 stsp8	[sp+0x5], r4
- f0 14 0a              leasp	r4, 0xa
- 50                    stsp16	[sp+0x0], r4
+ f1 4c                 stsp8	[sp+0x7], r4
+ f0 14 00              leasp	r4, 0x0
+ 70                    stsp16	[sp+0x2], r4
  f4 70                 stsp16	[sp+0xc], r4
  f4 3c                 ldsp16	r4, [sp+0xf]
- f4 4c                 stsp16	[sp+0x3], r4
+ f4 54                 stsp16	[sp+0x5], r4
  f0 34 12              ldsp16	r4, [sp+0x12]
- f4 58                 stsp16	[sp+0x6], r4
- f0 14 00              leasp	r4, 0x0
+ f4 60                 stsp16	[sp+0x8], r4
+ f0 14 02              leasp	r4, 0x2
  e3 00 00 00           callf	swscanf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_vscan

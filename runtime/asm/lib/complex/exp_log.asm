@@ -6,7 +6,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.cexpf	00000000 .text.cexpf
 00000000 l    d  .text.clogf	00000000 .text.clogf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.cexpf	00000164 cexpf
+00000000 g     F .text.cexpf	00000167 cexpf
 00000000         *UND*	00000000 expf
 00000000         *UND*	00000000 copysignf
 00000000         *UND*	00000000 sincosf
@@ -24,7 +24,7 @@ Disassembly of section .text.cexpf:
  b1                    push16	r1
  b0                    push16	r0
  d6 f2                 adjsp	-0xe
- f4 50                 stsp16	[sp+0x4], r4
+ 50                    stsp16	[sp+0x0], r4
  01                    mov	r4, r5
  c8 04                 addi.s8	r4, 0x4
  f0 6a 08              ld32	q0, [r4]
@@ -36,13 +36,13 @@ Disassembly of section .text.cexpf:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cexpf
-		R_AVM_FAR24	.text.cexpf+0x37
+		R_AVM_FAR24	.text.cexpf+0x35
 <L0>:
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	cexpf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	expf
- f4 13                 ldsp16	r7, [sp+0x4]
+ 2f                    ldsp16	r7, [sp+0x0]
  0b                    mov	r6, r7
  ca 04                 addi.s8	r6, 0x4
  f0 6b 0c              st32	[r6], q0
@@ -61,7 +61,7 @@ Disassembly of section .text.cexpf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cexpf
-		R_AVM_FAR24	.text.cexpf+0x66
+		R_AVM_FAR24	.text.cexpf+0x64
 <L1>:
  c5 80 ff              ldi16	r5, 0xff80
  f9 ae                 xor	r5, r3
@@ -84,7 +84,7 @@ Disassembly of section .text.cexpf:
  f2 69                 mov32	q2, q1
  e2 00 00 00           jmpf	cexpf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cexpf+0x24
+		R_AVM_FAR24	.text.cexpf+0x23
  f0 16 0a              leasp	r6, 0xa
  f0 17 06              leasp	r7, 0x6
  f2 68                 mov32	q2, q0
@@ -100,10 +100,10 @@ Disassembly of section .text.cexpf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cexpf
-		R_AVM_FAR24	.text.cexpf+0xed
+		R_AVM_FAR24	.text.cexpf+0xee
 <L3>:
- 50                    stsp16	[sp+0x0], r4
- 75                    stsp16	[sp+0x2], r5
+ 70                    stsp16	[sp+0x2], r4
+ f4 51                 stsp16	[sp+0x4], r5
  aa                    xor	r6, r6
  c7 a0 42              ldi16	r7, 0x42a0
  f2 69                 mov32	q2, q1
@@ -130,8 +130,8 @@ Disassembly of section .text.cexpf:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	expf
  f2 62                 mov32	q0, q2
- 20                    ldsp16	r4, [sp+0x0]
- 35                    ldsp16	r5, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
+ f4 11                 ldsp16	r5, [sp+0x4]
  f2 6a                 mov32	q3, q0
  ff 02                 fmul
  08                    mov	r6, r4
@@ -147,14 +147,14 @@ Disassembly of section .text.cexpf:
  f2 68                 mov32	q2, q0
  e2 00 00 00           jmpf	cexpf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cexpf+0xeb
+		R_AVM_FAR24	.text.cexpf+0xec
  f9 8e                 xor	r4, r3
  f9 51                 or	r2, r4
  f6 2a                 tst16	r2
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cexpf
-		R_AVM_FAR24	.text.cexpf+0x15a
+		R_AVM_FAR24	.text.cexpf+0x15d
 <L6>:
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
@@ -162,15 +162,15 @@ Disassembly of section .text.cexpf:
  f0 05 c0 7f           ldi16	r1, 0x7fc0
  e2 00 00 00           jmpf	cexpf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cexpf+0x24
+		R_AVM_FAR24	.text.cexpf+0x23
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	cexpf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	expf
  08                    mov	r6, r4
  0d                    mov	r7, r5
- 20                    ldsp16	r4, [sp+0x0]
- 35                    ldsp16	r5, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
+ f4 11                 ldsp16	r5, [sp+0x4]
  ff 02                 fmul
  f0 30 0a              ldsp16	r0, [sp+0xa]
  f0 31 0c              ldsp16	r1, [sp+0xc]
@@ -181,10 +181,10 @@ Disassembly of section .text.cexpf:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cexpf
-		R_AVM_FAR24	.text.cexpf+0x24
+		R_AVM_FAR24	.text.cexpf+0x23
 <L7>:
- 50                    stsp16	[sp+0x0], r4
- 75                    stsp16	[sp+0x2], r5
+ 70                    stsp16	[sp+0x2], r4
+ f4 51                 stsp16	[sp+0x4], r5
  aa                    xor	r6, r6
  c7 a0 42              ldi16	r7, 0x42a0
  f2 69                 mov32	q2, q1
@@ -193,7 +193,7 @@ Disassembly of section .text.cexpf:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cexpf
-		R_AVM_FAR24	.text.cexpf+0x146
+		R_AVM_FAR24	.text.cexpf+0x148
 <L8>:
  aa                    xor	r6, r6
  c7 40 43              ldi16	r7, 0x4340
@@ -202,7 +202,7 @@ Disassembly of section .text.cexpf:
  d3 04                 brslt8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cexpf
-		R_AVM_FAR24	.text.cexpf+0x146
+		R_AVM_FAR24	.text.cexpf+0x148
 <L9>:
  aa                    xor	r6, r6
  c7 80 3e              ldi16	r7, 0x3e80
@@ -227,7 +227,7 @@ Disassembly of section .text.cexpf:
  f2 69                 mov32	q2, q1
  e2 00 00 00           jmpf	cexpf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cexpf+0x150
+		R_AVM_FAR24	.text.cexpf+0x152
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	cexpf
 		R_AVM_RELAX	*ABS*
@@ -237,17 +237,17 @@ Disassembly of section .text.cexpf:
  f2 68                 mov32	q2, q0
  ff 02                 fmul
  f2 62                 mov32	q0, q2
- 20                    ldsp16	r4, [sp+0x0]
- 35                    ldsp16	r5, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
+ f4 11                 ldsp16	r5, [sp+0x4]
  e2 00 00 00           jmpf	cexpf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cexpf+0x24
+		R_AVM_FAR24	.text.cexpf+0x23
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  f2 62                 mov32	q0, q2
  e2 00 00 00           jmpf	cexpf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cexpf+0x24
+		R_AVM_FAR24	.text.cexpf+0x23
 
 Disassembly of section .text.clogf:
 

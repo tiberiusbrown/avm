@@ -128,7 +128,7 @@ Disassembly of section .text:
  15                    add	r5, r5
  f1 15                 mov	r2, r5
  f1 1e                 mov	r3, r6
- c4 49 1a              ldi16	r4, 0x1a49
+ c4 38 1a              ldi16	r4, 0x1a38
  c1 00                 ldi8	r5, 0x0
  f7 66                 add32	q1, q2
  f0 68 c4              ldp32	q3, [q1+]
@@ -164,7 +164,7 @@ Disassembly of section .text:
  f2 66                 mov32	q1, q2
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
- e1 ca 0a              call16	__kernel_rem_pio2f
+ e1 c0 0a              call16	__kernel_rem_pio2f
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
@@ -173,7 +173,7 @@ Disassembly of section .text:
  f0 16 00              leasp	r6, 0x0
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
- e1 c7 10              call16	avm_rem_pio2f_medium
+ e1 bd 10              call16	avm_rem_pio2f_medium
  08                    mov	r6, r4
  0d                    mov	r7, r5
  d4 36                 jmp8	0x36 <L10>
@@ -245,8 +245,8 @@ Disassembly of section .text:
  90                    zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 e6 06              call16	__avm_umulhisi3
- f0 06 b1 2e           ldi16	r2, 0x2eb1
+ e1 e2 06              call16	__avm_umulhisi3
+ f0 06 a0 2e           ldi16	r2, 0x2ea0
  f0 03 00              ldi8	r3, 0x0
  f7 66                 add32	q1, q2
  c0 7f                 ldi8	r4, 0x7f
@@ -562,11 +562,11 @@ Disassembly of section .text:
  90                    zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 9c 04              call16	__avm_umulhisi3
- c6 b5 2e              ldi16	r6, 0x2eb5
+ e1 98 04              call16	__avm_umulhisi3
+ c6 a4 2e              ldi16	r6, 0x2ea4
  c3 00                 ldi8	r7, 0x0
  f7 6e                 add32	q3, q2
- f0 04 b1 2e           ldi16	r0, 0x2eb1
+ f0 04 a0 2e           ldi16	r0, 0x2ea0
  f0 01 00              ldi8	r1, 0x0
  f7 62                 add32	q0, q2
  f0 64 80              ldp32	q2, [q0]
@@ -1066,22 +1066,22 @@ Disassembly of section .text:
  c6 00 80              ldi16	r6, 0x8000
  99                    or	r6, r5
  0e                    mov	r7, r6
- f4 50                 stsp16	[sp+0x4], r4
- f4 5b                 stsp16	[sp+0x6], r7
+ 50                    stsp16	[sp+0x0], r4
+ 7f                    stsp16	[sp+0x2], r7
  aa                    xor	r6, r6
  c7 c9 bf              ldi16	r7, 0xbfc9
  ff 02                 fmul
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 38 04              stsp16	[sp+0x4], r0
+ f0 39 06              stsp16	[sp+0x6], r1
  f2 68                 mov32	q2, q0
  ff 00                 fadd
  c6 22 aa              ldi16	r6, 0xaa22
  c7 fd 39              ldi16	r7, 0x39fd
  f2 62                 mov32	q0, q2
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 1d                 fma
  f0 00 03              ldi8	r0, 0x3
  f9 08                 and	r0, r2
@@ -1135,12 +1135,12 @@ Disassembly of section .text:
  b9                    pop16	r1
  ba                    pop16	r2
  bb                    pop16	r3
- e0 37 f9              jmp16	__kernel_rem_pio2f
+ e0 3b f9              jmp16	__kernel_rem_pio2f
 <L4>:
  aa                    xor	r6, r6
  c7 80 f5              ldi16	r7, 0xf580
- f0 32 00              ldsp16	r2, [sp+0x0]
- f0 33 02              ldsp16	r3, [sp+0x2]
+ f0 32 04              ldsp16	r2, [sp+0x4]
+ f0 33 06              ldsp16	r3, [sp+0x6]
  f7 6d                 add32	q3, q1
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff 7f           ldi16	r3, 0x7fff
@@ -1214,23 +1214,23 @@ Disassembly of section .text:
  04                    mov	r5, r4
  fa 8f                 lsr16i	r5, 0xf
  f2 24                 add	r5, r0
- f4 59                 stsp16	[sp+0x6], r5
+ 75                    stsp16	[sp+0x2], r5
  06                    mov	r5, r6
  fa 8f                 lsr16i	r5, 0xf
  17                    add	r5, r7
  fe 2c                 mul16	r5, r4
- 75                    stsp16	[sp+0x2], r5
- f4 19                 ldsp16	r5, [sp+0x6]
- fe 2e                 mul16	r5, r6
  f4 59                 stsp16	[sp+0x6], r5
+ 35                    ldsp16	r5, [sp+0x2]
+ fe 2e                 mul16	r5, r6
+ 75                    stsp16	[sp+0x2], r5
  04                    mov	r5, r4
  f3 16                 mulu8.w	r5, r6
- 55                    stsp16	[sp+0x0], r5
+ f4 51                 stsp16	[sp+0x4], r5
  06                    mov	r5, r6
  fa 88                 lsr16i	r5, 0x8
  0d                    mov	r7, r5
  f3 3c                 mulsu8.w	r7, r4
- f4 53                 stsp16	[sp+0x4], r7
+ 5f                    stsp16	[sp+0x0], r7
  fa 78                 lsr16i	r4, 0x8
  0c                    mov	r7, r4
  f3 2d                 muls8.w	r7, r5
@@ -1238,20 +1238,20 @@ Disassembly of section .text:
  04                    mov	r5, r4
  fa c8                 asr16i	r5, 0x8
  17                    add	r5, r7
- f4 12                 ldsp16	r6, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
  fa d8                 asr16i	r6, 0x8
  19                    add	r6, r5
- f4 19                 ldsp16	r5, [sp+0x6]
+ 35                    ldsp16	r5, [sp+0x2]
  19                    add	r6, r5
  fa 38                 lsl16i	r4, 0x8
- 2f                    ldsp16	r7, [sp+0x0]
+ f4 13                 ldsp16	r7, [sp+0x4]
  1c                    add	r7, r4
  3c                    cmp	r7, r4
  f8 14                 cset.ult	r4
  12                    add	r4, r6
- 35                    ldsp16	r5, [sp+0x2]
+ f4 19                 ldsp16	r5, [sp+0x6]
  11                    add	r4, r5
- f4 11                 ldsp16	r5, [sp+0x4]
+ 25                    ldsp16	r5, [sp+0x0]
  fa 48                 lsl16i	r5, 0x8
  1d                    add	r7, r5
  3d                    cmp	r7, r5

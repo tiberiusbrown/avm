@@ -30,10 +30,10 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZNSt3__16__sortIRNS_6__lessIeeEEPeEEvT0_S5_T_	00000000 .text._ZNSt3__16__sortIRNS_6__lessIeeEEPeEEvT0_S5_T_
 00000000 l    d  .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_	00000000 .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_	000000f3 void std::__1::__sort<std::__1::__less<char, char>&, char*>(char*, char*, std::__1::__less<char, char>&)
-00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_	000000e0 void std::__1::__sort<std::__1::__less<wchar_t, wchar_t>&, wchar_t*>(wchar_t*, wchar_t*, std::__1::__less<wchar_t, wchar_t>&)
-00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_	000000f3 void std::__1::__sort<std::__1::__less<signed char, signed char>&, signed char*>(signed char*, signed char*, std::__1::__less<signed char, signed char>&)
-00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_	000000e0 void std::__1::__sort<std::__1::__less<unsigned char, unsigned char>&, unsigned char*>(unsigned char*, unsigned char*, std::__1::__less<unsigned char, unsigned char>&)
+00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_	000000f0 void std::__1::__sort<std::__1::__less<char, char>&, char*>(char*, char*, std::__1::__less<char, char>&)
+00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_	000000de void std::__1::__sort<std::__1::__less<wchar_t, wchar_t>&, wchar_t*>(wchar_t*, wchar_t*, std::__1::__less<wchar_t, wchar_t>&)
+00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_	000000f0 void std::__1::__sort<std::__1::__less<signed char, signed char>&, signed char*>(signed char*, signed char*, std::__1::__less<signed char, signed char>&)
+00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_	000000de void std::__1::__sort<std::__1::__less<unsigned char, unsigned char>&, unsigned char*>(unsigned char*, unsigned char*, std::__1::__less<unsigned char, unsigned char>&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIssEEPsEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<short, short>&, short*>(short*, short*, std::__1::__less<short, short>&)
 00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPsNS_6ranges4lessEEEvT0_S5_RT1_	000000da .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, short*, std::__1::ranges::less>(short*, short*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIttEEPtEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<unsigned short, unsigned short>&, unsigned short*>(unsigned short*, unsigned short*, std::__1::__less<unsigned short, unsigned short>&)
@@ -43,19 +43,19 @@ SYMBOL TABLE:
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIjjEEPjEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<unsigned int, unsigned int>&, unsigned int*>(unsigned int*, unsigned int*, std::__1::__less<unsigned int, unsigned int>&)
 00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPjNS_6ranges4lessEEEvT0_S5_RT1_	000000da .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, unsigned int*, std::__1::ranges::less>(unsigned int*, unsigned int*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIllEEPlEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<long, long>&, long*>(long*, long*, std::__1::__less<long, long>&)
-00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_	0000011c .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, long*, std::__1::ranges::less>(long*, long*, std::__1::ranges::less&)
+00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_	00000115 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, long*, std::__1::ranges::less>(long*, long*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessImmEEPmEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<unsigned long, unsigned long>&, unsigned long*>(unsigned long*, unsigned long*, std::__1::__less<unsigned long, unsigned long>&)
-00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_	0000011c .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, unsigned long*, std::__1::ranges::less>(unsigned long*, unsigned long*, std::__1::ranges::less&)
+00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_	00000115 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, unsigned long*, std::__1::ranges::less>(unsigned long*, unsigned long*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIxxEEPxEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<long long, long long>&, long long*>(long long*, long long*, std::__1::__less<long long, long long>&)
 00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPxNS_6ranges4lessEEEvT0_S5_RT1_	0000024a .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, long long*, std::__1::ranges::less>(long long*, long long*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIyyEEPyEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<unsigned long long, unsigned long long>&, unsigned long long*>(unsigned long long*, unsigned long long*, std::__1::__less<unsigned long long, unsigned long long>&)
 00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPyNS_6ranges4lessEEEvT0_S5_RT1_	0000024a .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, unsigned long long*, std::__1::ranges::less>(unsigned long long*, unsigned long long*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIffEEPfEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<float, float>&, float*>(float*, float*, std::__1::__less<float, float>&)
-00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_	00000148 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, float*, std::__1::ranges::less>(float*, float*, std::__1::ranges::less&)
+00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_	00000142 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, float*, std::__1::ranges::less>(float*, float*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIddEEPdEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<double, double>&, double*>(double*, double*, std::__1::__less<double, double>&)
-00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_	00000148 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, double*, std::__1::ranges::less>(double*, double*, std::__1::ranges::less&)
+00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_	00000142 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, double*, std::__1::ranges::less>(double*, double*, std::__1::ranges::less&)
 00000000  w    F .text._ZNSt3__16__sortIRNS_6__lessIeeEEPeEEvT0_S5_T_	0000000c void std::__1::__sort<std::__1::__less<long double, long double>&, long double*>(long double*, long double*, std::__1::__less<long double, long double>&)
-00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_	00000148 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, long double*, std::__1::ranges::less>(long double*, long double*, std::__1::ranges::less&)
+00000000  w    F .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_	00000142 .hidden void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_ClassicAlgPolicy, long double*, std::__1::ranges::less>(long double*, long double*, std::__1::ranges::less&)
 
 Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
 
@@ -70,26 +70,26 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xec
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xe9
 <L0>:
  c2 02                 ldi8	r6, 0x2
  f1 0d                 mov	r1, r5
  ec 8e                 sdiv16	r1, r6
- f0 39 04              stsp16	[sp+0x4], r1
+ f0 39 00              stsp16	[sp+0x0], r1
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x28
- 2a                    ldsp16	r6, [sp+0x0]
+ 3a                    ldsp16	r6, [sp+0x2]
  ce 02                 cmpi.s8	r6, 0x2
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 31 04              ldsp16	r1, [sp+0x4]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x89
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x87
 <L1>:
- f0 39 00              stsp16	[sp+0x0], r1
- f4 b1                 dec16	r1
  f0 39 02              stsp16	[sp+0x2], r1
+ f4 b1                 dec16	r1
+ f0 39 04              stsp16	[sp+0x4], r1
  f1 2d                 mov	r7, r1
  1f                    add	r7, r7
  f1 1f                 mov	r3, r7
@@ -125,7 +125,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
 <L3>:
  ee 02 20              st8	[r1+0], r0
  f3 0e                 st8	[r7], r2
- f4 12                 ldsp16	r6, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
  f5 1e                 cmp	r3, r6
  f1 0b                 mov	r1, r3
  d9 04                 brsge8	0x4 <L4>
@@ -136,14 +136,14 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x1c
- f4 12                 ldsp16	r6, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
  ce 03                 cmpi.s8	r6, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xec
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xe9
 <L5>:
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 b5                 dec16	r5
  08                    mov	r6, r4
  19                    add	r6, r5
@@ -157,7 +157,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x7f
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x7e
 <L6>:
  f2 42                 sub	r2, r2
  f1 2e                 mov	r7, r2
@@ -170,7 +170,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xc4
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xc1
 <L7>:
  08                    mov	r6, r4
  f2 28                 add	r6, r0
@@ -191,7 +191,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x7f
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x7e
 <L8>:
  ee 24 20              st8	[r2+0], r1
  5e                    st8	[r7], r6
@@ -200,11 +200,11 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_:
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xa3
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0xa0
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x7f
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIccEEPcEEvT0_S5_T_+0x7e
  d6 06                 adjsp	0x6
  b8                    pop16	r0
  b9                    pop16	r1
@@ -225,27 +225,27 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0xd9
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0xd7
 <L0>:
  c2 02                 ldi8	r6, 0x2
  0d                    mov	r7, r5
  ec be                 sdiv16	r7, r6
- f4 53                 stsp16	[sp+0x4], r7
+ 7f                    stsp16	[sp+0x2], r7
  0b                    mov	r6, r7
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x25
- 2a                    ldsp16	r6, [sp+0x0]
+ f4 12                 ldsp16	r6, [sp+0x4]
  ce 02                 cmpi.s8	r6, 0x2
- 3a                    ldsp16	r6, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x79
 <L1>:
- 5a                    stsp16	[sp+0x0], r6
+ f4 52                 stsp16	[sp+0x4], r6
  f4 b6                 dec16	r6
- 7a                    stsp16	[sp+0x2], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 0e                 mov	r1, r6
  f4 81                 lsl16.1	r1
  f1 19                 mov	r3, r1
@@ -256,7 +256,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x4c
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x4d
 <L2>:
  f1 04                 mov	r0, r4
  f2 03                 add	r0, r3
@@ -273,29 +273,29 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x1b
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x1a
 <L3>:
  f3 0a                 st8	[r6], r2
  f3 0c                 st8	[r7], r0
- f4 12                 ldsp16	r6, [sp+0x4]
+ 3a                    ldsp16	r6, [sp+0x2]
  f5 1e                 cmp	r3, r6
  f1 2b                 mov	r6, r3
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x29
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x2a
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x1b
- 3a                    ldsp16	r6, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x1a
+ 2a                    ldsp16	r6, [sp+0x0]
  ce 03                 cmpi.s8	r6, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0xd9
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0xd7
 <L5>:
- 75                    stsp16	[sp+0x2], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 b5                 dec16	r5
  08                    mov	r6, r4
  19                    add	r6, r5
@@ -305,7 +305,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_:
  f3 08                 st8	[r6], r0
  09                    mov	r6, r5
  f4 8e                 lsr16.1	r6
- f4 52                 stsp16	[sp+0x4], r6
+ 7a                    stsp16	[sp+0x2], r6
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
@@ -323,7 +323,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0xb5
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0xb4
 <L7>:
  f1 0c                 mov	r1, r4
  f2 0b                 add	r1, r3
@@ -344,13 +344,13 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_:
 <L8>:
  f3 09                 st8	[r6], r1
  f3 0e                 st8	[r7], r2
- f4 12                 ldsp16	r6, [sp+0x4]
+ 3a                    ldsp16	r6, [sp+0x2]
  f5 1e                 cmp	r3, r6
  f1 2b                 mov	r6, r3
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x92
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_+0x91
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIwwEEPwEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
@@ -375,26 +375,26 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xec
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xe9
 <L0>:
  c2 02                 ldi8	r6, 0x2
  f1 0d                 mov	r1, r5
  ec 8e                 sdiv16	r1, r6
- f0 39 04              stsp16	[sp+0x4], r1
+ f0 39 00              stsp16	[sp+0x0], r1
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x28
- 2a                    ldsp16	r6, [sp+0x0]
+ 3a                    ldsp16	r6, [sp+0x2]
  ce 02                 cmpi.s8	r6, 0x2
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 31 04              ldsp16	r1, [sp+0x4]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x89
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x87
 <L1>:
- f0 39 00              stsp16	[sp+0x0], r1
- f4 b1                 dec16	r1
  f0 39 02              stsp16	[sp+0x2], r1
+ f4 b1                 dec16	r1
+ f0 39 04              stsp16	[sp+0x4], r1
  f1 2d                 mov	r7, r1
  1f                    add	r7, r7
  f1 1f                 mov	r3, r7
@@ -430,7 +430,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_:
 <L3>:
  ee 02 20              st8	[r1+0], r0
  f3 0e                 st8	[r7], r2
- f4 12                 ldsp16	r6, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
  f5 1e                 cmp	r3, r6
  f1 0b                 mov	r1, r3
  d9 04                 brsge8	0x4 <L4>
@@ -441,14 +441,14 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x1c
- f4 12                 ldsp16	r6, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
  ce 03                 cmpi.s8	r6, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xec
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xe9
 <L5>:
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 b5                 dec16	r5
  08                    mov	r6, r4
  19                    add	r6, r5
@@ -462,7 +462,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x7f
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x7e
 <L6>:
  f2 42                 sub	r2, r2
  f1 2e                 mov	r7, r2
@@ -475,7 +475,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xc4
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xc1
 <L7>:
  08                    mov	r6, r4
  f2 28                 add	r6, r0
@@ -496,7 +496,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x7f
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x7e
 <L8>:
  ee 24 20              st8	[r2+0], r1
  5e                    st8	[r7], r6
@@ -505,11 +505,11 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_:
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xa3
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0xa0
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x7f
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIaaEEPaEEvT0_S5_T_+0x7e
  d6 06                 adjsp	0x6
  b8                    pop16	r0
  b9                    pop16	r1
@@ -530,27 +530,27 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0xd9
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0xd7
 <L0>:
  c2 02                 ldi8	r6, 0x2
  0d                    mov	r7, r5
  ec be                 sdiv16	r7, r6
- f4 53                 stsp16	[sp+0x4], r7
+ 7f                    stsp16	[sp+0x2], r7
  0b                    mov	r6, r7
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x25
- 2a                    ldsp16	r6, [sp+0x0]
+ f4 12                 ldsp16	r6, [sp+0x4]
  ce 02                 cmpi.s8	r6, 0x2
- 3a                    ldsp16	r6, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
 		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x79
 <L1>:
- 5a                    stsp16	[sp+0x0], r6
+ f4 52                 stsp16	[sp+0x4], r6
  f4 b6                 dec16	r6
- 7a                    stsp16	[sp+0x2], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 0e                 mov	r1, r6
  f4 81                 lsl16.1	r1
  f1 19                 mov	r3, r1
@@ -561,7 +561,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x4c
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x4d
 <L2>:
  f1 04                 mov	r0, r4
  f2 03                 add	r0, r3
@@ -578,29 +578,29 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x1b
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x1a
 <L3>:
  f3 0a                 st8	[r6], r2
  f3 0c                 st8	[r7], r0
- f4 12                 ldsp16	r6, [sp+0x4]
+ 3a                    ldsp16	r6, [sp+0x2]
  f5 1e                 cmp	r3, r6
  f1 2b                 mov	r6, r3
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x29
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x2a
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x1b
- 3a                    ldsp16	r6, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x1a
+ 2a                    ldsp16	r6, [sp+0x0]
  ce 03                 cmpi.s8	r6, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0xd9
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0xd7
 <L5>:
- 75                    stsp16	[sp+0x2], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 b5                 dec16	r5
  08                    mov	r6, r4
  19                    add	r6, r5
@@ -610,7 +610,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_:
  f3 08                 st8	[r6], r0
  09                    mov	r6, r5
  f4 8e                 lsr16.1	r6
- f4 52                 stsp16	[sp+0x4], r6
+ 7a                    stsp16	[sp+0x2], r6
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
@@ -628,7 +628,7 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0xb5
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0xb4
 <L7>:
  f1 0c                 mov	r1, r4
  f2 0b                 add	r1, r3
@@ -649,13 +649,13 @@ Disassembly of section .text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_:
 <L8>:
  f3 09                 st8	[r6], r1
  f3 0e                 st8	[r7], r2
- f4 12                 ldsp16	r6, [sp+0x4]
+ 3a                    ldsp16	r6, [sp+0x2]
  f5 1e                 cmp	r3, r6
  f1 2b                 mov	r6, r3
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
-		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x92
+		R_AVM_FAR24	.text._ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_+0x91
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__16__sortIRNS_6__lessIhhEEPhEEvT0_S5_T_
 		R_AVM_RELAX	*ABS*
@@ -1338,65 +1338,65 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  b1                    push16	r1
  b0                    push16	r0
  d6 f6                 adjsp	-0xa
- f4 60                 stsp16	[sp+0x8], r4
+ 70                    stsp16	[sp+0x2], r4
  24                    sub	r5, r4
  fa c2                 asr16i	r5, 0x2
- f4 59                 stsp16	[sp+0x6], r5
+ 55                    stsp16	[sp+0x0], r5
  cd 02                 cmpi.s8	r5, 0x2
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x115
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x10e
 <L0>:
  c1 02                 ldi8	r5, 0x2
- f4 18                 ldsp16	r4, [sp+0x6]
+ 20                    ldsp16	r4, [sp+0x0]
  ec a5                 sdiv16	r4, r5
- f4 50                 stsp16	[sp+0x4], r4
+ f4 60                 stsp16	[sp+0x8], r4
  08                    mov	r6, r4
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x2c
- 20                    ldsp16	r4, [sp+0x0]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x2b
+ f4 10                 ldsp16	r4, [sp+0x4]
  cc 02                 cmpi.s8	r4, 0x2
- 3a                    ldsp16	r6, [sp+0x2]
+ f4 1a                 ldsp16	r6, [sp+0x6]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x93
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x91
 <L1>:
- 5a                    stsp16	[sp+0x0], r6
+ f4 52                 stsp16	[sp+0x4], r6
  f4 b6                 dec16	r6
- 7a                    stsp16	[sp+0x2], r6
+ f4 5a                 stsp16	[sp+0x6], r6
  0e                    mov	r7, r6
  1f                    add	r7, r7
  03                    mov	r4, r7
  c1 01                 ldi8	r5, 0x1
  91                    or	r4, r5
  cb 02                 addi.s8	r7, 0x2
- f4 19                 ldsp16	r5, [sp+0x6]
+ 25                    ldsp16	r5, [sp+0x0]
  3d                    cmp	r7, r5
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x5e
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x5c
 <L2>:
  04                    mov	r5, r4
  15                    add	r5, r5
  15                    add	r5, r5
  f1 04                 mov	r0, r4
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  14                    add	r5, r4
  f1 20                 mov	r4, r0
  f0 6a 0a              ld32	q0, [r5]
  c9 04                 addi.s8	r5, 0x4
  f0 6a 4a              ld32	q1, [r5]
  f0 69 04              cmp32	q0, q1
- f4 21                 ldsp16	r5, [sp+0x8]
+ 35                    ldsp16	r5, [sp+0x2]
  fd 27                 cmov.slt	r4, r7
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x60
- f4 21                 ldsp16	r5, [sp+0x8]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x5d
+ 35                    ldsp16	r5, [sp+0x2]
  1a                    add	r6, r6
  1a                    add	r6, r6
  19                    add	r6, r5
@@ -1410,48 +1410,48 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x22
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
 <L3>:
  f0 6b 4c              st32	[r6], q1
  f0 6b 0e              st32	[r7], q0
- f4 11                 ldsp16	r5, [sp+0x4]
+ f4 21                 ldsp16	r5, [sp+0x8]
  31                    cmp	r4, r5
  08                    mov	r6, r4
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x30
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x31
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x22
- 30                    ldsp16	r4, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
+ f4 18                 ldsp16	r4, [sp+0x6]
  cc 03                 cmpi.s8	r4, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x115
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x10e
 <L5>:
- f4 19                 ldsp16	r5, [sp+0x6]
- 75                    stsp16	[sp+0x2], r5
+ 25                    ldsp16	r5, [sp+0x0]
+ f4 59                 stsp16	[sp+0x6], r5
  f4 b5                 dec16	r5
  01                    mov	r4, r5
  10                    add	r4, r4
  10                    add	r4, r4
- f0 32 08              ldsp16	r2, [sp+0x8]
+ f0 32 02              ldsp16	r2, [sp+0x2]
  f2 22                 add	r4, r2
  f0 6a c8              ld32	q3, [r4]
  f0 6a 04              ld32	q0, [r2]
  f0 6b c4              st32	[r2], q3
  f0 6b 08              st32	[r4], q0
- f4 59                 stsp16	[sp+0x6], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 8d                 lsr16.1	r5
- f4 51                 stsp16	[sp+0x4], r5
+ f4 61                 stsp16	[sp+0x8], r5
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x8a
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x87
 <L6>:
  aa                    xor	r6, r6
  0e                    mov	r7, r6
@@ -1460,30 +1460,30 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  c0 01                 ldi8	r4, 0x1
  94                    or	r5, r4
  cb 02                 addi.s8	r7, 0x2
- f4 18                 ldsp16	r4, [sp+0x6]
+ 20                    ldsp16	r4, [sp+0x0]
  3c                    cmp	r7, r4
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0xe9
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0xe3
 <L7>:
  01                    mov	r4, r5
  10                    add	r4, r4
  10                    add	r4, r4
  f1 05                 mov	r0, r5
- f4 21                 ldsp16	r5, [sp+0x8]
+ 35                    ldsp16	r5, [sp+0x2]
  11                    add	r4, r5
  f1 24                 mov	r5, r0
  f0 6a 08              ld32	q0, [r4]
  c8 04                 addi.s8	r4, 0x4
  f0 6a 48              ld32	q1, [r4]
  f0 69 04              cmp32	q0, q1
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  fd 2f                 cmov.slt	r5, r7
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0xeb
- f4 20                 ldsp16	r4, [sp+0x8]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0xe4
+ 30                    ldsp16	r4, [sp+0x2]
  1a                    add	r6, r6
  1a                    add	r6, r6
  18                    add	r6, r4
@@ -1497,21 +1497,21 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d3 04                 brslt8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x8a
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x87
 <L8>:
  f0 6b 0c              st32	[r6], q0
  f0 6b 4e              st32	[r7], q1
- f4 10                 ldsp16	r4, [sp+0x4]
+ f4 20                 ldsp16	r4, [sp+0x8]
  34                    cmp	r5, r4
  09                    mov	r6, r5
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0xbb
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0xb8
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x8a
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPlNS_6ranges4lessEEEvT0_S5_RT1_+0x87
  d6 0a                 adjsp	0xa
  b8                    pop16	r0
  b9                    pop16	r1
@@ -1538,65 +1538,65 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  b1                    push16	r1
  b0                    push16	r0
  d6 f6                 adjsp	-0xa
- f4 60                 stsp16	[sp+0x8], r4
+ 70                    stsp16	[sp+0x2], r4
  24                    sub	r5, r4
  fa c2                 asr16i	r5, 0x2
- f4 59                 stsp16	[sp+0x6], r5
+ 55                    stsp16	[sp+0x0], r5
  cd 02                 cmpi.s8	r5, 0x2
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x115
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x10e
 <L0>:
  c1 02                 ldi8	r5, 0x2
- f4 18                 ldsp16	r4, [sp+0x6]
+ 20                    ldsp16	r4, [sp+0x0]
  ec a5                 sdiv16	r4, r5
- f4 50                 stsp16	[sp+0x4], r4
+ f4 60                 stsp16	[sp+0x8], r4
  08                    mov	r6, r4
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x2c
- 20                    ldsp16	r4, [sp+0x0]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x2b
+ f4 10                 ldsp16	r4, [sp+0x4]
  cc 02                 cmpi.s8	r4, 0x2
- 3a                    ldsp16	r6, [sp+0x2]
+ f4 1a                 ldsp16	r6, [sp+0x6]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x93
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x91
 <L1>:
- 5a                    stsp16	[sp+0x0], r6
+ f4 52                 stsp16	[sp+0x4], r6
  f4 b6                 dec16	r6
- 7a                    stsp16	[sp+0x2], r6
+ f4 5a                 stsp16	[sp+0x6], r6
  0e                    mov	r7, r6
  1f                    add	r7, r7
  03                    mov	r4, r7
  c1 01                 ldi8	r5, 0x1
  91                    or	r4, r5
  cb 02                 addi.s8	r7, 0x2
- f4 19                 ldsp16	r5, [sp+0x6]
+ 25                    ldsp16	r5, [sp+0x0]
  3d                    cmp	r7, r5
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x5e
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x5c
 <L2>:
  04                    mov	r5, r4
  15                    add	r5, r5
  15                    add	r5, r5
  f1 04                 mov	r0, r4
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  14                    add	r5, r4
  f1 20                 mov	r4, r0
  f0 6a 0a              ld32	q0, [r5]
  c9 04                 addi.s8	r5, 0x4
  f0 6a 4a              ld32	q1, [r5]
  f0 69 04              cmp32	q0, q1
- f4 21                 ldsp16	r5, [sp+0x8]
+ 35                    ldsp16	r5, [sp+0x2]
  fc 27                 cmov.ult	r4, r7
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x60
- f4 21                 ldsp16	r5, [sp+0x8]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x5d
+ 35                    ldsp16	r5, [sp+0x2]
  1a                    add	r6, r6
  1a                    add	r6, r6
  19                    add	r6, r5
@@ -1610,48 +1610,48 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x22
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
 <L3>:
  f0 6b 4c              st32	[r6], q1
  f0 6b 0e              st32	[r7], q0
- f4 11                 ldsp16	r5, [sp+0x4]
+ f4 21                 ldsp16	r5, [sp+0x8]
  31                    cmp	r4, r5
  08                    mov	r6, r4
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x30
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x31
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x22
- 30                    ldsp16	r4, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
+ f4 18                 ldsp16	r4, [sp+0x6]
  cc 03                 cmpi.s8	r4, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x115
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x10e
 <L5>:
- f4 19                 ldsp16	r5, [sp+0x6]
- 75                    stsp16	[sp+0x2], r5
+ 25                    ldsp16	r5, [sp+0x0]
+ f4 59                 stsp16	[sp+0x6], r5
  f4 b5                 dec16	r5
  01                    mov	r4, r5
  10                    add	r4, r4
  10                    add	r4, r4
- f0 32 08              ldsp16	r2, [sp+0x8]
+ f0 32 02              ldsp16	r2, [sp+0x2]
  f2 22                 add	r4, r2
  f0 6a c8              ld32	q3, [r4]
  f0 6a 04              ld32	q0, [r2]
  f0 6b c4              st32	[r2], q3
  f0 6b 08              st32	[r4], q0
- f4 59                 stsp16	[sp+0x6], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 8d                 lsr16.1	r5
- f4 51                 stsp16	[sp+0x4], r5
+ f4 61                 stsp16	[sp+0x8], r5
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x8a
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x87
 <L6>:
  aa                    xor	r6, r6
  0e                    mov	r7, r6
@@ -1660,30 +1660,30 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  c0 01                 ldi8	r4, 0x1
  94                    or	r5, r4
  cb 02                 addi.s8	r7, 0x2
- f4 18                 ldsp16	r4, [sp+0x6]
+ 20                    ldsp16	r4, [sp+0x0]
  3c                    cmp	r7, r4
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0xe9
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0xe3
 <L7>:
  01                    mov	r4, r5
  10                    add	r4, r4
  10                    add	r4, r4
  f1 05                 mov	r0, r5
- f4 21                 ldsp16	r5, [sp+0x8]
+ 35                    ldsp16	r5, [sp+0x2]
  11                    add	r4, r5
  f1 24                 mov	r5, r0
  f0 6a 08              ld32	q0, [r4]
  c8 04                 addi.s8	r4, 0x4
  f0 6a 48              ld32	q1, [r4]
  f0 69 04              cmp32	q0, q1
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  fc 2f                 cmov.ult	r5, r7
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0xeb
- f4 20                 ldsp16	r4, [sp+0x8]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0xe4
+ 30                    ldsp16	r4, [sp+0x2]
  1a                    add	r6, r6
  1a                    add	r6, r6
  18                    add	r6, r4
@@ -1697,21 +1697,21 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x8a
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x87
 <L8>:
  f0 6b 0c              st32	[r6], q0
  f0 6b 4e              st32	[r7], q1
- f4 10                 ldsp16	r4, [sp+0x4]
+ f4 20                 ldsp16	r4, [sp+0x8]
  34                    cmp	r5, r4
  09                    mov	r6, r5
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0xbb
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0xb8
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x8a
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPmNS_6ranges4lessEEEvT0_S5_RT1_+0x87
  d6 0a                 adjsp	0xa
  b8                    pop16	r0
  b9                    pop16	r1
@@ -2374,51 +2374,51 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 58                 stsp16	[sp+0x6], r4
+ f4 60                 stsp16	[sp+0x8], r4
  24                    sub	r5, r4
  fa c2                 asr16i	r5, 0x2
- f4 61                 stsp16	[sp+0x8], r5
+ 75                    stsp16	[sp+0x2], r5
  cd 02                 cmpi.s8	r5, 0x2
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x141
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x13b
 <L0>:
  c0 02                 ldi8	r4, 0x2
  ec ac                 sdiv16	r5, r4
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x2d
- 20                    ldsp16	r4, [sp+0x0]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x2c
+ f4 10                 ldsp16	r4, [sp+0x4]
  cc 02                 cmpi.s8	r4, 0x2
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 31 06              ldsp16	r1, [sp+0x6]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0xab
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0xa9
 <L1>:
- f0 39 00              stsp16	[sp+0x0], r1
+ f0 39 04              stsp16	[sp+0x4], r1
  f4 b1                 dec16	r1
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 39 06              stsp16	[sp+0x6], r1
  f1 11                 mov	r2, r1
  f4 82                 lsl16.1	r2
  f1 02                 mov	r0, r2
  c0 01                 ldi8	r4, 0x1
  f9 11                 or	r0, r4
  f0 0a 02              addi.s8	r2, 0x2
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 14                 cmp	r2, r4
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x67
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x65
 <L2>:
  f1 28                 mov	r6, r0
  1a                    add	r6, r6
  1a                    add	r6, r6
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f2 2b                 add	r6, r3
  f0 6a 8c              ld32	q2, [r6]
  ca 04                 addi.s8	r6, 0x4
@@ -2428,8 +2428,8 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  fb 02                 cmov.eq	r0, r2
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x6a
- f0 33 06              ldsp16	r3, [sp+0x6]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x68
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f4 81                 lsl16.1	r1
  f4 81                 lsl16.1	r1
  f2 0b                 add	r1, r3
@@ -2445,48 +2445,48 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x21
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
 <L3>:
  f0 6b 42              st32	[r1], q1
  f0 6b 80              st32	[r0], q2
- f4 10                 ldsp16	r4, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  f5 0c                 cmp	r1, r4
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x35
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x34
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x21
- 30                    ldsp16	r4, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
+ f4 18                 ldsp16	r4, [sp+0x6]
  cc 03                 cmpi.s8	r4, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x141
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x13b
 <L5>:
- f4 21                 ldsp16	r5, [sp+0x8]
- 75                    stsp16	[sp+0x2], r5
+ 35                    ldsp16	r5, [sp+0x2]
+ f4 59                 stsp16	[sp+0x6], r5
  f4 b5                 dec16	r5
  01                    mov	r4, r5
  10                    add	r4, r4
  10                    add	r4, r4
- f0 32 06              ldsp16	r2, [sp+0x6]
+ f0 32 08              ldsp16	r2, [sp+0x8]
  f2 22                 add	r4, r2
  f0 6a c8              ld32	q3, [r4]
  f0 6a 04              ld32	q0, [r2]
  f0 6b c4              st32	[r2], q3
  f0 6b 08              st32	[r4], q0
- f4 61                 stsp16	[sp+0x8], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 8d                 lsr16.1	r5
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
 <L6>:
  f2 39                 sub	r1, r1
  f1 11                 mov	r2, r1
@@ -2495,17 +2495,17 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  c0 01                 ldi8	r4, 0x1
  f9 11                 or	r0, r4
  f0 0a 02              addi.s8	r2, 0x2
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 14                 cmp	r2, r4
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x106
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x101
 <L7>:
  f1 28                 mov	r6, r0
  1a                    add	r6, r6
  1a                    add	r6, r6
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f2 2b                 add	r6, r3
  f0 6a 8c              ld32	q2, [r6]
  ca 04                 addi.s8	r6, 0x4
@@ -2515,8 +2515,8 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  fb 02                 cmov.eq	r0, r2
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x109
- f0 33 06              ldsp16	r3, [sp+0x6]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x104
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f4 81                 lsl16.1	r1
  f4 81                 lsl16.1	r1
  f2 0b                 add	r1, r3
@@ -2532,21 +2532,21 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
 <L8>:
  f0 6b 42              st32	[r1], q1
  f0 6b 80              st32	[r0], q2
- f4 10                 ldsp16	r4, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  f5 0c                 cmp	r1, r4
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0xd4
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0xd0
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPfNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
  d6 0c                 adjsp	0xc
  b8                    pop16	r0
  b9                    pop16	r1
@@ -2573,51 +2573,51 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 58                 stsp16	[sp+0x6], r4
+ f4 60                 stsp16	[sp+0x8], r4
  24                    sub	r5, r4
  fa c2                 asr16i	r5, 0x2
- f4 61                 stsp16	[sp+0x8], r5
+ 75                    stsp16	[sp+0x2], r5
  cd 02                 cmpi.s8	r5, 0x2
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x141
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x13b
 <L0>:
  c0 02                 ldi8	r4, 0x2
  ec ac                 sdiv16	r5, r4
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x2d
- 20                    ldsp16	r4, [sp+0x0]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x2c
+ f4 10                 ldsp16	r4, [sp+0x4]
  cc 02                 cmpi.s8	r4, 0x2
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 31 06              ldsp16	r1, [sp+0x6]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0xab
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0xa9
 <L1>:
- f0 39 00              stsp16	[sp+0x0], r1
+ f0 39 04              stsp16	[sp+0x4], r1
  f4 b1                 dec16	r1
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 39 06              stsp16	[sp+0x6], r1
  f1 11                 mov	r2, r1
  f4 82                 lsl16.1	r2
  f1 02                 mov	r0, r2
  c0 01                 ldi8	r4, 0x1
  f9 11                 or	r0, r4
  f0 0a 02              addi.s8	r2, 0x2
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 14                 cmp	r2, r4
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x67
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x65
 <L2>:
  f1 28                 mov	r6, r0
  1a                    add	r6, r6
  1a                    add	r6, r6
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f2 2b                 add	r6, r3
  f0 6a 8c              ld32	q2, [r6]
  ca 04                 addi.s8	r6, 0x4
@@ -2627,8 +2627,8 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  fb 02                 cmov.eq	r0, r2
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x6a
- f0 33 06              ldsp16	r3, [sp+0x6]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x68
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f4 81                 lsl16.1	r1
  f4 81                 lsl16.1	r1
  f2 0b                 add	r1, r3
@@ -2644,48 +2644,48 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x21
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
 <L3>:
  f0 6b 42              st32	[r1], q1
  f0 6b 80              st32	[r0], q2
- f4 10                 ldsp16	r4, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  f5 0c                 cmp	r1, r4
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x35
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x34
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x21
- 30                    ldsp16	r4, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
+ f4 18                 ldsp16	r4, [sp+0x6]
  cc 03                 cmpi.s8	r4, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x141
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x13b
 <L5>:
- f4 21                 ldsp16	r5, [sp+0x8]
- 75                    stsp16	[sp+0x2], r5
+ 35                    ldsp16	r5, [sp+0x2]
+ f4 59                 stsp16	[sp+0x6], r5
  f4 b5                 dec16	r5
  01                    mov	r4, r5
  10                    add	r4, r4
  10                    add	r4, r4
- f0 32 06              ldsp16	r2, [sp+0x6]
+ f0 32 08              ldsp16	r2, [sp+0x8]
  f2 22                 add	r4, r2
  f0 6a c8              ld32	q3, [r4]
  f0 6a 04              ld32	q0, [r2]
  f0 6b c4              st32	[r2], q3
  f0 6b 08              st32	[r4], q0
- f4 61                 stsp16	[sp+0x8], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 8d                 lsr16.1	r5
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
 <L6>:
  f2 39                 sub	r1, r1
  f1 11                 mov	r2, r1
@@ -2694,17 +2694,17 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  c0 01                 ldi8	r4, 0x1
  f9 11                 or	r0, r4
  f0 0a 02              addi.s8	r2, 0x2
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 14                 cmp	r2, r4
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x106
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x101
 <L7>:
  f1 28                 mov	r6, r0
  1a                    add	r6, r6
  1a                    add	r6, r6
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f2 2b                 add	r6, r3
  f0 6a 8c              ld32	q2, [r6]
  ca 04                 addi.s8	r6, 0x4
@@ -2714,8 +2714,8 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  fb 02                 cmov.eq	r0, r2
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x109
- f0 33 06              ldsp16	r3, [sp+0x6]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x104
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f4 81                 lsl16.1	r1
  f4 81                 lsl16.1	r1
  f2 0b                 add	r1, r3
@@ -2731,21 +2731,21 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
 <L8>:
  f0 6b 42              st32	[r1], q1
  f0 6b 80              st32	[r0], q2
- f4 10                 ldsp16	r4, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  f5 0c                 cmp	r1, r4
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0xd4
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0xd0
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPdNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
  d6 0c                 adjsp	0xc
  b8                    pop16	r0
  b9                    pop16	r1
@@ -2772,51 +2772,51 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 58                 stsp16	[sp+0x6], r4
+ f4 60                 stsp16	[sp+0x8], r4
  24                    sub	r5, r4
  fa c2                 asr16i	r5, 0x2
- f4 61                 stsp16	[sp+0x8], r5
+ 75                    stsp16	[sp+0x2], r5
  cd 02                 cmpi.s8	r5, 0x2
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x141
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x13b
 <L0>:
  c0 02                 ldi8	r4, 0x2
  ec ac                 sdiv16	r5, r4
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x2d
- 20                    ldsp16	r4, [sp+0x0]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x2c
+ f4 10                 ldsp16	r4, [sp+0x4]
  cc 02                 cmpi.s8	r4, 0x2
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 31 06              ldsp16	r1, [sp+0x6]
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0xab
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0xa9
 <L1>:
- f0 39 00              stsp16	[sp+0x0], r1
+ f0 39 04              stsp16	[sp+0x4], r1
  f4 b1                 dec16	r1
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 39 06              stsp16	[sp+0x6], r1
  f1 11                 mov	r2, r1
  f4 82                 lsl16.1	r2
  f1 02                 mov	r0, r2
  c0 01                 ldi8	r4, 0x1
  f9 11                 or	r0, r4
  f0 0a 02              addi.s8	r2, 0x2
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 14                 cmp	r2, r4
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x67
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x65
 <L2>:
  f1 28                 mov	r6, r0
  1a                    add	r6, r6
  1a                    add	r6, r6
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f2 2b                 add	r6, r3
  f0 6a 8c              ld32	q2, [r6]
  ca 04                 addi.s8	r6, 0x4
@@ -2826,8 +2826,8 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  fb 02                 cmov.eq	r0, r2
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x6a
- f0 33 06              ldsp16	r3, [sp+0x6]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x68
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f4 81                 lsl16.1	r1
  f4 81                 lsl16.1	r1
  f2 0b                 add	r1, r3
@@ -2843,48 +2843,48 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x21
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
 <L3>:
  f0 6b 42              st32	[r1], q1
  f0 6b 80              st32	[r0], q2
- f4 10                 ldsp16	r4, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  f5 0c                 cmp	r1, r4
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x35
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x34
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x21
- 30                    ldsp16	r4, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x1f
+ f4 18                 ldsp16	r4, [sp+0x6]
  cc 03                 cmpi.s8	r4, 0x3
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x141
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x13b
 <L5>:
- f4 21                 ldsp16	r5, [sp+0x8]
- 75                    stsp16	[sp+0x2], r5
+ 35                    ldsp16	r5, [sp+0x2]
+ f4 59                 stsp16	[sp+0x6], r5
  f4 b5                 dec16	r5
  01                    mov	r4, r5
  10                    add	r4, r4
  10                    add	r4, r4
- f0 32 06              ldsp16	r2, [sp+0x6]
+ f0 32 08              ldsp16	r2, [sp+0x8]
  f2 22                 add	r4, r2
  f0 6a c8              ld32	q3, [r4]
  f0 6a 04              ld32	q0, [r2]
  f0 6b c4              st32	[r2], q3
  f0 6b 08              st32	[r4], q0
- f4 61                 stsp16	[sp+0x8], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 8d                 lsr16.1	r5
- f4 51                 stsp16	[sp+0x4], r5
+ 55                    stsp16	[sp+0x0], r5
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
 <L6>:
  f2 39                 sub	r1, r1
  f1 11                 mov	r2, r1
@@ -2893,17 +2893,17 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  c0 01                 ldi8	r4, 0x1
  f9 11                 or	r0, r4
  f0 0a 02              addi.s8	r2, 0x2
- f4 20                 ldsp16	r4, [sp+0x8]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 14                 cmp	r2, r4
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x106
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x101
 <L7>:
  f1 28                 mov	r6, r0
  1a                    add	r6, r6
  1a                    add	r6, r6
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f2 2b                 add	r6, r3
  f0 6a 8c              ld32	q2, [r6]
  ca 04                 addi.s8	r6, 0x4
@@ -2913,8 +2913,8 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  fb 02                 cmov.eq	r0, r2
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x109
- f0 33 06              ldsp16	r3, [sp+0x6]
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x104
+ f0 33 08              ldsp16	r3, [sp+0x8]
  f4 81                 lsl16.1	r1
  f4 81                 lsl16.1	r1
  f2 0b                 add	r1, r3
@@ -2930,21 +2930,21 @@ Disassembly of section .text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_Clas
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
 <L8>:
  f0 6b 42              st32	[r1], q1
  f0 6b 80              st32	[r0], q2
- f4 10                 ldsp16	r4, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  f5 0c                 cmp	r1, r4
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0xd4
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0xd0
 <L9>:
  e2 00 00 00           jmpf	_ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0xa2
+		R_AVM_FAR24	.text._ZNSt3__115__sort_dispatchB11n240000in23INS_17_ClassicAlgPolicyEPeNS_6ranges4lessEEEvT0_S5_RT1_+0x9f
  d6 0c                 adjsp	0xc
  b8                    pop16	r0
  b9                    pop16	r1

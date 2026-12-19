@@ -4,7 +4,7 @@ math_sf_extremum.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_extremum.c
 00000000 l    d  .text.fmaximumf	00000000 .text.fmaximumf
-00000000 l     F .text.unlikely.avm_extremum_nan	00000098 avm_extremum_nan
+00000000 l     F .text.unlikely.avm_extremum_nan	00000097 avm_extremum_nan
 00000000 l    d  .text.fminimumf	00000000 .text.fminimumf
 00000000 l    d  .text.fmaximum_magf	00000000 .text.fmaximum_magf
 00000000 l    d  .text.fminimum_magf	00000000 .text.fminimum_magf
@@ -722,17 +722,17 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x60
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x5f
 <L0>:
- 70                    stsp16	[sp+0x2], r4
- f4 51                 stsp16	[sp+0x4], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 42                 sub	r2, r2
  f0 07 80 7f           ldi16	r3, 0x7f80
  f0 69 4c              cmp32	q1, q3
  02                    mov	r4, r6
  07                    mov	r5, r7
  f8 16                 cset.ult	r6
- 5a                    stsp16	[sp+0x0], r6
+ f4 52                 stsp16	[sp+0x4], r6
  c2 01                 ldi8	r6, 0x1
  c7 80 7f              ldi16	r7, 0x7f80
  f0 69 8c              cmp32	q2, q3
@@ -741,7 +741,7 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x78
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x77
 <L1>:
  f9 08                 and	r0, r2
  f9 2c                 and	r1, r3
@@ -749,41 +749,41 @@ Disassembly of section .text.unlikely.avm_extremum_nan:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x78
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x77
 <L2>:
  c2 40                 ldi8	r6, 0x40
- 30                    ldsp16	r4, [sp+0x2]
- f4 11                 ldsp16	r5, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  99                    or	r6, r5
  06                    mov	r5, r6
  e2 00 00 00           jmpf	avm_extremum_nan
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x91
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x90
  f0 00 01              ldi8	r0, 0x1
  f0 05 80 7f           ldi16	r1, 0x7f80
  f0 69 c0              cmp32	q3, q0
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_extremum_nan
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x88
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x87
 <L3>:
  c2 40                 ldi8	r6, 0x40
  99                    or	r6, r5
  06                    mov	r5, r6
  e2 00 00 00           jmpf	avm_extremum_nan
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x91
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x90
  c0 01                 ldi8	r4, 0x1
- 25                    ldsp16	r5, [sp+0x0]
+ f4 11                 ldsp16	r5, [sp+0x4]
  84                    and	r5, r4
  85                    tst8	r5
- 30                    ldsp16	r4, [sp+0x2]
- f4 11                 ldsp16	r5, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  fb 62                 cmov.ne	r4, r2
  fb 6b                 cmov.ne	r5, r3
  e2 00 00 00           jmpf	avm_extremum_nan
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x91
+		R_AVM_FAR24	.text.unlikely.avm_extremum_nan+0x90
  c0 40                 ldi8	r4, 0x40
  f4 1a                 ldsp16	r6, [sp+0x6]
  f4 23                 ldsp16	r7, [sp+0x8]

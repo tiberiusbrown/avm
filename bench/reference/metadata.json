@@ -1,6 +1,6 @@
 {
-  "compiler_sha256": "adb4493972a9e22e7957d43d570310c9fb9a9fd5369ddb37077a52be5e5a0de4",
-  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git 70ad3a711ccba0b49aee934c577a94221899358d)",
+  "compiler_sha256": "4b95f15863ab9a2da07e67effac1c6fb10c8ae364fc614da499687d1e7e88eae",
+  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git c4c459e384c3418c9c88ea6454c2232c17f8ce01)",
   "configuration": "RelWithDebInfo",
   "interpreter_sha256": "99bf1ed2f62d17e79fe21734501d1e6d8efe97022fe7d09dcc0664583558e547",
   "optimization": "-O2",
@@ -41,6 +41,7 @@
     "codegen/c/fibonacci.c": "926f958cbd9ae401839852b446a03463dcb6244f4ea6fa23a25934f1d3ce3a65",
     "codegen/c/fir8.c": "35be6ed444dffce6603ef193028f8044beda592fa941ae75d88f22410520f522",
     "codegen/c/fixed_point.c": "b76276b80dea0b984cff0ea7a7de89270cc62cb3bf4224faa011228950ea840c",
+    "codegen/c/flash_row_selection.c": "128be4a4e1ca5be0913e2162593531cbcc8c4fc737996f73e05ccd15135ae696",
     "codegen/c/float.c": "7637c026bbf73fcfcd1ddebebc957f56c181488fac6f7b9c903a92f6a1ffa1c6",
     "codegen/c/indirect_call.c": "15dddf00ad825b8574198ab7a2057894396cb645a29276c49cc73e06febceddd",
     "codegen/c/loop_control.c": "447584e4ff7200b7886ab02d881ebe16df72cbf23f7b0d885b12db4cf13c6117",

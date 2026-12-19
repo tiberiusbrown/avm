@@ -21,7 +21,7 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000         *UND*	00000000 __avm_text_state
 00000000         *UND*	00000000 __avm_framebuffer
-00000000 g     F .text.__avm_trap_report	00000156 __avm_trap_report
+00000000 g     F .text.__avm_trap_report	0000014b __avm_trap_report
 00000000         *UND*	00000000 __avm_static_ram_start
 00000000         *UND*	00000000 __avm_trap_lookup
 00000000         *UND*	00000000 memset
@@ -124,9 +124,9 @@ Disassembly of section .text.__avm_trap_report:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_report
-		R_AVM_FAR24	.text.__avm_trap_report+0xab
+		R_AVM_FAR24	.text.__avm_trap_report+0xaa
 <L3>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.1
@@ -140,7 +140,7 @@ Disassembly of section .text.__avm_trap_report:
  f2 4b                 sub	r3, r3
  e2 00 00 00           jmpf	__avm_trap_report
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_report+0xb5
+		R_AVM_FAR24	.text.__avm_trap_report+0xb4
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.2
  c3 00                 ldi8	r7, 0x0
@@ -156,9 +156,9 @@ Disassembly of section .text.__avm_trap_report:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_report
-		R_AVM_FAR24	.text.__avm_trap_report+0xe3
+		R_AVM_FAR24	.text.__avm_trap_report+0xe1
 <L4>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_static_ram_start+0x126
@@ -175,7 +175,7 @@ Disassembly of section .text.__avm_trap_report:
  d7 36                 sys	draw_textfv_p
  e2 00 00 00           jmpf	__avm_trap_report
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_report+0xed
+		R_AVM_FAR24	.text.__avm_trap_report+0xeb
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.4
  c3 00                 ldi8	r7, 0x0
@@ -184,9 +184,9 @@ Disassembly of section .text.__avm_trap_report:
  c1 17                 ldi8	r5, 0x17
  d7 34                 sys	draw_text_p
  ed 90 28              ld16	r4, [r0+8]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  ed 90 2a              ld16	r4, [r0+10]
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f0 12 00              leasp	r2, 0x0
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.5
@@ -196,9 +196,9 @@ Disassembly of section .text.__avm_trap_report:
  c1 1d                 ldi8	r5, 0x1d
  d7 36                 sys	draw_textfv_p
  ed 90 2c              ld16	r4, [r0+12]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  ed 90 2e              ld16	r4, [r0+14]
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.6
  c3 00                 ldi8	r7, 0x0
@@ -207,9 +207,9 @@ Disassembly of section .text.__avm_trap_report:
  c1 23                 ldi8	r5, 0x23
  d7 36                 sys	draw_textfv_p
  ed 90 30              ld16	r4, [r0+16]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  ed 90 32              ld16	r4, [r0+18]
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.7
  c3 00                 ldi8	r7, 0x0
@@ -218,9 +218,9 @@ Disassembly of section .text.__avm_trap_report:
  c1 29                 ldi8	r5, 0x29
  d7 36                 sys	draw_textfv_p
  ed 90 34              ld16	r4, [r0+20]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  ed 90 36              ld16	r4, [r0+22]
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.8
  c3 00                 ldi8	r7, 0x0
@@ -229,7 +229,7 @@ Disassembly of section .text.__avm_trap_report:
  c1 2f                 ldi8	r5, 0x2f
  d7 36                 sys	draw_textfv_p
  ed 80 26              ld8u	r4, [r0+6]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.9
  c3 00                 ldi8	r7, 0x0
@@ -241,4 +241,4 @@ Disassembly of section .text.__avm_trap_report:
  d7 1d                 sys	display
  e2 00 00 00           jmpf	__avm_trap_report
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_report+0x152
+		R_AVM_FAR24	.text.__avm_trap_report+0x147

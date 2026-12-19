@@ -4,7 +4,7 @@ wchar_scan.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 wchar_scan.c
 00000000 l    d  .text.vswscanf	00000000 .text.vswscanf
-00000000 l     F .text.wide_read	00000014 wide_read
+00000000 l     F .text.wide_read	00000013 wide_read
 00000000 l     F .text.wide_unread	00000006 wide_unread
 00000000 l    d  .text.wide_read	00000000 .text.wide_read
 00000000 l    d  .text.wide_unread	00000000 .text.wide_unread
@@ -18,17 +18,17 @@ SYMBOL TABLE:
 00000000 l    d  .text.swscanf	00000000 .text.swscanf
 00000000 l    d  .text.wscanf	00000000 .text.wscanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.vswscanf	00000044 vswscanf
+00000000 g     F .text.vswscanf	00000043 vswscanf
 00000000         *UND*	00000000 __avm_vscan
-00000000 g     F .text.vfwscanf	00000092 vfwscanf
+00000000 g     F .text.vfwscanf	00000091 vfwscanf
 00000000         *UND*	00000000 __avm_errno
 00000000         *UND*	00000000 fgetwc
 00000000         *UND*	00000000 ungetwc
-00000000 g     F .text.vwscanf	0000008a vwscanf
+00000000 g     F .text.vwscanf	00000089 vwscanf
 00000000         *UND*	00000000 __avm_stdin
-00000000 g     F .text.fwscanf	0000009e fwscanf
-00000000 g     F .text.swscanf	0000004f swscanf
-00000000 g     F .text.wscanf	00000091 wscanf
+00000000 g     F .text.fwscanf	0000009d fwscanf
+00000000 g     F .text.swscanf	0000004e swscanf
+00000000 g     F .text.wscanf	0000008f wscanf
 
 Disassembly of section .text.vswscanf:
 
@@ -54,7 +54,7 @@ Disassembly of section .text.vswscanf:
  f1 20                 mov	r4, r0
  f1 44                 stsp8	[sp+0x5], r4
  f0 14 08              leasp	r4, 0x8
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f4 68                 stsp16	[sp+0xa], r4
  f4 34                 ldsp16	r4, [sp+0xd]
  f4 4c                 stsp16	[sp+0x3], r4
@@ -74,11 +74,11 @@ Disassembly of section .text.wide_read:
 <wide_read>:
  64                    ld16	r5, [r4]
  49                    ld8u	r6, [r5]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wide_read
-		R_AVM_FAR24	.text.wide_read+0x10
+		R_AVM_FAR24	.text.wide_read+0xf
 <L0>:
  09                    mov	r6, r5
  f4 ae                 inc16	r6
@@ -139,17 +139,17 @@ Disassembly of section .text.vfwscanf:
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	vfwscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.vfwscanf+0x81
+		R_AVM_FAR24	.text.vfwscanf+0x80
  f1 2c                 mov	r7, r0
  f6 47                 sext8	r7
  cf c0                 cmpi.s8	r7, -0x40
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfwscanf
-		R_AVM_FAR24	.text.vfwscanf+0x86
+		R_AVM_FAR24	.text.vfwscanf+0x85
 <L3>:
  f4 60                 stsp16	[sp+0x8], r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.stream_read
  f0 01 00              ldi8	r1, 0x0
@@ -244,19 +244,19 @@ Disassembly of section .text.vwscanf:
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	vwscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.vwscanf+0x7f
+		R_AVM_FAR24	.text.vwscanf+0x7e
  0c                    mov	r7, r4
  f6 47                 sext8	r7
  cf c0                 cmpi.s8	r7, -0x40
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vwscanf
-		R_AVM_FAR24	.text.vwscanf+0x84
+		R_AVM_FAR24	.text.vwscanf+0x83
 <L2>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_stdin
  f4 60                 stsp16	[sp+0x8], r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.stream_read
  f0 01 00              ldi8	r1, 0x0
@@ -299,12 +299,12 @@ Disassembly of section .text.fwscanf:
  f0 35 1b              ldsp16	r5, [sp+0x1b]
  f0 30 19              ldsp16	r0, [sp+0x19]
  f0 16 1d              leasp	r6, 0x1d
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwscanf
-		R_AVM_FAR24	.text.fwscanf+0x3d
+		R_AVM_FAR24	.text.fwscanf+0x3c
 <L0>:
  ed e0 20              ld8u	r7, [r0+0]
  c0 21                 ldi8	r4, 0x21
@@ -313,20 +313,20 @@ Disassembly of section .text.fwscanf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwscanf
-		R_AVM_FAR24	.text.fwscanf+0x37
+		R_AVM_FAR24	.text.fwscanf+0x36
 <L1>:
  cf 40                 cmpi.s8	r7, 0x40
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwscanf
-		R_AVM_FAR24	.text.fwscanf+0x4a
+		R_AVM_FAR24	.text.fwscanf+0x49
 <L2>:
  c0 80                 ldi8	r4, 0x80
  9c                    or	r7, r4
  ee e0 20              st8	[r0+0], r7
  e2 00 00 00           jmpf	fwscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fwscanf+0x55
+		R_AVM_FAR24	.text.fwscanf+0x54
  c0 08                 ldi8	r4, 0x8
  9c                    or	r7, r4
  ee e0 20              st8	[r0+0], r7
@@ -336,14 +336,14 @@ Disassembly of section .text.fwscanf:
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	fwscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fwscanf+0x8d
+		R_AVM_FAR24	.text.fwscanf+0x8c
  03                    mov	r4, r7
  f6 44                 sext8	r4
  cc c0                 cmpi.s8	r4, -0x40
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwscanf
-		R_AVM_FAR24	.text.fwscanf+0x92
+		R_AVM_FAR24	.text.fwscanf+0x91
 <L3>:
  f0 38 0a              stsp16	[sp+0xa], r0
  f0 38 02              stsp16	[sp+0x2], r0
@@ -381,7 +381,7 @@ Disassembly of section .text.fwscanf:
  c0 16                 ldi8	r4, 0x16
  e2 00 00 00           jmpf	fwscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fwscanf+0x3f
+		R_AVM_FAR24	.text.fwscanf+0x3e
 
 Disassembly of section .text.swscanf:
 
@@ -411,7 +411,7 @@ Disassembly of section .text.swscanf:
  f1 20                 mov	r4, r0
  f1 44                 stsp8	[sp+0x5], r4
  f0 14 0a              leasp	r4, 0xa
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f4 70                 stsp16	[sp+0xc], r4
  f4 3c                 ldsp16	r4, [sp+0xf]
  f4 4c                 stsp16	[sp+0x3], r4
@@ -434,7 +434,7 @@ Disassembly of section .text.wscanf:
  d6 ee                 adjsp	-0x12
  f0 35 19              ldsp16	r5, [sp+0x19]
  f0 16 1b              leasp	r6, 0x1b
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  c3 21                 ldi8	r7, 0x21
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	__avm_stdin
@@ -443,13 +443,13 @@ Disassembly of section .text.wscanf:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wscanf
-		R_AVM_FAR24	.text.wscanf+0x2e
+		R_AVM_FAR24	.text.wscanf+0x2d
 <L0>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wscanf
-		R_AVM_FAR24	.text.wscanf+0x42
+		R_AVM_FAR24	.text.wscanf+0x41
 <L1>:
  c3 80                 ldi8	r7, 0x80
  93                    or	r4, r7
@@ -457,7 +457,7 @@ Disassembly of section .text.wscanf:
 		R_AVM_RELAX_DATA16	__avm_stdin
  e2 00 00 00           jmpf	wscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.wscanf+0x4d
+		R_AVM_FAR24	.text.wscanf+0x4c
  c1 09                 ldi8	r5, 0x9
  f0 5d 00 00           stm16	[0x0], r5
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -468,19 +468,19 @@ Disassembly of section .text.wscanf:
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	wscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.wscanf+0x86
+		R_AVM_FAR24	.text.wscanf+0x84
  0c                    mov	r7, r4
  f6 47                 sext8	r7
  cf c0                 cmpi.s8	r7, -0x40
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wscanf
-		R_AVM_FAR24	.text.wscanf+0x8b
+		R_AVM_FAR24	.text.wscanf+0x89
 <L2>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_stdin
  f4 68                 stsp16	[sp+0xa], r4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.stream_read
  f0 01 00              ldi8	r1, 0x0
@@ -512,4 +512,4 @@ Disassembly of section .text.wscanf:
  c1 16                 ldi8	r5, 0x16
  e2 00 00 00           jmpf	wscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.wscanf+0x30
+		R_AVM_FAR24	.text.wscanf+0x2f

@@ -4,6 +4,7 @@
 #include <absim_regs.hpp>
 #include <llvm/ADT/ArrayRef.h>
 #include <llvm/ADT/StringExtras.h>
+#include <llvm/BinaryFormat/AVM.h>
 #include <llvm/BinaryFormat/ELF.h>
 #include <llvm/Support/Endian.h>
 #include <llvm/Support/SHA256.h>
@@ -66,7 +67,7 @@ uint32_t read_entry(fs::path const& path) {
       endian::read16le(bytes.data() + 18) != llvm::ELF::EM_AVM)
     throw std::runtime_error("expected an AVM ELF32LE executable");
   uint32_t const abi = endian::read32le(bytes.data() + 36);
-  if (abi != llvm::ELF::EF_AVM_ABI_V2 && abi != llvm::ELF::EF_AVM_ABI_V3)
+  if (abi != llvm::ELF::EF_AVM_ABI_V4)
     throw std::runtime_error("unsupported AVM ELF ABI version");
   uint32_t const entry = endian::read32le(bytes.data() + 24);
   if (entry > 0xffffff)
@@ -132,10 +133,11 @@ Stop Emulator::load(fs::path const& elf, fs::path const& image,
   entry_ = read_entry(elf);
   std::string image_bytes = read_file(image);
   if (image_bytes.size() < 0x100 || image_bytes.substr(0, 4) != "AVM\x01" ||
+      uint8_t(image_bytes[4]) != llvm::AVM::RuntimeVersion ||
       uint8_t(image_bytes[5]) != (entry_ & 0xff) ||
       uint8_t(image_bytes[6]) != ((entry_ >> 8) & 0xff) ||
       uint8_t(image_bytes[7]) != (entry_ >> 16))
-    throw std::runtime_error("packaged image does not match ELF entry");
+    throw std::runtime_error("invalid packaged image header or mismatched ELF entry");
 
   emulator_->reset();
   load_file(*emulator_, firmware, "interpreter.hex");

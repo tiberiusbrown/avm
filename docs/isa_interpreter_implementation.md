@@ -672,7 +672,13 @@ The other primary ranges provide push/pop, immediate, branch, control-flow, and 
 
 ## 7. One-byte upper-register matrices
 
-For `00-AF`, every architectural operand is restricted to `r4-r7`:
+When the two fields are equal, the six overrides in [the primary
+matrix](arch.md#201-upper-register-matrices) take precedence over the
+general rows. The two SP-relative word loads and two stores use Y at
+offsets 0 and 2. These and TST8 take 18 cycles. ZEXT8 clears the high
+byte in 17 cycles. Each slot still occupies four native words.
+
+For `00-AF`, the explicit register operands are restricted to `r4-r7`:
 
 ```text
 bits 3:2  destination / address / left register

@@ -13,7 +13,7 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZnajSt11align_val_t	00000000 .text._ZnajSt11align_val_t
 00000000 l    d  .text._ZnajSt11align_val_tRKSt9nothrow_t	00000000 .text._ZnajSt11align_val_tRKSt9nothrow_t
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000  w    F .text._Znwj	00000064 operator new(unsigned int)
+00000000  w    F .text._Znwj	00000062 operator new(unsigned int)
 00000000         *UND*	00000000 malloc
 00000000         *UND*	00000000 std::get_new_handler()
 00000000         *UND*	00000000 __cxa_allocate_exception
@@ -28,7 +28,7 @@ SYMBOL TABLE:
 00000000         *UND*	00000000 std::terminate()
 00000000  w    F .text._Znaj	00000004 operator new[](unsigned int)
 00000000  w    F .text._ZnajRKSt9nothrow_t	00000013 operator new[](unsigned int, std::nothrow_t const&)
-00000000  w    F .text._ZnwjSt11align_val_t	000000e2 operator new(unsigned int, std::align_val_t)
+00000000  w    F .text._ZnwjSt11align_val_t	000000dd operator new(unsigned int, std::align_val_t)
 00000000  w    F .text._ZnwjSt11align_val_tRKSt9nothrow_t	00000013 operator new(unsigned int, std::align_val_t, std::nothrow_t const&)
 00000000  w    F .text._ZnajSt11align_val_t	00000004 operator new[](unsigned int, std::align_val_t)
 00000000  w    F .text._ZnajSt11align_val_tRKSt9nothrow_t	00000013 operator new[](unsigned int, std::align_val_t, std::nothrow_t const&)
@@ -55,7 +55,7 @@ Disassembly of section .text._Znwj:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_Znwj
-		R_AVM_FAR24	.text._Znwj+0x3c
+		R_AVM_FAR24	.text._Znwj+0x3b
 <L0>:
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -64,12 +64,12 @@ Disassembly of section .text._Znwj:
 		R_AVM_FAR24	std::get_new_handler()
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f1 77                 zext8	r7
+ 9f                    zext8	r7
  f0 69 c4              cmp32	q3, q1
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_Znwj
-		R_AVM_FAR24	.text._Znwj+0x40
+		R_AVM_FAR24	.text._Znwj+0x3f
 <L1>:
  ea                    callp	q2
  f1 20                 mov	r4, r0
@@ -99,7 +99,7 @@ Disassembly of section .text._Znwj:
 		R_AVM_PROG_LO16	std::bad_alloc::~bad_alloc()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::bad_alloc::~bad_alloc()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::bad_alloc
@@ -179,7 +179,7 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0xa2
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x9e
 <L0>:
  f4 b5                 dec16	r5
  f9 a0                 and	r5, r0
@@ -187,7 +187,7 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7e
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7b
 <L1>:
  f0 01 01              ldi8	r1, 0x1
  cc 02                 cmpi.s8	r4, 0x2
@@ -198,11 +198,11 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7e
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7b
 <L2>:
  f1 20                 mov	r4, r0
  f4 ac                 inc16	r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 0c                 add	r1, r4
  f1 21                 mov	r4, r1
  e3 00 00 00           callf	_ZnwjSt11align_val_t
@@ -212,7 +212,7 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x6b
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x69
 <L3>:
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -221,12 +221,12 @@ Disassembly of section .text._ZnwjSt11align_val_t:
 		R_AVM_FAR24	std::get_new_handler()
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f1 77                 zext8	r7
+ 9f                    zext8	r7
  f0 69 c4              cmp32	q3, q1
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7e
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7b
 <L4>:
  ea                    callp	q2
  f1 21                 mov	r4, r1
@@ -237,11 +237,11 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x4b
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x4a
 <L5>:
  a5                    xor	r5, r5
  f2 54                 sub	r5, r0
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  18                    add	r6, r4
  89                    and	r6, r5
  ee 9c 1e              st16	[r6-2], r4
@@ -250,7 +250,7 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0xdb
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0xd6
 <L6>:
  c0 03                 ldi8	r4, 0x3
  e3 00 00 00           callf	_ZnwjSt11align_val_t
@@ -265,7 +265,7 @@ Disassembly of section .text._ZnwjSt11align_val_t:
 		R_AVM_PROG_LO16	std::bad_alloc::~bad_alloc()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::bad_alloc::~bad_alloc()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::bad_alloc
@@ -287,7 +287,7 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0xdb
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0xd6
 <L7>:
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -296,12 +296,12 @@ Disassembly of section .text._ZnwjSt11align_val_t:
 		R_AVM_FAR24	std::get_new_handler()
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f1 77                 zext8	r7
+ 9f                    zext8	r7
  f0 69 c4              cmp32	q3, q1
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7e
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0x7b
 <L8>:
  ea                    callp	q2
  f1 20                 mov	r4, r0
@@ -312,7 +312,7 @@ Disassembly of section .text._ZnwjSt11align_val_t:
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZnwjSt11align_val_t
-		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0xbb
+		R_AVM_FAR24	.text._ZnwjSt11align_val_t+0xb7
 <L9>:
  d6 02                 adjsp	0x2
  b8                    pop16	r0

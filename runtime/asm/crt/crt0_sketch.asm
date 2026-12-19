@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 crt0_sketch.c
 00000000 l    d  .text._start	00000000 .text._start
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text._start	00000048 _start
+00000000 g     F .text._start	00000046 _start
 00000000         *UND*	00000000 __init_array_end
 00000000         *UND*	00000000 __init_array_start
 00000000         *UND*	00000000 setup
@@ -17,7 +17,7 @@ Disassembly of section .text._start:
 <_start>:
  d6 fe                 adjsp	-0x2
  a0                    xor	r4, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	__init_array_end
  c1 00                 ldi8	r5, 0x0
@@ -30,7 +30,7 @@ Disassembly of section .text._start:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_start
-		R_AVM_FAR24	.text._start+0x3c
+		R_AVM_FAR24	.text._start+0x3a
 <L0>:
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	__init_array_start
@@ -46,12 +46,12 @@ Disassembly of section .text._start:
  a5                    xor	r5, r5
  f7 62                 add32	q0, q2
  f2 68                 mov32	q2, q0
- f1 75                 zext8	r5
+ 95                    zext8	r5
  f0 69 84              cmp32	q2, q1
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_start
-		R_AVM_FAR24	.text._start+0x26
+		R_AVM_FAR24	.text._start+0x25
 <L1>:
  e3 00 00 00           callf	_start
 		R_AVM_RELAX	*ABS*
@@ -61,4 +61,4 @@ Disassembly of section .text._start:
 		R_AVM_FAR24	loop
  e2 00 00 00           jmpf	_start
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._start+0x40
+		R_AVM_FAR24	.text._start+0x3e

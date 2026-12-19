@@ -14,16 +14,16 @@ SYMBOL TABLE:
 00000003 l     O .data..L_MergedGlobals	00000006 (anonymous namespace)::tone_sequence
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text._ZN15ArduboyPlaytuneC2EPFbvE	00000007 ArduboyPlaytune::ArduboyPlaytune(bool (*)())
-00000000 g     F .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_	0000005a ArduboyPlaytune::playScore(unsigned int const AS1*, unsigned int const AS1*)
+00000000 g     F .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_	00000058 ArduboyPlaytune::playScore(unsigned int const AS1*, unsigned int const AS1*)
 00000000         *UND*	00000000 avm_tones_stop
 00000000         *UND*	00000000 avm_audio_get_volume
 00000000         *UND*	00000000 avm_tones_play
 00000000 g     F .text._ZN15ArduboyPlaytune9stopScoreEv	00000006 ArduboyPlaytune::stopScore()
 00000000 g     F .text._ZN15ArduboyPlaytune13closeChannelsEv	00000004 ArduboyPlaytune::closeChannels()
 00000000         *UND*	00000000 avm_audio_disable
-00000000 g     F .text._ZN15ArduboyPlaytune7playingEv	0000000c ArduboyPlaytune::playing()
+00000000 g     F .text._ZN15ArduboyPlaytune7playingEv	0000000b ArduboyPlaytune::playing()
 00000000         *UND*	00000000 avm_tones_playing
-00000000 g     F .text._ZN15ArduboyPlaytune4toneEjm	0000007e ArduboyPlaytune::tone(unsigned int, unsigned long)
+00000000 g     F .text._ZN15ArduboyPlaytune4toneEjm	0000007c ArduboyPlaytune::tone(unsigned int, unsigned long)
 00000000         *UND*	00000000 __avm_udivsi3
 00000000         *UND*	00000000 avm_tones_play_ram
 00000000 g     F .text._ZN15ArduboyPlaytuneC2EPFbvE	00000007 ArduboyPlaytune::ArduboyPlaytune(bool (*)())
@@ -62,25 +62,25 @@ Disassembly of section .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x37
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x35
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x37
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x35
 <L1>:
  e3 00 00 00           callf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x55
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x53
 <L2>:
  f1 73                 zext8	r3
  a0                    xor	r4, r4
@@ -95,7 +95,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x55
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x53
 <L3>:
  c0 01                 ldi8	r4, 0x1
  f2 6a                 mov32	q3, q0
@@ -134,7 +134,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune7playingEv:
 		R_AVM_FAR24	avm_tones_playing
  c1 03                 ldi8	r5, 0x3
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f8 0c                 cset.ne	r4
  ef                    ret
 
@@ -157,46 +157,46 @@ Disassembly of section .text._ZN15ArduboyPlaytune4toneEjm:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune4toneEjm
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x30
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x2e
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune4toneEjm
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x30
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x2e
 <L1>:
  e3 00 00 00           callf	_ZN15ArduboyPlaytune4toneEjm
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune4toneEjm
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x7a
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x78
 <L2>:
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune4toneEjm
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x48
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x46
 <L3>:
  f0 0e 1f              cmpi.s8	r2, 0x1f
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune4toneEjm
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x4d
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x4b
 <L4>:
  c4 ff 7f              ldi16	r4, 0x7fff
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune4toneEjm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x59
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x57
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune4toneEjm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x59
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune4toneEjm+0x57
  f1 2a                 mov	r6, r2
  af                    xor	r7, r7
  c4 40 42              ldi16	r4, 0x4240

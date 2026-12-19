@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 chrono_steady.cpp
 00000000 l    d  .text._ZNSt3__16chrono12steady_clock3nowEv	00000000 .text._ZNSt3__16chrono12steady_clock3nowEv
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text._ZNSt3__16chrono12steady_clock3nowEv	0000002f std::__1::chrono::steady_clock::now()
+00000000 g     F .text._ZNSt3__16chrono12steady_clock3nowEv	0000002d std::__1::chrono::steady_clock::now()
 00000000         *UND*	00000000 clock
 00000000         *UND*	00000000 __avm_muldi3
 
@@ -22,8 +22,8 @@ Disassembly of section .text._ZNSt3__16chrono12steady_clock3nowEv:
  d6 f8                 adjsp	-0x8
  c6 40 42              ldi16	r6, 0x4240
  c3 0f                 ldi8	r7, 0xf
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  aa                    xor	r6, r6
  af                    xor	r7, r7
  f4 52                 stsp16	[sp+0x4], r6

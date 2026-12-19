@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sqrt.c
 00000000 l    d  .text.csqrtf	00000000 .text.csqrtf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.csqrtf	00000247 csqrtf
+00000000 g     F .text.csqrtf	00000243 csqrtf
 00000000         *UND*	00000000 fabsf
 00000000         *UND*	00000000 sqrtf
 00000000         *UND*	00000000 copysignf
@@ -19,8 +19,8 @@ Disassembly of section .text.csqrtf:
  b1                    push16	r1
  b0                    push16	r0
  d6 ec                 adjsp	-0x14
- f4 48                 stsp16	[sp+0x2], r4
- f4 40                 stsp16	[sp+0x0], r4
+ 70                    stsp16	[sp+0x2], r4
+ 50                    stsp16	[sp+0x0], r4
  01                    mov	r4, r5
  c8 04                 addi.s8	r4, 0x4
  f0 6a c8              ld32	q3, [r4]
@@ -52,7 +52,7 @@ Disassembly of section .text.csqrtf:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x56
+		R_AVM_FAR24	.text.csqrtf+0x54
 <L0>:
  f2 30                 sub	r0, r0
  f0 05 80 7f           ldi16	r1, 0x7f80
@@ -60,7 +60,7 @@ Disassembly of section .text.csqrtf:
  f4 1b                 ldsp16	r7, [sp+0x6]
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x20c
+		R_AVM_FAR24	.text.csqrtf+0x20a
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  c6 00 ff              ldi16	r6, 0xff00
@@ -72,7 +72,7 @@ Disassembly of section .text.csqrtf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x8f
+		R_AVM_FAR24	.text.csqrtf+0x8d
 <L1>:
  f1 14                 mov	r2, r4
  aa                    xor	r6, r6
@@ -83,7 +83,7 @@ Disassembly of section .text.csqrtf:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0xd5
+		R_AVM_FAR24	.text.csqrtf+0xd3
 <L2>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -94,13 +94,13 @@ Disassembly of section .text.csqrtf:
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x4e
+		R_AVM_FAR24	.text.csqrtf+0x4c
 <L3>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0xef
+		R_AVM_FAR24	.text.csqrtf+0xed
  f2 68                 mov32	q2, q0
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
@@ -109,7 +109,7 @@ Disassembly of section .text.csqrtf:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x23d
+		R_AVM_FAR24	.text.csqrtf+0x239
 <L4>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -119,7 +119,7 @@ Disassembly of section .text.csqrtf:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0xfd
+		R_AVM_FAR24	.text.csqrtf+0xfb
 <L5>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -129,7 +129,7 @@ Disassembly of section .text.csqrtf:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x164
+		R_AVM_FAR24	.text.csqrtf+0x162
 <L6>:
  ff 04                 fneg	q0
  f2 68                 mov32	q2, q0
@@ -147,7 +147,7 @@ Disassembly of section .text.csqrtf:
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x20c
+		R_AVM_FAR24	.text.csqrtf+0x20a
  f0 30 08              ldsp16	r0, [sp+0x8]
  f0 31 0a              ldsp16	r1, [sp+0xa]
  f1 20                 mov	r4, r0
@@ -171,7 +171,7 @@ Disassembly of section .text.csqrtf:
  0d                    mov	r7, r5
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x20c
+		R_AVM_FAR24	.text.csqrtf+0x20a
  c6 c2 bd              ldi16	r6, 0xbdc2
  c7 f0 7c              ldi16	r7, 0x7cf0
  f4 30                 ldsp16	r4, [sp+0xc]
@@ -181,7 +181,7 @@ Disassembly of section .text.csqrtf:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x172
+		R_AVM_FAR24	.text.csqrtf+0x170
 <L7>:
  c6 c2 bd              ldi16	r6, 0xbdc2
  c7 f0 7c              ldi16	r7, 0x7cf0
@@ -191,7 +191,7 @@ Disassembly of section .text.csqrtf:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x172
+		R_AVM_FAR24	.text.csqrtf+0x170
 <L8>:
  c6 60 42              ldi16	r6, 0x4260
  c7 a2 0d              ldi16	r7, 0xda2
@@ -202,7 +202,7 @@ Disassembly of section .text.csqrtf:
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x22d
+		R_AVM_FAR24	.text.csqrtf+0x229
 <L9>:
  f2 69                 mov32	q2, q1
  f2 64                 mov32	q1, q0
@@ -213,7 +213,7 @@ Disassembly of section .text.csqrtf:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	csqrtf
-		R_AVM_FAR24	.text.csqrtf+0x21f
+		R_AVM_FAR24	.text.csqrtf+0x21b
 <L10>:
  aa                    xor	r6, r6
  c7 80 4b              ldi16	r7, 0x4b80
@@ -227,7 +227,7 @@ Disassembly of section .text.csqrtf:
  c7 80 39              ldi16	r7, 0x3980
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x189
+		R_AVM_FAR24	.text.csqrtf+0x187
  f4 30                 ldsp16	r4, [sp+0xc]
  f4 39                 ldsp16	r5, [sp+0xe]
  e3 00 00 00           callf	csqrtf
@@ -236,7 +236,7 @@ Disassembly of section .text.csqrtf:
  f2 62                 mov32	q0, q2
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x4e
+		R_AVM_FAR24	.text.csqrtf+0x4c
  aa                    xor	r6, r6
  c7 80 3e              ldi16	r7, 0x3e80
  f4 10                 ldsp16	r4, [sp+0x4]
@@ -257,7 +257,7 @@ Disassembly of section .text.csqrtf:
  e3 00 00 00           callf	csqrtf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	hypotf
- 2a                    sub	r6, r6
+ aa                    xor	r6, r6
  c7 00 3f              ldi16	r7, 0x3f00
  f2 63                 mov32	q0, q3
  ff 02                 fmul
@@ -318,11 +318,11 @@ Disassembly of section .text.csqrtf:
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  f2 62                 mov32	q0, q2
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f0 6b 08              st32	[r4], q0
  c8 04                 addi.s8	r4, 0x4
  f0 6b c8              st32	[r4], q3
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  d6 14                 adjsp	0x14
  b8                    pop16	r0
  b9                    pop16	r1
@@ -335,7 +335,7 @@ Disassembly of section .text.csqrtf:
  c7 80 3f              ldi16	r7, 0x3f80
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x189
+		R_AVM_FAR24	.text.csqrtf+0x187
  f2 64                 mov32	q1, q0
  f0 30 04              ldsp16	r0, [sp+0x4]
  f0 31 06              ldsp16	r1, [sp+0x6]
@@ -343,10 +343,10 @@ Disassembly of section .text.csqrtf:
  c7 80 3f              ldi16	r7, 0x3f80
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x189
- 2a                    sub	r6, r6
+		R_AVM_FAR24	.text.csqrtf+0x187
+ aa                    xor	r6, r6
  c7 c0 7f              ldi16	r7, 0x7fc0
  f2 63                 mov32	q0, q3
  e2 00 00 00           jmpf	csqrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.csqrtf+0x20c
+		R_AVM_FAR24	.text.csqrtf+0x20a

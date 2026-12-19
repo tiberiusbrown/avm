@@ -46,7 +46,7 @@ SYMBOL TABLE:
 00000000  w      *UND*	00000000 __avm_rtti_alias._ZTSSt13runtime_error
 00000000  w      *UND*	00000000 __avm_rtti_alias._ZTISt9exception
 00000000  w      *UND*	00000000 __avm_rtti_alias._ZTSSt9exception
-00000000 g     F .text._ZNSt11logic_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000056 std::logic_error::logic_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000 g     F .text._ZNSt11logic_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000055 std::logic_error::logic_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000 g     O .rodata._ZTVSt11logic_error	0000000f vtable for std::logic_error
 00000000         *UND*	00000000 operator new(unsigned int)
 00000000         *UND*	00000000 std::exception::~exception()
@@ -55,7 +55,7 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt11logic_errorC2ERKS_	0000001f std::logic_error::logic_error(std::logic_error const&)
 00000000 g     F .text._ZNSt11logic_erroraSERKS_	00000032 std::logic_error::operator=(std::logic_error const&)
 00000000         *UND*	00000000 operator delete(void*)
-00000000 g     F .text._ZNSt13runtime_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000056 std::runtime_error::runtime_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000 g     F .text._ZNSt13runtime_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000055 std::runtime_error::runtime_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000 g     O .rodata._ZTVSt13runtime_error	0000000f vtable for std::runtime_error
 00000000 g     F .text._ZNSt13runtime_errorC2EPKc	00000047 std::runtime_error::runtime_error(char const*)
 00000000 g     F .text._ZNSt13runtime_errorC2ERKS_	0000001f std::runtime_error::runtime_error(std::runtime_error const&)
@@ -74,7 +74,7 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt11range_errorD0Ev	00000036 std::range_error::~range_error()
 00000000 g     F .text._ZNSt14overflow_errorD0Ev	00000036 std::overflow_error::~overflow_error()
 00000000 g     F .text._ZNSt15underflow_errorD0Ev	00000036 std::underflow_error::~underflow_error()
-00000000 g     F .text._ZNSt3__121__throw_runtime_errorEPKc	00000038 std::__1::__throw_runtime_error(char const*)
+00000000 g     F .text._ZNSt3__121__throw_runtime_errorEPKc	00000037 std::__1::__throw_runtime_error(char const*)
 00000000         *UND*	00000000 __cxa_allocate_exception
 00000000 g     O .avm.rtti.type._ZTISt13runtime_error	00000009 typeinfo for std::runtime_error
 00000000         *UND*	00000000 __cxa_throw
@@ -105,10 +105,10 @@ SYMBOL TABLE:
 00000000 g     O .rodata._ZTVSt15underflow_error	0000000f vtable for std::underflow_error
 00000000 g     O .avm.rtti.type._ZTISt15underflow_error	00000009 typeinfo for std::underflow_error
 00000000 g     O .avm.rtti.name._ZTSSt15underflow_error	00000014 typeinfo name for std::underflow_error
-00000000 g     F .text._ZNSt11logic_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000056 std::logic_error::logic_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000 g     F .text._ZNSt11logic_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000055 std::logic_error::logic_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000 g     F .text._ZNSt11logic_errorC2EPKc	00000047 std::logic_error::logic_error(char const*)
 00000000 g     F .text._ZNSt11logic_errorC2ERKS_	0000001f std::logic_error::logic_error(std::logic_error const&)
-00000000 g     F .text._ZNSt13runtime_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000056 std::runtime_error::runtime_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000 g     F .text._ZNSt13runtime_errorC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE	00000055 std::runtime_error::runtime_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000 g     F .text._ZNSt13runtime_errorC2EPKc	00000047 std::runtime_error::runtime_error(char const*)
 00000000 g     F .text._ZNSt13runtime_errorC2ERKS_	0000001f std::runtime_error::runtime_error(std::runtime_error const&)
 00000000 g     F .text._ZNSt11logic_errorD2Ev	00000033 std::logic_error::~logic_error()
@@ -149,7 +149,7 @@ Disassembly of section .text._ZNSt11logic_errorC2ERKNSt3__112basic_stringIcNS0_1
  84                    and	r5, r4
  ed 92 24              ld16	r4, [r1+4]
  f4 a9                 inc16	r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 4c                 cmov.ne	r1, r4
  f1 21                 mov	r4, r1
  d7 1a                 sys	strlen
@@ -309,7 +309,7 @@ Disassembly of section .text._ZNSt13runtime_errorC2ERKNSt3__112basic_stringIcNS0
  84                    and	r5, r4
  ed 92 24              ld16	r4, [r1+4]
  f4 a9                 inc16	r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 4c                 cmov.ne	r1, r4
  f1 21                 mov	r4, r1
  d7 1a                 sys	strlen
@@ -911,7 +911,7 @@ Disassembly of section .text._ZNSt3__121__throw_runtime_errorEPKc:
 		R_AVM_PROG_LO16	std::runtime_error::~runtime_error()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::runtime_error::~runtime_error()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::runtime_error

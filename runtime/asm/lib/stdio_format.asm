@@ -6,9 +6,9 @@ SYMBOL TABLE:
 00000000 l    d  .text.vfprintf	00000000 .text.vfprintf
 00000000 l    d  .text.fprintf	00000000 .text.fprintf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.vfprintf	0000006a vfprintf
+00000000 g     F .text.vfprintf	00000069 vfprintf
 00000000         *UND*	00000000 __avm_errno
-00000000 g     F .text.fprintf	0000006d fprintf
+00000000 g     F .text.fprintf	0000006c fprintf
 
 Disassembly of section .text.vfprintf:
 
@@ -23,7 +23,7 @@ Disassembly of section .text.vfprintf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfprintf
-		R_AVM_FAR24	.text.vfprintf+0x4d
+		R_AVM_FAR24	.text.vfprintf+0x4c
 <L0>:
  ed 02 20              ld8u	r0, [r1+0]
  c3 22                 ldi8	r7, 0x22
@@ -32,7 +32,7 @@ Disassembly of section .text.vfprintf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfprintf
-		R_AVM_FAR24	.text.vfprintf+0x53
+		R_AVM_FAR24	.text.vfprintf+0x52
 <L1>:
  c3 c0                 ldi8	r7, 0xc0
  f9 e0                 and	r7, r0
@@ -40,13 +40,13 @@ Disassembly of section .text.vfprintf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfprintf
-		R_AVM_FAR24	.text.vfprintf+0x3c
+		R_AVM_FAR24	.text.vfprintf+0x3b
 <L2>:
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfprintf
-		R_AVM_FAR24	.text.vfprintf+0x59
+		R_AVM_FAR24	.text.vfprintf+0x58
 <L3>:
  c0 40                 ldi8	r4, 0x40
  f9 11                 or	r0, r4
@@ -57,20 +57,20 @@ Disassembly of section .text.vfprintf:
  d3 04                 brslt8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfprintf
-		R_AVM_FAR24	.text.vfprintf+0x66
+		R_AVM_FAR24	.text.vfprintf+0x65
 <L4>:
  c1 05                 ldi8	r5, 0x5
  e2 00 00 00           jmpf	vfprintf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.vfprintf+0x5b
+		R_AVM_FAR24	.text.vfprintf+0x5a
  c1 09                 ldi8	r5, 0x9
  e2 00 00 00           jmpf	vfprintf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.vfprintf+0x62
+		R_AVM_FAR24	.text.vfprintf+0x61
  c1 09                 ldi8	r5, 0x9
  e2 00 00 00           jmpf	vfprintf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.vfprintf+0x5b
+		R_AVM_FAR24	.text.vfprintf+0x5a
  c1 16                 ldi8	r5, 0x16
  c2 08                 ldi8	r6, 0x8
  f9 c1                 or	r6, r0
@@ -97,7 +97,7 @@ Disassembly of section .text.fprintf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fprintf
-		R_AVM_FAR24	.text.fprintf+0x51
+		R_AVM_FAR24	.text.fprintf+0x50
 <L0>:
  f5 34                 ld8u	r0, [r5]
  c3 22                 ldi8	r7, 0x22
@@ -106,7 +106,7 @@ Disassembly of section .text.fprintf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fprintf
-		R_AVM_FAR24	.text.fprintf+0x57
+		R_AVM_FAR24	.text.fprintf+0x56
 <L1>:
  c3 c0                 ldi8	r7, 0xc0
  f9 e0                 and	r7, r0
@@ -114,13 +114,13 @@ Disassembly of section .text.fprintf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fprintf
-		R_AVM_FAR24	.text.fprintf+0x41
+		R_AVM_FAR24	.text.fprintf+0x40
 <L2>:
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fprintf
-		R_AVM_FAR24	.text.fprintf+0x5d
+		R_AVM_FAR24	.text.fprintf+0x5c
 <L3>:
  c0 40                 ldi8	r4, 0x40
  f9 11                 or	r0, r4
@@ -130,20 +130,20 @@ Disassembly of section .text.fprintf:
  d3 04                 brslt8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fprintf
-		R_AVM_FAR24	.text.fprintf+0x68
+		R_AVM_FAR24	.text.fprintf+0x67
 <L4>:
  c2 05                 ldi8	r6, 0x5
  e2 00 00 00           jmpf	fprintf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fprintf+0x5f
+		R_AVM_FAR24	.text.fprintf+0x5e
  c2 09                 ldi8	r6, 0x9
  e2 00 00 00           jmpf	fprintf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fprintf+0x64
+		R_AVM_FAR24	.text.fprintf+0x63
  c2 09                 ldi8	r6, 0x9
  e2 00 00 00           jmpf	fprintf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fprintf+0x5f
+		R_AVM_FAR24	.text.fprintf+0x5e
  c2 16                 ldi8	r6, 0x16
  c3 08                 ldi8	r7, 0x8
  f9 e1                 or	r7, r0

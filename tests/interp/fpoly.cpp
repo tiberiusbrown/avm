@@ -196,9 +196,14 @@ struct harness {
         // blocking SPI reader, as the real reset path does during SPI setup.
         (void)cpu().ld(absim::reg::addr::SPSR);
         (void)cpu().ld(absim::reg::addr::SPDR);
-        asset(0, {0x41, 0x56, 0x4d, 1, 1});
+        // Version 6 used the previous primary opcodes. Give startup a valid
+        // entry point (0x0200) and data size (0) so only the version rejects it.
+        asset(0, {0x41, 0x56, 0x4d, 1, 6, 0x00, 0x02, 0x00, 0x00, 0x00});
         cpu().pc = uint16_t(sym("startup_read_header"));
-        tick(); until([&]{return cpu().pc == sym("startup_invalid_image");});
+        auto invalid = sym("startup_invalid_image");
+        auto enter = sym("startup_enter_image");
+        tick(); until([&]{return cpu().pc == invalid || cpu().pc == enter;});
+        require(cpu().pc == invalid, "startup accepted a runtime version 6 image");
     }
     // Direct execution of every short FF entry, including register aliases,
     // mixed/consecutive fetches and carry boundaries.

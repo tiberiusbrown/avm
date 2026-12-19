@@ -21,7 +21,7 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt10bad_typeidD0Ev	00000010 std::bad_typeid::~bad_typeid()
 00000000         *UND*	00000000 operator delete(void*, unsigned int)
 00000000 g     F .text._ZNKSt10bad_typeid4whatEv	00000004 std::bad_typeid::what() const
-00000000 g     F .text.unlikely.__cxa_bad_typeid	00000025 __cxa_bad_typeid
+00000000 g     F .text.unlikely.__cxa_bad_typeid	00000024 __cxa_bad_typeid
 00000000         *UND*	00000000 __cxa_allocate_exception
 00000000 g     O .avm.rtti.type._ZTISt10bad_typeid	00000009 typeinfo for std::bad_typeid
 00000000         *UND*	00000000 __cxa_throw
@@ -94,7 +94,7 @@ Disassembly of section .text.unlikely.__cxa_bad_typeid:
 		R_AVM_PROG_LO16	std::bad_typeid::~bad_typeid()
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	std::bad_typeid::~bad_typeid()
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 3b                 stsp8	[sp+0x2], r7
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::bad_typeid

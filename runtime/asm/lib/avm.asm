@@ -24,11 +24,11 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.avm_set_frame_rate	0000001c avm_set_frame_rate
 00000000 g     F .text.avm_set_frame_duration	00000011 avm_set_frame_duration
-00000000 g     F .text.avm_wait_frame	00000026 avm_wait_frame
-00000000 g     F .text.avm_next_frame	00000041 avm_next_frame
+00000000 g     F .text.avm_wait_frame	00000025 avm_wait_frame
+00000000 g     F .text.avm_next_frame	0000003f avm_next_frame
 00000000 g     F .text.avm_poll_buttons	0000000f avm_poll_buttons
-00000000 g     F .text.avm_just_pressed	00000014 avm_just_pressed
-00000000 g     F .text.avm_just_released	00000014 avm_just_released
+00000000 g     F .text.avm_just_pressed	00000012 avm_just_pressed
+00000000 g     F .text.avm_just_released	00000012 avm_just_released
 00000000 g     F .text.avm_init_random_seed	0000000e avm_init_random_seed
 00000000 g     F .text.avm_set_random_seed	0000000c avm_set_random_seed
 00000000 g     F .text.avm_random	00000015 avm_random
@@ -72,14 +72,14 @@ Disassembly of section .text.avm_wait_frame:
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  08                    mov	r6, r4
  29                    sub	r6, r5
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  39                    cmp	r6, r5
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_wait_frame
-		R_AVM_FAR24	.text.avm_wait_frame+0x1b
+		R_AVM_FAR24	.text.avm_wait_frame+0x1a
 <L0>:
  d7 2a                 sys	idle
  e2 00 00 00           jmpf	avm_wait_frame
@@ -106,30 +106,30 @@ Disassembly of section .text.avm_next_frame:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	avm_next_frame
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_next_frame+0x3c
+		R_AVM_FAR24	.text.avm_next_frame+0x3a
  d7 02                 sys	millis
  f0 46 00 00           ldm8u	r6, [0x0]
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  04                    mov	r5, r4
  26                    sub	r5, r6
  0d                    mov	r7, r5
- f1 77                 zext8	r7
+ 9f                    zext8	r7
  f0 46 00 00           ldm8u	r6, [0x0]
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  3e                    cmp	r7, r6
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_next_frame
-		R_AVM_FAR24	.text.avm_next_frame+0x36
+		R_AVM_FAR24	.text.avm_next_frame+0x34
 <L1>:
  a0                    xor	r4, r4
  f4 ad                 inc16	r5
- f1 75                 zext8	r5
+ 95                    zext8	r5
  36                    cmp	r5, r6
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_next_frame
-		R_AVM_FAR24	.text.avm_next_frame+0x40
+		R_AVM_FAR24	.text.avm_next_frame+0x3e
 <L2>:
  d7 2a                 sys	idle
  ef                    ret
@@ -161,9 +161,9 @@ Disassembly of section .text.avm_just_pressed:
  f0 46 00 00           ldm8u	r6, [0x0]
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x4
  88                    and	r6, r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  f8 06                 cset.eq	r6
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f8 0c                 cset.ne	r4
  82                    and	r4, r6
  ef                    ret
@@ -177,9 +177,9 @@ Disassembly of section .text.avm_just_released:
  f0 46 00 00           ldm8u	r6, [0x0]
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x4
  88                    and	r6, r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  f8 0e                 cset.ne	r6
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f8 04                 cset.eq	r4
  82                    and	r4, r6
  ef                    ret

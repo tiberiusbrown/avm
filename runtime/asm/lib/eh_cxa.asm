@@ -12,7 +12,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.__avm_eh_rethrow_primary	00000000 .text.__avm_eh_rethrow_primary
 00000000 l    d  .text.__avm_eh_resume	00000000 .text.__avm_eh_resume
 00000000 l    d  .text.__cxa_begin_catch	00000000 .text.__cxa_begin_catch
-00000000 l     F .text.catch_object	000000e1 catch_object
+00000000 l     F .text.catch_object	000000df catch_object
 00000000 l    d  .text.catch_object	00000000 .text.catch_object
 00000000 l    d  .text.__cxa_get_exception_ptr	00000000 .text.__cxa_get_exception_ptr
 00000000 l    d  .text.__cxa_end_catch	00000000 .text.__cxa_end_catch
@@ -32,21 +32,21 @@ SYMBOL TABLE:
 00000000 g     F .text.__cxa_free_exception	00000006 __cxa_free_exception
 00000000         *UND*	00000000 free
 00000000 g     F .text.__cxa_init_primary_exception	00000037 __cxa_init_primary_exception
-00000000 g     F .text.__avm_eh_throw	000000c9 __avm_eh_throw
+00000000 g     F .text.__avm_eh_throw	000000c6 __avm_eh_throw
 00000000         *UND*	00000000 avm_eh_open_exception
 00000000         *UND*	00000000 avm_eh_find_handler
 00000000         *UND*	00000000 __avm_eh_install_context
 00000000         *UND*	00000000 avm_eh_prepare_next
 00000000 g     F .text.__avm_eh_rethrow_header	0000001c __avm_eh_rethrow_header
-00000000 g     F .text.__avm_eh_rethrow	000000c1 __avm_eh_rethrow
-00000000 g     F .text.__avm_eh_rethrow_primary	00000032 __avm_eh_rethrow_primary
-00000000 g     F .text.__avm_eh_resume	00000073 __avm_eh_resume
+00000000 g     F .text.__avm_eh_rethrow	000000be __avm_eh_rethrow
+00000000 g     F .text.__avm_eh_rethrow_primary	00000031 __avm_eh_rethrow_primary
+00000000 g     F .text.__avm_eh_resume	00000072 __avm_eh_resume
 00000000 g     F .text.__cxa_begin_catch	0000003b __cxa_begin_catch
 00000000 g     F .text.__cxa_get_exception_ptr	0000001e __cxa_get_exception_ptr
-00000000 g     F .text.__cxa_end_catch	00000099 __cxa_end_catch
+00000000 g     F .text.__cxa_end_catch	00000097 __cxa_end_catch
 00000000 g     F .text.__cxa_current_primary_exception	00000030 __cxa_current_primary_exception
 00000000 g     F .text.__cxa_increment_exception_refcount	0000001d __cxa_increment_exception_refcount
-00000000 g     F .text.__cxa_decrement_exception_refcount	00000056 __cxa_decrement_exception_refcount
+00000000 g     F .text.__cxa_decrement_exception_refcount	00000055 __cxa_decrement_exception_refcount
 00000000 g     F .text.__cxa_uncaught_exceptions	00000009 __cxa_uncaught_exceptions
 00000000 g     F .text.__gxx_personality_v0	00000004 __gxx_personality_v0
 00000000 g     O .rodata._ZTVN10__cxxabiv123__fundamental_type_infoE	00000009 vtable for __cxxabiv1::__fundamental_type_info
@@ -172,7 +172,7 @@ Disassembly of section .text.__avm_eh_throw:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0x53
+		R_AVM_FAR24	.text.__avm_eh_throw+0x51
 <L0>:
  a5                    xor	r5, r5
  ee a8 50              st8	[r4+48], r5
@@ -183,7 +183,7 @@ Disassembly of section .text.__avm_eh_throw:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0x53
+		R_AVM_FAR24	.text.__avm_eh_throw+0x51
 <L1>:
  f4 ad                 inc16	r5
  ee b8 53              st16	[r4+51], r5
@@ -193,11 +193,11 @@ Disassembly of section .text.__avm_eh_throw:
  e3 00 00 00           callf	__avm_eh_throw
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_eh_open_exception
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0x53
+		R_AVM_FAR24	.text.__avm_eh_throw+0x51
 <L2>:
  f1 2c                 mov	r7, r0
  f1 17                 mov	r2, r7
@@ -210,11 +210,11 @@ Disassembly of section .text.__avm_eh_throw:
  e3 00 00 00           callf	__avm_eh_throw
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_eh_find_handler
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0x57
+		R_AVM_FAR24	.text.__avm_eh_throw+0x55
 <L3>:
  e3 00 00 00           callf	__avm_eh_throw
 		R_AVM_RELAX	*ABS*
@@ -225,7 +225,7 @@ Disassembly of section .text.__avm_eh_throw:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0x78
+		R_AVM_FAR24	.text.__avm_eh_throw+0x76
 <L4>:
  03                    mov	r4, r7
  f1 26                 mov	r5, r2
@@ -247,19 +247,19 @@ Disassembly of section .text.__avm_eh_throw:
  e3 00 00 00           callf	__avm_eh_throw
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_eh_prepare_next
- f1 74                 zext8	r4
+ 90                    zext8	r4
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0xac
+		R_AVM_FAR24	.text.__avm_eh_throw+0xa9
 <L5>:
  cc 01                 cmpi.s8	r4, 0x1
  f1 20                 mov	r4, r0
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0x53
+		R_AVM_FAR24	.text.__avm_eh_throw+0x51
 <L6>:
  ed a8 34              ld8u	r5, [r4+20]
  c2 80                 ldi8	r6, 0x80
@@ -277,7 +277,7 @@ Disassembly of section .text.__avm_eh_throw:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_throw
-		R_AVM_FAR24	.text.__avm_eh_throw+0x53
+		R_AVM_FAR24	.text.__avm_eh_throw+0x51
 <L7>:
  ed c8 34              ld8u	r6, [r4+20]
  c3 80                 ldi8	r7, 0x80
@@ -321,13 +321,13 @@ Disassembly of section .text.__avm_eh_rethrow:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa8
 <L0>:
  31                    cmp	r4, r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa8
 <L1>:
  f0 55 00 00           ldm16	r5, [0x0]
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
@@ -336,13 +336,13 @@ Disassembly of section .text.__avm_eh_rethrow:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa8
 <L2>:
  f6 2d                 tst16	r5
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa8
 <L3>:
  04                    mov	r5, r4
  c9 21                 addi.s8	r5, 0x21
@@ -367,21 +367,21 @@ Disassembly of section .text.__avm_eh_rethrow:
  e3 00 00 00           callf	__avm_eh_rethrow
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_eh_open_exception
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa8
 <L4>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	__avm_eh_rethrow
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_eh_find_handler
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa8
 <L5>:
  f1 2c                 mov	r7, r0
  ee 2e 34              st8	[r7+20], r1
@@ -393,18 +393,18 @@ Disassembly of section .text.__avm_eh_rethrow:
  e3 00 00 00           callf	__avm_eh_rethrow
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_eh_prepare_next
- f1 74                 zext8	r4
+ 90                    zext8	r4
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa0
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0x9d
 <L6>:
  cc 01                 cmpi.s8	r4, 0x1
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xa8
 <L7>:
  ed a0 34              ld8u	r5, [r0+20]
  c2 80                 ldi8	r6, 0x80
@@ -422,7 +422,7 @@ Disassembly of section .text.__avm_eh_rethrow:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow
-		R_AVM_FAR24	.text.__avm_eh_rethrow+0xaf
+		R_AVM_FAR24	.text.__avm_eh_rethrow+0xac
 <L8>:
  e3 00 00 00           callf	__avm_eh_rethrow
 		R_AVM_RELAX	*ABS*
@@ -468,7 +468,7 @@ Disassembly of section .text.__avm_eh_rethrow_primary:
  e3 00 00 00           callf	__avm_eh_rethrow_primary
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_eh_rethrow
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_rethrow_primary
@@ -487,13 +487,13 @@ Disassembly of section .text.__avm_eh_resume:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_resume
-		R_AVM_FAR24	.text.__avm_eh_resume+0x5f
+		R_AVM_FAR24	.text.__avm_eh_resume+0x5e
 <L0>:
  31                    cmp	r4, r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_resume
-		R_AVM_FAR24	.text.__avm_eh_resume+0x5f
+		R_AVM_FAR24	.text.__avm_eh_resume+0x5e
 <L1>:
  ed a8 34              ld8u	r5, [r4+20]
  c2 7f                 ldi8	r6, 0x7f
@@ -502,7 +502,7 @@ Disassembly of section .text.__avm_eh_resume:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_resume
-		R_AVM_FAR24	.text.__avm_eh_resume+0x5f
+		R_AVM_FAR24	.text.__avm_eh_resume+0x5e
 <L2>:
  c2 81                 ldi8	r6, 0x81
  86                    and	r5, r6
@@ -511,19 +511,19 @@ Disassembly of section .text.__avm_eh_resume:
  e3 00 00 00           callf	__avm_eh_resume
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_eh_prepare_next
- f1 74                 zext8	r4
+ 90                    zext8	r4
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_resume
-		R_AVM_FAR24	.text.__avm_eh_resume+0x52
+		R_AVM_FAR24	.text.__avm_eh_resume+0x51
 <L3>:
  cc 01                 cmpi.s8	r4, 0x1
  f1 20                 mov	r4, r0
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_resume
-		R_AVM_FAR24	.text.__avm_eh_resume+0x5f
+		R_AVM_FAR24	.text.__avm_eh_resume+0x5e
 <L4>:
  ed a8 34              ld8u	r5, [r4+20]
  c2 80                 ldi8	r6, 0x80
@@ -541,7 +541,7 @@ Disassembly of section .text.__avm_eh_resume:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_eh_resume
-		R_AVM_FAR24	.text.__avm_eh_resume+0x63
+		R_AVM_FAR24	.text.__avm_eh_resume+0x62
 <L5>:
  e3 00 00 00           callf	__avm_eh_resume
 		R_AVM_RELAX	*ABS*
@@ -606,11 +606,11 @@ Disassembly of section .text.catch_object:
  d6 f8                 adjsp	-0x8
  04                    mov	r5, r4
  ed ea 50              ld8u	r7, [r5+48]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0x3f
+		R_AVM_FAR24	.text.catch_object+0x3e
 <L0>:
  f1 05                 mov	r0, r5
  f0 08 2d              addi.s8	r0, 0x2d
@@ -620,19 +620,19 @@ Disassembly of section .text.catch_object:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0x89
+		R_AVM_FAR24	.text.catch_object+0x88
 <L1>:
  cf 02                 cmpi.s8	r7, 0x2
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0x68
+		R_AVM_FAR24	.text.catch_object+0x67
 <L2>:
  cf 03                 cmpi.s8	r7, 0x3
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xdd
+		R_AVM_FAR24	.text.catch_object+0xdb
 <L3>:
  a5                    xor	r5, r5
  c2 03                 ldi8	r6, 0x3
@@ -642,20 +642,20 @@ Disassembly of section .text.catch_object:
 		R_AVM_FAR24	memset
  e2 00 00 00           jmpf	catch_object
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.catch_object+0xd4
+		R_AVM_FAR24	.text.catch_object+0xd2
  ed 9a 43              ld16	r4, [r5+35]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0x54
+		R_AVM_FAR24	.text.catch_object+0x53
 <L4>:
  ed da 32              ld16	r6, [r5+18]
  32                    cmp	r4, r6
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xdd
+		R_AVM_FAR24	.text.catch_object+0xdb
 <L5>:
  14                    add	r5, r4
  c9 35                 addi.s8	r5, 0x35
@@ -665,25 +665,25 @@ Disassembly of section .text.catch_object:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xdd
+		R_AVM_FAR24	.text.catch_object+0xdb
 <L6>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	catch_object
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.catch_object+0xd4
+		R_AVM_FAR24	.text.catch_object+0xd2
  ed fa 32              ld16	r7, [r5+18]
  cf 03                 cmpi.s8	r7, 0x3
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xdd
+		R_AVM_FAR24	.text.catch_object+0xdb
 <L7>:
  ed ba 43              ld16	r5, [r5+35]
  f6 2d                 tst16	r5
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xdd
+		R_AVM_FAR24	.text.catch_object+0xdb
 <L8>:
  f1 20                 mov	r4, r0
  06                    mov	r5, r6
@@ -691,13 +691,13 @@ Disassembly of section .text.catch_object:
  d7 0f                 sys	memcpy
  e2 00 00 00           jmpf	catch_object
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.catch_object+0xd4
+		R_AVM_FAR24	.text.catch_object+0xd2
  ed fa 32              ld16	r7, [r5+18]
  cf 02                 cmpi.s8	r7, 0x2
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xdd
+		R_AVM_FAR24	.text.catch_object+0xdb
 <L9>:
  a0                    xor	r4, r4
  f5 49                 ld16	r1, [r6]
@@ -707,7 +707,7 @@ Disassembly of section .text.catch_object:
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xcb
+		R_AVM_FAR24	.text.catch_object+0xc9
 <L10>:
  f1 11                 mov	r2, r1
  f2 4b                 sub	r3, r3
@@ -721,12 +721,12 @@ Disassembly of section .text.catch_object:
  d2 04                 brult8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xdd
+		R_AVM_FAR24	.text.catch_object+0xdb
 <L11>:
  f4 52                 stsp16	[sp+0x4], r6
  0b                    mov	r6, r7
  fa 58                 lsl16i	r6, 0x8
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f4 10                 ldsp16	r4, [sp+0x4]
  fa 78                 lsr16i	r4, 0x8
  0c                    mov	r7, r4
@@ -782,28 +782,28 @@ Disassembly of section .text.__cxa_end_catch:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x95
+		R_AVM_FAR24	.text.__cxa_end_catch+0x93
 <L0>:
  ed 80 34              ld8u	r4, [r0+20]
  f6 44                 sext8	r4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x4a
+		R_AVM_FAR24	.text.__cxa_end_catch+0x49
 <L1>:
  cc 02                 cmpi.s8	r4, 0x2
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x95
+		R_AVM_FAR24	.text.__cxa_end_catch+0x93
 <L2>:
  ed 90 53              ld16	r4, [r0+51]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x95
+		R_AVM_FAR24	.text.__cxa_end_catch+0x93
 <L3>:
  ed b0 51              ld16	r5, [r0+49]
  f0 5d 00 00           stm16	[0x0], r5
@@ -816,7 +816,7 @@ Disassembly of section .text.__cxa_end_catch:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x76
+		R_AVM_FAR24	.text.__cxa_end_catch+0x74
 <L4>:
  ee a0 34              st8	[r0+20], r5
  b8                    pop16	r0
@@ -827,18 +827,18 @@ Disassembly of section .text.__cxa_end_catch:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x95
+		R_AVM_FAR24	.text.__cxa_end_catch+0x93
 <L5>:
  c1 7f                 ldi8	r5, 0x7f
  81                    and	r4, r5
  04                    mov	r5, r4
  c9 fd                 addi.s8	r5, -0x3
- f1 75                 zext8	r5
+ 95                    zext8	r5
  cd 02                 cmpi.s8	r5, 0x2
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x95
+		R_AVM_FAR24	.text.__cxa_end_catch+0x93
 <L6>:
  ed b0 51              ld16	r5, [r0+49]
  f0 5d 00 00           stm16	[0x0], r5
@@ -858,7 +858,7 @@ Disassembly of section .text.__cxa_end_catch:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_end_catch
-		R_AVM_FAR24	.text.__cxa_end_catch+0x8d
+		R_AVM_FAR24	.text.__cxa_end_catch+0x8b
 <L7>:
  f1 20                 mov	r4, r0
  c8 35                 addi.s8	r4, 0x35
@@ -941,14 +941,14 @@ Disassembly of section .text.__cxa_decrement_exception_refcount:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_decrement_exception_refcount
-		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x4e
+		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x4d
 <L0>:
  ed b8 1e              ld16	r5, [r4-2]
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_decrement_exception_refcount
-		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x52
+		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x51
 <L1>:
  f4 b5                 dec16	r5
  ee b8 1e              st16	[r4-2], r5
@@ -956,16 +956,16 @@ Disassembly of section .text.__cxa_decrement_exception_refcount:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_decrement_exception_refcount
-		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x4e
+		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x4d
 <L2>:
  04                    mov	r5, r4
  c9 df                 addi.s8	r5, -0x21
  45                    ld8u	r5, [r5]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_decrement_exception_refcount
-		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x52
+		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x51
 <L3>:
  f1 04                 mov	r0, r4
  f0 08 cb              addi.s8	r0, -0x35
@@ -979,7 +979,7 @@ Disassembly of section .text.__cxa_decrement_exception_refcount:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__cxa_decrement_exception_refcount
-		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x48
+		R_AVM_FAR24	.text.__cxa_decrement_exception_refcount+0x47
 <L4>:
  eb                    callp	q3
  f1 20                 mov	r4, r0

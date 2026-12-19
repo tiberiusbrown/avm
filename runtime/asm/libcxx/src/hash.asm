@@ -11,7 +11,7 @@ SYMBOL TABLE:
 00000000 l    d  .flash._ZNSt3__112_GLOBAL__N_17indicesE	00000000 .flash._ZNSt3__112_GLOBAL__N_17indicesE
 00000000 l    d  .flash._ZNSt3__112_GLOBAL__N_110incrementsE	00000000 .flash._ZNSt3__112_GLOBAL__N_110incrementsE
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text._ZNSt3__112__next_primeEj	00000105 std::__1::__next_prime(unsigned int)
+00000000 g     F .text._ZNSt3__112__next_primeEj	00000103 std::__1::__next_prime(unsigned int)
 
 Disassembly of section .text._ZNSt3__112__next_primeEj:
 
@@ -164,9 +164,9 @@ Disassembly of section .text._ZNSt3__112__next_primeEj:
 		R_AVM_DATA16	.flash._ZNSt3__112_GLOBAL__N_17indicesE
  11                    add	r4, r5
  f8 05                 cset.eq	r5
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  19                    add	r6, r5
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  06                    mov	r5, r6
  c2 d2                 ldi8	r6, 0xd2
  fe 2e                 mul16	r5, r6

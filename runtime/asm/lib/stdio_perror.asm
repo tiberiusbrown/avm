@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 stdio_perror.c
 00000000 l    d  .text.perror	00000000 .text.perror
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.perror	0000005b perror
+00000000 g     F .text.perror	0000005a perror
 00000000         *UND*	00000000 __avm_errno
 00000000         *UND*	00000000 strerror
 00000000         *UND*	00000000 __avm_stderr
@@ -30,14 +30,14 @@ Disassembly of section .text.perror:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	perror
-		R_AVM_FAR24	.text.perror+0x41
+		R_AVM_FAR24	.text.perror+0x40
 <L0>:
  49                    ld8u	r6, [r5]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	perror
-		R_AVM_FAR24	.text.perror+0x41
+		R_AVM_FAR24	.text.perror+0x40
 <L1>:
  f0 05 00 00           ldi16	r1, 0x0
 		R_AVM_DATA16	__avm_stderr

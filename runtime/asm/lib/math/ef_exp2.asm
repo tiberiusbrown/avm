@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_exp2.c
 00000000 l    d  .text.exp2f	00000000 .text.exp2f
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.exp2f	000000f2 exp2f
+00000000 g     F .text.exp2f	000000f0 exp2f
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.exp2f:
@@ -23,21 +23,21 @@ Disassembly of section .text.exp2f:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	exp2f
-		R_AVM_FAR24	.text.exp2f+0x9f
+		R_AVM_FAR24	.text.exp2f+0x9d
 <L0>:
  c7 00 43              ldi16	r7, 0x4300
  3b                    cmp	r6, r7
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	exp2f
-		R_AVM_FAR24	.text.exp2f+0xc6
+		R_AVM_FAR24	.text.exp2f+0xc4
 <L1>:
  c7 16 c3              ldi16	r7, 0xc316
  3b                    cmp	r6, r7
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	exp2f
-		R_AVM_FAR24	.text.exp2f+0xd4
+		R_AVM_FAR24	.text.exp2f+0xd2
 <L2>:
  c6 00 80              ldi16	r6, 0x8000
  89                    and	r6, r5
@@ -50,7 +50,7 @@ Disassembly of section .text.exp2f:
  f2 62                 mov32	q0, q2
  ff 00                 fadd
  ff 0e                 ftos16
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  ff 0c                 s16tof
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -59,19 +59,19 @@ Disassembly of section .text.exp2f:
  ff 15 05 66 01 1d 3c 23 fe 64 3d bc 01 76 3e 96 70 31 3f 00 00 80 3f  fpoly	5, 0.00958285294, 0.0559064262, 0.240240991, 0.693124175, 1.0
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  cd 83                 cmpi.s8	r5, -0x7d
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	exp2f
-		R_AVM_FAR24	.text.exp2f+0x78
+		R_AVM_FAR24	.text.exp2f+0x76
 <L3>:
  fa 47                 lsl16i	r5, 0x7
  a0                    xor	r4, r4
  f7 6b                 add32	q2, q3
  e2 00 00 00           jmpf	exp2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.exp2f+0x99
+		R_AVM_FAR24	.text.exp2f+0x97
  fa 47                 lsl16i	r5, 0x7
  c4 00 32              ldi16	r4, 0x3200
  11                    add	r4, r5
@@ -90,7 +90,7 @@ Disassembly of section .text.exp2f:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	exp2f
-		R_AVM_FAR24	.text.exp2f+0xe8
+		R_AVM_FAR24	.text.exp2f+0xe6
 <L4>:
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -101,13 +101,13 @@ Disassembly of section .text.exp2f:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	exp2f
-		R_AVM_FAR24	.text.exp2f+0xe0
+		R_AVM_FAR24	.text.exp2f+0xde
 <L5>:
  f5 2e                 cmp	r7, r2
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	exp2f
-		R_AVM_FAR24	.text.exp2f+0xe0
+		R_AVM_FAR24	.text.exp2f+0xde
 <L6>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -120,7 +120,7 @@ Disassembly of section .text.exp2f:
  07                    mov	r5, r7
  e2 00 00 00           jmpf	exp2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.exp2f+0x99
+		R_AVM_FAR24	.text.exp2f+0x97
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -128,7 +128,7 @@ Disassembly of section .text.exp2f:
  c5 80 7f              ldi16	r5, 0x7f80
  e2 00 00 00           jmpf	exp2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.exp2f+0x99
+		R_AVM_FAR24	.text.exp2f+0x97
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -136,16 +136,16 @@ Disassembly of section .text.exp2f:
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	exp2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.exp2f+0x99
+		R_AVM_FAR24	.text.exp2f+0x97
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
  e2 00 00 00           jmpf	exp2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.exp2f+0x99
+		R_AVM_FAR24	.text.exp2f+0x97
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	exp2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.exp2f+0x99
+		R_AVM_FAR24	.text.exp2f+0x97

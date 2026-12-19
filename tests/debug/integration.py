@@ -392,16 +392,16 @@ RELAX_VARIABLE_STOPS = (
     ("main", 0x0b, (("input", 6, "0x"),
              ("*(volatile unsigned char *)$sp", 6, None))),
     ("relax_debug_outer", 0x06, (("seed", 6, "r0"),)),
-    ("relax_debug_outer", 0x32, (("seed", 6, "r0"), ("mixed", 5, "r1"))),
-    ("relax_debug_outer", 0x46, (("scaled", 12, "r3"),)),
-    ("relax_debug_outer", 0x53, (("a", 17, "r1"), ("b", 6, "r0"))),
-    ("relax_debug_outer", 0x64, (("total", 17, "r1"), ("tail", 23, "r0"))),
+    ("relax_debug_outer", 0x30, (("seed", 6, "r0"), ("mixed", 5, "r1"))),
+    ("relax_debug_outer", 0x44, (("scaled", 12, "r3"),)),
+    ("relax_debug_outer", 0x4f, (("a", 17, "r1"), ("b", 6, "r0"))),
+    ("relax_debug_outer", 0x5f, (("total", 17, "r1"), ("tail", 23, "r0"))),
     ("relax_debug_base_outer", 0x00, (("seed", 6, "r4"),)),
     ("relax_debug_base_outer", 0x06, (("seed", 6, "r0"),)),
     ("relax_debug_base_outer", 0x0f, (("folded", 7, "r2"), ("a", 6, "r0"))),
-    ("relax_debug_base_outer", 0x1c, (("seed", 6, "r0"), ("first", 7, "r2"))),
-    ("relax_debug_base_outer", 0x23, (("folded", 13, "r0"),)),
-    ("relax_debug_base_outer", 0x32, (("second", 13, "r0"),)),
+    ("relax_debug_base_outer", 0x1b, (("seed", 6, "r0"), ("first", 7, "r2"))),
+    ("relax_debug_base_outer", 0x22, (("folded", 13, "r0"),)),
+    ("relax_debug_base_outer", 0x31, (("second", 13, "r0"),)),
 )
 
 
@@ -647,26 +647,19 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix="lldb-abi-", dir=work) as raw:
         contents = bytearray(c_image.read_bytes())
-        require(int.from_bytes(contents[36:40], "little") == 3,
+        require(int.from_bytes(contents[36:40], "little") == 4,
                 "the debugger fixture must use the current ELF ABI")
-        legacy = Path(raw) / "legacy.elf"
-        contents[36:40] = (2).to_bytes(4, "little")
-        legacy.write_bytes(contents)
-        _, records = lldb(executable, legacy, "breakpoint set --name main",
-                          "run", "avm stop")
-        require(records[-1]["reason"] == "breakpoint",
-                "a linked V2 executable must still run")
-
-        incompatible = Path(raw) / "wrong-abi.elf"
-        contents[36:40] = (1).to_bytes(4, "little")
-        incompatible.write_bytes(contents)
-        rejected = subprocess.run(
-            [str(executable), "--batch", "-o", "run", str(incompatible)],
-            text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            timeout=15)
-        require(rejected.returncode != 0 and
-                "not a valid executable" in rejected.stdout,
-                "LLDB accepted an incompatible AVM ELF ABI")
+        for abi in (1, 2, 3):
+            incompatible = Path(raw) / "wrong-abi.elf"
+            contents[36:40] = abi.to_bytes(4, "little")
+            incompatible.write_bytes(contents)
+            rejected = subprocess.run(
+                [str(executable), "--batch", "-o", "run", str(incompatible)],
+                text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                timeout=15)
+            require(rejected.returncode != 0 and
+                    "not a valid executable" in rejected.stdout,
+                    f"LLDB accepted incompatible AVM ELF ABI {abi}")
 
     output, records = lldb(
         executable, c_image,
@@ -753,7 +746,7 @@ def main():
         "frame variable -f x pair.left", "frame variable -f x pair.right",
         "expr pair.left + pair.right", "expr (unsigned)program_pointer[0]",
         "continue", on_crash=("avm stop",))
-    require("0x00010108" in output and "DebugPair" in output and
+    require(re.search(r"frame #0: 0x000101[0-9a-f]{2} .*`debug_far", output) and "DebugPair" in output and
             "`main" in output and "ldp8u" in output,
             "far C++ code, types, or unwind unavailable")
     require("program_pointer = 0x011000" in output and

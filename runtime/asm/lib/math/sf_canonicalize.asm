@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_canonicalize.c
 00000000 l    d  .text.canonicalizef	00000000 .text.canonicalizef
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.canonicalizef	00000034 canonicalizef
+00000000 g     F .text.canonicalizef	00000032 canonicalizef
 
 Disassembly of section .text.canonicalizef:
 
@@ -15,7 +15,7 @@ Disassembly of section .text.canonicalizef:
  b1                    push16	r1
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 6a ca              ld32	q3, [r5]
  c1 40                 ldi8	r5, 0x40
  97                    or	r5, r7
@@ -28,7 +28,7 @@ Disassembly of section .text.canonicalizef:
  f0 69 04              cmp32	q0, q1
  fc 36                 cmov.ult	r6, r6
  fc 3d                 cmov.ult	r7, r5
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 6b c8              st32	[r4], q3
  a0                    xor	r4, r4
  d6 02                 adjsp	0x2

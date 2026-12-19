@@ -22,16 +22,16 @@ SYMBOL TABLE:
 00000000 l    d  .text.strcpy_P	00000000 .text.strcpy_P
 00000000 l    d  .text.strcat_P	00000000 .text.strcat_P
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.memchr_P	0000003b memchr_P
-00000000 g     F .text.strchr_P	00000024 strchr_P
-00000000 g     F .text.strrchr_P	00000025 strrchr_P
-00000000 g     F .text.strnlen_P	0000002f strnlen_P
+00000000 g     F .text.memchr_P	00000039 memchr_P
+00000000 g     F .text.strchr_P	00000021 strchr_P
+00000000 g     F .text.strrchr_P	00000022 strrchr_P
+00000000 g     F .text.strnlen_P	0000002e strnlen_P
 00000000 g     F .text.strncmp_P	00000038 strncmp_P
-00000000 g     F .text.strstr_P	0000005a strstr_P
-00000000 g     F .text.strspn_P	00000068 strspn_P
-00000000 g     F .text.strcspn_P	00000060 strcspn_P
-00000000 g     F .text.strpbrk_P	00000071 strpbrk_P
-00000000 g     F .text.strtok_rP	000000dd strtok_rP
+00000000 g     F .text.strstr_P	00000058 strstr_P
+00000000 g     F .text.strspn_P	00000061 strspn_P
+00000000 g     F .text.strcspn_P	0000005a strcspn_P
+00000000 g     F .text.strpbrk_P	0000006a strpbrk_P
+00000000 g     F .text.strtok_rP	000000d1 strtok_rP
 00000000 g     F .text.memcpy_P	0000000b memcpy_P
 00000000 g     F .text.memcmp_P	00000005 memcmp_P
 00000000 g     F .text.strcmp_P	00000003 strcmp_P
@@ -55,15 +55,15 @@ Disassembly of section .text.memchr_P:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	memchr_P
-		R_AVM_FAR24	.text.memchr_P+0x34
+		R_AVM_FAR24	.text.memchr_P+0x33
 <L0>:
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f0 60 40              ldp8u	r2, [q0]
  f5 16                 cmp	r2, r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	memchr_P
-		R_AVM_FAR24	.text.memchr_P+0x32
+		R_AVM_FAR24	.text.memchr_P+0x31
 <L1>:
  f0 02 01              ldi8	r2, 0x1
  f2 4b                 sub	r3, r3
@@ -73,13 +73,13 @@ Disassembly of section .text.memchr_P:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	memchr_P
-		R_AVM_FAR24	.text.memchr_P+0x12
+		R_AVM_FAR24	.text.memchr_P+0x11
 <L2>:
  e2 00 00 00           jmpf	memchr_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.memchr_P+0x34
+		R_AVM_FAR24	.text.memchr_P+0x33
  f2 68                 mov32	q2, q0
- f1 75                 zext8	r5
+ 95                    zext8	r5
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
@@ -91,7 +91,7 @@ Disassembly of section .text.strchr_P:
 <strchr_P>:
  b1                    push16	r1
  b0                    push16	r0
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
  f0 60 e8              ldp8u	r7, [q2]
@@ -99,18 +99,18 @@ Disassembly of section .text.strchr_P:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strchr_P
-		R_AVM_FAR24	.text.strchr_P+0x1f
+		R_AVM_FAR24	.text.strchr_P+0x1d
 <L0>:
  f7 68                 add32	q2, q0
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strchr_P
-		R_AVM_FAR24	.text.strchr_P+0x9
+		R_AVM_FAR24	.text.strchr_P+0x8
 <L1>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
- f1 75                 zext8	r5
+ 95                    zext8	r5
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -125,20 +125,20 @@ Disassembly of section .text.strrchr_P:
  f2 62                 mov32	q0, q2
  a0                    xor	r4, r4
  a5                    xor	r5, r5
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f2 64                 mov32	q1, q0
  f0 65 e4              ldp8u	r7, [q1+]
  3e                    cmp	r7, r6
  fb 20                 cmov.eq	r4, r0
  fb 29                 cmov.eq	r5, r1
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  f2 61                 mov32	q0, q1
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strrchr_P
-		R_AVM_FAR24	.text.strrchr_P+0xc
+		R_AVM_FAR24	.text.strrchr_P+0xb
 <L0>:
- f1 75                 zext8	r5
+ 95                    zext8	r5
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
@@ -158,17 +158,17 @@ Disassembly of section .text.strnlen_P:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strnlen_P
-		R_AVM_FAR24	.text.strnlen_P+0x2a
+		R_AVM_FAR24	.text.strnlen_P+0x29
 <L0>:
  f1 14                 mov	r2, r4
  f2 4b                 sub	r3, r3
  f7 64                 add32	q1, q0
  f0 60 a4              ldp8u	r5, [q1]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strnlen_P
-		R_AVM_FAR24	.text.strnlen_P+0x2a
+		R_AVM_FAR24	.text.strnlen_P+0x29
 <L1>:
  f4 ac                 inc16	r4
  38                    cmp	r6, r4
@@ -240,14 +240,14 @@ Disassembly of section .text.strstr_P:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strstr_P
-		R_AVM_FAR24	.text.strstr_P+0x53
+		R_AVM_FAR24	.text.strstr_P+0x51
 <L0>:
  44                    ld8u	r5, [r4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strstr_P
-		R_AVM_FAR24	.text.strstr_P+0x52
+		R_AVM_FAR24	.text.strstr_P+0x50
 <L1>:
  f0 3b 00              stsp16	[sp+0x0], r3
  f2 63                 mov32	q0, q3
@@ -257,7 +257,7 @@ Disassembly of section .text.strstr_P:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strstr_P
-		R_AVM_FAR24	.text.strstr_P+0x42
+		R_AVM_FAR24	.text.strstr_P+0x41
 <L2>:
  f0 02 01              ldi8	r2, 0x1
  f2 4b                 sub	r3, r3
@@ -268,19 +268,19 @@ Disassembly of section .text.strstr_P:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strstr_P
-		R_AVM_FAR24	.text.strstr_P+0x20
+		R_AVM_FAR24	.text.strstr_P+0x1f
 <L3>:
  e2 00 00 00           jmpf	strstr_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strstr_P+0x53
+		R_AVM_FAR24	.text.strstr_P+0x51
  ed a8 21              ld8u	r5, [r4+1]
  f4 ac                 inc16	r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f0 33 00              ldsp16	r3, [sp+0x0]
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strstr_P
-		R_AVM_FAR24	.text.strstr_P+0x1d
+		R_AVM_FAR24	.text.strstr_P+0x1c
 <L4>:
  a0                    xor	r4, r4
  d6 02                 adjsp	0x2
@@ -300,15 +300,15 @@ Disassembly of section .text.strspn_P:
  d6 f8                 adjsp	-0x8
  04                    mov	r5, r4
  41                    ld8u	r4, [r5]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f4 51                 stsp16	[sp+0x4], r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strspn_P
-		R_AVM_FAR24	.text.strspn_P+0x5d
+		R_AVM_FAR24	.text.strspn_P+0x56
 <L0>:
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
  f4 59                 stsp16	[sp+0x6], r5
@@ -318,18 +318,18 @@ Disassembly of section .text.strspn_P:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strspn_P
-		R_AVM_FAR24	.text.strspn_P+0x37
+		R_AVM_FAR24	.text.strspn_P+0x33
 <L1>:
  f7 64                 add32	q1, q0
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strspn_P
-		R_AVM_FAR24	.text.strspn_P+0x1f
+		R_AVM_FAR24	.text.strspn_P+0x1c
 <L2>:
  e2 00 00 00           jmpf	strspn_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strspn_P+0x5b
+		R_AVM_FAR24	.text.strspn_P+0x54
  f1 73                 zext8	r3
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -337,22 +337,22 @@ Disassembly of section .text.strspn_P:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strspn_P
-		R_AVM_FAR24	.text.strspn_P+0x5b
+		R_AVM_FAR24	.text.strspn_P+0x54
 <L3>:
  f4 19                 ldsp16	r5, [sp+0x6]
  ed 8a 21              ld8u	r4, [r5+1]
  f4 ad                 inc16	r5
- f4 a4                 tst8	r4
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 80                    tst8	r4
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strspn_P
-		R_AVM_FAR24	.text.strspn_P+0x1b
+		R_AVM_FAR24	.text.strspn_P+0x18
 <L4>:
  e2 00 00 00           jmpf	strspn_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strspn_P+0x5d
+		R_AVM_FAR24	.text.strspn_P+0x56
  f4 19                 ldsp16	r5, [sp+0x6]
  f4 10                 ldsp16	r4, [sp+0x4]
  24                    sub	r5, r4
@@ -372,21 +372,21 @@ Disassembly of section .text.strcspn_P:
  b1                    push16	r1
  b0                    push16	r0
  d6 fa                 adjsp	-0x6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  48                    ld8u	r6, [r4]
- f4 a6                 tst8	r6
- f4 40                 stsp16	[sp+0x0], r4
+ 8a                    tst8	r6
+ 50                    stsp16	[sp+0x0], r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strcspn_P
-		R_AVM_FAR24	.text.strcspn_P+0x56
+		R_AVM_FAR24	.text.strcspn_P+0x51
 <L0>:
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	strcspn_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strcspn_P+0x38
+		R_AVM_FAR24	.text.strcspn_P+0x34
  f1 73                 zext8	r3
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -394,15 +394,15 @@ Disassembly of section .text.strcspn_P:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strcspn_P
-		R_AVM_FAR24	.text.strcspn_P+0x56
+		R_AVM_FAR24	.text.strcspn_P+0x51
 <L1>:
  ed c8 21              ld8u	r6, [r4+1]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strcspn_P
-		R_AVM_FAR24	.text.strcspn_P+0x56
+		R_AVM_FAR24	.text.strcspn_P+0x51
 <L2>:
  f0 32 02              ldsp16	r2, [sp+0x2]
  f0 33 04              ldsp16	r3, [sp+0x4]
@@ -411,19 +411,19 @@ Disassembly of section .text.strcspn_P:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strcspn_P
-		R_AVM_FAR24	.text.strcspn_P+0x1e
+		R_AVM_FAR24	.text.strcspn_P+0x1b
 <L3>:
  f7 64                 add32	q1, q0
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strcspn_P
-		R_AVM_FAR24	.text.strcspn_P+0x3e
+		R_AVM_FAR24	.text.strcspn_P+0x3a
 <L4>:
  e2 00 00 00           jmpf	strcspn_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strcspn_P+0x2b
- f4 01                 ldsp16	r5, [sp+0x0]
+		R_AVM_FAR24	.text.strcspn_P+0x28
+ 25                    ldsp16	r5, [sp+0x0]
  21                    sub	r4, r5
  d6 06                 adjsp	0x6
  b8                    pop16	r0
@@ -440,27 +440,27 @@ Disassembly of section .text.strpbrk_P:
  b1                    push16	r1
  b0                    push16	r0
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f0 60 ac              ldp8u	r5, [q3]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strpbrk_P
-		R_AVM_FAR24	.text.strpbrk_P+0x69
+		R_AVM_FAR24	.text.strpbrk_P+0x62
 <L0>:
  48                    ld8u	r6, [r4]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strpbrk_P
-		R_AVM_FAR24	.text.strpbrk_P+0x5f
+		R_AVM_FAR24	.text.strpbrk_P+0x59
 <L1>:
  f0 02 01              ldi8	r2, 0x1
  f2 4b                 sub	r3, r3
  e2 00 00 00           jmpf	strpbrk_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strpbrk_P+0x41
+		R_AVM_FAR24	.text.strpbrk_P+0x3c
  f1 71                 zext8	r1
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -468,15 +468,15 @@ Disassembly of section .text.strpbrk_P:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strpbrk_P
-		R_AVM_FAR24	.text.strpbrk_P+0x5f
+		R_AVM_FAR24	.text.strpbrk_P+0x59
 <L2>:
  ed c8 21              ld8u	r6, [r4+1]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strpbrk_P
-		R_AVM_FAR24	.text.strpbrk_P+0x5f
+		R_AVM_FAR24	.text.strpbrk_P+0x59
 <L3>:
  f0 30 00              ldsp16	r0, [sp+0x0]
  f0 31 02              ldsp16	r1, [sp+0x2]
@@ -485,25 +485,25 @@ Disassembly of section .text.strpbrk_P:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strpbrk_P
-		R_AVM_FAR24	.text.strpbrk_P+0x27
+		R_AVM_FAR24	.text.strpbrk_P+0x23
 <L4>:
  f7 61                 add32	q0, q1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strpbrk_P
-		R_AVM_FAR24	.text.strpbrk_P+0x47
+		R_AVM_FAR24	.text.strpbrk_P+0x42
 <L5>:
  e2 00 00 00           jmpf	strpbrk_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strpbrk_P+0x34
+		R_AVM_FAR24	.text.strpbrk_P+0x30
  44                    ld8u	r5, [r4]
  aa                    xor	r6, r6
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 26                 cmov.eq	r4, r6
  e2 00 00 00           jmpf	strpbrk_P
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strpbrk_P+0x6a
+		R_AVM_FAR24	.text.strpbrk_P+0x63
  a0                    xor	r4, r4
  d6 04                 adjsp	0x4
  b8                    pop16	r0
@@ -534,17 +534,17 @@ Disassembly of section .text.strtok_rP:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0x6c
+		R_AVM_FAR24	.text.strtok_rP+0x67
 <L1>:
  44                    ld8u	r5, [r4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0x73
+		R_AVM_FAR24	.text.strtok_rP+0x6d
 <L2>:
  f0 32 04              ldsp16	r2, [sp+0x4]
  f0 33 06              ldsp16	r3, [sp+0x6]
@@ -553,18 +553,18 @@ Disassembly of section .text.strtok_rP:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0x4c
+		R_AVM_FAR24	.text.strtok_rP+0x49
 <L3>:
  f7 64                 add32	q1, q0
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0x34
+		R_AVM_FAR24	.text.strtok_rP+0x32
 <L4>:
  e2 00 00 00           jmpf	strtok_rP
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strtok_rP+0x73
+		R_AVM_FAR24	.text.strtok_rP+0x6d
  f1 73                 zext8	r3
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -572,44 +572,44 @@ Disassembly of section .text.strtok_rP:
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0x71
+		R_AVM_FAR24	.text.strtok_rP+0x6c
 <L5>:
  ed a8 21              ld8u	r5, [r4+1]
  f4 ac                 inc16	r4
- f4 a5                 tst8	r5
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 85                    tst8	r5
+ 3f                    ldsp16	r7, [sp+0x2]
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0x2e
+		R_AVM_FAR24	.text.strtok_rP+0x2c
 <L6>:
  e2 00 00 00           jmpf	strtok_rP
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strtok_rP+0x73
+		R_AVM_FAR24	.text.strtok_rP+0x6d
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	strtok_rP
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strtok_rP+0xd5
- f4 0b                 ldsp16	r7, [sp+0x2]
+		R_AVM_FAR24	.text.strtok_rP+0xc9
+ 3f                    ldsp16	r7, [sp+0x2]
  f5 32                 ld8u	r2, [r4]
  f4 a2                 tst8	r2
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0xd3
+		R_AVM_FAR24	.text.strtok_rP+0xc7
 <L7>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  e2 00 00 00           jmpf	strtok_rP
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strtok_rP+0x9f
- f1 77                 zext8	r7
+		R_AVM_FAR24	.text.strtok_rP+0x97
+ 9f                    zext8	r7
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
  f0 69 c4              cmp32	q3, q1
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0xbc
+		R_AVM_FAR24	.text.strtok_rP+0xb3
 <L8>:
  ed 48 21              ld8u	r2, [r4+1]
  f4 ac                 inc16	r4
@@ -617,7 +617,7 @@ Disassembly of section .text.strtok_rP:
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0xbc
+		R_AVM_FAR24	.text.strtok_rP+0xb3
 <L9>:
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
@@ -626,35 +626,35 @@ Disassembly of section .text.strtok_rP:
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0x83
+		R_AVM_FAR24	.text.strtok_rP+0x7c
 <L10>:
  f7 6c                 add32	q3, q0
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0xa3
+		R_AVM_FAR24	.text.strtok_rP+0x9b
 <L11>:
  e2 00 00 00           jmpf	strtok_rP
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strtok_rP+0x92
- f4 02                 ldsp16	r6, [sp+0x0]
+		R_AVM_FAR24	.text.strtok_rP+0x8a
+ 2a                    ldsp16	r6, [sp+0x0]
  22                    sub	r4, r6
  12                    add	r4, r6
  44                    ld8u	r5, [r4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	strtok_rP
-		R_AVM_FAR24	.text.strtok_rP+0xcc
+		R_AVM_FAR24	.text.strtok_rP+0xc1
 <L12>:
  a5                    xor	r5, r5
  f6 05                 st8	[r4+], r5
  06                    mov	r5, r6
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  e2 00 00 00           jmpf	strtok_rP
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.strtok_rP+0xd4
+		R_AVM_FAR24	.text.strtok_rP+0xc8
  a5                    xor	r5, r5
  7c                    st16	[r7], r4
  01                    mov	r4, r5

@@ -9,7 +9,7 @@ SYMBOL TABLE:
 00000000 g     F .text.vscanf	00000009 vscanf
 00000000         *UND*	00000000 __avm_stdin
 00000000         *UND*	00000000 vfscanf
-00000000 g     F .text.scanf	00000013 scanf
+00000000 g     F .text.scanf	00000012 scanf
 
 Disassembly of section .text.vscanf:
 
@@ -28,7 +28,7 @@ Disassembly of section .text.scanf:
  d6 fe                 adjsp	-0x2
  f4 15                 ldsp16	r5, [sp+0x5]
  f0 16 07              leasp	r6, 0x7
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_stdin
  e3 00 00 00           callf	scanf

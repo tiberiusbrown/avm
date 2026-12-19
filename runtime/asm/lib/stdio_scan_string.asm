@@ -4,15 +4,15 @@ stdio_scan_string.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 stdio_scan_string.c
 00000000 l    d  .text.vsscanf	00000000 .text.vsscanf
-00000000 l     F .text.string_read	00000014 string_read
+00000000 l     F .text.string_read	00000013 string_read
 00000000 l     F .text.string_unread	00000006 string_unread
 00000000 l    d  .text.string_read	00000000 .text.string_read
 00000000 l    d  .text.string_unread	00000000 .text.string_unread
 00000000 l    d  .text.sscanf	00000000 .text.sscanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.vsscanf	00000044 vsscanf
+00000000 g     F .text.vsscanf	00000043 vsscanf
 00000000         *UND*	00000000 __avm_vscan
-00000000 g     F .text.sscanf	0000004f sscanf
+00000000 g     F .text.sscanf	0000004e sscanf
 
 Disassembly of section .text.vsscanf:
 
@@ -38,7 +38,7 @@ Disassembly of section .text.vsscanf:
  f1 20                 mov	r4, r0
  f1 44                 stsp8	[sp+0x5], r4
  f0 14 08              leasp	r4, 0x8
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f4 68                 stsp16	[sp+0xa], r4
  f4 34                 ldsp16	r4, [sp+0xd]
  f4 4c                 stsp16	[sp+0x3], r4
@@ -58,11 +58,11 @@ Disassembly of section .text.string_read:
 <string_read>:
  64                    ld16	r5, [r4]
  49                    ld8u	r6, [r5]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	string_read
-		R_AVM_FAR24	.text.string_read+0x10
+		R_AVM_FAR24	.text.string_read+0xf
 <L0>:
  09                    mov	r6, r5
  f4 ae                 inc16	r6
@@ -109,7 +109,7 @@ Disassembly of section .text.sscanf:
  f1 20                 mov	r4, r0
  f1 44                 stsp8	[sp+0x5], r4
  f0 14 0a              leasp	r4, 0xa
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f4 70                 stsp16	[sp+0xc], r4
  f4 3c                 ldsp16	r4, [sp+0xf]
  f4 4c                 stsp16	[sp+0x3], r4

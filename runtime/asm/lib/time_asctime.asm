@@ -7,7 +7,7 @@ SYMBOL TABLE:
 00000000 l     O .data.asctime.result	0000001a asctime.result
 00000000 l    d  .data.asctime.result	00000000 .data.asctime.result
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.asctime	000001c7 asctime
+00000000 g     F .text.asctime	000001c5 asctime
 00000000         *UND*	00000000 __avm_mulhisi3
 00000000         *UND*	00000000 __avm_time_weekdays
 00000000         *UND*	00000000 __avm_time_months
@@ -28,14 +28,14 @@ Disassembly of section .text.asctime:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L0>:
  ed f8 28              ld16	r7, [r4+8]
  cf 0c                 cmpi.s8	r7, 0xc
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L1>:
  ed f8 26              ld16	r7, [r4+6]
  cb e0                 addi.s8	r7, -0x20
@@ -43,42 +43,42 @@ Disassembly of section .text.asctime:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L2>:
  ed f8 24              ld16	r7, [r4+4]
  cf 18                 cmpi.s8	r7, 0x18
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L3>:
  ed f8 22              ld16	r7, [r4+2]
  cf 3c                 cmpi.s8	r7, 0x3c
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L4>:
  6c                    ld16	r7, [r4]
  cf 3d                 cmpi.s8	r7, 0x3d
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L5>:
  ed 18 2e              ld16	r0, [r4+14]
  f6 28                 tst16	r0
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L6>:
  c7 6d 01              ldi16	r7, 0x16d
  f5 2c                 cmp	r7, r0
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L7>:
  f0 04 5c e0           ldi16	r0, 0xe05c
  f2 06                 add	r0, r6
@@ -87,7 +87,7 @@ Disassembly of section .text.asctime:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asctime
-		R_AVM_FAR24	.text.asctime+0x1bf
+		R_AVM_FAR24	.text.asctime+0x1bd
 <L8>:
  0e                    mov	r7, r6
  fa ef                 asr16i	r7, 0xf
@@ -187,7 +187,7 @@ Disassembly of section .text.asctime:
 		R_AVM_RELAX_DATA16	.data.asctime.result+0xc
  d6 fe                 adjsp	-0x2
  f0 15 08              leasp	r5, 0x8
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  ed 58 22              ld16	r2, [r4+2]
  f1 0a                 mov	r1, r2
  ec 8b                 sdiv16	r1, r3
@@ -197,7 +197,7 @@ Disassembly of section .text.asctime:
 		R_AVM_RELAX_DATA16	.data.asctime.result+0xe
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  e3 00 00 00           callf	asctime
 		R_AVM_RELAX	*ABS*

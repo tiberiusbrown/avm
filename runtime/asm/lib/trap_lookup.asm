@@ -4,12 +4,12 @@ trap_lookup.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 trap_lookup.c
 00000000 l    d  .text.__avm_trap_lookup	00000000 .text.__avm_trap_lookup
-00000000 l     F .text.open_section	0000013e open_section
-00000000 l     F .text.read_uleb128	0000012e read_uleb128
+00000000 l     F .text.open_section	00000139 open_section
+00000000 l     F .text.read_uleb128	00000126 read_uleb128
 00000000 l    d  .text.open_section	00000000 .text.open_section
 00000000 l    d  .text.read_uleb128	00000000 .text.read_uleb128
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__avm_trap_lookup	000007c3 __avm_trap_lookup
+00000000 g     F .text.__avm_trap_lookup	0000079a __avm_trap_lookup
 00000000         *UND*	00000000 __avm_mulsi3
 00000000         *UND*	00000000 __avm_umulhisi3
 
@@ -21,8 +21,8 @@ Disassembly of section .text.__avm_trap_lookup:
  b1                    push16	r1
  b0                    push16	r0
  d6 a2                 adjsp	-0x5e
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  0e                    mov	r7, r6
  cb 06                 addi.s8	r7, 0x6
  f2 42                 sub	r2, r2
@@ -49,14 +49,14 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L0>:
  f0 60 e8              ldp8u	r7, [q2]
  cf 41                 cmpi.s8	r7, 0x41
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L1>:
  f0 02 01              ldi8	r2, 0x1
  f2 4b                 sub	r3, r3
@@ -67,7 +67,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L2>:
  f0 00 02              ldi8	r0, 0x2
  f2 39                 sub	r1, r1
@@ -77,7 +77,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L3>:
  f0 02 03              ldi8	r2, 0x3
  f2 4b                 sub	r3, r3
@@ -88,7 +88,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L4>:
  f0 02 04              ldi8	r2, 0x4
  f2 4b                 sub	r3, r3
@@ -105,17 +105,17 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L5>:
  f0 00 08              ldi8	r0, 0x8
  f2 39                 sub	r1, r1
  f7 62                 add32	q0, q2
  f0 60 e0              ldp8u	r7, [q0]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L6>:
  f0 00 09              ldi8	r0, 0x9
  f2 39                 sub	r1, r1
@@ -127,7 +127,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xe0
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xdd
 <L7>:
  d6 5e                 adjsp	0x5e
  b8                    pop16	r0
@@ -143,7 +143,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L8>:
  f2 30                 sub	r0, r0
  f0 05 00 01           ldi16	r1, 0x100
@@ -156,7 +156,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L9>:
  f0 00 0c              ldi8	r0, 0xc
  f2 39                 sub	r1, r1
@@ -206,7 +206,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L10>:
  f0 30 10              ldsp16	r0, [sp+0x10]
  f0 31 12              ldsp16	r1, [sp+0x12]
@@ -214,7 +214,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L11>:
  d6 fa                 adjsp	-0x6
  f0 17 28              leasp	r7, 0x28
@@ -234,12 +234,12 @@ Disassembly of section .text.__avm_trap_lookup:
 		R_AVM_FAR24	.text.open_section
  d6 06                 adjsp	0x6
  0c                    mov	r7, r4
- f1 77                 zext8	r7
- f4 a7                 tst8	r7
+ 9f                    zext8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L12>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -249,7 +249,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x125
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x122
 <L13>:
  f0 34 1e              ldsp16	r4, [sp+0x1e]
  f0 35 20              ldsp16	r5, [sp+0x20]
@@ -257,7 +257,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L14>:
  f0 34 22              ldsp16	r4, [sp+0x22]
  f0 35 24              ldsp16	r5, [sp+0x24]
@@ -282,7 +282,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L15>:
  f0 30 40              ldsp16	r0, [sp+0x40]
  f0 31 42              ldsp16	r1, [sp+0x42]
@@ -293,7 +293,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L16>:
  c0 03                 ldi8	r4, 0x3
  a5                    xor	r5, r5
@@ -303,7 +303,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L17>:
  f0 3a 18              stsp16	[sp+0x18], r2
  f0 3b 1a              stsp16	[sp+0x1a], r3
@@ -313,18 +313,18 @@ Disassembly of section .text.__avm_trap_lookup:
  f0 39 0a              stsp16	[sp+0xa], r1
  f7 68                 add32	q2, q0
  f0 60 88              ldp8u	r4, [q2]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L18>:
  f0 34 54              ldsp16	r4, [sp+0x54]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x36a
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x35e
 <L19>:
  f0 36 38              ldsp16	r6, [sp+0x38]
  f0 37 3a              ldsp16	r7, [sp+0x3a]
@@ -366,7 +366,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x262
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x25c
 <L20>:
  f0 32 10              ldsp16	r2, [sp+0x10]
  f0 33 12              ldsp16	r3, [sp+0x12]
@@ -378,7 +378,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x36a
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x35e
 <L21>:
  f7 6a                 add32	q2, q2
  f7 6a                 add32	q2, q2
@@ -391,13 +391,13 @@ Disassembly of section .text.__avm_trap_lookup:
  f2 67                 mov32	q1, q3
  f7 6b                 add32	q2, q3
  f0 63 c8              ldp24	q3, [q2]
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 69 8c              cmp32	q2, q3
  d2 04                 brult8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x36a
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x35e
 <L22>:
  c4 f7 ff              ldi16	r4, 0xfff7
  c5 ff ff              ldi16	r5, 0xffff
@@ -415,19 +415,19 @@ Disassembly of section .text.__avm_trap_lookup:
  f0 33 52              ldsp16	r3, [sp+0x52]
  d6 fe                 adjsp	-0x2
  f0 14 30              leasp	r4, 0x30
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 24              leasp	r4, 0x24
  f2 6b                 mov32	q3, q1
  e3 00 00 00           callf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.read_uleb128
  d6 02                 adjsp	0x2
- f1 74                 zext8	r4
- f4 a4                 tst8	r4
+ 90                    zext8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x363
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x357
 <L23>:
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
@@ -437,7 +437,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x363
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x357
 <L24>:
  f0 34 22              ldsp16	r4, [sp+0x22]
  f0 35 24              ldsp16	r5, [sp+0x24]
@@ -446,15 +446,15 @@ Disassembly of section .text.__avm_trap_lookup:
  d2 04                 brult8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x363
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x357
 <L25>:
  f7 6e                 add32	q3, q2
  f0 60 cc              ldp8u	r6, [q3]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d0 04                 breq8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x363
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x357
 <L26>:
  c6 ff ff              ldi16	r6, 0xffff
  c3 ff                 ldi8	r7, 0xff
@@ -469,7 +469,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L27>:
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
@@ -492,8 +492,8 @@ Disassembly of section .text.__avm_trap_lookup:
  f4 2b                 ldsp16	r7, [sp+0xa]
  f7 6b                 add32	q2, q3
  f0 63 c8              ldp24	q3, [q2]
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 69 8c              cmp32	q2, q3
  fc 10                 cmov.ult	r2, r0
  fc 19                 cmov.ult	r3, r1
@@ -508,7 +508,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x37f
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x373
 <L28>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
@@ -516,7 +516,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L29>:
  c2 0c                 ldi8	r6, 0xc
  af                    xor	r7, r7
@@ -556,7 +556,7 @@ Disassembly of section .text.__avm_trap_lookup:
  c5 ff ff              ldi16	r5, 0xffff
  f7 66                 add32	q1, q2
  f0 60 a4              ldp8u	r5, [q1]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f8 0c                 cset.ne	r4
  f0 30 48              ldsp16	r0, [sp+0x48]
  f0 31 4a              ldsp16	r1, [sp+0x4a]
@@ -566,14 +566,14 @@ Disassembly of section .text.__avm_trap_lookup:
  d2 04                 brult8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x6da
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x6b9
 <L30>:
  f0 34 56              ldsp16	r4, [sp+0x56]
  f0 3c 32              stsp16	[sp+0x32], r4
  f2 39                 sub	r1, r1
  f0 3c 34              stsp16	[sp+0x34], r4
  f0 39 36              stsp16	[sp+0x36], r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f8 0c                 cset.ne	r4
  f0 3c 2c              stsp16	[sp+0x2c], r4
  a0                    xor	r4, r4
@@ -600,11 +600,11 @@ Disassembly of section .text.__avm_trap_lookup:
  f0 3b 5c              stsp16	[sp+0x5c], r3
  f0 61 8c              ldp8s	r4, [q3]
  f4 60                 stsp16	[sp+0x8], r4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d9 04                 brsge8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x583
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x571
 <L31>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
@@ -614,10 +614,10 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L32>:
  f4 22                 ldsp16	r6, [sp+0x8]
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  c0 0f                 ldi8	r4, 0xf
  82                    and	r4, r6
  f4 ac                 inc16	r4
@@ -650,7 +650,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L33>:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 ff              ldi8	r3, 0xff
@@ -667,7 +667,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d2 04                 brult8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L34>:
  f0 34 1e              ldsp16	r4, [sp+0x1e]
  f0 35 20              ldsp16	r5, [sp+0x20]
@@ -682,7 +682,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x700
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x6de
 <L35>:
  f0 34 18              ldsp16	r4, [sp+0x18]
  f0 35 1a              ldsp16	r5, [sp+0x1a]
@@ -690,7 +690,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d2 04                 brult8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x6ec
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x6ca
 <L36>:
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
@@ -713,20 +713,20 @@ Disassembly of section .text.__avm_trap_lookup:
  d0 04                 breq8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x460
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x450
 <L37>:
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
  cc 80                 cmpi.s8	r4, -0x80
  d0 04                 breq8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x611
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x5f6
 <L38>:
  d6 fe                 adjsp	-0x2
  f0 14 30              leasp	r4, 0x30
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 24              leasp	r4, 0x24
  f0 36 1a              ldsp16	r6, [sp+0x1a]
  f0 37 1c              ldsp16	r7, [sp+0x1c]
@@ -734,16 +734,16 @@ Disassembly of section .text.__avm_trap_lookup:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.read_uleb128
  d6 02                 adjsp	0x2
- f1 74                 zext8	r4
- f4 a4                 tst8	r4
+ 90                    zext8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L39>:
  d6 fe                 adjsp	-0x2
  f0 14 5c              leasp	r4, 0x5c
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 24              leasp	r4, 0x24
  f0 36 1a              ldsp16	r6, [sp+0x1a]
  f0 37 1c              ldsp16	r7, [sp+0x1c]
@@ -751,12 +751,12 @@ Disassembly of section .text.__avm_trap_lookup:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.read_uleb128
  d6 02                 adjsp	0x2
- f1 74                 zext8	r4
- f4 a4                 tst8	r4
+ 90                    zext8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L40>:
  f0 30 5a              ldsp16	r0, [sp+0x5a]
  f0 31 5c              ldsp16	r1, [sp+0x5c]
@@ -767,11 +767,11 @@ Disassembly of section .text.__avm_trap_lookup:
  d2 04                 brult8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L41>:
  d6 fe                 adjsp	-0x2
  f0 14 2a              leasp	r4, 0x2a
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 24              leasp	r4, 0x24
  f0 36 1a              ldsp16	r6, [sp+0x1a]
  f0 37 1c              ldsp16	r7, [sp+0x1c]
@@ -779,12 +779,12 @@ Disassembly of section .text.__avm_trap_lookup:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.read_uleb128
  d6 02                 adjsp	0x2
- f1 74                 zext8	r4
- f4 a4                 tst8	r4
+ 90                    zext8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L42>:
  f0 34 28              ldsp16	r4, [sp+0x28]
  f0 35 2a              ldsp16	r5, [sp+0x2a]
@@ -792,7 +792,7 @@ Disassembly of section .text.__avm_trap_lookup:
  f4 69                 stsp16	[sp+0xa], r5
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x4d5
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x4c3
  c2 ff                 ldi8	r6, 0xff
  a5                    xor	r5, r5
  82                    and	r4, r6
@@ -801,7 +801,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d8 04                 bruge8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x643
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x628
 <L43>:
  c6 6e ff              ldi16	r6, 0xff6e
  c7 ff ff              ldi16	r7, 0xffff
@@ -818,18 +818,18 @@ Disassembly of section .text.__avm_trap_lookup:
  f0 3e 14              stsp16	[sp+0x14], r6
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x4f4
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x4e2
  c6 82 ff              ldi16	r6, 0xff82
  f4 23                 ldsp16	r7, [sp+0x8]
  3b                    cmp	r6, r7
  d8 04                 bruge8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x67d
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x65f
 <L44>:
  d6 fe                 adjsp	-0x2
  f0 14 30              leasp	r4, 0x30
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 24              leasp	r4, 0x24
  f0 36 1a              ldsp16	r6, [sp+0x1a]
  f0 37 1c              ldsp16	r7, [sp+0x1c]
@@ -837,23 +837,23 @@ Disassembly of section .text.__avm_trap_lookup:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.read_uleb128
  d6 02                 adjsp	0x2
- f1 74                 zext8	r4
- f4 a4                 tst8	r4
+ 90                    zext8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L45>:
  f4 20                 ldsp16	r4, [sp+0x8]
  cc 82                 cmpi.s8	r4, -0x7e
  d1 04                 brne8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x62d
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x612
 <L46>:
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x68b
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x66d
  c6 7e ff              ldi16	r6, 0xff7e
  c7 ff ff              ldi16	r7, 0xffff
  f7 6b                 add32	q2, q3
@@ -867,11 +867,11 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L47>:
  d6 fe                 adjsp	-0x2
  f0 14 5c              leasp	r4, 0x5c
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 24              leasp	r4, 0x24
  f0 36 1a              ldsp16	r6, [sp+0x1a]
  f0 37 1c              ldsp16	r7, [sp+0x1c]
@@ -879,12 +879,12 @@ Disassembly of section .text.__avm_trap_lookup:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.read_uleb128
  d6 02                 adjsp	0x2
- f1 74                 zext8	r4
- f4 a4                 tst8	r4
+ 90                    zext8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L48>:
  f0 30 5a              ldsp16	r0, [sp+0x5a]
  f0 31 5c              ldsp16	r1, [sp+0x5c]
@@ -902,18 +902,18 @@ Disassembly of section .text.__avm_trap_lookup:
  f7 63                 add32	q0, q3
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x4c9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x4b7
  f0 35 56              ldsp16	r5, [sp+0x56]
  f0 3d 32              stsp16	[sp+0x32], r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L49>:
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x70f
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x6eb
  f0 34 26              ldsp16	r4, [sp+0x26]
  f0 3c 2c              stsp16	[sp+0x2c], r4
  f0 36 14              ldsp16	r6, [sp+0x14]
@@ -923,13 +923,13 @@ Disassembly of section .text.__avm_trap_lookup:
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
  f0 34 2c              ldsp16	r4, [sp+0x2c]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f8 0c                 cset.ne	r4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L50>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L50>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f0 35 32              ldsp16	r5, [sp+0x32]
@@ -937,7 +937,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d2 04                 brult8	0x4 <L51>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L51>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  a5                    xor	r5, r5
@@ -958,19 +958,19 @@ Disassembly of section .text.__avm_trap_lookup:
  f0 31 52              ldsp16	r1, [sp+0x52]
  d6 fe                 adjsp	-0x2
  f0 14 30              leasp	r4, 0x30
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 24              leasp	r4, 0x24
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.read_uleb128
  d6 02                 adjsp	0x2
- f1 74                 zext8	r4
- f4 a4                 tst8	r4
+ 90                    zext8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L52>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x790
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x768
 <L52>:
  f0 36 2e              ldsp16	r6, [sp+0x2e]
  f0 37 30              ldsp16	r7, [sp+0x30]
@@ -980,7 +980,7 @@ Disassembly of section .text.__avm_trap_lookup:
  d1 04                 brne8	0x4 <L53>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x790
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x768
 <L53>:
  f0 34 22              ldsp16	r4, [sp+0x22]
  f0 35 24              ldsp16	r5, [sp+0x24]
@@ -989,15 +989,15 @@ Disassembly of section .text.__avm_trap_lookup:
  d2 04                 brult8	0x4 <L54>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x790
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x768
 <L54>:
  f7 6e                 add32	q3, q2
  f0 60 cc              ldp8u	r6, [q3]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L55>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0x79e
+		R_AVM_FAR24	.text.__avm_trap_lookup+0x776
 <L55>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  c8 03                 addi.s8	r4, 0x3
@@ -1007,19 +1007,19 @@ Disassembly of section .text.__avm_trap_lookup:
  53                    st8	[r4], r7
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
  f0 36 1c              ldsp16	r6, [sp+0x1c]
  ca 03                 addi.s8	r6, 0x3
  f7 54                 st16	[r6+], r4
  59                    st8	[r6], r5
- f1 75                 zext8	r5
+ 95                    zext8	r5
  aa                    xor	r6, r6
  af                    xor	r7, r7
  f0 69 8c              cmp32	q2, q3
  d1 04                 brne8	0x4 <L56>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_trap_lookup
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 <L56>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  c8 06                 addi.s8	r4, 0x6
@@ -1028,7 +1028,7 @@ Disassembly of section .text.__avm_trap_lookup:
  f0 6b c8              st32	[r4], q3
  e2 00 00 00           jmpf	__avm_trap_lookup
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_trap_lookup+0xd9
+		R_AVM_FAR24	.text.__avm_trap_lookup+0xd6
 
 Disassembly of section .text.open_section:
 
@@ -1060,12 +1060,12 @@ Disassembly of section .text.open_section:
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0x8d
+		R_AVM_FAR24	.text.open_section+0x8c
 <L2>:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	open_section
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.open_section+0xb7
+		R_AVM_FAR24	.text.open_section+0xb6
  f7 67                 add32	q1, q3
  f4 20                 ldsp16	r4, [sp+0x8]
  04                    mov	r5, r4
@@ -1075,7 +1075,7 @@ Disassembly of section .text.open_section:
  f0 6b c8              st32	[r4], q3
  e2 00 00 00           jmpf	open_section
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.open_section+0xb5
+		R_AVM_FAR24	.text.open_section+0xb4
  a0                    xor	r4, r4
  f0 00 02              ldi8	r0, 0x2
  f2 39                 sub	r1, r1
@@ -1083,23 +1083,23 @@ Disassembly of section .text.open_section:
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0xb7
+		R_AVM_FAR24	.text.open_section+0xb6
 <L3>:
  f0 62 8c              ldp16	r4, [q3]
  f4 58                 stsp16	[sp+0x6], r4
  f1 04                 mov	r0, r4
  f2 39                 sub	r1, r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0xbe
+		R_AVM_FAR24	.text.open_section+0xbd
 <L4>:
  cd 01                 cmpi.s8	r5, 0x1
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0xec
+		R_AVM_FAR24	.text.open_section+0xeb
 <L5>:
  f2 68                 mov32	q2, q0
  f7 6a                 add32	q2, q2
@@ -1113,11 +1113,11 @@ Disassembly of section .text.open_section:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0xb7
+		R_AVM_FAR24	.text.open_section+0xb6
 <L6>:
  e2 00 00 00           jmpf	open_section
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.open_section+0x11a
+		R_AVM_FAR24	.text.open_section+0x115
  f4 58                 stsp16	[sp+0x6], r4
  f0 63 8c              ldp24	q2, [q3]
  f0 3a 02              stsp16	[sp+0x2], r2
@@ -1155,7 +1155,7 @@ Disassembly of section .text.open_section:
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0xb7
+		R_AVM_FAR24	.text.open_section+0xb6
 <L7>:
  f4 20                 ldsp16	r4, [sp+0x8]
  ee 18 3c              st16	[r4+28], r0
@@ -1165,14 +1165,14 @@ Disassembly of section .text.open_section:
  e2 00 00 00           jmpf	open_section
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.open_section+0x40
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  c1 0c                 ldi8	r5, 0xc
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  e3 00 00 00           callf	open_section
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_umulhisi3
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  f4 13                 ldsp16	r7, [sp+0x4]
  f0 00 02              ldi8	r0, 0x2
  f9 11                 or	r0, r4
@@ -1183,14 +1183,14 @@ Disassembly of section .text.open_section:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0xb7
+		R_AVM_FAR24	.text.open_section+0xb6
 <L8>:
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  cc 01                 cmpi.s8	r4, 0x1
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	open_section
-		R_AVM_FAR24	.text.open_section+0x12c
+		R_AVM_FAR24	.text.open_section+0x127
 <L9>:
  f4 20                 ldsp16	r4, [sp+0x8]
  ee 18 3e              st16	[r4+30], r0
@@ -1227,7 +1227,7 @@ Disassembly of section .text.read_uleb128:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93
 <L0>:
  f4 52                 stsp16	[sp+0x4], r6
  f4 5b                 stsp16	[sp+0x6], r7
@@ -1244,11 +1244,11 @@ Disassembly of section .text.read_uleb128:
  a5                    xor	r5, r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x50
+		R_AVM_FAR24	.text.read_uleb128+0x4f
 <L1>:
  f4 29                 ldsp16	r5, [sp+0xa]
  f0 6b 4a              st32	[r5], q1
@@ -1259,20 +1259,20 @@ Disassembly of section .text.read_uleb128:
  c0 01                 ldi8	r4, 0x1
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  f0 69 48              cmp32	q1, q2
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x96
+		R_AVM_FAR24	.text.read_uleb128+0x92
 <L2>:
  c0 02                 ldi8	r4, 0x2
  a5                    xor	r5, r5
  f7 68                 add32	q2, q0
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f0 61 a4              ldp8s	r5, [q1]
  09                    mov	r6, r5
  fa 57                 lsl16i	r6, 0x7
@@ -1284,11 +1284,11 @@ Disassembly of section .text.read_uleb128:
  f4 72                 stsp16	[sp+0xc], r6
  f4 7b                 stsp16	[sp+0xe], r7
  0d                    mov	r7, r5
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x9e
+		R_AVM_FAR24	.text.read_uleb128+0x9a
 <L3>:
  a0                    xor	r4, r4
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -1298,11 +1298,11 @@ Disassembly of section .text.read_uleb128:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x3e
+		R_AVM_FAR24	.text.read_uleb128+0x3d
 <L4>:
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93
  a0                    xor	r4, r4
  d6 10                 adjsp	0x10
  b8                    pop16	r0
@@ -1319,7 +1319,7 @@ Disassembly of section .text.read_uleb128:
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93
 <L5>:
  f0 60 e4              ldp8u	r7, [q1]
  07                    mov	r5, r7
@@ -1334,11 +1334,11 @@ Disassembly of section .text.read_uleb128:
  f0 02 03              ldi8	r2, 0x3
  f2 4b                 sub	r3, r3
  f7 64                 add32	q1, q0
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0xe5
+		R_AVM_FAR24	.text.read_uleb128+0xe0
 <L6>:
  f6 47                 sext8	r7
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -1346,11 +1346,11 @@ Disassembly of section .text.read_uleb128:
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x3e
+		R_AVM_FAR24	.text.read_uleb128+0x3d
 <L7>:
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  f0 69 4c              cmp32	q1, q3
@@ -1358,16 +1358,16 @@ Disassembly of section .text.read_uleb128:
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93
 <L8>:
  f0 61 e4              ldp8s	r7, [q1]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93
 <L9>:
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f1 17                 mov	r2, r7
  c2 ff                 ldi8	r6, 0xff
  af                    xor	r7, r7
@@ -1382,14 +1382,14 @@ Disassembly of section .text.read_uleb128:
  f0 33 0e              ldsp16	r3, [sp+0xe]
  f9 79                 or	r3, r6
  f0 3b 0e              stsp16	[sp+0xe], r3
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  f2 64                 mov32	q1, q0
  f6 2f                 tst16	r7
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x3e
+		R_AVM_FAR24	.text.read_uleb128+0x3d
 <L10>:
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x97
+		R_AVM_FAR24	.text.read_uleb128+0x93

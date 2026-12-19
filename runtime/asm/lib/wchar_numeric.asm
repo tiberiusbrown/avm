@@ -11,17 +11,17 @@ SYMBOL TABLE:
 00000000 l    d  .text.wcstoul	00000000 .text.wcstoul
 00000000 l    d  .text.wcstoull	00000000 .text.wcstoull
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.wcstof	00000022 wcstof
+00000000 g     F .text.wcstof	00000021 wcstof
 00000000         *UND*	00000000 strtof
-00000000 g     F .text.wcstod	00000022 wcstod
+00000000 g     F .text.wcstod	00000021 wcstod
 00000000         *UND*	00000000 strtod
-00000000 g     F .text.wcstold	00000022 wcstold
+00000000 g     F .text.wcstold	00000021 wcstold
 00000000         *UND*	00000000 strtold
-00000000 g     F .text.wcstol	00000022 wcstol
+00000000 g     F .text.wcstol	00000021 wcstol
 00000000         *UND*	00000000 strtol
 00000000 g     F .text.wcstoll	00000025 wcstoll
 00000000         *UND*	00000000 strtoll
-00000000 g     F .text.wcstoul	00000022 wcstoul
+00000000 g     F .text.wcstoul	00000021 wcstoul
 00000000         *UND*	00000000 strtoul
 00000000 g     F .text.wcstoull	00000025 wcstoull
 00000000         *UND*	00000000 strtoull
@@ -43,9 +43,9 @@ Disassembly of section .text.wcstof:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstof
-		R_AVM_FAR24	.text.wcstof+0x1e
+		R_AVM_FAR24	.text.wcstof+0x1d
 <L0>:
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  ee d0 20              st16	[r0+0], r6
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -68,9 +68,9 @@ Disassembly of section .text.wcstod:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstod
-		R_AVM_FAR24	.text.wcstod+0x1e
+		R_AVM_FAR24	.text.wcstod+0x1d
 <L0>:
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  ee d0 20              st16	[r0+0], r6
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -93,9 +93,9 @@ Disassembly of section .text.wcstold:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstold
-		R_AVM_FAR24	.text.wcstold+0x1e
+		R_AVM_FAR24	.text.wcstold+0x1d
 <L0>:
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  ee d0 20              st16	[r0+0], r6
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -118,9 +118,9 @@ Disassembly of section .text.wcstol:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstol
-		R_AVM_FAR24	.text.wcstol+0x1e
+		R_AVM_FAR24	.text.wcstol+0x1d
 <L0>:
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  ee d0 20              st16	[r0+0], r6
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -170,9 +170,9 @@ Disassembly of section .text.wcstoul:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstoul
-		R_AVM_FAR24	.text.wcstoul+0x1e
+		R_AVM_FAR24	.text.wcstoul+0x1d
 <L0>:
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  ee d0 20              st16	[r0+0], r6
  d6 02                 adjsp	0x2
  b8                    pop16	r0

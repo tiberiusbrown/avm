@@ -6,7 +6,7 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZNSt3__122__libcpp_verbose_abortEPKcz	00000000 .text._ZNSt3__122__libcpp_verbose_abortEPKcz
 00000000 l    d  .text.__clang_call_terminate	00000000 .text.__clang_call_terminate
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000  w    F .text._ZNSt3__122__libcpp_verbose_abortEPKcz	00000018 std::__1::__libcpp_verbose_abort(char const*, ...)
+00000000  w    F .text._ZNSt3__122__libcpp_verbose_abortEPKcz	00000017 std::__1::__libcpp_verbose_abort(char const*, ...)
 00000000         *UND*	00000000 __avm_stderr
 00000000         *UND*	00000000 vfprintf
 00000000         *UND*	00000000 abort
@@ -20,7 +20,7 @@ Disassembly of section .text._ZNSt3__122__libcpp_verbose_abortEPKcz:
  d6 fe                 adjsp	-0x2
  f4 15                 ldsp16	r5, [sp+0x5]
  f0 16 07              leasp	r6, 0x7
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_stderr
  e3 00 00 00           callf	_ZNSt3__122__libcpp_verbose_abortEPKcz

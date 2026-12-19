@@ -7,9 +7,9 @@ SYMBOL TABLE:
 00000000 l    d  .text.fminf	00000000 .text.fminf
 00000000 l    d  .text.fmaxf	00000000 .text.fmaxf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.log2f	000000fc log2f
+00000000 g     F .text.log2f	000000fa log2f
 00000000         *UND*	00000000 __avm_errno
-00000000 g     F .text.fminf	0000007e fminf
+00000000 g     F .text.fminf	0000007c fminf
 00000000 g     F .text.fmaxf	0000006e fmaxf
 
 Disassembly of section .text.log2f:
@@ -28,7 +28,7 @@ Disassembly of section .text.log2f:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log2f
-		R_AVM_FAR24	.text.log2f+0x9b
+		R_AVM_FAR24	.text.log2f+0x99
 <L0>:
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 01 7f              ldi8	r1, 0x7f
@@ -60,7 +60,7 @@ Disassembly of section .text.log2f:
  f1 2b                 mov	r6, r3
  fa 97                 lsr16i	r6, 0x7
  18                    add	r6, r4
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  f9 82                 xor	r4, r0
@@ -74,7 +74,7 @@ Disassembly of section .text.log2f:
  ff 02                 fmul
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  ff 0c                 s16tof
  f2 62                 mov32	q0, q2
  02                    mov	r4, r6
@@ -97,7 +97,7 @@ Disassembly of section .text.log2f:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log2f
-		R_AVM_FAR24	.text.log2f+0xc7
+		R_AVM_FAR24	.text.log2f+0xc5
 <L2>:
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff ff           ldi16	r1, 0xffff
@@ -105,13 +105,13 @@ Disassembly of section .text.log2f:
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log2f
-		R_AVM_FAR24	.text.log2f+0xd5
+		R_AVM_FAR24	.text.log2f+0xd3
 <L3>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
  e2 00 00 00           jmpf	log2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log2f+0x92
+		R_AVM_FAR24	.text.log2f+0x90
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -119,21 +119,21 @@ Disassembly of section .text.log2f:
  c5 80 ff              ldi16	r5, 0xff80
  e2 00 00 00           jmpf	log2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log2f+0x94
+		R_AVM_FAR24	.text.log2f+0x92
  f2 30                 sub	r0, r0
  f0 05 80 7f           ldi16	r1, 0x7f80
  f0 69 0c              cmp32	q0, q3
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log2f
-		R_AVM_FAR24	.text.log2f+0xed
+		R_AVM_FAR24	.text.log2f+0xeb
 <L4>:
  c6 c0 7f              ldi16	r6, 0x7fc0
  99                    or	r6, r5
  06                    mov	r5, r6
  e2 00 00 00           jmpf	log2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log2f+0x94
+		R_AVM_FAR24	.text.log2f+0x92
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -142,7 +142,7 @@ Disassembly of section .text.log2f:
  06                    mov	r5, r6
  e2 00 00 00           jmpf	log2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log2f+0x94
+		R_AVM_FAR24	.text.log2f+0x92
 
 Disassembly of section .text.fminf:
 
@@ -170,7 +170,7 @@ Disassembly of section .text.fminf:
  07                    mov	r5, r7
  e2 00 00 00           jmpf	fminf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fminf+0x77
+		R_AVM_FAR24	.text.fminf+0x75
  02                    mov	r4, r6
  07                    mov	r5, r7
  f9 88                 and	r4, r2
@@ -185,7 +185,7 @@ Disassembly of section .text.fminf:
  f4 19                 ldsp16	r5, [sp+0x6]
  e2 00 00 00           jmpf	fminf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fminf+0x77
+		R_AVM_FAR24	.text.fminf+0x75
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  f2 62                 mov32	q0, q2
@@ -211,9 +211,9 @@ Disassembly of section .text.fminf:
  f2 69                 mov32	q2, q1
  e2 00 00 00           jmpf	fminf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fminf+0x77
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+		R_AVM_FAR24	.text.fminf+0x75
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  d6 08                 adjsp	0x8
  b8                    pop16	r0
  b9                    pop16	r1

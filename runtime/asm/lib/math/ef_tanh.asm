@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_tanh.c
 00000000 l    d  .text.tanhf	00000000 .text.tanhf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.tanhf	0000009f tanhf
+00000000 g     F .text.tanhf	0000009d tanhf
 00000000         *UND*	00000000 __avm_expf_noerrno
 
 Disassembly of section .text.tanhf:
@@ -37,7 +37,7 @@ Disassembly of section .text.tanhf:
  ff 02                 fmul
  e2 00 00 00           jmpf	tanhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tanhf+0x98
+		R_AVM_FAR24	.text.tanhf+0x96
  f0 02 01              ldi8	r2, 0x1
  f0 07 80 7f           ldi16	r3, 0x7f80
  f0 69 04              cmp32	q0, q1
@@ -51,7 +51,7 @@ Disassembly of section .text.tanhf:
  ff 00                 fadd
  e2 00 00 00           jmpf	tanhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tanhf+0x98
+		R_AVM_FAR24	.text.tanhf+0x96
  c4 17 41              ldi16	r4, 0x4117
  32                    cmp	r4, r6
  d2 04                 brult8	0x4 <L2>
@@ -63,10 +63,10 @@ Disassembly of section .text.tanhf:
  c7 80 3f              ldi16	r7, 0x3f80
  e2 00 00 00           jmpf	tanhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tanhf+0x91
+		R_AVM_FAR24	.text.tanhf+0x8f
  aa                    xor	r6, r6
  c7 00 c0              ldi16	r7, 0xc000
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f2 68                 mov32	q2, q0
  ff 02                 fmul
  e3 00 00 00           callf	tanhf
@@ -85,7 +85,7 @@ Disassembly of section .text.tanhf:
  ff 03                 fdiv
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  c4 00 80              ldi16	r4, 0x8000
  81                    and	r4, r5
  93                    or	r4, r7

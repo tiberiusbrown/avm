@@ -46,69 +46,69 @@ SYMBOL TABLE:
 00000000 l    d  .text.conjl	00000000 .text.conjl
 00000000 l    d  .text.cprojl	00000000 .text.cprojl
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.cacos	00000047 cacos
+00000000 g     F .text.cacos	00000045 cacos
 00000000         *UND*	00000000 cacosf
-00000000 g     F .text.casin	00000047 casin
+00000000 g     F .text.casin	00000045 casin
 00000000         *UND*	00000000 casinf
-00000000 g     F .text.catan	00000047 catan
+00000000 g     F .text.catan	00000045 catan
 00000000         *UND*	00000000 catanf
-00000000 g     F .text.ccos	00000047 ccos
+00000000 g     F .text.ccos	00000045 ccos
 00000000         *UND*	00000000 ccosf
-00000000 g     F .text.csin	00000047 csin
+00000000 g     F .text.csin	00000045 csin
 00000000         *UND*	00000000 csinf
-00000000 g     F .text.ctan	00000047 ctan
+00000000 g     F .text.ctan	00000045 ctan
 00000000         *UND*	00000000 ctanf
-00000000 g     F .text.cacosh	00000047 cacosh
+00000000 g     F .text.cacosh	00000045 cacosh
 00000000         *UND*	00000000 cacoshf
-00000000 g     F .text.casinh	00000047 casinh
+00000000 g     F .text.casinh	00000045 casinh
 00000000         *UND*	00000000 casinhf
-00000000 g     F .text.catanh	00000047 catanh
+00000000 g     F .text.catanh	00000045 catanh
 00000000         *UND*	00000000 catanhf
-00000000 g     F .text.ccosh	00000047 ccosh
+00000000 g     F .text.ccosh	00000045 ccosh
 00000000         *UND*	00000000 ccoshf
-00000000 g     F .text.csinh	00000047 csinh
+00000000 g     F .text.csinh	00000045 csinh
 00000000         *UND*	00000000 csinhf
-00000000 g     F .text.ctanh	00000047 ctanh
+00000000 g     F .text.ctanh	00000045 ctanh
 00000000         *UND*	00000000 ctanhf
-00000000 g     F .text.cexp	00000047 cexp
+00000000 g     F .text.cexp	00000045 cexp
 00000000         *UND*	00000000 cexpf
-00000000 g     F .text.clog	00000047 clog
+00000000 g     F .text.clog	00000045 clog
 00000000         *UND*	00000000 clogf
-00000000 g     F .text.cabs	00000024 cabs
+00000000 g     F .text.cabs	00000022 cabs
 00000000         *UND*	00000000 cabsf
-00000000 g     F .text.csqrt	00000047 csqrt
+00000000 g     F .text.csqrt	00000045 csqrt
 00000000         *UND*	00000000 csqrtf
-00000000 g     F .text.carg	00000024 carg
+00000000 g     F .text.carg	00000022 carg
 00000000         *UND*	00000000 cargf
-00000000 g     F .text.cimag	00000024 cimag
+00000000 g     F .text.cimag	00000022 cimag
 00000000         *UND*	00000000 cimagf
-00000000 g     F .text.creal	00000024 creal
+00000000 g     F .text.creal	00000022 creal
 00000000         *UND*	00000000 crealf
-00000000 g     F .text.conj	00000047 conj
+00000000 g     F .text.conj	00000045 conj
 00000000         *UND*	00000000 conjf
-00000000 g     F .text.cproj	00000047 cproj
+00000000 g     F .text.cproj	00000045 cproj
 00000000         *UND*	00000000 cprojf
-00000000 g     F .text.cacosl	00000047 cacosl
-00000000 g     F .text.casinl	00000047 casinl
-00000000 g     F .text.catanl	00000047 catanl
-00000000 g     F .text.ccosl	00000047 ccosl
-00000000 g     F .text.csinl	00000047 csinl
-00000000 g     F .text.ctanl	00000047 ctanl
-00000000 g     F .text.cacoshl	00000047 cacoshl
-00000000 g     F .text.casinhl	00000047 casinhl
-00000000 g     F .text.catanhl	00000047 catanhl
-00000000 g     F .text.ccoshl	00000047 ccoshl
-00000000 g     F .text.csinhl	00000047 csinhl
-00000000 g     F .text.ctanhl	00000047 ctanhl
-00000000 g     F .text.cexpl	00000047 cexpl
-00000000 g     F .text.clogl	00000047 clogl
-00000000 g     F .text.cabsl	00000024 cabsl
-00000000 g     F .text.csqrtl	00000047 csqrtl
-00000000 g     F .text.cargl	00000024 cargl
-00000000 g     F .text.cimagl	00000024 cimagl
-00000000 g     F .text.creall	00000024 creall
-00000000 g     F .text.conjl	00000047 conjl
-00000000 g     F .text.cprojl	00000047 cprojl
+00000000 g     F .text.cacosl	00000045 cacosl
+00000000 g     F .text.casinl	00000045 casinl
+00000000 g     F .text.catanl	00000045 catanl
+00000000 g     F .text.ccosl	00000045 ccosl
+00000000 g     F .text.csinl	00000045 csinl
+00000000 g     F .text.ctanl	00000045 ctanl
+00000000 g     F .text.cacoshl	00000045 cacoshl
+00000000 g     F .text.casinhl	00000045 casinhl
+00000000 g     F .text.catanhl	00000045 catanhl
+00000000 g     F .text.ccoshl	00000045 ccoshl
+00000000 g     F .text.csinhl	00000045 csinhl
+00000000 g     F .text.ctanhl	00000045 ctanhl
+00000000 g     F .text.cexpl	00000045 cexpl
+00000000 g     F .text.clogl	00000045 clogl
+00000000 g     F .text.cabsl	00000022 cabsl
+00000000 g     F .text.csqrtl	00000045 csqrtl
+00000000 g     F .text.cargl	00000022 cargl
+00000000 g     F .text.cimagl	00000022 cimagl
+00000000 g     F .text.creall	00000022 creall
+00000000 g     F .text.conjl	00000045 conjl
+00000000 g     F .text.cprojl	00000045 cprojl
 
 Disassembly of section .text.cacos:
 
@@ -125,8 +125,8 @@ Disassembly of section .text.cacos:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -164,8 +164,8 @@ Disassembly of section .text.casin:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -203,8 +203,8 @@ Disassembly of section .text.catan:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -242,8 +242,8 @@ Disassembly of section .text.ccos:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -281,8 +281,8 @@ Disassembly of section .text.csin:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -320,8 +320,8 @@ Disassembly of section .text.ctan:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -359,8 +359,8 @@ Disassembly of section .text.cacosh:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -398,8 +398,8 @@ Disassembly of section .text.casinh:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -437,8 +437,8 @@ Disassembly of section .text.catanh:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -476,8 +476,8 @@ Disassembly of section .text.ccosh:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -515,8 +515,8 @@ Disassembly of section .text.csinh:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -554,8 +554,8 @@ Disassembly of section .text.ctanh:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -593,8 +593,8 @@ Disassembly of section .text.cexp:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -632,8 +632,8 @@ Disassembly of section .text.clog:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -667,8 +667,8 @@ Disassembly of section .text.cabs:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -693,8 +693,8 @@ Disassembly of section .text.csqrt:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -728,8 +728,8 @@ Disassembly of section .text.carg:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -750,8 +750,8 @@ Disassembly of section .text.cimag:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -772,8 +772,8 @@ Disassembly of section .text.creal:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -798,8 +798,8 @@ Disassembly of section .text.conj:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -837,8 +837,8 @@ Disassembly of section .text.cproj:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -876,8 +876,8 @@ Disassembly of section .text.cacosl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -915,8 +915,8 @@ Disassembly of section .text.casinl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -954,8 +954,8 @@ Disassembly of section .text.catanl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -993,8 +993,8 @@ Disassembly of section .text.ccosl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1032,8 +1032,8 @@ Disassembly of section .text.csinl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1071,8 +1071,8 @@ Disassembly of section .text.ctanl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1110,8 +1110,8 @@ Disassembly of section .text.cacoshl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1149,8 +1149,8 @@ Disassembly of section .text.casinhl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1188,8 +1188,8 @@ Disassembly of section .text.catanhl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1227,8 +1227,8 @@ Disassembly of section .text.ccoshl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1266,8 +1266,8 @@ Disassembly of section .text.csinhl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1305,8 +1305,8 @@ Disassembly of section .text.ctanhl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1344,8 +1344,8 @@ Disassembly of section .text.cexpl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1383,8 +1383,8 @@ Disassembly of section .text.clogl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1418,8 +1418,8 @@ Disassembly of section .text.cabsl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -1444,8 +1444,8 @@ Disassembly of section .text.csqrtl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1479,8 +1479,8 @@ Disassembly of section .text.cargl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -1501,8 +1501,8 @@ Disassembly of section .text.cimagl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -1523,8 +1523,8 @@ Disassembly of section .text.creall:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 00              leasp	r4, 0x0
@@ -1549,8 +1549,8 @@ Disassembly of section .text.conjl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10
@@ -1588,8 +1588,8 @@ Disassembly of section .text.cprojl:
  f4 59                 stsp16	[sp+0x6], r5
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
  f0 14 10              leasp	r4, 0x10

@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_cbrt.c
 00000000 l    d  .text.cbrtf	00000000 .text.cbrtf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.cbrtf	000000f2 cbrtf
+00000000 g     F .text.cbrtf	000000ef cbrtf
 
 Disassembly of section .text.cbrtf:
 
@@ -35,16 +35,16 @@ Disassembly of section .text.cbrtf:
  ff 00                 fadd
  e2 00 00 00           jmpf	cbrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cbrtf+0xeb
+		R_AVM_FAR24	.text.cbrtf+0xe8
  c6 ff ff              ldi16	r6, 0xffff
  c3 7f                 ldi8	r7, 0x7f
  f0 69 c0              cmp32	q3, q0
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cbrtf
-		R_AVM_FAR24	.text.cbrtf+0x5b
+		R_AVM_FAR24	.text.cbrtf+0x59
 <L1>:
  aa                    xor	r6, r6
  c7 80 4b              ldi16	r7, 0x4b80
@@ -60,7 +60,7 @@ Disassembly of section .text.cbrtf:
  12                    add	r4, r6
  e2 00 00 00           jmpf	cbrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cbrtf+0x62
+		R_AVM_FAR24	.text.cbrtf+0x60
  f1 21                 mov	r4, r1
  a5                    xor	r5, r5
  fa 77                 lsr16i	r4, 0x7
@@ -93,7 +93,7 @@ Disassembly of section .text.cbrtf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cbrtf
-		R_AVM_FAR24	.text.cbrtf+0xd6
+		R_AVM_FAR24	.text.cbrtf+0xd4
 <L2>:
  c6 f5 2f              ldi16	r6, 0x2ff5
  c7 cb 3f              ldi16	r7, 0x3fcb
@@ -107,7 +107,7 @@ Disassembly of section .text.cbrtf:
  ff 02                 fmul
  f2 66                 mov32	q1, q2
  c6 00 80              ldi16	r6, 0x8000
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  89                    and	r6, r5
  f4 13                 ldsp16	r7, [sp+0x4]
  fa 67                 lsl16i	r7, 0x7

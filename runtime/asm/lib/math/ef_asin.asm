@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_asin.c
 00000000 l    d  .text.asinf	00000000 .text.asinf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.asinf	000000de asinf
+00000000 g     F .text.asinf	000000dc asinf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.asinf:
@@ -26,17 +26,17 @@ Disassembly of section .text.asinf:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asinf
-		R_AVM_FAR24	.text.asinf+0xb7
+		R_AVM_FAR24	.text.asinf+0xb5
 <L0>:
  a0                    xor	r4, r4
  c5 00 3f              ldi16	r5, 0x3f00
  f0 69 84              cmp32	q2, q1
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asinf
-		R_AVM_FAR24	.text.asinf+0x58
+		R_AVM_FAR24	.text.asinf+0x56
 <L1>:
  02                    mov	r4, r6
  07                    mov	r5, r7
@@ -55,7 +55,7 @@ Disassembly of section .text.asinf:
  ff 00                 fadd
  e2 00 00 00           jmpf	asinf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.asinf+0xa7
+		R_AVM_FAR24	.text.asinf+0xa5
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  f2 6b                 mov32	q3, q1
@@ -106,7 +106,7 @@ Disassembly of section .text.asinf:
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	asinf
-		R_AVM_FAR24	.text.asinf+0xce
+		R_AVM_FAR24	.text.asinf+0xcc
 <L2>:
  c4 c0 7f              ldi16	r4, 0x7fc0
  93                    or	r4, r7
@@ -114,7 +114,7 @@ Disassembly of section .text.asinf:
  02                    mov	r4, r6
  e2 00 00 00           jmpf	asinf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.asinf+0xb0
+		R_AVM_FAR24	.text.asinf+0xae
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -124,4 +124,4 @@ Disassembly of section .text.asinf:
  02                    mov	r4, r6
  e2 00 00 00           jmpf	asinf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.asinf+0xb0
+		R_AVM_FAR24	.text.asinf+0xae

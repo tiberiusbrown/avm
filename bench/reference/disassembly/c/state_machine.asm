@@ -27,11 +27,11 @@ Disassembly of section .text:
 <L1>:
  f4 aa                 inc16	r2
  f0 0e 40              cmpi.s8	r2, 0x40
- da 8b 00              breq16	0x8b <L8>
+ da 83 00              breq16	0x83 <L8>
 <L2>:
  f0 07 02 01           ldi16	r3, 0x102
  c2 80                 ldi8	r6, 0x80
- d4 13                 jmp8	0x13 <L4>
+ d4 12                 jmp8	0x12 <L4>
 <L3>:
  07                    mov	r5, r7
  fa 85                 lsr16i	r5, 0x5
@@ -39,21 +39,21 @@ Disassembly of section .text:
  81                    and	r4, r5
  c1 05                 ldi8	r5, 0x5
  f3 1d                 mulu8.w	r7, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  17                    add	r5, r7
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d0 dd                 breq8	-0x23 <L1>
+ d0 de                 breq8	-0x22 <L1>
 <L4>:
  f0 6c e7              ld8u	r7, [r3+]
- f1 74                 zext8	r4
+ 90                    zext8	r4
  cc 02                 cmpi.s8	r4, 0x2
- d9 1e                 brsge8	0x1e <L5>
- f4 a4                 tst8	r4
- d0 39                 breq8	0x39 <L6>
- f4 41                 stsp16	[sp+0x0], r5
+ d9 1c                 brsge8	0x1c <L5>
+ 80                    tst8	r4
+ d0 35                 breq8	0x35 <L6>
+ 55                    stsp16	[sp+0x0], r5
  cc 01                 cmpi.s8	r4, 0x1
- d1 da                 brne8	-0x26 <L3>
+ d1 de                 brne8	-0x22 <L3>
  f0 00 a0              ldi8	r0, 0xa0
  a0                    xor	r4, r4
  f5 07                 cmp	r0, r7
@@ -64,18 +64,18 @@ Disassembly of section .text:
  a7                    xor	r5, r7
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 db                 brne8	-0x25 <L4>
- d4 b6                 jmp8	-0x4a <L1>
+ d1 de                 brne8	-0x22 <L4>
+ d4 ba                 jmp8	-0x46 <L1>
 <L5>:
- f4 41                 stsp16	[sp+0x0], r5
- d0 2d                 breq8	0x2d <L7>
+ 55                    stsp16	[sp+0x0], r5
+ d0 2b                 breq8	0x2b <L7>
  cc 03                 cmpi.s8	r4, 0x3
- d1 be                 brne8	-0x42 <L3>
+ d1 c3                 brne8	-0x3d <L3>
  c0 04                 ldi8	r4, 0x4
  a5                    xor	r5, r5
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 25                 cmov.eq	r4, r5
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  07                    mov	r5, r7
  fa 8f                 lsr16i	r5, 0xf
  1f                    add	r7, r7
@@ -83,8 +83,8 @@ Disassembly of section .text:
  07                    mov	r5, r7
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 bc                 brne8	-0x44 <L4>
- d4 97                 jmp8	-0x69 <L1>
+ d1 c2                 brne8	-0x3e <L4>
+ d4 9e                 jmp8	-0x62 <L1>
 <L6>:
  17                    add	r5, r7
  f0 00 01              ldi8	r0, 0x1
@@ -93,8 +93,8 @@ Disassembly of section .text:
  f2 50                 sub	r4, r0
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 aa                 brne8	-0x56 <L4>
- d4 85                 jmp8	-0x7b <L1>
+ d1 b0                 brne8	-0x50 <L4>
+ d4 8c                 jmp8	-0x74 <L1>
 <L7>:
  c1 30                 ldi8	r5, 0x30
  87                    and	r5, r7
@@ -102,14 +102,14 @@ Disassembly of section .text:
  f0 00 04              ldi8	r0, 0x4
  cd 30                 cmpi.s8	r5, 0x30
  fb 20                 cmov.eq	r4, r0
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  27                    sub	r5, r7
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 93                 brne8	-0x6d <L4>
- e0 6d ff              jmp16	-147 <L1>
+ d1 9a                 brne8	-0x66 <L4>
+ e0 75 ff              jmp16	-139 <L1>
 <L8>:
- f1 74                 zext8	r4
+ 90                    zext8	r4
  a4                    xor	r5, r4
  f0 f4 00              stm16	[0x100], r5
  d7 01                 sys	debug_break
@@ -130,17 +130,17 @@ Disassembly of section .text:
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4
  0d                    mov	r7, r5
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  08                    mov	r6, r4
  f3 1b                 mulu8.w	r6, r7
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  fa 88                 lsr16i	r5, 0x8
  0d                    mov	r7, r5
  f3 1c                 mulu8.w	r7, r4
  fa 78                 lsr16i	r4, 0x8
  08                    mov	r6, r4
  f3 19                 mulu8.w	r6, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f3 11                 mulu8.w	r4, r5
  04                    mov	r5, r4
  fa 88                 lsr16i	r5, 0x8
@@ -149,7 +149,7 @@ Disassembly of section .text:
  fa 98                 lsr16i	r6, 0x8
  19                    add	r6, r5
  fa 38                 lsl16i	r4, 0x8
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  14                    add	r5, r4
  34                    cmp	r5, r4
  f8 14                 cset.ult	r4
@@ -176,13 +176,13 @@ Disassembly of section .text:
  fa 8f                 lsr16i	r5, 0xf
  17                    add	r5, r7
  fe 2c                 mul16	r5, r4
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 19                 ldsp16	r5, [sp+0x6]
  fe 2e                 mul16	r5, r6
  f4 59                 stsp16	[sp+0x6], r5
  04                    mov	r5, r4
  f3 16                 mulu8.w	r5, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  06                    mov	r5, r6
  fa 88                 lsr16i	r5, 0x8
  0d                    mov	r7, r5
@@ -201,12 +201,12 @@ Disassembly of section .text:
  f4 19                 ldsp16	r5, [sp+0x6]
  19                    add	r6, r5
  fa 38                 lsl16i	r4, 0x8
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  1c                    add	r7, r4
  3c                    cmp	r7, r4
  f8 14                 cset.ult	r4
  12                    add	r4, r6
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  11                    add	r4, r5
  f4 11                 ldsp16	r5, [sp+0x4]
  fa 48                 lsl16i	r5, 0x8

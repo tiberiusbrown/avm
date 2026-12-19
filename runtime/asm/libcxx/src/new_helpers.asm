@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 new_helpers.cpp
 00000000 l    d  .text.unlikely._ZSt17__throw_bad_allocv	00000000 .text.unlikely._ZSt17__throw_bad_allocv
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.unlikely._ZSt17__throw_bad_allocv	00000025 std::__throw_bad_alloc()
+00000000 g     F .text.unlikely._ZSt17__throw_bad_allocv	00000024 std::__throw_bad_alloc()
 00000000         *UND*	00000000 __cxa_allocate_exception
 00000000         *UND*	00000000 std::bad_alloc::bad_alloc()
 00000000         *UND*	00000000 std::bad_alloc::~bad_alloc()
@@ -35,7 +35,7 @@ Disassembly of section .text.unlikely._ZSt17__throw_bad_allocv:
 		R_AVM_PROG_LO16	std::bad_alloc::~bad_alloc()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::bad_alloc::~bad_alloc()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::bad_alloc

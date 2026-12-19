@@ -4,10 +4,10 @@ math_ef_hypot.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_hypot.c
 00000000 l    d  .text.hypotf	00000000 .text.hypotf
-00000000 l     F .text.avm_hypot_overflows	00000298 avm_hypot_overflows
+00000000 l     F .text.avm_hypot_overflows	00000281 avm_hypot_overflows
 00000000 l    d  .text.avm_hypot_overflows	00000000 .text.avm_hypot_overflows
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.hypotf	00000212 hypotf
+00000000 g     F .text.hypotf	0000020f hypotf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.hypotf:
@@ -160,7 +160,7 @@ Disassembly of section .text.hypotf:
  d8 04                 bruge8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	hypotf
-		R_AVM_FAR24	.text.hypotf+0x17b
+		R_AVM_FAR24	.text.hypotf+0x178
 <L10>:
  aa                    xor	r6, r6
  c7 80 1d              ldi16	r7, 0x1d80
@@ -190,21 +190,21 @@ Disassembly of section .text.hypotf:
  d8 04                 bruge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	hypotf
-		R_AVM_FAR24	.text.hypotf+0x1b6
+		R_AVM_FAR24	.text.hypotf+0x1b3
 <L11>:
  f2 62                 mov32	q0, q2
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  e3 00 00 00           callf	hypotf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.avm_hypot_overflows
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	hypotf
-		R_AVM_FAR24	.text.hypotf+0x204
+		R_AVM_FAR24	.text.hypotf+0x201
 <L12>:
  c6 ff ff              ldi16	r6, 0xffff
  c7 7f 5d              ldi16	r7, 0x5d7f
@@ -213,7 +213,7 @@ Disassembly of section .text.hypotf:
  d2 04                 brult8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	hypotf
-		R_AVM_FAR24	.text.hypotf+0x1b6
+		R_AVM_FAR24	.text.hypotf+0x1b3
 <L13>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 7f 7f              ldi16	r5, 0x7f7f
@@ -227,7 +227,7 @@ Disassembly of section .text.hypotf:
  d8 04                 bruge8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	hypotf
-		R_AVM_FAR24	.text.hypotf+0x1d8
+		R_AVM_FAR24	.text.hypotf+0x1d5
 <L14>:
  aa                    xor	r6, r6
  c7 80 7e              ldi16	r7, 0x7e80
@@ -316,7 +316,7 @@ Disassembly of section .text.avm_hypot_overflows:
  d6 de                 adjsp	-0x22
  f4 68                 stsp16	[sp+0xa], r4
  f4 71                 stsp16	[sp+0xc], r5
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  03                    mov	r4, r7
  f4 7b                 stsp16	[sp+0xe], r7
  fa 77                 lsr16i	r4, 0x7
@@ -326,11 +326,11 @@ Disassembly of section .text.avm_hypot_overflows:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x26c
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x255
 <L0>:
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  fa 98                 lsr16i	r6, 0x8
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f3 16                 mulu8.w	r5, r6
  f0 3e 12              stsp16	[sp+0x12], r6
  01                    mov	r4, r5
@@ -345,7 +345,7 @@ Disassembly of section .text.avm_hypot_overflows:
  18                    add	r6, r4
  15                    add	r5, r5
  f9 a4                 and	r5, r1
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  f3 10                 mulu8.w	r4, r4
  f0 3c 20              stsp16	[sp+0x20], r4
  fa 78                 lsr16i	r4, 0x8
@@ -361,7 +361,7 @@ Disassembly of section .text.avm_hypot_overflows:
  f1 1c                 mov	r3, r4
  98                    or	r6, r4
  0e                    mov	r7, r6
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  f3 1c                 mulu8.w	r7, r4
  f4 5b                 stsp16	[sp+0x6], r7
  03                    mov	r4, r7
@@ -395,11 +395,11 @@ Disassembly of section .text.avm_hypot_overflows:
  f4 31                 ldsp16	r5, [sp+0xc]
  01                    mov	r4, r5
  a5                    xor	r5, r5
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f9 88                 and	r4, r2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f9 8d                 or	r4, r3
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f4 18                 ldsp16	r4, [sp+0x6]
  fa 78                 lsr16i	r4, 0x8
  13                    add	r4, r7
@@ -408,7 +408,7 @@ Disassembly of section .text.avm_hypot_overflows:
  f4 39                 ldsp16	r5, [sp+0xe]
  11                    add	r4, r5
  f0 3c 1a              stsp16	[sp+0x1a], r4
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  f4 28                 ldsp16	r4, [sp+0xa]
  f3 1c                 mulu8.w	r7, r4
  f4 63                 stsp16	[sp+0x8], r7
@@ -431,7 +431,7 @@ Disassembly of section .text.avm_hypot_overflows:
  84                    and	r5, r4
  16                    add	r5, r6
  f4 51                 stsp16	[sp+0x4], r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f4 38                 ldsp16	r4, [sp+0xe]
  f3 14                 mulu8.w	r5, r4
  01                    mov	r4, r5
@@ -452,14 +452,14 @@ Disassembly of section .text.avm_hypot_overflows:
  f0 3c 1e              stsp16	[sp+0x1e], r4
  fa 87                 lsr16i	r5, 0x7
  f9 a4                 and	r5, r1
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  f6 30                 mul8	r4, r4
  11                    add	r4, r5
  f0 3c 14              stsp16	[sp+0x14], r4
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f3 1a                 mulu8.w	r6, r6
  f9 c8                 and	r6, r2
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f4 38                 ldsp16	r4, [sp+0xe]
  10                    add	r4, r4
  f9 84                 and	r4, r1
@@ -491,11 +491,11 @@ Disassembly of section .text.avm_hypot_overflows:
  f0 3d 14              stsp16	[sp+0x14], r5
  c7 00 07              ldi16	r7, 0x700
  8d                    and	r7, r5
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  1c                    add	r7, r4
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f0 37 1a              ldsp16	r7, [sp+0x1a]
- f1 77                 zext8	r7
+ 9f                    zext8	r7
  f4 11                 ldsp16	r5, [sp+0x4]
  9d                    or	r7, r5
  1f                    add	r7, r7
@@ -504,7 +504,7 @@ Disassembly of section .text.avm_hypot_overflows:
  f0 35 12              ldsp16	r5, [sp+0x12]
  fa 48                 lsl16i	r5, 0x8
  f4 1b                 ldsp16	r7, [sp+0x6]
- f1 77                 zext8	r7
+ 9f                    zext8	r7
  9d                    or	r7, r5
  fa 8e                 lsr16i	r5, 0xe
  94                    or	r5, r4
@@ -518,15 +518,15 @@ Disassembly of section .text.avm_hypot_overflows:
  93                    or	r4, r7
  f0 3c 16              stsp16	[sp+0x16], r4
  f0 35 14              ldsp16	r5, [sp+0x14]
- f1 75                 zext8	r5
- f4 00                 ldsp16	r4, [sp+0x0]
+ 95                    zext8	r5
+ 20                    ldsp16	r4, [sp+0x0]
  94                    or	r5, r4
  15                    add	r5, r5
  15                    add	r5, r5
  01                    mov	r4, r5
  fa 58                 lsl16i	r6, 0x8
  f4 21                 ldsp16	r5, [sp+0x8]
- f1 75                 zext8	r5
+ 95                    zext8	r5
  96                    or	r5, r6
  fa 9e                 lsr16i	r6, 0xe
  98                    or	r6, r4
@@ -546,16 +546,16 @@ Disassembly of section .text.avm_hypot_overflows:
  f4 78                 stsp16	[sp+0xe], r4
  fa ae                 lsr16i	r7, 0xe
  0b                    mov	r6, r7
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  fa 7e                 lsr16i	r4, 0xe
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 37 1c              ldsp16	r7, [sp+0x1c]
  cf 08                 cmpi.s8	r7, 0x8
  1f                    add	r7, r7
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x1cc
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x1b6
 <L1>:
  a0                    xor	r4, r4
  f4 58                 stsp16	[sp+0x6], r4
@@ -564,7 +564,7 @@ Disassembly of section .text.avm_hypot_overflows:
  f0 3c 18              stsp16	[sp+0x18], r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x1e5
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x1cf
  f0 34 20              ldsp16	r4, [sp+0x20]
  f9 80                 and	r4, r0
  f0 35 18              ldsp16	r5, [sp+0x18]
@@ -631,7 +631,7 @@ Disassembly of section .text.avm_hypot_overflows:
  f4 19                 ldsp16	r5, [sp+0x6]
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  fa 14                 lsr16v	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  14                    add	r5, r4
  f4 59                 stsp16	[sp+0x6], r5
  03                    mov	r4, r7
@@ -644,18 +644,18 @@ Disassembly of section .text.avm_hypot_overflows:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x271
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x25a
 <L2>:
  cc ff                 cmpi.s8	r4, -0x1
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x27d
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x266
 <L3>:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x276
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x25f
  f0 0c 04              cmpi.s8	r0, 0x4
  f8 1c                 cset.uge	r4
  d6 22                 adjsp	0x22
@@ -669,16 +669,16 @@ Disassembly of section .text.avm_hypot_overflows:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x291
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x27a
 <L4>:
  f4 38                 ldsp16	r4, [sp+0xe]
  f6 2c                 tst16	r4
  f8 0c                 cset.ne	r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x276
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x25f
  32                    cmp	r4, r6
  f8 14                 cset.ult	r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x276
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x25f

@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 atexit.c
 00000000 l    d  .text.atexit	00000000 .text.atexit
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.atexit	00000024 atexit
+00000000 g     F .text.atexit	00000023 atexit
 00000000         *UND*	00000000 __avm_atexit_capacity
 00000000         *UND*	00000000 __avm_atexit_count
 00000000         *UND*	00000000 __avm_register_exit_callback
@@ -25,7 +25,7 @@ Disassembly of section .text.atexit:
 <L0>:
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
- f1 75                 zext8	r5
+ 95                    zext8	r5
  e3 00 00 00           callf	atexit
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_register_exit_callback

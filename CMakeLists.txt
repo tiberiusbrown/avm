@@ -168,7 +168,8 @@ if(AVM_NEEDS_ARDENS)
             DynamicLoader/POSIX-DYLD Process/elf-core ObjectFile/Placeholder
             Register/Native)
     elseif(APPLE)
-        list(APPEND avm_lldb_plugins Platform/MacOSX DynamicLoader/MacOSX-DYLD
+        list(APPEND avm_lldb_plugins Platform/MacOSX Platform/MacOSX/objcxx
+            DynamicLoader/MacOSX-DYLD
             ObjectFile/Mach-O ObjectContainer/Universal-Mach-O
             ObjectContainer/Mach-O-Fileset DynamicLoader/Darwin-Kernel
             Register/Darwin SymbolVendor/MacOSX SymbolLocator/DebugSymbols)

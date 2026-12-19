@@ -44,7 +44,7 @@ Disassembly of section .text.fclose:
  51                    st8	[r4], r5
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -73,7 +73,7 @@ Disassembly of section .text.fflush:
  56                    st8	[r5], r6
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -114,7 +114,7 @@ Disassembly of section .text.setvbuf:
 		R_AVM_FAR24	.text.setvbuf+0x2e
  f0 00 16              ldi8	r0, 0x16
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  b8                    pop16	r0
  ef                    ret
@@ -153,6 +153,6 @@ Disassembly of section .text.setbuf:
  9d                    or	r7, r5
  53                    st8	[r4], r7
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  ef                    ret

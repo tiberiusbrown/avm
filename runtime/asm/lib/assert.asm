@@ -6,21 +6,17 @@ SYMBOL TABLE:
 00000000 l    d  .text.__avm_assert_fail	00000000 .text.__avm_assert_fail
 00000000 l    d  .rodata..L.avm.flashstr.0	00000000 .rodata..L.avm.flashstr.0
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__avm_assert_fail	00000034 __avm_assert_fail
+00000000 g     F .text.__avm_assert_fail	00000030 __avm_assert_fail
 00000000         *UND*	00000000 abort
 
 Disassembly of section .text.__avm_assert_fail:
 
 <__avm_assert_fail>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
  d6 f3                 adjsp	-0xd
- f0 30 1c              ldsp16	r0, [sp+0x1c]
- f0 19 1e              ldsp8u	r1, [sp+0x1e]
- f0 32 18              ldsp16	r2, [sp+0x18]
- f0 33 1a              ldsp16	r3, [sp+0x1a]
+ f0 30 14              ldsp16	r0, [sp+0x14]
+ f0 19 16              ldsp8u	r1, [sp+0x16]
+ f0 32 10              ldsp16	r2, [sp+0x10]
+ f0 33 12              ldsp16	r3, [sp+0x12]
  f0 3a 09              stsp16	[sp+0x9], r2
  f0 3b 0b              stsp16	[sp+0xb], r3
  f4 5a                 stsp16	[sp+0x6], r6

@@ -7,18 +7,17 @@ SYMBOL TABLE:
 00000000 l     F .text.__avm_run_constructors	00000040 __avm_run_constructors
 00000000 l    d  .text.__avm_run_constructors	00000000 .text.__avm_run_constructors
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text._start	00000029 _start
+00000000 g     F .text._start	00000028 _start
 00000000         *UND*	00000000 avm_test_main
 00000000         *UND*	00000000 __avm_terminate
 00000000         *UND*	00000000 avm_halt
-000009fc g       *ABS*	00000000 .hidden __avm_crt_termination_phase
+000009fe g       *ABS*	00000000 .hidden __avm_crt_termination_phase
 00000000         *UND*	00000000 __init_array_end
 00000000         *UND*	00000000 __init_array_start
 
 Disassembly of section .text._start:
 
 <_start>:
- b0                    push16	r0
  d6 fe                 adjsp	-0x2
  a0                    xor	r4, r4
  f4 40                 stsp16	[sp+0x0], r4

@@ -24,7 +24,7 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt13exception_ptr31__from_native_exception_pointerEPv	0000000f std::exception_ptr::__from_native_exception_pointer(void*)
 00000000 g     F .text._ZSt17current_exceptionv	0000000e std::current_exception()
 00000000         *UND*	00000000 __cxa_current_primary_exception
-00000000 g     F .text._ZSt17rethrow_exceptionSt13exception_ptr	00000010 std::rethrow_exception(std::exception_ptr)
+00000000 g     F .text._ZSt17rethrow_exceptionSt13exception_ptr	00000011 std::rethrow_exception(std::exception_ptr)
 00000000         *UND*	00000000 std::terminate()
 00000000         *UND*	00000000 __avm_rethrow_primary_exception
 00000000 g     F .text._ZNSt16nested_exceptionC2Ev	00000016 std::nested_exception::nested_exception()
@@ -32,7 +32,7 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt16nested_exceptionD2Ev	00000010 std::nested_exception::~nested_exception()
 00000000 g     F .text._ZNSt16nested_exceptionD0Ev	0000001d std::nested_exception::~nested_exception()
 00000000         *UND*	00000000 operator delete(void*, unsigned int)
-00000000 g     F .text._ZNKSt16nested_exception14rethrow_nestedEv	00000035 std::nested_exception::rethrow_nested() const
+00000000 g     F .text._ZNKSt16nested_exception14rethrow_nestedEv	0000003b std::nested_exception::rethrow_nested() const
 00000000         *UND*	00000000 _Unwind_Resume
 00000000 g     O .avm.rtti.type._ZTISt16nested_exception	00000006 typeinfo for std::nested_exception
 00000000         *UND*	00000000 vtable for __cxxabiv1::__class_type_info
@@ -46,6 +46,7 @@ Disassembly of section .text._ZNSt13exception_ptrC2ERKS_:
 
 <std::exception_ptr::exception_ptr(std::exception_ptr const&)>:
  65                    ld16	r5, [r5]
+		R_AVM_ALIGN	*ABS*+0x81
  71                    st16	[r4], r5
  01                    mov	r4, r5
  e2 00 00 00           jmpf	_ZNSt13exception_ptrC2ERKS_
@@ -56,6 +57,7 @@ Disassembly of section .text._ZNSt13exception_ptraSERKS_:
 
 <std::exception_ptr::operator=(std::exception_ptr const&)>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  f1 0d                 mov	r1, r5
  f1 04                 mov	r0, r4
@@ -85,6 +87,7 @@ Disassembly of section .text._ZNSt13exception_ptrD2Ev:
 
 <std::exception_ptr::~exception_ptr()>:
  60                    ld16	r4, [r4]
+		R_AVM_ALIGN	*ABS*+0x81
  e2 00 00 00           jmpf	_ZNSt13exception_ptrD2Ev
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__cxa_decrement_exception_refcount
@@ -93,6 +96,7 @@ Disassembly of section .text._ZNSt13exception_ptr31__from_native_exception_point
 
 <std::exception_ptr::__from_native_exception_pointer(void*)>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  ee b0 20              st16	[r0+0], r5
  01                    mov	r4, r5
@@ -119,11 +123,12 @@ Disassembly of section .text._ZSt17current_exceptionv:
 Disassembly of section .text._ZSt17rethrow_exceptionSt13exception_ptr:
 
 <std::rethrow_exception(std::exception_ptr)>:
+ 60                    ld16	r4, [r4]
  f6 2c                 tst16	r4
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZSt17rethrow_exceptionSt13exception_ptr
-		R_AVM_FAR24	.text._ZSt17rethrow_exceptionSt13exception_ptr+0xc
+		R_AVM_FAR24	.text._ZSt17rethrow_exceptionSt13exception_ptr+0xd
 <L0>:
  e3 00 00 00           callf	_ZSt17rethrow_exceptionSt13exception_ptr
 		R_AVM_RELAX	*ABS*
@@ -136,6 +141,7 @@ Disassembly of section .text._ZNSt16nested_exceptionC2Ev:
 
 <std::nested_exception::nested_exception()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::nested_exception+0x6
@@ -155,6 +161,7 @@ Disassembly of section .text._ZNSt16nested_exceptionD2Ev:
 
 <std::nested_exception::~nested_exception()>:
  c6 00 00              ldi16	r6, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_PROG_LO16	vtable for std::nested_exception+0x6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	vtable for std::nested_exception+0x6
@@ -170,6 +177,7 @@ Disassembly of section .text._ZNSt16nested_exceptionD0Ev:
 
 <std::nested_exception::~nested_exception()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::nested_exception+0x6
@@ -193,7 +201,9 @@ Disassembly of section .text._ZNKSt16nested_exception14rethrow_nestedEv:
 
 <std::nested_exception::rethrow_nested() const>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
+ d6 fe                 adjsp	-0x2
  f1 04                 mov	r0, r4
  ed 30 23              ld16	r1, [r0+3]
  a0                    xor	r4, r4
@@ -204,17 +214,18 @@ Disassembly of section .text._ZNKSt16nested_exception14rethrow_nestedEv:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt16nested_exception14rethrow_nestedEv
-		R_AVM_FAR24	.text._ZNKSt16nested_exception14rethrow_nestedEv+0x18
+		R_AVM_FAR24	.text._ZNKSt16nested_exception14rethrow_nestedEv+0x1a
 <L0>:
  e3 00 00 00           callf	_ZNKSt16nested_exception14rethrow_nestedEv
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::terminate()
  ed 10 23              ld16	r0, [r0+3]
+ f0 38 00              stsp16	[sp+0x0], r0
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZNKSt16nested_exception14rethrow_nestedEv
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__cxa_increment_exception_refcount
- f1 20                 mov	r4, r0
+ f0 14 00              leasp	r4, 0x0
  e3 00 00 00           callf	_ZNKSt16nested_exception14rethrow_nestedEv
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::rethrow_exception(std::exception_ptr)

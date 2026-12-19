@@ -164,7 +164,7 @@ Disassembly of section .text.fromfpf:
 <L12>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  d6 02                 adjsp	0x2
@@ -382,7 +382,7 @@ Disassembly of section .text.ufromfpf:
 <L15>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f2 30                 sub	r0, r0
  f0 05 c0 7f           ldi16	r1, 0x7fc0
  f2 68                 mov32	q2, q0
@@ -540,7 +540,7 @@ Disassembly of section .text.fromfpxf:
 <L12>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  d6 02                 adjsp	0x2
@@ -758,7 +758,7 @@ Disassembly of section .text.ufromfpxf:
 <L15>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f2 30                 sub	r0, r0
  f0 05 c0 7f           ldi16	r1, 0x7fc0
  f2 68                 mov32	q2, q0

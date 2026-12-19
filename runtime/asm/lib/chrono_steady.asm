@@ -13,6 +13,7 @@ Disassembly of section .text._ZNSt3__16chrono12steady_clock3nowEv:
 
 <std::__1::chrono::steady_clock::now()>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt3__16chrono12steady_clock3nowEv

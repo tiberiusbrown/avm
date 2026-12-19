@@ -1215,7 +1215,7 @@ Disassembly of section .text.__avm_scan_float:
 <L73>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f0 36 1e              ldsp16	r6, [sp+0x1e]
  f0 00 01              ldi8	r0, 0x1
  ed ec 24              ld8u	r7, [r6+4]

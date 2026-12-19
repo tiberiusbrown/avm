@@ -17,7 +17,7 @@ SYMBOL TABLE:
 00000000 g     F .text._ZSt13get_terminatev	0000001d std::get_terminate()
 00000000         *UND*	00000000 abort
 00000000 g     F .text._ZSt13set_terminatePFvvE	00000024 std::set_terminate(void (*)())
-00000000 g     F .text._ZSt9terminatev	00000033 std::terminate()
+00000000 g     F .text._ZSt9terminatev	00000031 std::terminate()
 00000000  w    F .text.__clang_call_terminate	00000008 .hidden __clang_call_terminate
 00000000         *UND*	00000000 __cxa_begin_catch
 00000000 g     F .text._ZSt19uncaught_exceptionsv	00000004 std::uncaught_exceptions()
@@ -83,15 +83,13 @@ Disassembly of section .text._ZSt13set_terminatePFvvE:
 Disassembly of section .text._ZSt9terminatev:
 
 <std::terminate()>:
- b1                    push16	r1
- b0                    push16	r0
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  cc 01                 cmpi.s8	r4, 0x1
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZSt9terminatev
-		R_AVM_FAR24	.text._ZSt9terminatev+0x2b
+		R_AVM_FAR24	.text._ZSt9terminatev+0x29
 <L0>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_DATA16	.data..L_MergedGlobals+0x1
@@ -108,7 +106,7 @@ Disassembly of section .text._ZSt9terminatev:
  fb 29                 cmov.eq	r5, r1
  c2 01                 ldi8	r6, 0x1
  f0 4e 00 00           stm8	[0x0], r6
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  ea                    callp	q2
  e3 00 00 00           callf	_ZSt9terminatev
 		R_AVM_RELAX	*ABS*

@@ -123,7 +123,7 @@ Disassembly of section .text.exp2f:
 		R_AVM_FAR24	.text.exp2f+0x99
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  e2 00 00 00           jmpf	exp2f
@@ -131,7 +131,7 @@ Disassembly of section .text.exp2f:
 		R_AVM_FAR24	.text.exp2f+0x99
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	exp2f
@@ -145,7 +145,7 @@ Disassembly of section .text.exp2f:
 		R_AVM_FAR24	.text.exp2f+0x99
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	exp2f
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.exp2f+0x99

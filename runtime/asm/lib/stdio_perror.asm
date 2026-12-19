@@ -20,7 +20,7 @@ Disassembly of section .text.perror:
  b0                    push16	r0
  f1 0c                 mov	r1, r4
  f0 50 00 00           ldm16	r0, [0x0]
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	perror
 		R_AVM_RELAX	*ABS*
@@ -70,7 +70,7 @@ Disassembly of section .text.perror:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	fputc
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2

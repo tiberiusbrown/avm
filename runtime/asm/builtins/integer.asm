@@ -37,11 +37,17 @@ Disassembly of section .text.__avm_ashlsi3:
 
 <__avm_ashlsi3>:
  f6 2f                 tst16	r7
- d1 23                 brne8	0x23 <L1>
+ d1 00                 brne8	0x0 <L0>
+		R_AVM_PCREL8	.text.__avm_ashlsi3+0x27
+<L0>:
  ce 10                 cmpi.s8	r6, 0x10
- d8 12                 bruge8	0x12 <L0>
+ d8 00                 bruge8	0x0 <L1>
+		R_AVM_PCREL8	.text.__avm_ashlsi3+0x1a
+<L1>:
  f6 2e                 tst16	r6
- d0 1f                 breq8	0x1f <L2>
+ d0 00                 breq8	0x0 <L2>
+		R_AVM_PCREL8	.text.__avm_ashlsi3+0x2b
+<L2>:
  0c                    mov	r7, r4
  fa 06                 shl16v	r5, r6
  fa 02                 shl16v	r4, r6
@@ -49,30 +55,39 @@ Disassembly of section .text.__avm_ashlsi3:
  ca 10                 addi.s8	r6, 0x10
  fa 1e                 lsr16v	r7, r6
  97                    or	r5, r7
- d4 11                 jmp8	0x11 <L2>
-<L0>:
+ d4 00                 jmp8	0x0 <L3>
+		R_AVM_PCREL8	.text.__avm_ashlsi3+0x2b
+<L3>:
  ce 20                 cmpi.s8	r6, 0x20
- d8 09                 bruge8	0x9 <L1>
+ d8 00                 bruge8	0x0 <L4>
+		R_AVM_PCREL8	.text.__avm_ashlsi3+0x27
+<L4>:
  ca f0                 addi.s8	r6, -0x10
  fa 02                 shl16v	r4, r6
  04                    mov	r5, r4
  c0 00                 ldi8	r4, 0x0
- d4 04                 jmp8	0x4 <L2>
-<L1>:
+ d4 00                 jmp8	0x0 <L5>
+		R_AVM_PCREL8	.text.__avm_ashlsi3+0x2b
+<L5>:
  c0 00                 ldi8	r4, 0x0
  c1 00                 ldi8	r5, 0x0
-<L2>:
  ef                    ret
 
 Disassembly of section .text.__avm_lshrsi3:
 
 <__avm_lshrsi3>:
  f6 2f                 tst16	r7
- d1 23                 brne8	0x23 <L1>
+ d1 00                 brne8	0x0 <L0>
+		R_AVM_PCREL8	.text.__avm_lshrsi3+0x27
+<L0>:
  ce 10                 cmpi.s8	r6, 0x10
- d8 12                 bruge8	0x12 <L0>
+ d8 00                 bruge8	0x0 <L1>
+		R_AVM_PCREL8	.text.__avm_lshrsi3+0x1a
+<L1>:
  f6 2e                 tst16	r6
- d0 1f                 breq8	0x1f <L2>
+ d0 00                 breq8	0x0 <L2>
+		R_AVM_PCREL8	.text.__avm_lshrsi3+0x2b
+<L2>:
  0d                    mov	r7, r5
  fa 12                 lsr16v	r4, r6
  fa 16                 lsr16v	r5, r6
@@ -80,30 +95,39 @@ Disassembly of section .text.__avm_lshrsi3:
  ca 10                 addi.s8	r6, 0x10
  fa 0e                 shl16v	r7, r6
  93                    or	r4, r7
- d4 11                 jmp8	0x11 <L2>
-<L0>:
+ d4 00                 jmp8	0x0 <L3>
+		R_AVM_PCREL8	.text.__avm_lshrsi3+0x2b
+<L3>:
  ce 20                 cmpi.s8	r6, 0x20
- d8 09                 bruge8	0x9 <L1>
+ d8 00                 bruge8	0x0 <L4>
+		R_AVM_PCREL8	.text.__avm_lshrsi3+0x27
+<L4>:
  ca f0                 addi.s8	r6, -0x10
  fa 16                 lsr16v	r5, r6
  01                    mov	r4, r5
  c1 00                 ldi8	r5, 0x0
- d4 04                 jmp8	0x4 <L2>
-<L1>:
+ d4 00                 jmp8	0x0 <L5>
+		R_AVM_PCREL8	.text.__avm_lshrsi3+0x2b
+<L5>:
  c0 00                 ldi8	r4, 0x0
  c1 00                 ldi8	r5, 0x0
-<L2>:
  ef                    ret
 
 Disassembly of section .text.__avm_ashrsi3:
 
 <__avm_ashrsi3>:
  f6 2f                 tst16	r7
- d1 23                 brne8	0x23 <L1>
+ d1 00                 brne8	0x0 <L0>
+		R_AVM_PCREL8	.text.__avm_ashrsi3+0x27
+<L0>:
  ce 10                 cmpi.s8	r6, 0x10
- d8 12                 bruge8	0x12 <L0>
+ d8 00                 bruge8	0x0 <L1>
+		R_AVM_PCREL8	.text.__avm_ashrsi3+0x1a
+<L1>:
  f6 2e                 tst16	r6
- d0 1e                 breq8	0x1e <L2>
+ d0 00                 breq8	0x0 <L2>
+		R_AVM_PCREL8	.text.__avm_ashrsi3+0x2a
+<L2>:
  0d                    mov	r7, r5
  fa 12                 lsr16v	r4, r6
  fa 26                 asr16v	r5, r6
@@ -111,19 +135,22 @@ Disassembly of section .text.__avm_ashrsi3:
  ca 10                 addi.s8	r6, 0x10
  fa 0e                 shl16v	r7, r6
  93                    or	r4, r7
- d4 10                 jmp8	0x10 <L2>
-<L0>:
+ d4 00                 jmp8	0x0 <L3>
+		R_AVM_PCREL8	.text.__avm_ashrsi3+0x2a
+<L3>:
  ce 20                 cmpi.s8	r6, 0x20
- d8 09                 bruge8	0x9 <L1>
+ d8 00                 bruge8	0x0 <L4>
+		R_AVM_PCREL8	.text.__avm_ashrsi3+0x27
+<L4>:
  ca f0                 addi.s8	r6, -0x10
  01                    mov	r4, r5
  fa 22                 asr16v	r4, r6
  fa cf                 asr16i	r5, 0xf
- d4 03                 jmp8	0x3 <L2>
-<L1>:
+ d4 00                 jmp8	0x0 <L5>
+		R_AVM_PCREL8	.text.__avm_ashrsi3+0x2a
+<L5>:
  fa cf                 asr16i	r5, 0xf
  01                    mov	r4, r5
-<L2>:
  ef                    ret
 
 Disassembly of section .text.__avm_rotlsi3:
@@ -133,14 +160,17 @@ Disassembly of section .text.__avm_rotlsi3:
  c3 1f                 ldi8	r7, 0x1f
  8b                    and	r6, r7
  ce 10                 cmpi.s8	r6, 0x10
- d2 05                 brult8	0x5 <L0>
+ d2 00                 brult8	0x0 <L0>
+		R_AVM_PCREL8	.text.__avm_rotlsi3+0xd
+<L0>:
  0c                    mov	r7, r4
  01                    mov	r4, r5
  07                    mov	r5, r7
  ca f0                 addi.s8	r6, -0x10
-<L0>:
  f6 2e                 tst16	r6
- d0 13                 breq8	0x13 <L1>
+ d0 00                 breq8	0x0 <L1>
+		R_AVM_PCREL8	.text.__avm_rotlsi3+0x24
+<L1>:
  0c                    mov	r7, r4
  f1 05                 mov	r0, r5
  fa 02                 shl16v	r4, r6
@@ -152,7 +182,6 @@ Disassembly of section .text.__avm_rotlsi3:
  f1 2c                 mov	r7, r0
  fa 1e                 lsr16v	r7, r6
  93                    or	r4, r7
-<L1>:
  b8                    pop16	r0
  ef                    ret
 
@@ -163,14 +192,17 @@ Disassembly of section .text.__avm_rotrsi3:
  c3 1f                 ldi8	r7, 0x1f
  8b                    and	r6, r7
  ce 10                 cmpi.s8	r6, 0x10
- d2 05                 brult8	0x5 <L0>
+ d2 00                 brult8	0x0 <L0>
+		R_AVM_PCREL8	.text.__avm_rotrsi3+0xd
+<L0>:
  0c                    mov	r7, r4
  01                    mov	r4, r5
  07                    mov	r5, r7
  ca f0                 addi.s8	r6, -0x10
-<L0>:
  f6 2e                 tst16	r6
- d0 13                 breq8	0x13 <L1>
+ d0 00                 breq8	0x0 <L1>
+		R_AVM_PCREL8	.text.__avm_rotrsi3+0x24
+<L1>:
  0c                    mov	r7, r4
  f1 05                 mov	r0, r5
  fa 12                 lsr16v	r4, r6
@@ -182,7 +214,6 @@ Disassembly of section .text.__avm_rotrsi3:
  f1 2c                 mov	r7, r0
  fa 0e                 shl16v	r7, r6
  93                    or	r4, r7
-<L1>:
  b8                    pop16	r0
  ef                    ret
 

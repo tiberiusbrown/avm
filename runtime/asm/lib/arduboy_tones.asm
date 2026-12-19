@@ -37,6 +37,7 @@ Disassembly of section .text._ZN12ArduboyTonesC2EPFbvE:
 
 <ArduboyTones::ArduboyTones(bool (*)())>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.data..L_MergedGlobals
  f7 46                 st16	[r4+], r6
  53                    st8	[r4], r7
@@ -46,6 +47,7 @@ Disassembly of section .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj:
 
 <ArduboyTones::tone(ArduboyToneFrequency, unsigned int)>:
  c6 00 80              ldi16	r6, 0x8000
+		R_AVM_ALIGN	*ABS*+0x81
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x7
  f0 5d 00 00           stm16	[0x0], r5
@@ -97,6 +99,7 @@ Disassembly of section .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j:
 
 <ArduboyTones::tone(ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int)>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f0 04 00 80           ldi16	r0, 0x8000
  f0 58 00 00           stm16	[0x0], r0
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0xb
@@ -157,6 +160,7 @@ Disassembly of section .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS
 
 <ArduboyTones::tone(ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int)>:
  b2                    push16	r2
+		R_AVM_ALIGN	*ABS*+0x81
  b1                    push16	r1
  b0                    push16	r0
  f0 30 09              ldsp16	r0, [sp+0x9]
@@ -227,6 +231,7 @@ Disassembly of section .text._ZN12ArduboyTones5tonesEPU3AS1Kj:
 
 <ArduboyTones::tones(unsigned int const AS1*)>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  f2 62                 mov32	q0, q2
  c6 00 00              ldi16	r6, 0x0
@@ -280,6 +285,7 @@ Disassembly of section .text._ZN12ArduboyTones10tonesInRAMEPj:
 
 <ArduboyTones::tonesInRAM(unsigned int*)>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_DATA16	.data..L_MergedGlobals
@@ -329,6 +335,7 @@ Disassembly of section .text._ZN12ArduboyTones6noToneEv:
 
 <ArduboyTones::noTone()>:
  c0 04                 ldi8	r4, 0x4
+		R_AVM_ALIGN	*ABS*+0x81
  e2 00 00 00           jmpf	_ZN12ArduboyTones6noToneEv
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_tones_stop
@@ -337,6 +344,7 @@ Disassembly of section .text._ZN12ArduboyTones10volumeModeEh:
 
 <ArduboyTones::volumeMode(unsigned char)>:
  e2 00 00 00           jmpf	_ZN12ArduboyTones10volumeModeEh
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_tones_volume_mode
 
@@ -344,6 +352,7 @@ Disassembly of section .text._ZN12ArduboyTones7playingEv:
 
 <ArduboyTones::playing()>:
  e3 00 00 00           callf	_ZN12ArduboyTones7playingEv
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_tones_playing
  c1 04                 ldi8	r5, 0x4

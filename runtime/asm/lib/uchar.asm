@@ -197,7 +197,7 @@ Disassembly of section .text.c8rtomb:
 		R_AVM_FAR24	.text.c8rtomb+0x74
  c0 54                 ldi8	r4, 0x54
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  b8                    pop16	r0
  b9                    pop16	r1
@@ -267,7 +267,7 @@ Disassembly of section .text.c16rtomb:
  58                    st8	[r6], r4
  c0 54                 ldi8	r4, 0x54
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  b8                    pop16	r0
  b9                    pop16	r1
@@ -375,7 +375,7 @@ Disassembly of section .text.c32rtomb:
 <L1>:
  c0 54                 ldi8	r4, 0x54
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	c32rtomb
 		R_AVM_RELAX	*ABS*

@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 trap_lookup.c
 00000000 l    d  .text.__avm_trap_lookup	00000000 .text.__avm_trap_lookup
 00000000 l     F .text.open_section	0000013e open_section
-00000000 l     F .text.read_uleb128	00000131 read_uleb128
+00000000 l     F .text.read_uleb128	0000012e read_uleb128
 00000000 l    d  .text.open_section	00000000 .text.open_section
 00000000 l    d  .text.read_uleb128	00000000 .text.read_uleb128
 00000000 l    d  .debug_frame	00000000 .debug_frame
@@ -918,8 +918,8 @@ Disassembly of section .text.__avm_trap_lookup:
 		R_AVM_FAR24	.text.__avm_trap_lookup+0x713
  f0 34 26              ldsp16	r4, [sp+0x26]
  f0 3c 2c              stsp16	[sp+0x2c], r4
- f0 34 14              ldsp16	r4, [sp+0x14]
- f0 3c 10              stsp16	[sp+0x10], r4
+ f0 36 14              ldsp16	r6, [sp+0x14]
+ f0 3e 10              stsp16	[sp+0x10], r6
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
  f4 50                 stsp16	[sp+0x4], r4
@@ -1229,7 +1229,7 @@ Disassembly of section .text.read_uleb128:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97
 <L0>:
  f4 52                 stsp16	[sp+0x4], r6
  f4 5b                 stsp16	[sp+0x6], r7
@@ -1261,14 +1261,14 @@ Disassembly of section .text.read_uleb128:
  c0 01                 ldi8	r4, 0x1
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  f0 69 48              cmp32	q1, q2
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x99
+		R_AVM_FAR24	.text.read_uleb128+0x96
 <L2>:
  c0 02                 ldi8	r4, 0x2
  a5                    xor	r5, r5
@@ -1280,8 +1280,7 @@ Disassembly of section .text.read_uleb128:
  fa 57                 lsl16i	r6, 0x7
  c4 80 3f              ldi16	r4, 0x3f80
  82                    and	r4, r6
- f0 32 0c              ldsp16	r2, [sp+0xc]
- f1 2a                 mov	r6, r2
+ f4 32                 ldsp16	r6, [sp+0xc]
  98                    or	r6, r4
  af                    xor	r7, r7
  f4 72                 stsp16	[sp+0xc], r6
@@ -1291,7 +1290,7 @@ Disassembly of section .text.read_uleb128:
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0xa1
+		R_AVM_FAR24	.text.read_uleb128+0x9e
 <L3>:
  a0                    xor	r4, r4
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -1305,7 +1304,7 @@ Disassembly of section .text.read_uleb128:
 <L4>:
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97
  a0                    xor	r4, r4
  d6 10                 adjsp	0x10
  b8                    pop16	r0
@@ -1322,7 +1321,7 @@ Disassembly of section .text.read_uleb128:
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97
 <L5>:
  f0 60 e4              ldp8u	r7, [q1]
  07                    mov	r5, r7
@@ -1332,8 +1331,8 @@ Disassembly of section .text.read_uleb128:
  c2 7f                 ldi8	r6, 0x7f
  8b                    and	r6, r7
  fa 92                 lsr16i	r6, 0x2
- f0 3d 0c              stsp16	[sp+0xc], r5
- f0 3e 0e              stsp16	[sp+0xe], r6
+ f4 71                 stsp16	[sp+0xc], r5
+ f4 7a                 stsp16	[sp+0xe], r6
  f0 02 03              ldi8	r2, 0x3
  f2 4b                 sub	r3, r3
  f7 64                 add32	q1, q0
@@ -1341,7 +1340,7 @@ Disassembly of section .text.read_uleb128:
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0xea
+		R_AVM_FAR24	.text.read_uleb128+0xe5
 <L6>:
  f6 47                 sext8	r7
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -1353,7 +1352,7 @@ Disassembly of section .text.read_uleb128:
 <L7>:
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  f0 69 4c              cmp32	q1, q3
@@ -1361,30 +1360,31 @@ Disassembly of section .text.read_uleb128:
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97
 <L8>:
  f0 61 e4              ldp8s	r7, [q1]
  f4 a7                 tst8	r7
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	read_uleb128
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97
 <L9>:
- f4 53                 stsp16	[sp+0x4], r7
+ f4 43                 stsp16	[sp+0x0], r7
  f1 17                 mov	r2, r7
  c2 ff                 ldi8	r6, 0xff
  af                    xor	r7, r7
  f9 c8                 and	r6, r2
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ f4 52                 stsp16	[sp+0x4], r6
+ f4 5b                 stsp16	[sp+0x6], r7
  c2 04                 ldi8	r6, 0x4
  f7 63                 add32	q0, q3
- f4 02                 ldsp16	r6, [sp+0x0]
+ f4 12                 ldsp16	r6, [sp+0x4]
  fa 55                 lsl16i	r6, 0x5
+ f4 52                 stsp16	[sp+0x4], r6
  f0 33 0e              ldsp16	r3, [sp+0xe]
  f9 79                 or	r3, r6
  f0 3b 0e              stsp16	[sp+0xe], r3
- f4 13                 ldsp16	r7, [sp+0x4]
+ f4 03                 ldsp16	r7, [sp+0x0]
  f2 64                 mov32	q1, q0
  f6 2f                 tst16	r7
  d0 04                 breq8	0x4 <L10>
@@ -1394,4 +1394,4 @@ Disassembly of section .text.read_uleb128:
 <L10>:
  e2 00 00 00           jmpf	read_uleb128
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.read_uleb128+0x9a
+		R_AVM_FAR24	.text.read_uleb128+0x97

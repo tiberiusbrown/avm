@@ -112,6 +112,7 @@ Disassembly of section .text.unlikely._ZNSt3__13pmr15memory_resourceD0Ev:
 
 <std::__1::pmr::memory_resource::~memory_resource()>:
  e3 00 00 00           callf	_ZNSt3__13pmr15memory_resourceD0Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	abort
 
@@ -157,7 +158,7 @@ Disassembly of section .text._ZNSt3__13pmr20get_default_resourceEv:
 
 <std::__1::pmr::get_default_resource()>:
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  ef                    ret
 
 Disassembly of section .text._ZNSt3__13pmr20set_default_resourceEPNS0_15memory_resourceE:
@@ -168,9 +169,9 @@ Disassembly of section .text._ZNSt3__13pmr20set_default_resourceEPNS0_15memory_r
  f6 2c                 tst16	r4
  fb 25                 cmov.eq	r4, r5
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  01                    mov	r4, r5
  ef                    ret
 
@@ -178,6 +179,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource12__adho
 
 <std::__1::pmr::unsynchronized_pool_resource::__adhoc_pool::__release_ptr(std::__1::pmr::memory_resource*)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -226,6 +228,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource12__adho
 
 <std::__1::pmr::unsynchronized_pool_resource::__adhoc_pool::__do_allocate(std::__1::pmr::memory_resource*, unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -264,6 +267,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource12__adho
 
 <std::__1::pmr::unsynchronized_pool_resource::__adhoc_pool::__do_deallocate(std::__1::pmr::memory_resource*, void*, unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -319,6 +323,7 @@ Disassembly of section .text._ZNKSt3__13pmr28unsynchronized_pool_resource17__poo
 
 <std::__1::pmr::unsynchronized_pool_resource::__pool_block_size(int) const>:
  c9 03                 addi.s8	r5, 0x3
+		R_AVM_ALIGN	*ABS*+0x81
  c0 01                 ldi8	r4, 0x1
  fa 01                 shl16v	r4, r5
  ef                    ret
@@ -327,6 +332,7 @@ Disassembly of section .text._ZNKSt3__13pmr28unsynchronized_pool_resource22__log
 
 <std::__1::pmr::unsynchronized_pool_resource::__log2_pool_block_size(int) const>:
  01                    mov	r4, r5
+		R_AVM_ALIGN	*ABS*+0x81
  c8 03                 addi.s8	r4, 0x3
  ef                    ret
 
@@ -334,6 +340,7 @@ Disassembly of section .text._ZNKSt3__13pmr28unsynchronized_pool_resource12__poo
 
 <std::__1::pmr::unsynchronized_pool_resource::__pool_index(unsigned int, unsigned int) const>:
  0d                    mov	r7, r5
+		R_AVM_ALIGN	*ABS*+0x81
  ed b8 29              ld16	r5, [r4+9]
  ce 02                 cmpi.s8	r6, 0x2
  d2 04                 brult8	0x4 <L0>
@@ -372,6 +379,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resourceC2ERKNS0
 
 <std::__1::pmr::unsynchronized_pool_resource::unsynchronized_pool_resource(std::__1::pmr::pool_options const&, std::__1::pmr::memory_resource*)>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  ee d8 23              st16	[r4+3], r6
  f0 04 00 00           ldi16	r0, 0x0
@@ -463,6 +471,7 @@ Disassembly of section .text._ZNKSt3__13pmr28unsynchronized_pool_resource7option
 
 <std::__1::pmr::unsynchronized_pool_resource::options() const>:
  ed b8 29              ld16	r5, [r4+9]
+		R_AVM_ALIGN	*ABS*+0x81
  c9 02                 addi.s8	r5, 0x2
  c2 01                 ldi8	r6, 0x1
  fa 09                 shl16v	r6, r5
@@ -474,6 +483,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
 
 <std::__1::pmr::unsynchronized_pool_resource::release()>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -612,6 +622,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource11do_all
 
 <std::__1::pmr::unsynchronized_pool_resource::do_allocate(unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -870,6 +881,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource13do_dea
 
 <std::__1::pmr::unsynchronized_pool_resource::do_deallocate(void*, unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -986,6 +998,7 @@ Disassembly of section .text._ZNKSt3__13pmr26synchronized_pool_resource11do_is_e
 
 <std::__1::pmr::synchronized_pool_resource::do_is_equal(std::__1::pmr::memory_resource const&) const>:
  34                    cmp	r5, r4
+		R_AVM_ALIGN	*ABS*+0x81
  f8 04                 cset.eq	r4
  ef                    ret
 
@@ -993,6 +1006,7 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resource11do_alloca
 
 <std::__1::pmr::monotonic_buffer_resource::do_allocate(unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -1167,6 +1181,7 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resourceD2Ev:
 
 <std::__1::pmr::monotonic_buffer_resource::~monotonic_buffer_resource()>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -1233,6 +1248,7 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resourceD0Ev:
 
 <std::__1::pmr::monotonic_buffer_resource::~monotonic_buffer_resource()>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -1302,11 +1318,13 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resource13do_deallo
 
 <std::__1::pmr::monotonic_buffer_resource::do_deallocate(void*, unsigned int, unsigned int)>:
  ef                    ret
+		R_AVM_ALIGN	*ABS*+0x81
 
 Disassembly of section .text._ZNKSt3__13pmr25monotonic_buffer_resource11do_is_equalERKNS0_15memory_resourceE:
 
 <std::__1::pmr::monotonic_buffer_resource::do_is_equal(std::__1::pmr::memory_resource const&) const>:
  31                    cmp	r4, r5
+		R_AVM_ALIGN	*ABS*+0x81
  f8 04                 cset.eq	r4
  ef                    ret
 
@@ -1314,6 +1332,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resourceD2Ev:
 
 <std::__1::pmr::unsynchronized_pool_resource::~unsynchronized_pool_resource()>:
  c6 00 00              ldi16	r6, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_PROG_LO16	vtable for std::__1::pmr::unsynchronized_pool_resource+0x6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	vtable for std::__1::pmr::unsynchronized_pool_resource+0x6
@@ -1332,6 +1351,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resourceD0Ev:
 
 <std::__1::pmr::unsynchronized_pool_resource::~unsynchronized_pool_resource()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::__1::pmr::unsynchronized_pool_resource+0x6
@@ -1358,6 +1378,7 @@ Disassembly of section .text._ZNKSt3__13pmr28unsynchronized_pool_resource11do_is
 
 <std::__1::pmr::unsynchronized_pool_resource::do_is_equal(std::__1::pmr::memory_resource const&) const>:
  34                    cmp	r5, r4
+		R_AVM_ALIGN	*ABS*+0x81
  f8 04                 cset.eq	r4
  ef                    ret
 
@@ -1365,6 +1386,7 @@ Disassembly of section .text._ZNSt3__13pmr26synchronized_pool_resourceD2Ev:
 
 <std::__1::pmr::synchronized_pool_resource::~synchronized_pool_resource()>:
  c6 00 00              ldi16	r6, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_PROG_LO16	vtable for std::__1::pmr::synchronized_pool_resource+0x6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	vtable for std::__1::pmr::synchronized_pool_resource+0x6
@@ -1391,6 +1413,7 @@ Disassembly of section .text._ZNSt3__13pmr26synchronized_pool_resourceD0Ev:
 
 <std::__1::pmr::synchronized_pool_resource::~synchronized_pool_resource()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::__1::pmr::synchronized_pool_resource+0x6
@@ -1425,6 +1448,7 @@ Disassembly of section .text._ZNSt3__13pmr26synchronized_pool_resource11do_alloc
 
 <std::__1::pmr::synchronized_pool_resource::do_allocate(unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -1448,6 +1472,7 @@ Disassembly of section .text._ZNSt3__13pmr26synchronized_pool_resource13do_deall
 
 <std::__1::pmr::synchronized_pool_resource::do_deallocate(void*, unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -1471,6 +1496,7 @@ Disassembly of section .text._ZNSt3__13pmr32__new_delete_memory_resource_impD0Ev
 
 <std::__1::pmr::__new_delete_memory_resource_imp::~__new_delete_memory_resource_imp()>:
  c1 03                 ldi8	r5, 0x3
+		R_AVM_ALIGN	*ABS*+0x81
  e2 00 00 00           jmpf	_ZNSt3__13pmr32__new_delete_memory_resource_impD0Ev
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -1479,6 +1505,7 @@ Disassembly of section .text._ZNSt3__13pmr32__new_delete_memory_resource_imp11do
 
 <std::__1::pmr::__new_delete_memory_resource_imp::do_allocate(unsigned int, unsigned int)>:
  01                    mov	r4, r5
+		R_AVM_ALIGN	*ABS*+0x81
  06                    mov	r5, r6
  e2 00 00 00           jmpf	_ZNSt3__13pmr32__new_delete_memory_resource_imp11do_allocateEjj
 		R_AVM_RELAX	*ABS*
@@ -1488,6 +1515,7 @@ Disassembly of section .text._ZNSt3__13pmr32__new_delete_memory_resource_imp13do
 
 <std::__1::pmr::__new_delete_memory_resource_imp::do_deallocate(void*, unsigned int, unsigned int)>:
  01                    mov	r4, r5
+		R_AVM_ALIGN	*ABS*+0x81
  06                    mov	r5, r6
  0b                    mov	r6, r7
  e2 00 00 00           jmpf	_ZNSt3__13pmr32__new_delete_memory_resource_imp13do_deallocateEPvjj
@@ -1498,6 +1526,7 @@ Disassembly of section .text._ZNKSt3__13pmr32__new_delete_memory_resource_imp11d
 
 <std::__1::pmr::__new_delete_memory_resource_imp::do_is_equal(std::__1::pmr::memory_resource const&) const>:
  34                    cmp	r5, r4
+		R_AVM_ALIGN	*ABS*+0x81
  f8 04                 cset.eq	r4
  ef                    ret
 
@@ -1505,11 +1534,13 @@ Disassembly of section .text._ZNSt3__13pmr15memory_resourceD2Ev:
 
 <std::__1::pmr::memory_resource::~memory_resource()>:
  ef                    ret
+		R_AVM_ALIGN	*ABS*+0x81
 
 Disassembly of section .text._ZNSt3__13pmr26__null_memory_resource_impD0Ev:
 
 <std::__1::pmr::__null_memory_resource_imp::~__null_memory_resource_imp()>:
  c1 03                 ldi8	r5, 0x3
+		R_AVM_ALIGN	*ABS*+0x81
  e2 00 00 00           jmpf	_ZNSt3__13pmr26__null_memory_resource_impD0Ev
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -1518,6 +1549,7 @@ Disassembly of section .text._ZNSt3__13pmr26__null_memory_resource_imp11do_alloc
 
 <std::__1::pmr::__null_memory_resource_imp::do_allocate(unsigned int, unsigned int)>:
  e3 00 00 00           callf	_ZNSt3__13pmr26__null_memory_resource_imp11do_allocateEjj
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::__throw_bad_alloc()
 
@@ -1525,11 +1557,13 @@ Disassembly of section .text._ZNSt3__13pmr26__null_memory_resource_imp13do_deall
 
 <std::__1::pmr::__null_memory_resource_imp::do_deallocate(void*, unsigned int, unsigned int)>:
  ef                    ret
+		R_AVM_ALIGN	*ABS*+0x81
 
 Disassembly of section .text._ZNKSt3__13pmr26__null_memory_resource_imp11do_is_equalERKNS0_15memory_resourceE:
 
 <std::__1::pmr::__null_memory_resource_imp::do_is_equal(std::__1::pmr::memory_resource const&) const>:
  34                    cmp	r5, r4
+		R_AVM_ALIGN	*ABS*+0x81
  f8 04                 cset.eq	r4
  ef                    ret
 

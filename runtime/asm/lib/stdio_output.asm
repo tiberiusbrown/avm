@@ -58,7 +58,7 @@ Disassembly of section .text.fputc:
  56                    st8	[r5], r6
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  c0 08                 ldi8	r4, 0x8
@@ -112,7 +112,7 @@ Disassembly of section .text.putc:
  56                    st8	[r5], r6
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  c0 08                 ldi8	r4, 0x8
@@ -190,7 +190,7 @@ Disassembly of section .text.fputs:
  93                    or	r4, r7
  54                    st8	[r5], r4
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -311,7 +311,7 @@ Disassembly of section .text.fwrite:
  f9 c5                 or	r6, r1
  5e                    st8	[r7], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  d6 02                 adjsp	0x2
  b8                    pop16	r0
  b9                    pop16	r1

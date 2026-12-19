@@ -30,7 +30,7 @@ Disassembly of section .text.fopen:
 <fopen>:
  c0 26                 ldi8	r4, 0x26
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  ef                    ret
 
@@ -49,7 +49,7 @@ Disassembly of section .text.freopen:
 		R_AVM_FAR24	clearerr
  c0 26                 ldi8	r4, 0x26
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  b8                    pop16	r0
  ef                    ret
@@ -59,7 +59,7 @@ Disassembly of section .text.remove:
 <remove>:
  c0 26                 ldi8	r4, 0x26
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -68,7 +68,7 @@ Disassembly of section .text.rename:
 <rename>:
  c0 26                 ldi8	r4, 0x26
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -77,7 +77,7 @@ Disassembly of section .text.tmpfile:
 <tmpfile>:
  c0 26                 ldi8	r4, 0x26
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  ef                    ret
 

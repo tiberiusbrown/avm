@@ -44,7 +44,7 @@ Disassembly of section .text.malloc:
 <L0>:
  c8 02                 addi.s8	r4, 0x2
  f0 52 00 00           ldm16	r2, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f6 2a                 tst16	r2
@@ -112,7 +112,7 @@ Disassembly of section .text.malloc:
  f0 6d b1              st16	[r0+], r5
  f2 14                 add	r2, r4
  f0 5a 00 00           stm16	[0x0], r2
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	malloc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.malloc+0x8b
@@ -144,7 +144,7 @@ Disassembly of section .text.free:
  86                    and	r5, r6
  ee b8 1e              st16	[r4-2], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f5 21                 cmp	r4, r1
@@ -203,12 +203,12 @@ Disassembly of section .text.free:
 <L7>:
  71                    st16	[r4], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	free
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.free+0x29
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -219,7 +219,7 @@ Disassembly of section .text.coalesce:
  b1                    push16	r1
  b0                    push16	r0
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f5 21                 cmp	r4, r1
@@ -279,7 +279,7 @@ Disassembly of section .text.coalesce:
 <L6>:
  72                    st16	[r4], r6
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  12                    add	r4, r6
  f5 21                 cmp	r4, r1
  d8 04                 bruge8	0x4 <L7>
@@ -291,7 +291,7 @@ Disassembly of section .text.coalesce:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.coalesce+0x69
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -341,7 +341,7 @@ Disassembly of section .text.realloc:
  f1 29                 mov	r6, r1
  f2 2b                 add	r6, r3
  f0 52 00 00           ldm16	r2, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f5 2a                 cmp	r6, r2
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
@@ -401,7 +401,7 @@ Disassembly of section .text.realloc:
 <L8>:
  c9 02                 addi.s8	r5, 0x2
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f6 2e                 tst16	r6
@@ -463,7 +463,7 @@ Disassembly of section .text.realloc:
  86                    and	r5, r6
  ee b8 1e              st16	[r4-2], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f5 21                 cmp	r4, r1
@@ -522,7 +522,7 @@ Disassembly of section .text.realloc:
 <L20>:
  71                    st16	[r4], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  11                    add	r4, r5
  f5 21                 cmp	r4, r1
  d8 04                 bruge8	0x4 <L21>
@@ -547,7 +547,7 @@ Disassembly of section .text.realloc:
  f0 6d 93              st16	[r1+], r4
  19                    add	r6, r5
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.realloc+0x33e
@@ -565,7 +565,7 @@ Disassembly of section .text.realloc:
  14                    add	r5, r4
  f5 55                 st16	[r5], r1
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f5 25                 cmp	r5, r1
@@ -588,7 +588,7 @@ Disassembly of section .text.realloc:
 <L25>:
  ee b0 20              st16	[r0+0], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f2 05                 add	r0, r5
  f5 01                 cmp	r0, r1
  d2 04                 brult8	0x4 <L26>
@@ -716,7 +716,7 @@ Disassembly of section .text.realloc:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.realloc+0x33e
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
@@ -734,7 +734,7 @@ Disassembly of section .text.realloc:
  ee b4 20              st16	[r2+0], r5
  f2 02                 add	r0, r2
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f1 0a                 mov	r1, r2
  f0 09 02              addi.s8	r1, 0x2
  f6 29                 tst16	r1
@@ -757,10 +757,10 @@ Disassembly of section .text.realloc:
  f9 19                 or	r0, r6
  ee 16 20              st16	[r3+0], r0
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  19                    add	r6, r5
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f0 31 04              ldsp16	r1, [sp+0x4]
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
@@ -773,7 +773,7 @@ Disassembly of section .text.realloc:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.realloc+0x33e
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f0 31 04              ldsp16	r1, [sp+0x4]
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
@@ -797,7 +797,7 @@ Disassembly of section .text.realloc:
  f9 ac                 and	r5, r3
  ee be 1e              st16	[r7-2], r5
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  32                    cmp	r4, r6
@@ -866,7 +866,7 @@ Disassembly of section .text.realloc:
 <L48>:
  ee 90 20              st16	[r0+0], r4
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f2 04                 add	r0, r4
  f5 06                 cmp	r0, r6
  d8 04                 bruge8	0x4 <L49>
@@ -878,7 +878,7 @@ Disassembly of section .text.realloc:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.realloc+0x33e
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.realloc+0x33e
@@ -908,7 +908,7 @@ Disassembly of section .text.aligned_alloc:
 <L1>:
  c9 02                 addi.s8	r5, 0x2
  f0 50 00 00           ldm16	r0, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f6 28                 tst16	r0
@@ -976,7 +976,7 @@ Disassembly of section .text.aligned_alloc:
  f7 46                 st16	[r4+], r6
  f2 05                 add	r0, r5
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	aligned_alloc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.aligned_alloc+0x92
@@ -1006,7 +1006,7 @@ Disassembly of section .text.free_sized:
  86                    and	r5, r6
  ee b8 1e              st16	[r4-2], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f5 21                 cmp	r4, r1
@@ -1065,12 +1065,12 @@ Disassembly of section .text.free_sized:
 <L7>:
  71                    st16	[r4], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	free_sized
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.free_sized+0x29
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -1092,7 +1092,7 @@ Disassembly of section .text.free_aligned_sized:
  86                    and	r5, r6
  ee b8 1e              st16	[r4-2], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f5 21                 cmp	r4, r1
@@ -1151,12 +1151,12 @@ Disassembly of section .text.free_aligned_sized:
 <L7>:
  71                    st16	[r4], r5
  f0 51 00 00           ldm16	r1, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	free_aligned_sized
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.free_aligned_sized+0x29
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -1202,7 +1202,7 @@ Disassembly of section .text.calloc:
  f1 19                 mov	r3, r1
  f0 0b 02              addi.s8	r3, 0x2
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f6 2d                 tst16	r5
@@ -1276,7 +1276,7 @@ Disassembly of section .text.calloc:
  74                    st16	[r5], r4
  f2 1d                 add	r3, r5
  f0 5b 00 00           stm16	[0x0], r3
-		R_AVM_DATA16	.data.heap_top
+		R_AVM_RELAX_DATA16	.data.heap_top
  f1 15                 mov	r2, r5
  f0 0a 02              addi.s8	r2, 0x2
  f6 2a                 tst16	r2

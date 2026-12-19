@@ -8,6 +8,7 @@ Disassembly of section .text:
 
 <__avm_eh_install_context>:
  f5 30                 ld8u	r0, [r4]
+		R_AVM_ALIGN	*ABS*+0x182
  c6 00 0a              ldi16	r6, 0xa00
  f2 58                 sub	r6, r0
  f1 8e                 setsp	r6

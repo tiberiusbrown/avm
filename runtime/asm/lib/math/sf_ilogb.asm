@@ -81,7 +81,7 @@ Disassembly of section .text.ilogbf:
  ef                    ret
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  f0 69 08              cmp32	q0, q2

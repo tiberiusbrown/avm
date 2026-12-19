@@ -35,6 +35,7 @@ Disassembly of section .text._ZNSt8bad_castC2Ev:
 
 <std::bad_cast::bad_cast()>:
  c6 00 00              ldi16	r6, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_PROG_LO16	vtable for std::bad_cast+0x6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	vtable for std::bad_cast+0x6
@@ -46,6 +47,7 @@ Disassembly of section .text._ZNSt8bad_castD2Ev:
 
 <std::bad_cast::~bad_cast()>:
  e2 00 00 00           jmpf	_ZNSt8bad_castD2Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::exception::~exception()
 
@@ -53,6 +55,7 @@ Disassembly of section .text._ZNSt8bad_castD0Ev:
 
 <std::bad_cast::~bad_cast()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt8bad_castD0Ev
 		R_AVM_RELAX	*ABS*
@@ -68,6 +71,7 @@ Disassembly of section .text._ZNKSt8bad_cast4whatEv:
 
 <std::bad_cast::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret
 

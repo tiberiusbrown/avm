@@ -75,7 +75,7 @@ Disassembly of section .text.fdimf:
 		R_AVM_FAR24	.text.unlikely.avm_fdim_special
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2

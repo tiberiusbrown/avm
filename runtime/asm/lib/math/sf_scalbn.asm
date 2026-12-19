@@ -192,7 +192,7 @@ Disassembly of section .text.scalblnf:
  fb 77                 cmov.ne	r6, r7
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  06                    mov	r5, r6
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	scalblnf
@@ -200,7 +200,7 @@ Disassembly of section .text.scalblnf:
 		R_AVM_FAR24	.text.scalblnf+0x119
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  c7 00 80              ldi16	r7, 0x8000
  f4 19                 ldsp16	r5, [sp+0x6]
@@ -212,7 +212,7 @@ Disassembly of section .text.scalblnf:
 		R_AVM_FAR24	.text.scalblnf+0x119
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 00 80              ldi16	r4, 0x8000
  f4 1b                 ldsp16	r7, [sp+0x6]
  83                    and	r4, r7
@@ -224,7 +224,7 @@ Disassembly of section .text.scalblnf:
 		R_AVM_FAR24	.text.scalblnf+0x119
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  c7 00 80              ldi16	r7, 0x8000
  f4 10                 ldsp16	r4, [sp+0x4]
@@ -236,7 +236,7 @@ Disassembly of section .text.scalblnf:
 		R_AVM_FAR24	.text.scalblnf+0x119
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.scalblnf+0x119
@@ -369,7 +369,7 @@ Disassembly of section .text.scalbnf:
  fb 77                 cmov.ne	r6, r7
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  06                    mov	r5, r6
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	scalbnf
@@ -377,7 +377,7 @@ Disassembly of section .text.scalbnf:
 		R_AVM_FAR24	.text.scalbnf+0xa6
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  c7 00 80              ldi16	r7, 0x8000
  8d                    and	r7, r5
@@ -388,7 +388,7 @@ Disassembly of section .text.scalbnf:
 		R_AVM_FAR24	.text.scalbnf+0xa6
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 00 80              ldi16	r4, 0x8000
  81                    and	r4, r5
  c5 80 7f              ldi16	r5, 0x7f80
@@ -399,7 +399,7 @@ Disassembly of section .text.scalbnf:
 		R_AVM_FAR24	.text.scalbnf+0xa6
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  c7 00 80              ldi16	r7, 0x8000
  82                    and	r4, r6
@@ -409,7 +409,7 @@ Disassembly of section .text.scalbnf:
 		R_AVM_FAR24	.text.scalbnf+0xa6
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	scalbnf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.scalbnf+0xa6

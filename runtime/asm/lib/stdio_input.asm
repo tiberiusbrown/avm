@@ -70,7 +70,7 @@ Disassembly of section .text.fgetc:
  51                    st8	[r4], r5
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  c2 ef                 ldi8	r6, 0xef
@@ -140,7 +140,7 @@ Disassembly of section .text.getc:
  51                    st8	[r4], r5
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  c2 ef                 ldi8	r6, 0xef
@@ -225,7 +225,7 @@ Disassembly of section .text.ungetc:
  f3 05                 st8	[r5], r1
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c6 ff ff              ldi16	r6, 0xffff
  02                    mov	r4, r6
  b8                    pop16	r0
@@ -310,7 +310,7 @@ Disassembly of section .text.fgets:
  f3 09                 st8	[r6], r1
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -414,7 +414,7 @@ Disassembly of section .text.fread:
  f3 0d                 st8	[r7], r1
  c1 09                 ldi8	r5, 0x9
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -441,7 +441,7 @@ Disassembly of section .text.fread:
  ee 26 20              st8	[r3+0], r1
  c0 05                 ldi8	r4, 0x5
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	fread
 		R_AVM_RELAX	*ABS*

@@ -24,11 +24,13 @@ Disassembly of section .text._ZNSt9exceptionD2Ev:
 
 <std::exception::~exception()>:
  ef                    ret
+		R_AVM_ALIGN	*ABS*+0x81
 
 Disassembly of section .text._ZNSt9exceptionD0Ev:
 
 <std::exception::~exception()>:
  c1 03                 ldi8	r5, 0x3
+		R_AVM_ALIGN	*ABS*+0x81
  e2 00 00 00           jmpf	_ZNSt9exceptionD0Ev
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -37,5 +39,6 @@ Disassembly of section .text._ZNKSt9exception4whatEv:
 
 <std::exception::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret

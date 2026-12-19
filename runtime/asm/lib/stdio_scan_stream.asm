@@ -89,7 +89,7 @@ Disassembly of section .text.vfscanf:
  f3 01                 st8	[r4], r1
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  d6 10                 adjsp	0x10
  b8                    pop16	r0
@@ -196,7 +196,7 @@ Disassembly of section .text.fscanf:
  ee e2 20              st8	[r1+0], r7
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  d6 12                 adjsp	0x12
  b8                    pop16	r0

@@ -561,7 +561,7 @@ Disassembly of section .text.strtok:
 		R_AVM_FAR24	.text.strtok+0x16
 <L0>:
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	.data.strtok_next
+		R_AVM_RELAX_DATA16	.data.strtok_next
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
@@ -650,7 +650,7 @@ Disassembly of section .text.strtok:
  f1 04                 mov	r0, r4
  01                    mov	r4, r5
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	.data.strtok_next
+		R_AVM_RELAX_DATA16	.data.strtok_next
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret

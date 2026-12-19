@@ -32,6 +32,7 @@ Disassembly of section .text._ZNKSt12bad_any_cast4whatEv:
 
 <std::bad_any_cast::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret
 
@@ -39,6 +40,7 @@ Disassembly of section .text._ZNKSt12experimental15fundamentals_v112bad_any_cast
 
 <std::experimental::fundamentals_v1::bad_any_cast::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret
 
@@ -46,6 +48,7 @@ Disassembly of section .text._ZNSt12bad_any_castD0Ev:
 
 <std::bad_any_cast::~bad_any_cast()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt12bad_any_castD0Ev
 		R_AVM_RELAX	*ABS*
@@ -61,6 +64,7 @@ Disassembly of section .text._ZNSt12experimental15fundamentals_v112bad_any_castD
 
 <std::experimental::fundamentals_v1::bad_any_cast::~bad_any_cast()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt12experimental15fundamentals_v112bad_any_castD0Ev
 		R_AVM_RELAX	*ABS*

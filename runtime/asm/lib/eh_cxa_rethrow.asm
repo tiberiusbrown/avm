@@ -10,6 +10,7 @@ Disassembly of section .text:
 
 <__cxa_rethrow>:
  e3 00 00 00           callf	__cxa_rethrow
+		R_AVM_ALIGN	*ABS*+0x182
 		R_AVM_FAR24	__avm_eh_rethrow_header
  ee 18 24              st16	[r4+4], r0
  ee 38 26              st16	[r4+6], r1

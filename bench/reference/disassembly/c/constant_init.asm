@@ -32,7 +32,7 @@ Disassembly of section .text:
 
 <populate>:
  c4 02 01              ldi16	r4, 0x102
- c6 d8 0d              ldi16	r6, 0xdd8
+ c6 d6 0d              ldi16	r6, 0xdd6
  c3 00                 ldi8	r7, 0x0
  c1 40                 ldi8	r5, 0x40
  d7 10                 sys	memcpy_p

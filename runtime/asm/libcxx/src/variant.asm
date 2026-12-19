@@ -32,6 +32,7 @@ Disassembly of section .text._ZNKSt18bad_variant_access4whatEv:
 
 <std::bad_variant_access::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret
 
@@ -39,12 +40,14 @@ Disassembly of section .text._ZNKSt29__bad_variant_access_with_msg4whatEv:
 
 <std::__bad_variant_access_with_msg::what() const>:
  ed 98 23              ld16	r4, [r4+3]
+		R_AVM_ALIGN	*ABS*+0x81
  ef                    ret
 
 Disassembly of section .text._ZNSt18bad_variant_accessD0Ev:
 
 <std::bad_variant_access::~bad_variant_access()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt18bad_variant_accessD0Ev
 		R_AVM_RELAX	*ABS*
@@ -60,6 +63,7 @@ Disassembly of section .text._ZNSt29__bad_variant_access_with_msgD0Ev:
 
 <std::__bad_variant_access_with_msg::~__bad_variant_access_with_msg()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt29__bad_variant_access_with_msgD0Ev
 		R_AVM_RELAX	*ABS*

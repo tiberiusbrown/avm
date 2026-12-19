@@ -53,7 +53,7 @@ Disassembly of section .text.logbf:
 		R_AVM_FAR24	.text.logbf+0x7e
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 80 ff              ldi16	r5, 0xff80
  e2 00 00 00           jmpf	logbf

@@ -35,11 +35,13 @@ Disassembly of section .text._ZNSt9type_infoD2Ev:
 
 <std::type_info::~type_info()>:
  ef                    ret
+		R_AVM_ALIGN	*ABS*+0x81
 
 Disassembly of section .text._ZNSt9type_infoD0Ev:
 
 <std::type_info::~type_info()>:
  c1 06                 ldi8	r5, 0x6
+		R_AVM_ALIGN	*ABS*+0x81
  e2 00 00 00           jmpf	_ZNSt9type_infoD0Ev
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)

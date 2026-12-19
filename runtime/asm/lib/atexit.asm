@@ -16,7 +16,7 @@ Disassembly of section .text.atexit:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_DATA16	__avm_atexit_capacity
  f0 47 00 00           ldm8u	r7, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  3e                    cmp	r7, r6
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -30,9 +30,9 @@ Disassembly of section .text.atexit:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_register_exit_callback
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  f4 ac                 inc16	r4
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  a0                    xor	r4, r4
  ef                    ret

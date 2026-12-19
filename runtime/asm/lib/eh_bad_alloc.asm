@@ -45,6 +45,7 @@ Disassembly of section .text._ZNSt9bad_allocC2Ev:
 
 <std::bad_alloc::bad_alloc()>:
  c6 00 00              ldi16	r6, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_PROG_LO16	vtable for std::bad_alloc+0x6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	vtable for std::bad_alloc+0x6
@@ -56,6 +57,7 @@ Disassembly of section .text._ZNSt9bad_allocD2Ev:
 
 <std::bad_alloc::~bad_alloc()>:
  e2 00 00 00           jmpf	_ZNSt9bad_allocD2Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::exception::~exception()
 
@@ -63,6 +65,7 @@ Disassembly of section .text._ZNSt9bad_allocD0Ev:
 
 <std::bad_alloc::~bad_alloc()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt9bad_allocD0Ev
 		R_AVM_RELAX	*ABS*
@@ -78,6 +81,7 @@ Disassembly of section .text._ZNKSt9bad_alloc4whatEv:
 
 <std::bad_alloc::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret
 
@@ -85,6 +89,7 @@ Disassembly of section .text._ZNSt20bad_array_new_lengthC2Ev:
 
 <std::bad_array_new_length::bad_array_new_length()>:
  c6 00 00              ldi16	r6, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_PROG_LO16	vtable for std::bad_array_new_length+0x6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	vtable for std::bad_array_new_length+0x6
@@ -96,6 +101,7 @@ Disassembly of section .text._ZNSt20bad_array_new_lengthD0Ev:
 
 <std::bad_array_new_length::~bad_array_new_length()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt20bad_array_new_lengthD0Ev
 		R_AVM_RELAX	*ABS*
@@ -111,5 +117,6 @@ Disassembly of section .text._ZNKSt20bad_array_new_length4whatEv:
 
 <std::bad_array_new_length::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1+0xf
  ef                    ret

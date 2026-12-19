@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_log1p.c
 00000000 l    d  .text.log1pf	00000000 .text.log1pf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.log1pf	0000014a log1pf
+00000000 g     F .text.log1pf	00000147 log1pf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.log1pf:
@@ -39,7 +39,7 @@ Disassembly of section .text.log1pf:
  f2 6a                 mov32	q3, q0
  e2 00 00 00           jmpf	log1pf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log1pf+0xe8
+		R_AVM_FAR24	.text.log1pf+0xe5
  aa                    xor	r6, r6
  c7 80 3f              ldi16	r7, 0x3f80
  ff 00                 fadd
@@ -50,7 +50,7 @@ Disassembly of section .text.log1pf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log1pf
-		R_AVM_FAR24	.text.log1pf+0xf1
+		R_AVM_FAR24	.text.log1pf+0xee
 <L1>:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 7f              ldi8	r3, 0x7f
@@ -80,11 +80,9 @@ Disassembly of section .text.log1pf:
  fa 77                 lsr16i	r4, 0x7
  12                    add	r4, r6
  f1 29                 mov	r6, r1
- af                    xor	r7, r7
  fa 97                 lsr16i	r6, 0x7
  18                    add	r6, r4
  f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  f9 52                 xor	r2, r4
@@ -123,7 +121,7 @@ Disassembly of section .text.log1pf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log1pf
-		R_AVM_FAR24	.text.log1pf+0x117
+		R_AVM_FAR24	.text.log1pf+0x114
 <L3>:
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
@@ -131,42 +129,42 @@ Disassembly of section .text.log1pf:
  d3 04                 brslt8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log1pf
-		R_AVM_FAR24	.text.log1pf+0x125
+		R_AVM_FAR24	.text.log1pf+0x122
 <L4>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
  e2 00 00 00           jmpf	log1pf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log1pf+0xea
+		R_AVM_FAR24	.text.log1pf+0xe7
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 80 ff              ldi16	r5, 0xff80
  e2 00 00 00           jmpf	log1pf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log1pf+0xea
+		R_AVM_FAR24	.text.log1pf+0xe7
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
  f0 69 c4              cmp32	q3, q1
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	log1pf
-		R_AVM_FAR24	.text.log1pf+0x13b
+		R_AVM_FAR24	.text.log1pf+0x138
 <L5>:
  c6 c0 7f              ldi16	r6, 0x7fc0
  99                    or	r6, r5
  06                    mov	r5, r6
  e2 00 00 00           jmpf	log1pf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log1pf+0xea
+		R_AVM_FAR24	.text.log1pf+0xe7
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c6 c0 7f              ldi16	r6, 0x7fc0
  99                    or	r6, r5
  06                    mov	r5, r6
  e2 00 00 00           jmpf	log1pf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.log1pf+0xea
+		R_AVM_FAR24	.text.log1pf+0xe7

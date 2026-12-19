@@ -111,7 +111,7 @@ Disassembly of section .text:
  a9                    xor	r6, r5
  f1 1e                 mov	r3, r6
  f1 05                 mov	r0, r5
- f0 38 06              stsp16	[sp+0x6], r0
+ f4 59                 stsp16	[sp+0x6], r5
  0b                    mov	r6, r7
  ca 6f                 addi.s8	r6, 0x6f
  ab                    xor	r6, r7
@@ -121,7 +121,7 @@ Disassembly of section .text:
  a9                    xor	r6, r5
  f4 4a                 stsp16	[sp+0x2], r6
  f1 15                 mov	r2, r5
- f0 3a 04              stsp16	[sp+0x4], r2
+ f4 51                 stsp16	[sp+0x4], r5
  ab                    xor	r6, r7
  c1 02                 ldi8	r5, 0x2
  a6                    xor	r5, r6

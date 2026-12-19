@@ -14,7 +14,7 @@ SYMBOL TABLE:
 00000000         *UND*	00000000 __avm_mulsi3
 00000000         *UND*	00000000 __avm_divsi3
 00000000 g     F .text.__avm_time_civil	00000143 __avm_time_civil
-00000000 g     F .text.__avm_time_split	00000345 __avm_time_split
+00000000 g     F .text.__avm_time_split	00000344 __avm_time_split
 00000000         *UND*	00000000 __avm_divmoddi4
 00000000         *UND*	00000000 __avm_modsi3
 00000000         *UND*	00000000 __avm_udivmodsi4
@@ -416,7 +416,7 @@ Disassembly of section .text.__avm_time_split:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x33e
+		R_AVM_FAR24	.text.__avm_time_split+0x33d
 <L1>:
  d6 fe                 adjsp	-0x2
  f0 14 1c              leasp	r4, 0x1c
@@ -566,7 +566,7 @@ Disassembly of section .text.__avm_time_split:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x33e
+		R_AVM_FAR24	.text.__avm_time_split+0x33d
 <L2>:
  c0 04                 ldi8	r4, 0x4
  a5                    xor	r5, r5
@@ -723,7 +723,6 @@ Disassembly of section .text.__avm_time_split:
  01                    mov	r4, r5
  fa 3e                 lsl16i	r4, 0xe
  92                    or	r4, r6
- 04                    mov	r5, r4
  f7 76                 sub32	q1, q2
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7

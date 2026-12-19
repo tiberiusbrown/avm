@@ -10,6 +10,7 @@ Disassembly of section .text:
 
 <__avm_tones_play>:
  c3 11                 ldi8	r7, 0x11
+		R_AVM_ALIGN	*ABS*+0x182
  d7 38                 sys	audio
  ef                    ret
 

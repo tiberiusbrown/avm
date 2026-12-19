@@ -604,7 +604,7 @@ Disassembly of section .text.parse_wide:
  f0 30 1e              ldsp16	r0, [sp+0x1e]
  f0 31 20              ldsp16	r1, [sp+0x20]
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	parse_wide
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.parse_wide+0x30d

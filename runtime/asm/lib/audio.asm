@@ -23,6 +23,7 @@ Disassembly of section .text:
 
 <avm_audio_play>:
  c3 00                 ldi8	r7, 0x0
+		R_AVM_ALIGN	*ABS*+0x182
  d7 38                 sys	audio
  ef                    ret
 

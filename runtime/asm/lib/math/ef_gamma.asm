@@ -65,7 +65,7 @@ Disassembly of section .text.lgammaf:
 <L2>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  e2 00 00 00           jmpf	lgammaf
@@ -259,7 +259,7 @@ Disassembly of section .text.lgammaf:
 <L13>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	lgammaf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.lgammaf+0xad
@@ -751,7 +751,7 @@ Disassembly of section .text.tgammaf:
 <L2>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	tgammaf
@@ -793,13 +793,13 @@ Disassembly of section .text.tgammaf:
 <L5>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.tgammaf+0x1b5
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c6 80 7f              ldi16	r6, 0x7f80
  99                    or	r6, r5
  06                    mov	r5, r6
@@ -946,7 +946,7 @@ Disassembly of section .text.tgammaf:
 <L13>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  d6 0c                 adjsp	0xc
@@ -971,7 +971,7 @@ Disassembly of section .text.tgammaf:
 <L14>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f4 1b                 ldsp16	r7, [sp+0x6]
  97                    or	r5, r7
  e2 00 00 00           jmpf	tgammaf

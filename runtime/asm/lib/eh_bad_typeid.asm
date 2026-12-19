@@ -35,6 +35,7 @@ Disassembly of section .text._ZNSt10bad_typeidC2Ev:
 
 <std::bad_typeid::bad_typeid()>:
  c6 00 00              ldi16	r6, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_PROG_LO16	vtable for std::bad_typeid+0x6
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	vtable for std::bad_typeid+0x6
@@ -46,6 +47,7 @@ Disassembly of section .text._ZNSt10bad_typeidD2Ev:
 
 <std::bad_typeid::~bad_typeid()>:
  e2 00 00 00           jmpf	_ZNSt10bad_typeidD2Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::exception::~exception()
 
@@ -53,6 +55,7 @@ Disassembly of section .text._ZNSt10bad_typeidD0Ev:
 
 <std::bad_typeid::~bad_typeid()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt10bad_typeidD0Ev
 		R_AVM_RELAX	*ABS*
@@ -68,6 +71,7 @@ Disassembly of section .text._ZNKSt10bad_typeid4whatEv:
 
 <std::bad_typeid::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret
 

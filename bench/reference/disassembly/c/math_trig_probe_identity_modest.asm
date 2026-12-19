@@ -4,11 +4,7 @@ math_trig_probe_identity_modest.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  a0                    xor	r4, r4
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -24,7 +20,7 @@ Disassembly of section .text:
  11                    add	r4, r5
  f0 6a 88              ld32	q2, [r4]
  f0 16 02              leasp	r6, 0x2
- d5 2d                 call8	identity
+ d5 29                 call8	identity
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
@@ -46,12 +42,7 @@ Disassembly of section .text:
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <identity>:
  a5                    xor	r5, r5

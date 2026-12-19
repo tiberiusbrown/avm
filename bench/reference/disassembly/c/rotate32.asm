@@ -4,11 +4,7 @@ rotate32.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  f0 00 01              ldi8	r0, 0x1
  a0                    xor	r4, r4
  f0 05 14 01           ldi16	r1, 0x114
@@ -30,7 +26,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  c6 04 03              ldi16	r6, 0x304
  c7 02 01              ldi16	r7, 0x102
- e1 49 0b              call16	__avm_mulsi3
+ e1 31 0b              call16	__avm_mulsi3
  c6 78 56              ldi16	r6, 0x5678
  c7 34 12              ldi16	r7, 0x1234
  a8                    xor	r6, r4
@@ -68,7 +64,7 @@ Disassembly of section .text:
  50                    stsp16	[sp+0x0], r4
  75                    stsp16	[sp+0x2], r5
  f0 6c c1              ld8u	r6, [r0+]
- e1 a7 0a              call16	__avm_rotlsi3
+ e1 8f 0a              call16	__avm_rotlsi3
  f4 60                 stsp16	[sp+0x8], r4
  f4 69                 stsp16	[sp+0xa], r5
  3f                    ldsp16	r7, [sp+0x2]
@@ -110,12 +106,7 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe
 
 <memset>:
  0c                    mov	r7, r4

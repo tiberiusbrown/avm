@@ -18,6 +18,7 @@ SWAP8 r0
 BSWAP16 r0
 BOOL r0 (zero)
 BOOL r0 (nonzero)
+ENTER 16
 PUSH16 r0
 POP16 r0
 ADJSP simm8
@@ -903,4 +904,5 @@ SYS draw_tilemap (4x2 16x16 overwrite; flash-window map)
 SYS draw_tilemap (4x2 16x16 overwrite; 16-bit flash-window map)
 SYS draw_tilemap (4x1 16x16 below the screen at y=64)
 SYS draw_tilemap (4x1 16x16 right of the screen at x=128)
+LEAVE 16
 RET

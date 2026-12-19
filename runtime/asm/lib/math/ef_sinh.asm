@@ -5,17 +5,14 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_sinh.c
 00000000 l    d  .text.sinhf	00000000 .text.sinhf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.sinhf	000000e6 sinhf
+00000000 g     F .text.sinhf	000000e0 sinhf
 00000000         *UND*	00000000 __avm_expf_noerrno
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.sinhf:
 
 <sinhf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 62                 mov32	q0, q2
  ff 0a                 fabs	q2
  09                    mov	r6, r5
@@ -24,7 +21,7 @@ Disassembly of section .text.sinhf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinhf
-		R_AVM_FAR24	.text.sinhf+0x4c
+		R_AVM_FAR24	.text.sinhf+0x4a
 <L0>:
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -32,14 +29,14 @@ Disassembly of section .text.sinhf:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinhf
-		R_AVM_FAR24	.text.sinhf+0x29
+		R_AVM_FAR24	.text.sinhf+0x28
 <L1>:
  c0 7f                 ldi8	r4, 0x7f
  32                    cmp	r4, r6
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinhf
-		R_AVM_FAR24	.text.sinhf+0xc3
+		R_AVM_FAR24	.text.sinhf+0xbe
 <L2>:
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
@@ -49,28 +46,24 @@ Disassembly of section .text.sinhf:
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
  ff 02                 fmul
- e2 00 00 00           jmpf	sinhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.sinhf+0xbe
+ f0 6f 00              leave	0x0
  f0 06 80 7f           ldi16	r2, 0x7f80
  f5 2a                 cmp	r6, r2
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinhf
-		R_AVM_FAR24	.text.sinhf+0x62
+		R_AVM_FAR24	.text.sinhf+0x5f
 <L3>:
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
- e2 00 00 00           jmpf	sinhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.sinhf+0xbe
+ f0 6f 00              leave	0x0
  c7 0f 41              ldi16	r7, 0x410f
  3e                    cmp	r7, r6
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinhf
-		R_AVM_FAR24	.text.sinhf+0x8a
+		R_AVM_FAR24	.text.sinhf+0x87
 <L4>:
  e3 00 00 00           callf	sinhf
 		R_AVM_RELAX	*ABS*
@@ -90,14 +83,14 @@ Disassembly of section .text.sinhf:
  ff 02                 fmul
  e2 00 00 00           jmpf	sinhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.sinhf+0xb8
+		R_AVM_FAR24	.text.sinhf+0xb5
  c6 fd d4              ldi16	r6, 0xd4fd
  c7 b2 42              ldi16	r7, 0x42b2
  f0 69 8c              cmp32	q2, q3
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinhf
-		R_AVM_FAR24	.text.sinhf+0xcd
+		R_AVM_FAR24	.text.sinhf+0xc8
 <L5>:
  c6 18 72              ldi16	r6, 0x7218
  c7 31 bf              ldi16	r7, 0xbf31
@@ -116,17 +109,13 @@ Disassembly of section .text.sinhf:
  c6 00 80              ldi16	r6, 0x8000
  f9 c4                 and	r6, r1
  96                    or	r5, r6
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	sinhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.sinhf+0x29
+		R_AVM_FAR24	.text.sinhf+0x28
  c4 00 80              ldi16	r4, 0x8000
  f9 84                 and	r4, r1
  a5                    xor	r5, r5
@@ -138,6 +127,4 @@ Disassembly of section .text.sinhf:
 		R_AVM_RELAX_DATA16	__avm_errno
  f1 26                 mov	r5, r2
  a0                    xor	r4, r4
- e2 00 00 00           jmpf	sinhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.sinhf+0xbe
+ f0 6f 00              leave	0x0

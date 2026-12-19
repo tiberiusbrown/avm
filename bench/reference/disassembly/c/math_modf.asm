@@ -4,14 +4,10 @@ math_modf.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 24 0e           ldi16	r2, 0xe24
+ f0 06 00 0e           ldi16	r2, 0xe00
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -24,7 +20,7 @@ Disassembly of section .text:
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
  f0 16 00              leasp	r6, 0x0
- e1 71 0a              call16	modff
+ e1 59 0a              call16	modff
  f0 6b 82              st32	[r1], q2
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
@@ -34,12 +30,7 @@ Disassembly of section .text:
  d1 de                 brne8	-0x22 <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <memset>:
  0c                    mov	r7, r4
@@ -48,11 +39,7 @@ Disassembly of section .text:
  ef                    ret
 
 <modff>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  5a                    stsp16	[sp+0x0], r6
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff 7f           ldi16	r1, 0x7fff
@@ -67,11 +54,11 @@ Disassembly of section .text:
  d8 07                 bruge8	0x7 <L0>
  2a                    ldsp16	r6, [sp+0x0]
  f0 6b 4c              st32	[r6], q1
- e0 84 00              jmp16	132 <L5>
+ f0 6f 0e              leave	0xe
 <L0>:
  c3 96                 ldi8	r7, 0x96
  3b                    cmp	r6, r7
- d2 1d                 brult8	0x1d <L1>
+ d2 1e                 brult8	0x1e <L1>
  70                    stsp16	[sp+0x2], r4
  f4 51                 stsp16	[sp+0x4], r5
  08                    mov	r6, r4
@@ -87,7 +74,7 @@ Disassembly of section .text:
  f4 13                 ldsp16	r7, [sp+0x4]
  f0 6b c8              st32	[r4], q3
  f2 69                 mov32	q2, q1
- d4 62                 jmp8	0x62 <L5>
+ f0 6f 0e              leave	0xe
 <L1>:
  c3 85                 ldi8	r7, 0x85
  3e                    cmp	r7, r6
@@ -130,19 +117,13 @@ Disassembly of section .text:
  f0 32 0a              ldsp16	r2, [sp+0xa]
  f0 33 0c              ldsp16	r3, [sp+0xc]
  f0 69 40              cmp32	q1, q0
- d0 04                 breq8	0x4 <L4>
+ d0 05                 breq8	0x5 <L4>
  ff 01                 fsub
- d4 04                 jmp8	0x4 <L5>
+ f0 6f 0e              leave	0xe
 <L4>:
  f4 18                 ldsp16	r4, [sp+0x6]
  f4 21                 ldsp16	r5, [sp+0x8]
-<L5>:
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

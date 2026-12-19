@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 termination.c
 00000000 l    d  .text.__avm_terminate	00000000 .text.__avm_terminate
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__avm_terminate	00000072 __avm_terminate
+00000000 g     F .text.__avm_terminate	0000006b __avm_terminate
 00000000  w      *UND*	00000000 __avm_run_local_dtors
 00000000         *UND*	00000000 __fini_array_start
 00000000         *UND*	00000000 __fini_array_end
@@ -13,11 +13,7 @@ SYMBOL TABLE:
 Disassembly of section .text.__avm_terminate:
 
 <__avm_terminate>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	__avm_run_local_dtors
  c1 00                 ldi8	r5, 0x0
@@ -28,7 +24,7 @@ Disassembly of section .text.__avm_terminate:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_terminate
-		R_AVM_FAR24	.text.__avm_terminate+0x1a
+		R_AVM_FAR24	.text.__avm_terminate+0x17
 <L0>:
  e3 00 00 00           callf	__avm_terminate
 		R_AVM_RELAX	*ABS*
@@ -45,7 +41,7 @@ Disassembly of section .text.__avm_terminate:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_terminate
-		R_AVM_FAR24	.text.__avm_terminate+0x57
+		R_AVM_FAR24	.text.__avm_terminate+0x54
 <L1>:
  f0 06 00 00           ldi16	r2, 0x0
 		R_AVM_PROG_LO16	__fini_array_end
@@ -70,7 +66,7 @@ Disassembly of section .text.__avm_terminate:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_terminate
-		R_AVM_FAR24	.text.__avm_terminate+0x43
+		R_AVM_FAR24	.text.__avm_terminate+0x40
 <L2>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	__avm_run_local_dtors
@@ -82,14 +78,9 @@ Disassembly of section .text.__avm_terminate:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_terminate
-		R_AVM_FAR24	.text.__avm_terminate+0x6b
+		R_AVM_FAR24	.text.__avm_terminate+0x68
 <L3>:
  e3 00 00 00           callf	__avm_terminate
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_run_local_dtors
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4

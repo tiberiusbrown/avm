@@ -13,7 +13,7 @@ SYMBOL TABLE:
 00000000 g     F .text.crealf	00000004 crealf
 00000000 g     F .text.cimagf	00000006 cimagf
 00000000 g     F .text.conjf	00000019 conjf
-00000000 g     F .text.cprojf	00000057 cprojf
+00000000 g     F .text.cprojf	00000050 cprojf
 00000000         *UND*	00000000 copysignf
 00000000 g     F .text.cabsf	00000012 cabsf
 00000000         *UND*	00000000 hypotf
@@ -54,11 +54,7 @@ Disassembly of section .text.conjf:
 Disassembly of section .text.cprojf:
 
 <cprojf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  50                    stsp16	[sp+0x0], r4
  f0 6a 0a              ld32	q0, [r5]
  f1 29                 mov	r6, r1
@@ -80,7 +76,7 @@ Disassembly of section .text.cprojf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cprojf
-		R_AVM_FAR24	.text.cprojf+0x36
+		R_AVM_FAR24	.text.cprojf+0x33
 <L0>:
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
@@ -88,7 +84,7 @@ Disassembly of section .text.cprojf:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cprojf
-		R_AVM_FAR24	.text.cprojf+0x46
+		R_AVM_FAR24	.text.cprojf+0x43
 <L1>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
@@ -104,12 +100,7 @@ Disassembly of section .text.cprojf:
  04                    mov	r5, r4
  c9 04                 addi.s8	r5, 0x4
  f0 6b 4a              st32	[r5], q1
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 Disassembly of section .text.cabsf:
 

@@ -5,16 +5,12 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 bsearch.c
 00000000 l    d  .text.bsearch	00000000 .text.bsearch
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.bsearch	0000007c bsearch
+00000000 g     F .text.bsearch	00000075 bsearch
 
 Disassembly of section .text.bsearch:
 
 <bsearch>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  f4 61                 stsp16	[sp+0x8], r5
  f4 58                 stsp16	[sp+0x6], r4
  f2 39                 sub	r1, r1
@@ -26,25 +22,25 @@ Disassembly of section .text.bsearch:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	bsearch
-		R_AVM_FAR24	.text.bsearch+0x73
+		R_AVM_FAR24	.text.bsearch+0x70
 <L0>:
  f6 2f                 tst16	r7
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	bsearch
-		R_AVM_FAR24	.text.bsearch+0x73
+		R_AVM_FAR24	.text.bsearch+0x70
 <L1>:
  f2 42                 sub	r2, r2
  e2 00 00 00           jmpf	bsearch
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.bsearch+0x37
+		R_AVM_FAR24	.text.bsearch+0x34
  f1 2b                 mov	r6, r3
  f1 2c                 mov	r7, r0
  f5 16                 cmp	r2, r6
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	bsearch
-		R_AVM_FAR24	.text.bsearch+0x71
+		R_AVM_FAR24	.text.bsearch+0x6e
 <L2>:
  5a                    stsp16	[sp+0x0], r6
  f1 1e                 mov	r3, r6
@@ -65,7 +61,7 @@ Disassembly of section .text.bsearch:
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	bsearch
-		R_AVM_FAR24	.text.bsearch+0x2b
+		R_AVM_FAR24	.text.bsearch+0x28
 <L3>:
  f6 2c                 tst16	r4
  f1 2c                 mov	r7, r0
@@ -73,7 +69,7 @@ Disassembly of section .text.bsearch:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	bsearch
-		R_AVM_FAR24	.text.bsearch+0x73
+		R_AVM_FAR24	.text.bsearch+0x70
 <L4>:
  f4 ab                 inc16	r3
  f1 13                 mov	r2, r3
@@ -81,13 +77,8 @@ Disassembly of section .text.bsearch:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	bsearch
-		R_AVM_FAR24	.text.bsearch+0x37
+		R_AVM_FAR24	.text.bsearch+0x34
 <L5>:
  f2 39                 sub	r1, r1
  f1 21                 mov	r4, r1
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa

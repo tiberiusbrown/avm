@@ -4,11 +4,7 @@ mixed_width.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  a0                    xor	r4, r4
  f0 03 f0              ldi8	r3, 0xf0
  c7 60 f0              ldi16	r7, 0xf060
@@ -108,12 +104,7 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa
 
 <memset>:
  0c                    mov	r7, r4

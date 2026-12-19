@@ -8,7 +8,7 @@ Disassembly of section .text:
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
  d7 01                 sys	debug_break
- c4 db 0c              ldi16	r4, 0xcdb
+ c4 c4 0c              ldi16	r4, 0xcc4
  c1 00                 ldi8	r5, 0x0
  d7 31                 sys	set_text_font
  c5 e8 03              ldi16	r5, 0x3e8
@@ -16,18 +16,18 @@ Disassembly of section .text:
  ec 25                 udiv16	r4, r5
  50                    stsp16	[sp+0x0], r4
  f0 12 00              leasp	r2, 0x0
- c6 6f 0c              ldi16	r6, 0xc6f
+ c6 58 0c              ldi16	r6, 0xc58
  c3 00                 ldi8	r7, 0x0
  f2 30                 sub	r0, r0
  a0                    xor	r4, r4
  c1 08                 ldi8	r5, 0x8
  d7 36                 sys	draw_textfv_p
- c6 83 0c              ldi16	r6, 0xc83
+ c6 6c 0c              ldi16	r6, 0xc6c
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 11                 ldi8	r5, 0x11
  d7 34                 sys	draw_text_p
- c6 af 0c              ldi16	r6, 0xcaf
+ c6 98 0c              ldi16	r6, 0xc98
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 2c                 ldi8	r5, 0x2c

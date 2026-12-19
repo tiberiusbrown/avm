@@ -4,24 +4,21 @@ indirect_call.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  d7 01                 sys	debug_break
  f0 90 00              ldm8u	r4, [0x100]
  80                    tst8	r4
  d0 14                 breq8	0x14 <L0>
- f0 06 a9 02           ldi16	r2, 0x2a9
+ f0 06 a3 02           ldi16	r2, 0x2a3
  f0 03 00              ldi8	r3, 0x0
- c6 a0 02              ldi16	r6, 0x2a0
+ c6 9a 02              ldi16	r6, 0x29a
  c3 00                 ldi8	r7, 0x0
  cc 01                 cmpi.s8	r4, 0x1
  fb 16                 cmov.eq	r2, r6
  fb 1f                 cmov.eq	r3, r7
  d4 07                 jmp8	0x7 <L1>
 <L0>:
- f0 06 9e 02           ldi16	r2, 0x29e
+ f0 06 98 02           ldi16	r2, 0x298
  f0 03 00              ldi8	r3, 0x0
 <L1>:
  c4 34 12              ldi16	r4, 0x1234
@@ -36,11 +33,7 @@ Disassembly of section .text:
  f0 f0 01              stm16	[0x101], r4
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <operation_add>:
  11                    add	r4, r5

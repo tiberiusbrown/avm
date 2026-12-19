@@ -4,13 +4,10 @@ math_atan_general.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 e1 0e           ldi16	r2, 0xee1
+ f0 06 c4 0e           ldi16	r2, 0xec4
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -22,18 +19,14 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
- e1 6a 0a              call16	atanf
+ e1 54 0a              call16	atanf
  f0 6b 82              st32	[r1], q2
  f4 a8                 inc16	r0
  f0 0c 20              cmpi.s8	r0, 0x20
  d1 e6                 brne8	-0x1a <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4
@@ -42,10 +35,7 @@ Disassembly of section .text:
  ef                    ret
 
 <atanf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 62                 mov32	q0, q2
  f2 64                 mov32	q1, q0
  ff 09                 fabs	q1
@@ -56,7 +46,7 @@ Disassembly of section .text:
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
- e0 3c 01              jmp16	316 <L9>
+ f0 6f 00              leave	0x0
 <L0>:
  c0 01                 ldi8	r4, 0x1
  c5 80 3f              ldi16	r5, 0x3f80
@@ -113,7 +103,7 @@ Disassembly of section .text:
 <L3>:
  c5 3f 3f              ldi16	r5, 0x3f3f
  34                    cmp	r5, r4
- dc 9b 00              brult16	0x9b <L10>
+ dc 99 00              brult16	0x99 <L9>
  aa                    xor	r6, r6
  c7 20 bf              ldi16	r7, 0xbf20
  f2 69                 mov32	q2, q1
@@ -153,19 +143,14 @@ Disassembly of section .text:
  f6 29                 tst16	r1
  fd 26                 cmov.slt	r4, r6
  fd 2f                 cmov.slt	r5, r7
+ f0 6f 00              leave	0x0
 <L9>:
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
-<L10>:
  aa                    xor	r6, r6
  c7 60 bf              ldi16	r7, 0xbf60
  f2 69                 mov32	q2, q1
  ff 00                 fadd
  ff 15 05 d6 da b4 3c 79 68 9e 3d 96 b6 8f be 42 fe 10 3f 3f 05 38 3f  fpoly	5, 0.0220770054, 0.0773477033, -0.280689895, 0.566379666, 0.718830049
- d4 d0                 jmp8	-0x30 <L8>
+ d4 d2                 jmp8	-0x2e <L8>
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

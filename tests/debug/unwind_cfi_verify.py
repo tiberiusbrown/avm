@@ -354,10 +354,13 @@ class Verifier:
             leaves = target is not None and not begin <= target < end
             tail_jump = mnemonic.startswith('jmp') and \
                 (target is None or leaves)
-            if mnemonic == 'ret' or tail_jump:
+            if mnemonic == 'leave':
+                state = self.transfer(name, function, address, mnemonic, operands,
+                                      state)
+            if mnemonic in ('ret', 'leave') or tail_jump:
                 # A return or a tail jump must leave the entry frame intact.
                 self.check_exit(name, function, address, state)
-                report['returns' if mnemonic == 'ret' else 'tail_jumps'] += 1
+                report['tail_jumps' if tail_jump else 'returns'] += 1
                 if following.get(address) in row_addresses:
                     report['restored'] += 1
                 continue
@@ -439,6 +442,18 @@ class Verifier:
         regs = dict(state.regs)
         saved = dict(state.saved)
         args = operand_list(operands)
+        # A fused instruction has just one observable CFI boundary. Verify
+        # its component effects using the same rules as the ordinary forms.
+        if mnemonic in ('enter', 'leave'):
+            size = int(args[0], 0)
+            sequence = [('push16', f'r{i}') for i in reversed(range(4))]
+            sequence.append(('adjsp', str(-size)))
+            if mnemonic == 'leave':
+                sequence = [('adjsp', str(size))]
+                sequence.extend(('pop16', f'r{i}') for i in range(4))
+            for op, arg in sequence:
+                state = self.transfer(name, function, address, op, arg, state)
+            return state
         if mnemonic == 'push16':
             reg = args[0]
             if regs.get(reg) != ('entry', reg):

@@ -4,11 +4,7 @@ saturating_math.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  a5                    xor	r5, r5
  f0 f4 02              stm16	[0x102], r5
  c4 40 a2              ldi16	r4, 0xa240
@@ -155,7 +151,7 @@ Disassembly of section .text:
  f0 6c b1              ld16	r5, [r0+]
  55                    stsp16	[sp+0x0], r5
  f4 21                 ldsp16	r5, [sp+0x8]
- d5 2f                 call8	saturated_add
+ d5 2b                 call8	saturated_add
  f9 52                 xor	r2, r4
  20                    ldsp16	r4, [sp+0x0]
  04                    mov	r5, r4
@@ -167,7 +163,7 @@ Disassembly of section .text:
  30                    ldsp16	r4, [sp+0x2]
  a5                    xor	r5, r5
  f7 6b                 add32	q2, q3
- d5 26                 call8	clamp_signed
+ d5 22                 call8	clamp_signed
  f2 14                 add	r2, r4
  f4 b3                 dec16	r3
  f6 2b                 tst16	r3
@@ -179,12 +175,7 @@ Disassembly of section .text:
  f0 e8 00              stm16	[0x100], r2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa
 
 <saturated_add>:
  14                    add	r5, r4

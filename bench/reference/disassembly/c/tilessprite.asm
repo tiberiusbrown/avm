@@ -10,7 +10,7 @@ Disassembly of section .text:
  f0 d4 02              ldm16	r5, [0x102]
  f0 d0 00              ldm16	r4, [0x100]
  af                    xor	r7, r7
- f0 06 54 0f           ldi16	r2, 0xf54
+ f0 06 3d 0f           ldi16	r2, 0xf3d
  f0 03 00              ldi8	r3, 0x0
  aa                    xor	r6, r6
  d7 1e                 sys	draw_sprite_overwrite

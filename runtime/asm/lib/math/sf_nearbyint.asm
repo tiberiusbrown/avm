@@ -5,15 +5,12 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_nearbyint.c
 00000000 l    d  .text.nearbyintf	00000000 .text.nearbyintf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.nearbyintf	0000004b nearbyintf
+00000000 g     F .text.nearbyintf	00000045 nearbyintf
 
 Disassembly of section .text.nearbyintf:
 
 <nearbyintf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 63                 mov32	q0, q3
@@ -34,9 +31,9 @@ Disassembly of section .text.nearbyintf:
  f0 69 40              cmp32	q1, q0
  fc 34                 cmov.ult	r6, r4
  fc 3d                 cmov.ult	r7, r5
- e2 00 00 00           jmpf	nearbyintf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.nearbyintf+0x44
+ 02                    mov	r4, r6
+ 07                    mov	r5, r7
+ f0 6f 00              leave	0x0
  f0 06 00 80           ldi16	r2, 0x8000
  f9 5c                 and	r2, r7
  aa                    xor	r6, r6
@@ -46,12 +43,4 @@ Disassembly of section .text.nearbyintf:
  c7 00 cb              ldi16	r7, 0xcb00
  ff 00                 fadd
  f9 a9                 or	r5, r2
- 08                    mov	r6, r4
- 0d                    mov	r7, r5
- 02                    mov	r4, r6
- 07                    mov	r5, r7
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0

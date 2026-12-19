@@ -4,14 +4,11 @@ math_ilogb.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
  f0 01 0f              ldi8	r1, 0xf
- f0 06 db 0d           ldi16	r2, 0xddb
+ f0 06 c1 0d           ldi16	r2, 0xdc1
  f0 03 00              ldi8	r3, 0x0
 <L0>:
  f1 20                 mov	r4, r0
@@ -21,18 +18,14 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
- e1 6a 0a              call16	ilogbf
+ e1 54 0a              call16	ilogbf
  f0 f0 00              stm16	[0x100], r4
  f4 a8                 inc16	r0
  f0 0c 20              cmpi.s8	r0, 0x20
  d1 e7                 brne8	-0x19 <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

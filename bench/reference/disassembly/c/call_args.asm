@@ -59,10 +59,7 @@ Disassembly of section .text:
  ef                    ret
 
 <mix_arguments>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  17                    add	r5, r7
  f4 37                 ldsp16	r7, [sp+0xd]
  1d                    add	r7, r5
@@ -88,11 +85,7 @@ Disassembly of section .text:
  f7 6b                 add32	q2, q3
  f9 82                 xor	r4, r0
  f9 a6                 xor	r5, r1
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

@@ -41,11 +41,8 @@ Disassembly of section .text._ZN15ArduboyPlaytuneC2EPFbvE:
 Disassembly of section .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_:
 
 <ArduboyPlaytune::playScore(unsigned int const AS1*, unsigned int const AS1*)>:
- b3                    push16	r3
+ f0 6e 00              enter	0x0
 		R_AVM_ALIGN	*ABS*+0x81
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
  f2 63                 mov32	q0, q3
  f2 66                 mov32	q1, q2
  c0 03                 ldi8	r4, 0x3
@@ -62,7 +59,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x35
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x37
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
@@ -71,17 +68,18 @@ Disassembly of section .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x35
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x37
 <L1>:
  e3 00 00 00           callf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
  80                    tst8	r4
- d0 04                 breq8	0x4 <L2>
+ d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x53
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x37
 <L2>:
+ f0 6f 00              leave	0x0
  f1 73                 zext8	r3
  a0                    xor	r4, r4
  f2 6b                 mov32	q3, q1
@@ -95,18 +93,14 @@ Disassembly of section .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
-		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x53
+		R_AVM_FAR24	.text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_+0x34
 <L3>:
  c0 01                 ldi8	r4, 0x1
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	_ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_tones_play
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text._ZN15ArduboyPlaytune9stopScoreEv:
 

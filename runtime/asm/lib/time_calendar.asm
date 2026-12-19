@@ -10,11 +10,11 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.__avm_time_floor	0000001c __avm_time_floor
 00000000         *UND*	00000000 __avm_divmodsi4
-00000000 g     F .text.__avm_time_days	000000d1 __avm_time_days
+00000000 g     F .text.__avm_time_days	000000ca __avm_time_days
 00000000         *UND*	00000000 __avm_mulsi3
 00000000         *UND*	00000000 __avm_divsi3
-00000000 g     F .text.__avm_time_civil	00000134 __avm_time_civil
-00000000 g     F .text.__avm_time_split	00000327 __avm_time_split
+00000000 g     F .text.__avm_time_civil	0000012d __avm_time_civil
+00000000 g     F .text.__avm_time_split	00000320 __avm_time_split
 00000000         *UND*	00000000 __avm_divmoddi4
 00000000         *UND*	00000000 __avm_modsi3
 00000000         *UND*	00000000 __avm_udivmodsi4
@@ -44,11 +44,7 @@ Disassembly of section .text.__avm_time_floor:
 Disassembly of section .text.__avm_time_days:
 
 <__avm_time_days>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ f0 6e 0c              enter	0xc
  f2 63                 mov32	q0, q3
  50                    stsp16	[sp+0x0], r4
  75                    stsp16	[sp+0x2], r5
@@ -158,21 +154,12 @@ Disassembly of section .text.__avm_time_days:
  c6 93 05              ldi16	r6, 0x593
  c7 f5 ff              ldi16	r7, 0xfff5
  f7 6b                 add32	q2, q3
- d6 0c                 adjsp	0xc
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0c              leave	0xc
 
 Disassembly of section .text.__avm_time_civil:
 
 <__avm_time_civil>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f0                 adjsp	-0x10
+ f0 6e 10              enter	0x10
  f4 63                 stsp16	[sp+0x8], r7
  f4 6a                 stsp16	[sp+0xa], r6
  d6 fe                 adjsp	-0x2
@@ -327,21 +314,12 @@ Disassembly of section .text.__avm_time_civil:
  f0 6a c0              ld32	q3, [r0]
  f7 6e                 add32	q3, q2
  f0 6b c0              st32	[r0], q3
- d6 10                 adjsp	0x10
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 10              leave	0x10
 
 Disassembly of section .text.__avm_time_split:
 
 <__avm_time_split>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 ca                 adjsp	-0x36
+ f0 6e 36              enter	0x36
  d6 f6                 adjsp	-0xa
  f0 10 38              leasp	r0, 0x38
  f0 38 08              stsp16	[sp+0x8], r0
@@ -367,7 +345,7 @@ Disassembly of section .text.__avm_time_split:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x56
+		R_AVM_FAR24	.text.__avm_time_split+0x53
 <L0>:
  f0 3a 2a              stsp16	[sp+0x2a], r2
  f0 3b 2c              stsp16	[sp+0x2c], r3
@@ -375,7 +353,7 @@ Disassembly of section .text.__avm_time_split:
  f4 69                 stsp16	[sp+0xa], r5
  e2 00 00 00           jmpf	__avm_time_split
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_time_split+0x7f
+		R_AVM_FAR24	.text.__avm_time_split+0x7c
  f0 04 80 51           ldi16	r0, 0x5180
  f0 01 01              ldi8	r1, 0x1
  f7 64                 add32	q1, q0
@@ -416,7 +394,7 @@ Disassembly of section .text.__avm_time_split:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x320
+		R_AVM_FAR24	.text.__avm_time_split+0x31d
 <L1>:
  d6 fe                 adjsp	-0x2
  f0 14 1c              leasp	r4, 0x1c
@@ -566,7 +544,7 @@ Disassembly of section .text.__avm_time_split:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_time_split
-		R_AVM_FAR24	.text.__avm_time_split+0x320
+		R_AVM_FAR24	.text.__avm_time_split+0x31d
 <L2>:
  c0 04                 ldi8	r4, 0x4
  a5                    xor	r5, r5
@@ -737,9 +715,4 @@ Disassembly of section .text.__avm_time_split:
  f0 35 18              ldsp16	r5, [sp+0x18]
  ee da 2e              st16	[r5+14], r6
  c0 01                 ldi8	r4, 0x1
- d6 36                 adjsp	0x36
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 36              leave	0x36

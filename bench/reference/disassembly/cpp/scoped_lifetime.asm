@@ -4,11 +4,7 @@ scoped_lifetime.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f2 42                 sub	r2, r2
  f0 e8 00              stm16	[0x100], r2
  d7 01                 sys	debug_break
@@ -23,7 +19,7 @@ Disassembly of section .text:
  70                    stsp16	[sp+0x2], r4
  f0 14 00              leasp	r4, 0x0
  f1 26                 mov	r5, r2
- d5 29                 call8	_ZN5Scope6updateEj
+ d5 25                 call8	_ZN5Scope6updateEj
  f1 20                 mov	r4, r0
  c1 03                 ldi8	r5, 0x3
  81                    and	r4, r5
@@ -32,7 +28,7 @@ Disassembly of section .text:
  f1 24                 mov	r5, r0
  f9 a6                 xor	r5, r1
  f0 14 00              leasp	r4, 0x0
- d5 18                 call8	_ZN5Scope6updateEj
+ d5 14                 call8	_ZN5Scope6updateEj
 <L1>:
  20                    ldsp16	r4, [sp+0x0]
  64                    ld16	r5, [r4]
@@ -45,12 +41,7 @@ Disassembly of section .text:
  d1 d1                 brne8	-0x2f <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <Scope::update(unsigned int)>:
  ed d8 22              ld16	r6, [r4+2]

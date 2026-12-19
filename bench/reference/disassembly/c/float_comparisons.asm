@@ -4,11 +4,7 @@ float_comparisons.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  c4 fa ff              ldi16	r4, 0xfffa
  70                    stsp16	[sp+0x2], r4
  f2 42                 sub	r2, r2
@@ -115,12 +111,7 @@ Disassembly of section .text:
  f0 f8 00              stm16	[0x100], r6
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe
 
 <memset>:
  0c                    mov	r7, r4

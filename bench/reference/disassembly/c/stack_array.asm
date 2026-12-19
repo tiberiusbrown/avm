@@ -92,11 +92,7 @@ Disassembly of section .text:
  ef                    ret
 
 <stack_kernel>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ f0 6e 0c              enter	0xc
  0c                    mov	r7, r4
  c2 94                 ldi8	r6, 0x94
  1b                    add	r6, r7
@@ -348,12 +344,7 @@ Disassembly of section .text:
  1d                    add	r7, r5
  f2 2c                 add	r7, r0
  03                    mov	r4, r7
- d6 0c                 adjsp	0xc
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0c              leave	0xc
 
 <memset>:
  0c                    mov	r7, r4

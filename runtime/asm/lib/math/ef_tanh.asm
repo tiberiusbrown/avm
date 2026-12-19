@@ -5,17 +5,13 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_tanh.c
 00000000 l    d  .text.tanhf	00000000 .text.tanhf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.tanhf	0000009d tanhf
+00000000 g     F .text.tanhf	00000094 tanhf
 00000000         *UND*	00000000 __avm_expf_noerrno
 
 Disassembly of section .text.tanhf:
 
 <tanhf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f2 62                 mov32	q0, q2
  ff 08                 fabs	q0
  f1 29                 mov	r6, r1
@@ -24,7 +20,7 @@ Disassembly of section .text.tanhf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanhf
-		R_AVM_FAR24	.text.tanhf+0x41
+		R_AVM_FAR24	.text.tanhf+0x3d
 <L0>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -35,35 +31,31 @@ Disassembly of section .text.tanhf:
  07                    mov	r5, r7
  f2 6a                 mov32	q3, q0
  ff 02                 fmul
- e2 00 00 00           jmpf	tanhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tanhf+0x96
+ f0 6f 04              leave	0x4
  f0 02 01              ldi8	r2, 0x1
  f0 07 80 7f           ldi16	r3, 0x7f80
  f0 69 04              cmp32	q0, q1
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanhf
-		R_AVM_FAR24	.text.tanhf+0x59
+		R_AVM_FAR24	.text.tanhf+0x54
 <L1>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
- e2 00 00 00           jmpf	tanhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tanhf+0x96
+ f0 6f 04              leave	0x4
  c4 17 41              ldi16	r4, 0x4117
  32                    cmp	r4, r6
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanhf
-		R_AVM_FAR24	.text.tanhf+0x6b
+		R_AVM_FAR24	.text.tanhf+0x66
 <L2>:
  aa                    xor	r6, r6
  c7 80 3f              ldi16	r7, 0x3f80
  e2 00 00 00           jmpf	tanhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tanhf+0x8f
+		R_AVM_FAR24	.text.tanhf+0x8a
  aa                    xor	r6, r6
  c7 00 c0              ldi16	r7, 0xc000
  75                    stsp16	[sp+0x2], r5
@@ -91,9 +83,4 @@ Disassembly of section .text.tanhf:
  93                    or	r4, r7
  04                    mov	r5, r4
  02                    mov	r4, r6
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4

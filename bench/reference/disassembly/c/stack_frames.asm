@@ -134,37 +134,33 @@ Disassembly of section .text:
  ef                    ret
 
 <outer>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fa                 adjsp	-0x6
+ f0 6e 06              enter	0x6
  f1 04                 mov	r0, r4
- d5 44                 call8	middle
+ d5 40                 call8	middle
  f4 50                 stsp16	[sp+0x4], r4
  f1 20                 mov	r4, r0
  c8 1f                 addi.s8	r4, 0x1f
- d5 3c                 call8	middle
+ d5 38                 call8	middle
  70                    stsp16	[sp+0x2], r4
  f1 20                 mov	r4, r0
  c8 3e                 addi.s8	r4, 0x3e
- d5 35                 call8	middle
+ d5 31                 call8	middle
  50                    stsp16	[sp+0x0], r4
  f1 20                 mov	r4, r0
  c8 5d                 addi.s8	r4, 0x5d
- d5 2e                 call8	middle
+ d5 2a                 call8	middle
  f1 0c                 mov	r1, r4
  f1 20                 mov	r4, r0
  c8 7c                 addi.s8	r4, 0x7c
- d5 26                 call8	middle
+ d5 22                 call8	middle
  f1 14                 mov	r2, r4
  c0 9b                 ldi8	r4, 0x9b
  f2 20                 add	r4, r0
- d5 1e                 call8	middle
+ d5 1a                 call8	middle
  f1 1c                 mov	r3, r4
  c0 ba                 ldi8	r4, 0xba
  f2 20                 add	r4, r0
- d5 16                 call8	middle
+ d5 12                 call8	middle
  f9 8e                 xor	r4, r3
  f9 8a                 xor	r4, r2
  f9 86                 xor	r4, r1
@@ -175,12 +171,7 @@ Disassembly of section .text:
  f4 11                 ldsp16	r5, [sp+0x4]
  a1                    xor	r4, r5
  f9 82                 xor	r4, r0
- d6 06                 adjsp	0x6
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 06              leave	0x6
 
 <middle>:
  b1                    push16	r1

@@ -4,14 +4,10 @@ aggregate_args.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f0 04 04 01           ldi16	r0, 0x104
  f1 20                 mov	r4, r0
- c6 d5 0d              ldi16	r6, 0xdd5
+ c6 b4 0d              ldi16	r6, 0xdb4
  c3 00                 ldi8	r7, 0x0
  c1 80                 ldi8	r5, 0x80
  d7 10                 sys	memcpy_p
@@ -37,7 +33,7 @@ Disassembly of section .text:
  fa 54                 lsl16i	r6, 0x4
  98                    or	r6, r4
  f1 21                 mov	r4, r1
- d5 25                 call8	combine
+ d5 21                 call8	combine
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
  f7 6e                 add32	q3, q2
@@ -52,18 +48,10 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <combine>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f1 16                 mov	r2, r6
  f1 05                 mov	r0, r5
  f1 0c                 mov	r1, r4
@@ -73,7 +61,7 @@ Disassembly of section .text:
  f0 6a 82              ld32	q2, [r1]
  ed d2 24              ld16	r6, [r1+4]
  af                    xor	r7, r7
- e1 b9 0a              call16	__avm_mulsi3
+ e1 a3 0a              call16	__avm_mulsi3
  d4 03                 jmp8	0x3 <L1>
 <L0>:
  f1 22                 mov	r4, r2
@@ -101,11 +89,7 @@ Disassembly of section .text:
  f7 67                 add32	q1, q3
  ed 80 26              ld8u	r4, [r0+6]
  f7 69                 add32	q2, q1
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

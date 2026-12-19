@@ -4,10 +4,7 @@ ctype_isalnum.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 39                 sub	r1, r1
  f0 04 ff ff           ldi16	r0, 0xffff
  d7 01                 sys	debug_break
@@ -119,11 +116,7 @@ Disassembly of section .text:
  f0 e4 03              stm16	[0x103], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <isalnum>:
  c1 20                 ldi8	r5, 0x20

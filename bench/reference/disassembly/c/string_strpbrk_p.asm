@@ -4,11 +4,7 @@ string_strpbrk_p.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 e8                 adjsp	-0x18
+ f0 6e 18              enter	0x18
  f2 4b                 sub	r3, r3
  d7 01                 sys	debug_break
  c5 05 01              ldi16	r5, 0x105
@@ -16,15 +12,15 @@ Disassembly of section .text:
  21                    sub	r4, r5
  f0 3c 10              stsp16	[sp+0x10], r4
  c6 02 01              ldi16	r6, 0x102
- f0 04 44 0e           ldi16	r0, 0xe44
+ f0 04 20 0e           ldi16	r0, 0xe20
  f0 01 00              ldi8	r1, 0x0
  f0 38 0c              stsp16	[sp+0xc], r0
  f0 39 0e              stsp16	[sp+0xe], r1
- f0 04 47 0e           ldi16	r0, 0xe47
+ f0 04 23 0e           ldi16	r0, 0xe23
  f0 01 00              ldi8	r1, 0x0
  f0 38 08              stsp16	[sp+0x8], r0
  f0 39 0a              stsp16	[sp+0xa], r1
- f0 04 4b 0e           ldi16	r0, 0xe4b
+ f0 04 27 0e           ldi16	r0, 0xe27
  f0 01 00              ldi8	r1, 0x0
  f0 38 04              stsp16	[sp+0x4], r0
  f0 39 06              stsp16	[sp+0x6], r1
@@ -95,24 +91,15 @@ Disassembly of section .text:
  f0 e4 00              stm16	[0x100], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 18                 adjsp	0x18
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 18              leave	0x18
 
 <strpbrk_P>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
  f0 60 ac              ldp8u	r5, [q3]
  85                    tst8	r5
- d0 36                 breq8	0x36 <L5>
+ d0 37                 breq8	0x37 <L5>
  48                    ld8u	r6, [r4]
  8a                    tst8	r6
  d0 2b                 breq8	0x2b <L4>
@@ -146,16 +133,10 @@ Disassembly of section .text:
  aa                    xor	r6, r6
  85                    tst8	r5
  fb 26                 cmov.eq	r4, r6
- d4 01                 jmp8	0x1 <L6>
+ f0 6f 04              leave	0x4
 <L5>:
  a0                    xor	r4, r4
-<L6>:
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <memset>:
  0c                    mov	r7, r4

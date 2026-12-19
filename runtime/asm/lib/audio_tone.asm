@@ -17,7 +17,7 @@ SYMBOL TABLE:
 00000000 g     F .text.avm_audio_tone_triangle_ticks	0000003b avm_audio_tone_triangle_ticks
 00000000 g     F .text.avm_audio_tone_ticks	00000034 avm_audio_tone_ticks
 00000000 g     F .text.avm_audio_tone_pulse	00000044 avm_audio_tone_pulse
-00000000 g     F .text.avm_audio_tone_triangle	00000047 avm_audio_tone_triangle
+00000000 g     F .text.avm_audio_tone_triangle	00000046 avm_audio_tone_triangle
 00000000 g     F .text.avm_audio_tone	0000003d avm_audio_tone
 
 Disassembly of section .text.avm_audio_tone_pulse_ticks:
@@ -198,10 +198,7 @@ Disassembly of section .text.avm_audio_tone_pulse:
 Disassembly of section .text.avm_audio_tone_triangle:
 
 <avm_audio_tone_triangle>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  0e                    mov	r7, r6
  c8 e8                 addi.s8	r4, -0x18
  08                    mov	r6, r4
@@ -210,7 +207,7 @@ Disassembly of section .text.avm_audio_tone_triangle:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_audio_tone_triangle
-		R_AVM_FAR24	.text.avm_audio_tone_triangle+0x2a
+		R_AVM_FAR24	.text.avm_audio_tone_triangle+0x29
 <L0>:
  f0 02 ff              ldi8	r2, 0xff
  f2 4b                 sub	r3, r3
@@ -224,7 +221,7 @@ Disassembly of section .text.avm_audio_tone_triangle:
  f0 62 00              ldp16	r0, [q0]
  e2 00 00 00           jmpf	avm_audio_tone_triangle
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_audio_tone_triangle+0x2c
+		R_AVM_FAR24	.text.avm_audio_tone_triangle+0x2b
  f2 30                 sub	r0, r0
  c0 1f                 ldi8	r4, 0x1f
  84                    and	r5, r4

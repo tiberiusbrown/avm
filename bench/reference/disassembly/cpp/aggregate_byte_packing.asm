@@ -41,11 +41,7 @@ Disassembly of section .text:
  ef                    ret
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  c4 00 a5              ldi16	r4, 0xa500
  f0 f0 02              stm16	[0x102], r4
  c4 25 a5              ldi16	r4, 0xa525
@@ -145,12 +141,12 @@ Disassembly of section .text:
  61                    ld16	r4, [r5]
  f4 58                 stsp16	[sp+0x6], r4
  30                    ldsp16	r4, [sp+0x2]
- e1 de fe              call16	_Z8consume26Bytes2
+ e1 e1 fe              call16	_Z8consume26Bytes2
  f1 04                 mov	r0, r4
  f1 73                 zext8	r3
  30                    ldsp16	r4, [sp+0x2]
  f1 27                 mov	r5, r3
- e1 da fe              call16	_Z8consume36Bytes3
+ e1 dd fe              call16	_Z8consume36Bytes3
  f2 08                 add	r1, r0
  f2 0c                 add	r1, r4
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -160,7 +156,7 @@ Disassembly of section .text:
  a1                    xor	r4, r5
  a4                    xor	r5, r4
  a1                    xor	r4, r5
- e1 dc fe              call16	_Z8consume46Bytes4
+ e1 df fe              call16	_Z8consume46Bytes4
  25                    ldsp16	r5, [sp+0x0]
  c3 1f                 ldi8	r7, 0x1f
  c6 02 01              ldi16	r6, 0x102
@@ -175,12 +171,7 @@ Disassembly of section .text:
  f0 e4 00              stm16	[0x100], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <memset>:
  0c                    mov	r7, r4

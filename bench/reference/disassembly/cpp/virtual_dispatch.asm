@@ -10,13 +10,13 @@ Disassembly of section .text:
  d6 ee                 adjsp	-0x12
  c0 25                 ldi8	r4, 0x25
  f0 3c 10              stsp16	[sp+0x10], r4
- c4 ab 0d              ldi16	r4, 0xdab
+ c4 95 0d              ldi16	r4, 0xd95
  c1 00                 ldi8	r5, 0x0
  f4 74                 stsp16	[sp+0xd], r4
  f1 6d                 stsp8	[sp+0xf], r5
  c4 aa 55              ldi16	r4, 0x55aa
  f4 6c                 stsp16	[sp+0xb], r4
- c4 b4 0d              ldi16	r4, 0xdb4
+ c4 9e 0d              ldi16	r4, 0xd9e
  c1 00                 ldi8	r5, 0x0
  f4 60                 stsp16	[sp+0x8], r4
  f1 59                 stsp8	[sp+0xa], r5
@@ -63,6 +63,7 @@ Disassembly of section .text:
  b8                    pop16	r0
  b9                    pop16	r1
  e7                    jmpp	q3
+ 00                    nop
 
 <Add::apply(unsigned int) const>:
  ed 98 23              ld16	r4, [r4+3]

@@ -4,10 +4,7 @@ spilled_complement.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <patch_changes>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f0 18 0b              ldsp8u	r0, [sp+0xb]
  f4 a0                 tst8	r0
  d0 16                 breq8	0x16 <L1>
@@ -24,18 +21,10 @@ Disassembly of section .text:
  f6 28                 tst16	r0
  d1 ea                 brne8	-0x16 <L0>
 <L1>:
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f2 39                 sub	r1, r1
  c5 55 92              ldi16	r5, 0x9255
  f0 04 42 03           ldi16	r0, 0x342
@@ -71,7 +60,7 @@ Disassembly of section .text:
  c5 42 03              ldi16	r5, 0x342
  c6 00 01              ldi16	r6, 0x100
  c7 c0 01              ldi16	r7, 0x1c0
- d5 80                 call8	patch_changes
+ d5 86                 call8	patch_changes
  d6 01                 adjsp	0x1
  a5                    xor	r5, r5
  c4 84 02              ldi16	r4, 0x284
@@ -91,12 +80,7 @@ Disassembly of section .text:
  f0 f6 40              stm16	[0x340], r5
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <memset>:
  0c                    mov	r7, r4

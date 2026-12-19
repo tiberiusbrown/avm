@@ -61,14 +61,11 @@ Disassembly of section .text:
  ef                    ret
 
 <scan_program>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  c3 ff                 ldi8	r7, 0xff
  a5                    xor	r5, r5
  c2 07                 ldi8	r6, 0x7
- f0 04 be 0d           ldi16	r0, 0xdbe
+ f0 04 a4 0d           ldi16	r0, 0xda4
  f0 01 00              ldi8	r1, 0x0
  01                    mov	r4, r5
 <L0>:
@@ -84,11 +81,7 @@ Disassembly of section .text:
  f4 ad                 inc16	r5
  cd 41                 cmpi.s8	r5, 0x41
  d1 ea                 brne8	-0x16 <L0>
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

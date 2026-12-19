@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_rem_pio2.c
 00000000 l    d  .text.__ieee754_rem_pio2f	00000000 .text.__ieee754_rem_pio2f
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__ieee754_rem_pio2f	0000016a __ieee754_rem_pio2f
+00000000 g     F .text.__ieee754_rem_pio2f	00000160 __ieee754_rem_pio2f
 00000000         *UND*	00000000 avm_small_pio2
 00000000         *UND*	00000000 __kernel_rem_pio2f
 00000000         *UND*	00000000 avm_rem_pio2f_medium
@@ -13,11 +13,7 @@ SYMBOL TABLE:
 Disassembly of section .text.__ieee754_rem_pio2f:
 
 <__ieee754_rem_pio2f>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  f2 62                 mov32	q0, q2
  ff 08                 fabs	q0
  f0 06 da 0f           ldi16	r2, 0xfda
@@ -26,36 +22,32 @@ Disassembly of section .text.__ieee754_rem_pio2f:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x21
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x1d
 <L0>:
  af                    xor	r7, r7
  7b                    st16	[r6], r7
- e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x129
+ f0 6f 08              leave	0x8
  f2 42                 sub	r2, r2
  f0 07 80 7f           ldi16	r3, 0x7f80
  f0 69 04              cmp32	q0, q1
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x3a
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x35
 <L1>:
  af                    xor	r7, r7
  7b                    st16	[r6], r7
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 01                 fsub
- e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x129
+ f0 6f 08              leave	0x8
  f0 06 e3 cb           ldi16	r2, 0xcbe3
  f0 07 16 40           ldi16	r3, 0x4016
  f0 69 40              cmp32	q1, q0
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x8b
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x85
 <L2>:
  f0 06 da 0f           ldi16	r2, 0xfda
  f0 07 c9 bf           ldi16	r3, 0xbfc9
@@ -84,16 +76,14 @@ Disassembly of section .text.__ieee754_rem_pio2f:
  9e                    or	r7, r6
  2a                    ldsp16	r6, [sp+0x0]
  7b                    st16	[r6], r7
- e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x129
+ f0 6f 08              leave	0x8
  f0 06 00 50           ldi16	r2, 0x5000
  f0 07 c3 47           ldi16	r3, 0x47c3
  f0 69 40              cmp32	q1, q0
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x11d
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x117
 <L3>:
  f2 42                 sub	r2, r2
  f0 07 80 44           ldi16	r3, 0x4480
@@ -101,7 +91,7 @@ Disassembly of section .text.__ieee754_rem_pio2f:
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x125
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x11e
 <L4>:
  70                    stsp16	[sp+0x2], r4
  f4 51                 stsp16	[sp+0x4], r5
@@ -145,13 +135,13 @@ Disassembly of section .text.__ieee754_rem_pio2f:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x142
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x137
 <L5>:
  f6 2d                 tst16	r5
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x130
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x125
 <L6>:
  c6 da 0f              ldi16	r6, 0xfda
  c7 c9 bf              ldi16	r7, 0xbfc9
@@ -162,22 +152,15 @@ Disassembly of section .text.__ieee754_rem_pio2f:
  f4 a8                 inc16	r0
  e2 00 00 00           jmpf	__ieee754_rem_pio2f
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x142
+		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x137
  e3 00 00 00           callf	__ieee754_rem_pio2f
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__kernel_rem_pio2f
- e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x129
+ f0 6f 08              leave	0x8
  e3 00 00 00           callf	__ieee754_rem_pio2f
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_rem_pio2f_medium
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
  c6 da 0f              ldi16	r6, 0xfda
  c7 c9 3f              ldi16	r7, 0x3fc9
  ff 00                 fadd
@@ -202,6 +185,6 @@ Disassembly of section .text.__ieee754_rem_pio2f:
  f4 1a                 ldsp16	r6, [sp+0x6]
  2e                    sub	r7, r6
  fd 3e                 cmov.slt	r7, r6
- e2 00 00 00           jmpf	__ieee754_rem_pio2f
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__ieee754_rem_pio2f+0x85
+ 2a                    ldsp16	r6, [sp+0x0]
+ 7b                    st16	[r6], r7
+ f0 6f 08              leave	0x8

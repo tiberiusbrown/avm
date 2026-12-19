@@ -4,10 +4,7 @@ dynamic_stack.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f0 04 34 12           ldi16	r0, 0x1234
  f2 39                 sub	r1, r1
  d7 01                 sys	debug_break
@@ -20,7 +17,7 @@ Disassembly of section .text:
  21                    sub	r4, r5
  90                    zext8	r4
  f1 24                 mov	r5, r0
- d5 14                 call8	local_buffer
+ d5 12                 call8	local_buffer
  f9 12                 xor	r0, r4
  f4 a9                 inc16	r1
  f0 0d 30              cmpi.s8	r1, 0x30
@@ -28,11 +25,7 @@ Disassembly of section .text:
  f0 e0 01              stm16	[0x101], r0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <local_buffer>:
  b3                    push16	r3

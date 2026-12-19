@@ -4,11 +4,7 @@ stdlib_abs.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f2 39                 sub	r1, r1
  f0 02 20              ldi8	r2, 0x20
  d7 01                 sys	debug_break
@@ -80,12 +76,7 @@ Disassembly of section .text:
  f0 e4 03              stm16	[0x103], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <abs>:
  04                    mov	r5, r4

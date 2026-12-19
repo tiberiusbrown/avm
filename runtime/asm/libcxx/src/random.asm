@@ -14,7 +14,7 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZNSt3__113random_deviceclEv	00000000 .text._ZNSt3__113random_deviceclEv
 00000000 l     F .text._ZN12_GLOBAL__N_117__avm_random_wordERj	00000030 (anonymous namespace)::__avm_random_word(unsigned int&)
 00000000 l    d  .text._ZN12_GLOBAL__N_117__avm_random_wordERj	00000000 .text._ZN12_GLOBAL__N_117__avm_random_wordERj
-00000000 l     F .text._ZN12_GLOBAL__N_116__avm_random_bitEv	0000003c (anonymous namespace)::__avm_random_bit()
+00000000 l     F .text._ZN12_GLOBAL__N_116__avm_random_bitEv	00000038 (anonymous namespace)::__avm_random_bit()
 00000000 l    d  .text._ZNKSt3__113random_device7entropyEv	00000000 .text._ZNKSt3__113random_device7entropyEv
 00000000 l    d  .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_out_of_rangeB11n240000ie23Ev	00000000 .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_out_of_rangeB11n240000ie23Ev
 00000000 l    d  .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc	00000000 .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc
@@ -40,7 +40,7 @@ SYMBOL TABLE:
 00000000  w    F .text.__clang_call_terminate	00000008 .hidden __clang_call_terminate
 00000000         *UND*	00000000 __cxa_begin_catch
 00000000         *UND*	00000000 std::terminate()
-00000000 g     F .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE	000000aa std::__1::random_device::random_device(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000 g     F .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE	000000a7 std::__1::random_device::random_device(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000         *UND*	00000000 strlen
 00000000         *UND*	00000000 memcmp
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_out_of_rangeB11n240000ie23Ev	00000007 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__throw_out_of_range[abi:n240000ie23]()
@@ -61,7 +61,7 @@ SYMBOL TABLE:
 00000000         *UND*	00000000 operator delete(void*, unsigned int)
 00000000         *UND*	00000000 vtable for __cxxabiv1::__si_class_type_info
 00000000         *UND*	00000000 typeinfo for std::exception
-00000000 g     F .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE	000000aa std::__1::random_device::random_device(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000 g     F .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE	000000a7 std::__1::random_device::random_device(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000 g     F .text._ZNSt3__113random_deviceD2Ev	00000001 std::__1::random_device::~random_device()
 
 Disassembly of section .text.__avm_random_device_sample:
@@ -83,11 +83,8 @@ Disassembly of section .text.__clang_call_terminate:
 Disassembly of section .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE:
 
 <std::__1::random_device::random_device(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)>:
- b3                    push16	r3
+ f0 6e 00              enter	0x0
 		R_AVM_ALIGN	*ABS*+0x81
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
  f1 05                 mov	r0, r5
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1
@@ -112,13 +109,13 @@ Disassembly of section .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
-		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x4e
+		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x4d
 <L0>:
  ce ff                 cmpi.s8	r6, -0x1
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
-		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x9e
+		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x9b
 <L1>:
  ed b0 24              ld16	r5, [r0+4]
  80                    tst8	r4
@@ -133,7 +130,7 @@ Disassembly of section .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
-		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x8e
+		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x8d
 <L2>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x4
@@ -152,13 +149,13 @@ Disassembly of section .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
-		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x93
+		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x90
 <L3>:
  ce ff                 cmpi.s8	r6, -0x1
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
-		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x9a
+		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x97
 <L4>:
  ed 90 24              ld16	r4, [r0+4]
  f4 a2                 tst8	r2
@@ -173,13 +170,9 @@ Disassembly of section .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
-		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x93
+		R_AVM_FAR24	.text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x90
 <L5>:
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x11
  e3 00 00 00           callf	_ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
@@ -401,10 +394,7 @@ Disassembly of section .text._ZNK12_GLOBAL__N_125__avm_random_device_error4whatE
 Disassembly of section .text._ZN12_GLOBAL__N_116__avm_random_bitEv:
 
 <(anonymous namespace)::__avm_random_bit()>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f0 02 40              ldi8	r2, 0x40
  f0 01 01              ldi8	r1, 0x1
  f0 07 ff ff           ldi16	r3, 0xffff
@@ -421,23 +411,17 @@ Disassembly of section .text._ZN12_GLOBAL__N_116__avm_random_bitEv:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12_GLOBAL__N_116__avm_random_bitEv
-		R_AVM_FAR24	.text._ZN12_GLOBAL__N_116__avm_random_bitEv+0x33
+		R_AVM_FAR24	.text._ZN12_GLOBAL__N_116__avm_random_bitEv+0x31
 <L0>:
  f4 b2                 dec16	r2
  f6 2a                 tst16	r2
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12_GLOBAL__N_116__avm_random_bitEv
-		R_AVM_FAR24	.text._ZN12_GLOBAL__N_116__avm_random_bitEv+0xe
+		R_AVM_FAR24	.text._ZN12_GLOBAL__N_116__avm_random_bitEv+0xd
 <L1>:
- f1 03                 mov	r0, r3
- e2 00 00 00           jmpf	_ZN12_GLOBAL__N_116__avm_random_bitEv
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12_GLOBAL__N_116__avm_random_bitEv+0x35
+ f1 23                 mov	r4, r3
+ f0 6f 00              leave	0x0
  f9 04                 and	r0, r1
  f1 20                 mov	r4, r0
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0

@@ -4,10 +4,7 @@ switch.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  c5 5a 5a              ldi16	r5, 0x5a5a
  f0 04 00 02           ldi16	r0, 0x200
  f2 39                 sub	r1, r1
@@ -17,11 +14,11 @@ Disassembly of section .text:
 <L0>:
  f1 21                 mov	r4, r1
  f9 88                 and	r4, r2
- d5 1d                 call8	dense_dispatch
+ d5 1b                 call8	dense_dispatch
  04                    mov	r5, r4
  f1 23                 mov	r4, r3
  90                    zext8	r4
- d5 54                 call8	sparse_dispatch
+ d5 52                 call8	sparse_dispatch
  04                    mov	r5, r4
  f4 a9                 inc16	r1
  f0 0b 25              addi.s8	r3, 0x25
@@ -31,11 +28,7 @@ Disassembly of section .text:
  f0 f4 00              stm16	[0x100], r5
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <dense_dispatch>:
  cc 04                 cmpi.s8	r4, 0x4

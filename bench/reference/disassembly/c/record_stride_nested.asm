@@ -4,11 +4,7 @@ record_stride_nested.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f0                 adjsp	-0x10
+ f0 6e 10              enter	0x10
  c0 79                 ldi8	r4, 0x79
  f0 b0 8a              stm8	[0x18a], r4
  c0 fa                 ldi8	r4, 0xfa
@@ -124,12 +120,7 @@ Disassembly of section .text:
  f0 fc 00              stm16	[0x100], r7
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 10                 adjsp	0x10
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 10              leave	0x10
 
 <memset>:
  0c                    mov	r7, r4

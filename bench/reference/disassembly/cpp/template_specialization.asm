@@ -4,11 +4,7 @@ template_specialization.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fa                 adjsp	-0x6
+ f0 6e 06              enter	0x6
  c4 34 12              ldi16	r4, 0x1234
  f0 f0 02              stm16	[0x102], r4
  c4 e1 18              ldi16	r4, 0x18e1
@@ -86,17 +82,17 @@ Disassembly of section .text:
  70                    stsp16	[sp+0x2], r4
  f1 21                 mov	r4, r1
  f2 20                 add	r4, r0
- d5 35                 call8	_ZL9transformILj3EEjj
+ d5 31                 call8	_ZL9transformILj3EEjj
  f1 14                 mov	r2, r4
  f9 42                 xor	r2, r0
  f1 22                 mov	r4, r2
  f9 86                 xor	r4, r1
- d5 39                 call8	_ZL9transformILj7EEjj
+ d5 35                 call8	_ZL9transformILj7EEjj
  f1 1c                 mov	r3, r4
  f2 1a                 add	r3, r2
  f2 3b                 sub	r1, r3
  f1 21                 mov	r4, r1
- d5 3c                 call8	_ZL9transformILj11EEjj
+ d5 38                 call8	_ZL9transformILj11EEjj
  f4 11                 ldsp16	r5, [sp+0x4]
  f1 04                 mov	r0, r4
  30                    ldsp16	r4, [sp+0x2]
@@ -111,12 +107,7 @@ Disassembly of section .text:
  f0 e0 00              stm16	[0x100], r0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 06                 adjsp	0x6
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 06              leave	0x6
 
 <unsigned int transform<3u>(unsigned int)>:
  04                    mov	r5, r4

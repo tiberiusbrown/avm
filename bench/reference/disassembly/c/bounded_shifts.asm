@@ -4,11 +4,7 @@ bounded_shifts.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  c4 67 45              ldi16	r4, 0x4567
  c5 23 81              ldi16	r5, 0x8123
  c6 04 01              ldi16	r6, 0x104
@@ -61,18 +57,18 @@ Disassembly of section .text:
  7a                    stsp16	[sp+0x2], r6
  f4 63                 stsp16	[sp+0x8], r7
  f2 69                 mov32	q2, q1
- d5 31                 call8	small
+ d5 2d                 call8	small
  f7 62                 add32	q0, q2
  f2 69                 mov32	q2, q1
  3a                    ldsp16	r6, [sp+0x2]
- d5 72                 call8	large
+ d5 67                 call8	large
  f2 66                 mov32	q1, q2
  f9 42                 xor	r2, r0
  f9 66                 xor	r3, r1
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  3a                    ldsp16	r6, [sp+0x2]
- d5 7c                 call8	full
+ d5 71                 call8	full
  f4 23                 ldsp16	r7, [sp+0x8]
  f2 62                 mov32	q0, q2
  25                    ldsp16	r5, [sp+0x0]
@@ -84,19 +80,10 @@ Disassembly of section .text:
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa
 
 <small>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  c3 0f                 ldi8	r7, 0xf
  8b                    and	r6, r7
  5a                    stsp16	[sp+0x0], r6
@@ -135,12 +122,7 @@ Disassembly of section .text:
  fa 27                 asr16v	r5, r7
  f9 8a                 xor	r4, r2
  f9 ae                 xor	r5, r3
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <large>:
  b1                    push16	r1
@@ -161,11 +143,7 @@ Disassembly of section .text:
  ef                    ret
 
 <full>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  f1 06                 mov	r0, r6
  c3 0f                 ldi8	r7, 0xf
  8b                    and	r6, r7
@@ -224,12 +202,7 @@ Disassembly of section .text:
  f4 11                 ldsp16	r5, [sp+0x4]
  f9 8a                 xor	r4, r2
  f9 ae                 xor	r5, r3
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa
 
 <memset>:
  0c                    mov	r7, r4

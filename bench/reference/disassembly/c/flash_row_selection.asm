@@ -4,11 +4,7 @@ flash_row_selection.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 e4                 adjsp	-0x1c
+ f0 6e 1c              enter	0x1c
  a5                    xor	r5, r5
  d7 01                 sys	debug_break
  f1 0d                 mov	r1, r5
@@ -19,7 +15,7 @@ Disassembly of section .text:
 <L1>:
  f0 10 00              leasp	r0, 0x0
  f1 20                 mov	r4, r0
- c6 cf 0e              ldi16	r6, 0xecf
+ c6 aa 0e              ldi16	r6, 0xeaa
  c3 00                 ldi8	r7, 0x0
  c1 1a                 ldi8	r5, 0x1a
  d7 10                 sys	memcpy_p
@@ -30,7 +26,7 @@ Disassembly of section .text:
  d6 fe                 adjsp	-0x2
  50                    stsp16	[sp+0x0], r4
  f1 20                 mov	r4, r0
- d5 4e                 call8	mask_visible_rows
+ d5 4a                 call8	mask_visible_rows
  d6 02                 adjsp	0x2
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
@@ -71,19 +67,10 @@ Disassembly of section .text:
  f0 e4 32              stm16	[0x132], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 1c                 adjsp	0x1c
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 1c              leave	0x1c
 
 <mask_visible_rows>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  5f                    stsp16	[sp+0x0], r7
  7a                    stsp16	[sp+0x2], r6
  f0 00 06              ldi8	r0, 0x6
@@ -93,7 +80,7 @@ Disassembly of section .text:
  fe 05                 mul16	r0, r5
  f1 10                 mov	r2, r0
  f2 4b                 sub	r3, r3
- f0 04 19 0e           ldi16	r0, 0xe19
+ f0 04 f4 0d           ldi16	r0, 0xdf4
  f0 01 00              ldi8	r1, 0x0
  f7 61                 add32	q0, q1
  aa                    xor	r6, r6
@@ -132,12 +119,7 @@ Disassembly of section .text:
  f1 28                 mov	r6, r0
  d4 d2                 jmp8	-0x2e <L0>
 <L2>:
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa
 
 <memset>:
  0c                    mov	r7, r4

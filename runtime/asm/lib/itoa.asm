@@ -6,18 +6,14 @@ SYMBOL TABLE:
 00000000 l    d  .text.itoa	00000000 .text.itoa
 00000000 l    d  .text.ltoa	00000000 .text.ltoa
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.itoa	0000008d itoa
-00000000 g     F .text.ltoa	000000b1 ltoa
+00000000 g     F .text.itoa	00000086 itoa
+00000000 g     F .text.ltoa	000000aa ltoa
 00000000         *UND*	00000000 __avm_udivsi3
 
 Disassembly of section .text.itoa:
 
 <itoa>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  0e                    mov	r7, r6
  09                    mov	r6, r5
  07                    mov	r5, r7
@@ -28,27 +24,27 @@ Disassembly of section .text.itoa:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	itoa
-		R_AVM_FAR24	.text.itoa+0x82
+		R_AVM_FAR24	.text.itoa+0x7f
 <L0>:
  f6 2c                 tst16	r4
  7a                    stsp16	[sp+0x2], r6
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	itoa
-		R_AVM_FAR24	.text.itoa+0x33
+		R_AVM_FAR24	.text.itoa+0x30
 <L1>:
  cf 0a                 cmpi.s8	r7, 0xa
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	itoa
-		R_AVM_FAR24	.text.itoa+0x33
+		R_AVM_FAR24	.text.itoa+0x30
 <L2>:
  f2 34                 sub	r0, r4
  c1 2d                 ldi8	r5, 0x2d
  f0 6d a3              st8	[r1+], r5
  e2 00 00 00           jmpf	itoa
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.itoa+0x37
+		R_AVM_FAR24	.text.itoa+0x34
  f1 04                 mov	r0, r4
  f1 0e                 mov	r1, r6
  f0 39 00              stsp16	[sp+0x0], r1
@@ -72,14 +68,14 @@ Disassembly of section .text.itoa:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	itoa
-		R_AVM_FAR24	.text.itoa+0x3e
+		R_AVM_FAR24	.text.itoa+0x3b
 <L3>:
  2a                    ldsp16	r6, [sp+0x0]
  39                    cmp	r6, r5
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	itoa
-		R_AVM_FAR24	.text.itoa+0x7f
+		R_AVM_FAR24	.text.itoa+0x7c
 <L4>:
  f2 30                 sub	r0, r0
  42                    ld8u	r4, [r6]
@@ -91,31 +87,22 @@ Disassembly of section .text.itoa:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	itoa
-		R_AVM_FAR24	.text.itoa+0x6c
+		R_AVM_FAR24	.text.itoa+0x69
 <L5>:
  3a                    ldsp16	r6, [sp+0x2]
  e2 00 00 00           jmpf	itoa
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.itoa+0x82
+		R_AVM_FAR24	.text.itoa+0x7f
  3a                    ldsp16	r6, [sp+0x2]
  f2 30                 sub	r0, r0
  ee 02 20              st8	[r1+0], r0
  02                    mov	r4, r6
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 Disassembly of section .text.ltoa:
 
 <ltoa>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f0                 adjsp	-0x10
+ f0 6e 10              enter	0x10
  f1 0e                 mov	r1, r6
  0b                    mov	r6, r7
  ca fe                 addi.s8	r6, -0x2
@@ -124,7 +111,7 @@ Disassembly of section .text.ltoa:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ltoa
-		R_AVM_FAR24	.text.ltoa+0xa4
+		R_AVM_FAR24	.text.ltoa+0xa1
 <L0>:
  f1 07                 mov	r0, r7
  c6 ff ff              ldi16	r6, 0xffff
@@ -134,13 +121,13 @@ Disassembly of section .text.ltoa:
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ltoa
-		R_AVM_FAR24	.text.ltoa+0x41
+		R_AVM_FAR24	.text.ltoa+0x3e
 <L1>:
  f0 0c 0a              cmpi.s8	r0, 0xa
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ltoa
-		R_AVM_FAR24	.text.ltoa+0x41
+		R_AVM_FAR24	.text.ltoa+0x3e
 <L2>:
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -149,7 +136,7 @@ Disassembly of section .text.ltoa:
  f0 6d 83              st8	[r1+], r4
  e2 00 00 00           jmpf	ltoa
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.ltoa+0x43
+		R_AVM_FAR24	.text.ltoa+0x40
  f2 66                 mov32	q1, q2
  f0 38 0a              stsp16	[sp+0xa], r0
  f1 20                 mov	r4, r0
@@ -186,7 +173,7 @@ Disassembly of section .text.ltoa:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ltoa
-		R_AVM_FAR24	.text.ltoa+0x51
+		R_AVM_FAR24	.text.ltoa+0x4e
 <L3>:
  f1 07                 mov	r0, r7
  f4 1a                 ldsp16	r6, [sp+0x6]
@@ -195,7 +182,7 @@ Disassembly of section .text.ltoa:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ltoa
-		R_AVM_FAR24	.text.ltoa+0xa1
+		R_AVM_FAR24	.text.ltoa+0x9e
 <L4>:
  42                    ld8u	r4, [r6]
  47                    ld8u	r5, [r7]
@@ -206,15 +193,10 @@ Disassembly of section .text.ltoa:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ltoa
-		R_AVM_FAR24	.text.ltoa+0x93
+		R_AVM_FAR24	.text.ltoa+0x90
 <L5>:
  f0 31 08              ldsp16	r1, [sp+0x8]
  a0                    xor	r4, r4
  ee 80 20              st8	[r0+0], r4
  f1 21                 mov	r4, r1
- d6 10                 adjsp	0x10
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 10              leave	0x10

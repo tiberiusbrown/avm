@@ -9,7 +9,7 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.clock	00000003 clock
 00000000 g     F .text.time	0000001f time
-00000000 g     F .text.difftime	00000128 difftime
+00000000 g     F .text.difftime	00000121 difftime
 
 Disassembly of section .text.clock:
 
@@ -40,11 +40,7 @@ Disassembly of section .text.time:
 Disassembly of section .text.difftime:
 
 <difftime>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  f4 6a                 stsp16	[sp+0xa], r6
  f4 73                 stsp16	[sp+0xc], r7
  f2 66                 mov32	q1, q2
@@ -73,7 +69,7 @@ Disassembly of section .text.difftime:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	difftime
-		R_AVM_FAR24	.text.difftime+0xa5
+		R_AVM_FAR24	.text.difftime+0xa2
 <L0>:
  f4 18                 ldsp16	r4, [sp+0x6]
  f4 21                 ldsp16	r5, [sp+0x8]
@@ -95,7 +91,7 @@ Disassembly of section .text.difftime:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	difftime
-		R_AVM_FAR24	.text.difftime+0xfd
+		R_AVM_FAR24	.text.difftime+0xfa
 <L1>:
  a0                    xor	r4, r4
  70                    stsp16	[sp+0x2], r4
@@ -121,7 +117,7 @@ Disassembly of section .text.difftime:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	difftime
-		R_AVM_FAR24	.text.difftime+0x6d
+		R_AVM_FAR24	.text.difftime+0x6a
 <L2>:
  30                    ldsp16	r4, [sp+0x2]
  fa 37                 lsl16i	r4, 0x7
@@ -133,7 +129,7 @@ Disassembly of section .text.difftime:
  f2 68                 mov32	q2, q0
  e2 00 00 00           jmpf	difftime
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.difftime+0x11d
+		R_AVM_FAR24	.text.difftime+0x11a
  f4 18                 ldsp16	r4, [sp+0x6]
  f4 21                 ldsp16	r5, [sp+0x8]
  f7 7e                 sub32	q3, q2
@@ -155,7 +151,7 @@ Disassembly of section .text.difftime:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	difftime
-		R_AVM_FAR24	.text.difftime+0x10e
+		R_AVM_FAR24	.text.difftime+0x10b
 <L3>:
  a0                    xor	r4, r4
  70                    stsp16	[sp+0x2], r4
@@ -178,12 +174,12 @@ Disassembly of section .text.difftime:
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	difftime
-		R_AVM_FAR24	.text.difftime+0xd2
+		R_AVM_FAR24	.text.difftime+0xcf
 <L4>:
  3a                    ldsp16	r6, [sp+0x2]
  e2 00 00 00           jmpf	difftime
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.difftime+0x10f
+		R_AVM_FAR24	.text.difftime+0x10c
  a0                    xor	r4, r4
  fa 37                 lsl16i	r4, 0x7
  04                    mov	r5, r4
@@ -194,7 +190,7 @@ Disassembly of section .text.difftime:
  f2 68                 mov32	q2, q0
  e2 00 00 00           jmpf	difftime
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.difftime+0x11d
+		R_AVM_FAR24	.text.difftime+0x11a
  aa                    xor	r6, r6
  fa 57                 lsl16i	r6, 0x7
  f1 0e                 mov	r1, r6
@@ -205,9 +201,4 @@ Disassembly of section .text.difftime:
  f2 69                 mov32	q2, q1
  ff 11                 u32tof
  ff 02                 fmul
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe

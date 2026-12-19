@@ -4,20 +4,16 @@ string_strtok_r_p.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 cc                 adjsp	-0x34
+ f0 6e 34              enter	0x34
  a5                    xor	r5, r5
  f0 3d 12              stsp16	[sp+0x12], r5
  d7 01                 sys	debug_break
  f0 06 02 01           ldi16	r2, 0x102
- c6 17 0f              ldi16	r6, 0xf17
+ c6 f3 0e              ldi16	r6, 0xef3
  c3 00                 ldi8	r7, 0x0
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
- c6 1a 0f              ldi16	r6, 0xf1a
+ c6 f6 0e              ldi16	r6, 0xef6
  c3 00                 ldi8	r7, 0x0
  f1 05                 mov	r0, r5
  5a                    stsp16	[sp+0x0], r6
@@ -185,19 +181,10 @@ Disassembly of section .text:
  f0 e0 00              stm16	[0x100], r0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 34                 adjsp	0x34
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 34              leave	0x34
 
 <strtok_rP>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
  f0 37 13              ldsp16	r7, [sp+0x13]
@@ -212,7 +199,7 @@ Disassembly of section .text:
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
  f4 5b                 stsp16	[sp+0x6], r7
- d0 2d                 breq8	0x2d <L6>
+ d0 2e                 breq8	0x2e <L6>
 <L1>:
  f0 32 00              ldsp16	r2, [sp+0x0]
  f0 33 02              ldsp16	r3, [sp+0x2]
@@ -223,22 +210,22 @@ Disassembly of section .text:
  f7 64                 add32	q1, q0
  8a                    tst8	r6
  d1 f5                 brne8	-0xb <L2>
- d4 1a                 jmp8	0x1a <L6>
+ d4 1b                 jmp8	0x1b <L6>
 <L3>:
  f1 73                 zext8	r3
  aa                    xor	r6, r6
  af                    xor	r7, r7
  f0 69 4c              cmp32	q1, q3
- d0 0f                 breq8	0xf <L5>
+ d0 10                 breq8	0x10 <L5>
  ed a8 21              ld8u	r5, [r4+1]
  f4 ac                 inc16	r4
  85                    tst8	r5
  f4 1b                 ldsp16	r7, [sp+0x6]
  d1 da                 brne8	-0x26 <L1>
- d4 05                 jmp8	0x5 <L6>
+ d4 06                 jmp8	0x6 <L6>
 <L4>:
- a5                    xor	r5, r5
- d4 41                 jmp8	0x41 <L15>
+ a0                    xor	r4, r4
+ f0 6f 08              leave	0x8
 <L5>:
  f4 1b                 ldsp16	r7, [sp+0x6]
 <L6>:
@@ -286,14 +273,8 @@ Disassembly of section .text:
  a5                    xor	r5, r5
 <L14>:
  7c                    st16	[r7], r4
-<L15>:
  01                    mov	r4, r5
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <memset>:
  0c                    mov	r7, r4

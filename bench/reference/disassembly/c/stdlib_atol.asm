@@ -4,11 +4,7 @@ stdlib_atol.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
  c0 10                 ldi8	r4, 0x10
@@ -79,24 +75,15 @@ Disassembly of section .text:
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 <atol>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f0                 adjsp	-0x10
+ f0 6e 10              enter	0x10
  f1 14                 mov	r2, r4
 <L0>:
  f1 1a                 mov	r3, r2
  f0 6c 85              ld8u	r4, [r2+]
- e1 f4 00              call16	isspace
+ e1 f0 00              call16	isspace
  f6 2c                 tst16	r4
  d1 f4                 brne8	-0xc <L0>
  ed 86 20              ld8u	r4, [r3+0]
@@ -126,7 +113,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f4 58                 stsp16	[sp+0x6], r4
  f4 61                 stsp16	[sp+0x8], r5
- e1 a5 0c              call16	__avm_umodsi3
+ e1 86 0c              call16	__avm_umodsi3
  70                    stsp16	[sp+0x2], r4
  f4 51                 stsp16	[sp+0x4], r5
  f2 30                 sub	r0, r0
@@ -195,7 +182,7 @@ Disassembly of section .text:
  f1 06                 mov	r0, r6
  c2 0a                 ldi8	r6, 0xa
  af                    xor	r7, r7
- e1 c8 0a              call16	__avm_mulsi3
+ e1 b0 0a              call16	__avm_mulsi3
  f1 28                 mov	r6, r0
  f1 02                 mov	r0, r2
  f2 39                 sub	r1, r1
@@ -222,12 +209,7 @@ Disassembly of section .text:
  8a                    tst8	r6
  fb 62                 cmov.ne	r4, r2
  fb 6b                 cmov.ne	r5, r3
- d6 10                 adjsp	0x10
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 10              leave	0x10
 
 <isspace>:
  cc 20                 cmpi.s8	r4, 0x20
@@ -338,11 +320,7 @@ Disassembly of section .text:
  ef                    ret
 
 <__avm_udivmodsi4>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  f0 32 15              ldsp16	r2, [sp+0x15]
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
@@ -353,12 +331,12 @@ Disassembly of section .text:
  f0 6b 84              st32	[r2], q2
  a0                    xor	r4, r4
  a5                    xor	r5, r5
- e0 e4 00              jmp16	228 <L7>
+ f0 6f 0a              leave	0xa
 <L0>:
  f0 6b 84              st32	[r2], q2
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
- e0 d8 00              jmp16	216 <L7>
+ f0 6f 0a              leave	0xa
 <L1>:
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
@@ -367,7 +345,7 @@ Disassembly of section .text:
  aa                    xor	r6, r6
  af                    xor	r7, r7
  f0 6b c4              st32	[r2], q3
- e0 c6 00              jmp16	198 <L7>
+ f0 6f 0a              leave	0xa
 <L2>:
  f0 3a 00              stsp16	[sp+0x0], r2
  f2 63                 mov32	q0, q3
@@ -388,7 +366,7 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  01                    mov	r4, r5
  a5                    xor	r5, r5
- e0 a0 00              jmp16	160 <L7>
+ f0 6f 0a              leave	0xa
 <L3>:
  f2 62                 mov32	q0, q2
  f1 21                 mov	r4, r1
@@ -477,13 +455,7 @@ Disassembly of section .text:
 <L6>:
  2a                    ldsp16	r6, [sp+0x0]
  f0 6b 4c              st32	[r6], q1
-<L7>:
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa
 
 <__avm_umodsi3>:
  b0                    push16	r0
@@ -491,7 +463,7 @@ Disassembly of section .text:
  d6 fe                 adjsp	-0x2
  f0 10 02              leasp	r0, 0x2
  f0 38 00              stsp16	[sp+0x0], r0
- e1 e8 fe              call16	__avm_udivmodsi4
+ e1 ef fe              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]

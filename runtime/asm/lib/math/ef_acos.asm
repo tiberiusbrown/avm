@@ -5,17 +5,13 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_acos.c
 00000000 l    d  .text.acosf	00000000 .text.acosf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.acosf	000000e9 acosf
+00000000 g     F .text.acosf	000000d8 acosf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.acosf:
 
 <acosf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f2 62                 mov32	q0, q2
  f2 6a                 mov32	q3, q0
  ff 0b                 fabs	q3
@@ -25,7 +21,7 @@ Disassembly of section .text.acosf:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acosf
-		R_AVM_FAR24	.text.acosf+0xbe
+		R_AVM_FAR24	.text.acosf+0xb4
 <L0>:
  a0                    xor	r4, r4
  c5 00 3f              ldi16	r5, 0x3f00
@@ -33,7 +29,7 @@ Disassembly of section .text.acosf:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acosf
-		R_AVM_FAR24	.text.acosf+0x62
+		R_AVM_FAR24	.text.acosf+0x5c
 <L1>:
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
@@ -55,11 +51,7 @@ Disassembly of section .text.acosf:
  c4 db 0f              ldi16	r4, 0xfdb
  c5 c9 3f              ldi16	r5, 0x3fc9
  ff 01                 fsub
- 08                    mov	r6, r4
- 0d                    mov	r7, r5
- e2 00 00 00           jmpf	acosf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acosf+0xb5
+ f0 6f 04              leave	0x4
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  ff 01                 fsub
@@ -100,34 +92,25 @@ Disassembly of section .text.acosf:
  fd 3d                 cmov.slt	r7, r5
  02                    mov	r4, r6
  07                    mov	r5, r7
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  f0 69 8c              cmp32	q2, q3
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acosf
-		R_AVM_FAR24	.text.acosf+0xd7
+		R_AVM_FAR24	.text.acosf+0xce
 <L2>:
  c4 c0 7f              ldi16	r4, 0x7fc0
  f9 85                 or	r4, r1
  f1 28                 mov	r6, r0
  0c                    mov	r7, r4
- e2 00 00 00           jmpf	acosf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acosf+0xb5
+ 02                    mov	r4, r6
+ 07                    mov	r5, r7
+ f0 6f 04              leave	0x4
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
- c4 c0 7f              ldi16	r4, 0x7fc0
- f9 85                 or	r4, r1
- f1 28                 mov	r6, r0
- 0c                    mov	r7, r4
  e2 00 00 00           jmpf	acosf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acosf+0xb5
+		R_AVM_FAR24	.text.acosf+0xc1

@@ -4,23 +4,19 @@ string_strspn_p.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  f2 42                 sub	r2, r2
  c0 20                 ldi8	r4, 0x20
  d7 01                 sys	debug_break
- c6 8f 0e              ldi16	r6, 0xe8f
+ c6 6a 0e              ldi16	r6, 0xe6a
  c3 00                 ldi8	r7, 0x0
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
- c6 92 0e              ldi16	r6, 0xe92
+ c6 6d 0e              ldi16	r6, 0xe6d
  c3 00                 ldi8	r7, 0x0
  f4 6a                 stsp16	[sp+0xa], r6
  f4 73                 stsp16	[sp+0xc], r7
- c6 ad 0e              ldi16	r6, 0xead
+ c6 88 0e              ldi16	r6, 0xe88
  c3 00                 ldi8	r7, 0x0
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
@@ -141,19 +137,10 @@ Disassembly of section .text:
  f0 e8 00              stm16	[0x100], r2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe
 
 <strspn_P>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  04                    mov	r5, r4
  41                    ld8u	r4, [r5]
  80                    tst8	r4
@@ -194,12 +181,7 @@ Disassembly of section .text:
  20                    ldsp16	r4, [sp+0x0]
  24                    sub	r5, r4
  01                    mov	r4, r5
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <memset>:
  0c                    mov	r7, r4

@@ -9,17 +9,14 @@ SYMBOL TABLE:
 00000000 l     O .data..L_MergedGlobals	00000001 quick_exit_count
 00000001 l     O .data..L_MergedGlobals	00000060 quick_exit_callbacks
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.at_quick_exit	0000003c at_quick_exit
+00000000 g     F .text.at_quick_exit	00000039 at_quick_exit
 00000000 g     F .text.quick_exit	00000031 quick_exit
 00000000         *UND*	00000000 _Exit
 
 Disassembly of section .text.at_quick_exit:
 
 <at_quick_exit>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  c6 ff ff              ldi16	r6, 0xffff
  f2 62                 mov32	q0, q2
  f1 71                 zext8	r1
@@ -29,7 +26,7 @@ Disassembly of section .text.at_quick_exit:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	at_quick_exit
-		R_AVM_FAR24	.text.at_quick_exit+0x36
+		R_AVM_FAR24	.text.at_quick_exit+0x35
 <L0>:
  f0 47 00 00           ldm8u	r7, [0x0]
 		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
@@ -37,7 +34,7 @@ Disassembly of section .text.at_quick_exit:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	at_quick_exit
-		R_AVM_FAR24	.text.at_quick_exit+0x36
+		R_AVM_FAR24	.text.at_quick_exit+0x35
 <L1>:
  0b                    mov	r6, r7
  f4 ae                 inc16	r6
@@ -53,11 +50,7 @@ Disassembly of section .text.at_quick_exit:
  5d                    st8	[r7], r5
  aa                    xor	r6, r6
  02                    mov	r4, r6
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text.quick_exit:
 

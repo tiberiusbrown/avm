@@ -12,7 +12,7 @@ SYMBOL TABLE:
 00000000         *UND*	00000000 __avm_errno
 00000000 g     F .text.putc	00000046 putc
 00000000 g     F .text.fputs	0000005d fputs
-00000000 g     F .text.fwrite	000000b9 fwrite
+00000000 g     F .text.fwrite	000000b4 fwrite
 00000000         *UND*	00000000 __avm_umulhisi3
 
 Disassembly of section .text.fputc:
@@ -197,30 +197,26 @@ Disassembly of section .text.fputs:
 Disassembly of section .text.fwrite:
 
 <fwrite>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  f1 04                 mov	r0, r4
  a0                    xor	r4, r4
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwrite
-		R_AVM_FAR24	.text.fwrite+0xb2
+		R_AVM_FAR24	.text.fwrite+0xa3
 <L0>:
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwrite
-		R_AVM_FAR24	.text.fwrite+0xb2
+		R_AVM_FAR24	.text.fwrite+0xa3
 <L1>:
  f6 2f                 tst16	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwrite
-		R_AVM_FAR24	.text.fwrite+0x56
+		R_AVM_FAR24	.text.fwrite+0x53
 <L2>:
  f5 3d                 ld8u	r1, [r7]
  f0 02 22              ldi8	r2, 0x22
@@ -243,7 +239,7 @@ Disassembly of section .text.fwrite:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fwrite
-		R_AVM_FAR24	.text.fwrite+0xa7
+		R_AVM_FAR24	.text.fwrite+0xa6
 <L5>:
  f0 38 00              stsp16	[sp+0x0], r0
  c0 40                 ldi8	r4, 0x40
@@ -254,13 +250,13 @@ Disassembly of section .text.fwrite:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.fwrite+0x67
  c1 09                 ldi8	r5, 0x9
- e2 00 00 00           jmpf	fwrite
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fwrite+0xae
+ f0 5d 00 00           stm16	[0x0], r5
+		R_AVM_RELAX_DATA16	__avm_errno
+ f0 6f 02              leave	0x2
  c1 09                 ldi8	r5, 0x9
  e2 00 00 00           jmpf	fwrite
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fwrite+0xa9
+		R_AVM_FAR24	.text.fwrite+0xa8
  f0 38 00              stsp16	[sp+0x0], r0
  f1 1f                 mov	r3, r7
  f1 15                 mov	r2, r5
@@ -282,7 +278,7 @@ Disassembly of section .text.fwrite:
  f1 2f                 mov	r7, r3
  e2 00 00 00           jmpf	fwrite
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fwrite+0xa9
+		R_AVM_FAR24	.text.fwrite+0xa8
  f1 24                 mov	r5, r0
  09                    mov	r6, r5
  fe 32                 mul16	r6, r2
@@ -303,18 +299,11 @@ Disassembly of section .text.fwrite:
 		R_AVM_FAR24	.text.fwrite+0x93
 <L8>:
  01                    mov	r4, r5
- e2 00 00 00           jmpf	fwrite
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fwrite+0xb2
+ f0 6f 02              leave	0x2
  c1 16                 ldi8	r5, 0x16
  c2 08                 ldi8	r6, 0x8
  f9 c5                 or	r6, r1
  5e                    st8	[r7], r6
  f0 5d 00 00           stm16	[0x0], r5
 		R_AVM_RELAX_DATA16	__avm_errno
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2

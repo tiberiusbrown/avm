@@ -4,11 +4,7 @@ string_strrchr_p.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 ee                 adjsp	-0x12
+ f0 6e 12              enter	0x12
  a0                    xor	r4, r4
  d7 01                 sys	debug_break
  f0 06 00 01           ldi16	r2, 0x100
@@ -25,7 +21,7 @@ Disassembly of section .text:
  a1                    xor	r4, r5
  a4                    xor	r5, r4
  a1                    xor	r4, r5
- c6 04 0e              ldi16	r6, 0xe04
+ c6 e3 0d              ldi16	r6, 0xde3
  c3 00                 ldi8	r7, 0x0
  f7 6b                 add32	q2, q3
  08                    mov	r6, r4
@@ -103,18 +99,10 @@ Disassembly of section .text:
  db 64 ff              brne16	-0x9c <L0>
  f0 f4 03              stm16	[0x103], r5
  d7 01                 sys	debug_break
- d6 12                 adjsp	0x12
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 12              leave	0x12
 
 <strrchr_P>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 62                 mov32	q0, q2
  a0                    xor	r4, r4
  a5                    xor	r5, r5
@@ -129,11 +117,7 @@ Disassembly of section .text:
  f2 61                 mov32	q0, q1
  d1 f3                 brne8	-0xd <L0>
  95                    zext8	r5
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

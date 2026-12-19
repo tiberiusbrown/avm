@@ -3215,7 +3215,7 @@ f0_decode:
 
 f0_paged_check:
     sbrs  SECONDARY_OPCODE, 7
-    rjmp  invalid_secondary
+    rjmp  f0_frame_decode
 
 ; F0 1kkrrrpp addrlo. X names AVM rN, Z names SRAM page pp+1.
 ; Decode both pointers and advance VM_PC while addrlo is in flight.
@@ -3260,6 +3260,76 @@ f0_paged_end:
 .if (f0_paged_end - f0_decode_start) != 78
     .error "F0 decoder and paged SRAM forms must occupy exactly 39 AVR words"
 .endif
+
+; Check the complete frame before modifying Y, saved registers or memory.
+; Both trap paths leave VM_PC at the byte count for the crash record.
+f0_frame_decode:
+    cpi   SECONDARY_OPCODE, 0x70
+    brsh  f0_frame_invalid
+    sbrc  SECONDARY_OPCODE, 0
+    rjmp  f0_leave_frame
+
+f0_enter_frame:
+    movw  r26, VM_SP
+    sbiw  r26, 8
+    add   VM_PCL, ONE
+    adc   VM_PCM, ZERO
+    adc   VM_PCH, ZERO
+    in    F0_OPERAND_LO, SPDR
+    out   SPDR, ZERO
+    cpi   VM_SPL, lo8(VM_SP_INITIAL_VALUE+1)
+    ldi   r25, hi8(VM_SP_INITIAL_VALUE+1)
+    cpc   VM_SPH, r25
+    brsh  f0_frame_overflow
+    sub   r26, F0_OPERAND_LO
+    sbc   r27, ZERO
+    cpi   r27, hi8(data_stack)
+    brne  f0_frame_overflow
+    st    -Y, VM_R3H
+    st    -Y, VM_R3L
+    st    -Y, VM_R2H
+    st    -Y, VM_R2L
+    st    -Y, VM_R1H
+    st    -Y, VM_R1L
+    st    -Y, VM_R0H
+    st    -Y, VM_R0L
+    movw  VM_SP, r26
+    rjmp  cluster_tail_18
+
+f0_leave_frame:
+    movw  r26, VM_SP
+    add   VM_PCL, ONE
+    adc   VM_PCM, ZERO
+    adc   VM_PCH, ZERO
+    nop
+    in    F0_OPERAND_LO, SPDR
+    add   r26, F0_OPERAND_LO
+    adc   r27, ZERO
+    cpi   r27, hi8(data_stack)
+    brne  f0_frame_overflow
+    cpi   r26, lo8(VM_SP_INITIAL_VALUE - 8 - 3 + 1)
+    brsh  f0_frame_overflow
+    movw  VM_SP, r26
+    ld    VM_R0L, Y+
+    ld    VM_R0H, Y+
+    ld    VM_R1L, Y+
+    ld    VM_R1H, Y+
+    ld    VM_R2L, Y+
+    ld    VM_R2H, Y+
+    ld    VM_R3L, Y+
+    ld    VM_R3H, Y+
+    ; Re-entering the primary RET slot would expose a false guest
+    ; instruction boundary to single-stepping and cycle attribution.
+    ld    VM_PCL, Y+
+    ld    VM_PCM, Y+
+    ld    VM_PCH, Y+
+    rjmp  seek_and_dispatch_func
+
+f0_frame_overflow:
+    rjmp  stack_overflow_func
+f0_frame_invalid:
+    rjmp  invalid_secondary_instruction_func
+f0_frame_end:
 
 ; Post-table migration scaffolding
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

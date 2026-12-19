@@ -4,11 +4,7 @@ bit_count.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  c4 01 80              ldi16	r4, 0x8001
  f0 f0 02              stm16	[0x102], r4
  c4 0c 89              ldi16	r4, 0x890c
@@ -69,13 +65,13 @@ Disassembly of section .text:
 <L1>:
  f0 6c 15              ld16	r0, [r2+]
  f1 20                 mov	r4, r0
- d5 27                 call8	count_set_bits
+ d5 23                 call8	count_set_bits
  35                    ldsp16	r5, [sp+0x2]
  f9 15                 or	r0, r5
  90                    zext8	r4
  f2 0c                 add	r1, r4
  f1 20                 mov	r4, r0
- d5 2e                 call8	count_trailing_zeroes
+ d5 2a                 call8	count_trailing_zeroes
  90                    zext8	r4
  f9 32                 xor	r1, r4
  f4 b3                 dec16	r3
@@ -88,12 +84,7 @@ Disassembly of section .text:
  f0 e4 00              stm16	[0x100], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <count_set_bits>:
  04                    mov	r5, r4

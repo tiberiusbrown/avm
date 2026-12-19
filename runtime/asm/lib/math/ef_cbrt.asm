@@ -5,16 +5,12 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_cbrt.c
 00000000 l    d  .text.cbrtf	00000000 .text.cbrtf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.cbrtf	000000eb cbrtf
+00000000 g     F .text.cbrtf	000000e3 cbrtf
 
 Disassembly of section .text.cbrtf:
 
 <cbrtf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff 7f              ldi16	r7, 0x7fff
  f2 62                 mov32	q0, q2
@@ -28,14 +24,12 @@ Disassembly of section .text.cbrtf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cbrtf
-		R_AVM_FAR24	.text.cbrtf+0x2b
+		R_AVM_FAR24	.text.cbrtf+0x27
 <L0>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
- e2 00 00 00           jmpf	cbrtf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cbrtf+0xe4
+ f0 6f 0a              leave	0xa
  c6 ff ff              ldi16	r6, 0xffff
  c3 7f                 ldi8	r7, 0x7f
  f0 69 c0              cmp32	q3, q0
@@ -44,7 +38,7 @@ Disassembly of section .text.cbrtf:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cbrtf
-		R_AVM_FAR24	.text.cbrtf+0x5b
+		R_AVM_FAR24	.text.cbrtf+0x57
 <L1>:
  aa                    xor	r6, r6
  c7 80 4b              ldi16	r7, 0x4b80
@@ -60,7 +54,7 @@ Disassembly of section .text.cbrtf:
  12                    add	r4, r6
  e2 00 00 00           jmpf	cbrtf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cbrtf+0x62
+		R_AVM_FAR24	.text.cbrtf+0x5e
  f1 21                 mov	r4, r1
  a5                    xor	r5, r5
  fa 77                 lsr16i	r4, 0x7
@@ -93,7 +87,7 @@ Disassembly of section .text.cbrtf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cbrtf
-		R_AVM_FAR24	.text.cbrtf+0xd0
+		R_AVM_FAR24	.text.cbrtf+0xcc
 <L2>:
  c6 f5 2f              ldi16	r6, 0x2ff5
  c7 cb 3f              ldi16	r7, 0x3fcb
@@ -117,9 +111,4 @@ Disassembly of section .text.cbrtf:
  f9 c5                 or	r6, r1
  f1 20                 mov	r4, r0
  06                    mov	r5, r6
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa

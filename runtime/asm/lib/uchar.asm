@@ -17,7 +17,7 @@ SYMBOL TABLE:
 00000000 l    d  .data.c8rtomb_state	00000000 .data.c8rtomb_state
 00000000 l    d  .data.c16rtomb_state	00000000 .data.c16rtomb_state
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.mbrtoc8	0000008a mbrtoc8
+00000000 g     F .text.mbrtoc8	00000086 mbrtoc8
 00000000 g     F .text.c8rtomb	00000076 c8rtomb
 00000000         *UND*	00000000 __avm_errno
 00000000 g     F .text.mbrtoc16	00000031 mbrtoc16
@@ -28,10 +28,7 @@ SYMBOL TABLE:
 Disassembly of section .text.mbrtoc8:
 
 <mbrtoc8>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 42                 sub	r2, r2
  f6 2d                 tst16	r5
  f1 02                 mov	r0, r2
@@ -48,7 +45,7 @@ Disassembly of section .text.mbrtoc8:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_FAR24	.text.mbrtoc8+0x37
+		R_AVM_FAR24	.text.mbrtoc8+0x36
 <L0>:
  f3 0e                 st8	[r7], r2
  c5 fd ff              ldi16	r5, 0xfffd
@@ -56,53 +53,49 @@ Disassembly of section .text.mbrtoc8:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_FAR24	.text.mbrtoc8+0x84
+		R_AVM_FAR24	.text.mbrtoc8+0x82
 <L1>:
  f3 03                 st8	[r4], r3
- e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.mbrtoc8+0x84
+ 01                    mov	r4, r5
+ f0 6f 00              leave	0x0
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_FAR24	.text.mbrtoc8+0x4e
+		R_AVM_FAR24	.text.mbrtoc8+0x4c
 <L2>:
  f6 2e                 tst16	r6
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_FAR24	.text.mbrtoc8+0x4e
+		R_AVM_FAR24	.text.mbrtoc8+0x4c
 <L3>:
- c5 fe ff              ldi16	r5, 0xfffe
- e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.mbrtoc8+0x84
+ c4 fe ff              ldi16	r4, 0xfffe
+ f0 6f 00              leave	0x0
  ed c2 20              ld8u	r6, [r1+0]
  f6 46                 sext8	r6
  8a                    tst8	r6
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_FAR24	.text.mbrtoc8+0x6b
+		R_AVM_FAR24	.text.mbrtoc8+0x69
 <L4>:
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_FAR24	.text.mbrtoc8+0x63
+		R_AVM_FAR24	.text.mbrtoc8+0x61
 <L5>:
  52                    st8	[r4], r6
  f6 2e                 tst16	r6
  f8 0d                 cset.ne	r5
- e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.mbrtoc8+0x84
+ 01                    mov	r4, r5
+ f0 6f 00              leave	0x0
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbrtoc8
-		R_AVM_FAR24	.text.mbrtoc8+0x7e
+		R_AVM_FAR24	.text.mbrtoc8+0x7c
 <L6>:
  f0 00 c0              ldi8	r0, 0xc0
  06                    mov	r5, r6
@@ -115,11 +108,7 @@ Disassembly of section .text.mbrtoc8:
  5e                    st8	[r7], r6
  c1 01                 ldi8	r5, 0x1
  01                    mov	r4, r5
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text.c8rtomb:
 

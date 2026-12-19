@@ -4,11 +4,7 @@ ranges_sort.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fd                 adjsp	-0x3
+ f0 6e 03              enter	0x3
  f2 42                 sub	r2, r2
  f0 cc 00              ldm16	r3, [0x100]
  d7 01                 sys	debug_break
@@ -52,7 +48,7 @@ Disassembly of section .text:
  f0 16 02              leasp	r6, 0x2
  c4 04 01              ldi16	r4, 0x104
  c5 84 01              ldi16	r5, 0x184
- d5 48                 call8	_ZNSt3__115__sort_dispatchB11n240000in23INS_15_RangeAlgPolicyEPiNS_7greaterIvEEEEvT0_S5_RT1_
+ d5 44                 call8	_ZNSt3__115__sort_dispatchB11n240000in23INS_15_RangeAlgPolicyEPiNS_7greaterIvEEEEvT0_S5_RT1_
  c0 04                 ldi8	r4, 0x4
  c5 08 01              ldi16	r5, 0x108
 <L4>:
@@ -85,19 +81,10 @@ Disassembly of section .text:
  f0 e4 02              stm16	[0x102], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 03                 adjsp	0x3
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 03              leave	0x3
 
 <void std::__1::__sort_dispatch[abi:n240000in23]<std::__1::_RangeAlgPolicy, int*, std::__1::greater<void>>(int*, int*, std::__1::greater<void>&)>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  24                    sub	r5, r4
  f4 95                 asr16.1	r5
  cd 02                 cmpi.s8	r5, 0x2
@@ -198,12 +185,7 @@ Disassembly of section .text:
  d3 cc                 brslt8	-0x34 <L6>
  d4 b0                 jmp8	-0x50 <L4>
 <L8>:
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <memset>:
  0c                    mov	r7, r4

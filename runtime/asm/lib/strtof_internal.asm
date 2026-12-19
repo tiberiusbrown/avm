@@ -8,19 +8,15 @@ SYMBOL TABLE:
 00000000 l     O .rodata.__avm_decimal_value.powers	00000018 __avm_decimal_value.powers
 00000000 l    d  .rodata.__avm_decimal_value.powers	00000000 .rodata.__avm_decimal_value.powers
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__avm_hex_value	0000026f __avm_hex_value
+00000000 g     F .text.__avm_hex_value	0000026b __avm_hex_value
 00000000         *UND*	00000000 __avm_ashlsi3
 00000000         *UND*	00000000 __avm_lshrsi3
-00000000 g     F .text.__avm_decimal_value	000000ea __avm_decimal_value
+00000000 g     F .text.__avm_decimal_value	000000e0 __avm_decimal_value
 
 Disassembly of section .text.__avm_hex_value:
 
 <__avm_hex_value>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  f4 6a                 stsp16	[sp+0xa], r6
  f4 73                 stsp16	[sp+0xc], r7
  08                    mov	r6, r4
@@ -43,7 +39,7 @@ Disassembly of section .text.__avm_hex_value:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x47
+		R_AVM_FAR24	.text.__avm_hex_value+0x44
 <L0>:
  c0 08                 ldi8	r4, 0x8
  f9 51                 or	r2, r4
@@ -64,7 +60,7 @@ Disassembly of section .text.__avm_hex_value:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x64
+		R_AVM_FAR24	.text.__avm_hex_value+0x61
 <L1>:
  02                    mov	r4, r6
  fa 74                 lsr16i	r4, 0x4
@@ -84,7 +80,7 @@ Disassembly of section .text.__avm_hex_value:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x81
+		R_AVM_FAR24	.text.__avm_hex_value+0x7e
 <L2>:
  02                    mov	r4, r6
  fa 72                 lsr16i	r4, 0x2
@@ -114,13 +110,11 @@ Disassembly of section .text.__avm_hex_value:
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0xa8
+		R_AVM_FAR24	.text.__avm_hex_value+0xa4
 <L3>:
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
- e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+ f0 6f 0e              leave	0xe
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  7a                    stsp16	[sp+0x2], r6
@@ -131,7 +125,7 @@ Disassembly of section .text.__avm_hex_value:
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+		R_AVM_FAR24	.text.__avm_hex_value+0x1ee
 <L4>:
  f0 06 81 ff           ldi16	r2, 0xff81
  f0 07 ff ff           ldi16	r3, 0xffff
@@ -141,7 +135,7 @@ Disassembly of section .text.__avm_hex_value:
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x10e
+		R_AVM_FAR24	.text.__avm_hex_value+0x109
 <L5>:
  f0 06 6b ff           ldi16	r2, 0xff6b
  f4 2a                 ldsp16	r6, [sp+0xa]
@@ -150,20 +144,20 @@ Disassembly of section .text.__avm_hex_value:
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x195
+		R_AVM_FAR24	.text.__avm_hex_value+0x190
 <L6>:
  f0 0e 21              cmpi.s8	r2, 0x21
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+		R_AVM_FAR24	.text.__avm_hex_value+0x1ee
 <L7>:
  c4 4b ff              ldi16	r4, 0xff4b
  38                    cmp	r6, r4
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x1f4
+		R_AVM_FAR24	.text.__avm_hex_value+0x1f1
 <L8>:
  a0                    xor	r4, r4
  c5 00 80              ldi16	r5, 0x8000
@@ -173,18 +167,16 @@ Disassembly of section .text.__avm_hex_value:
  d2 04                 brult8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x23f
+		R_AVM_FAR24	.text.__avm_hex_value+0x23c
 <L9>:
  c0 01                 ldi8	r4, 0x1
  a5                    xor	r5, r5
- e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+ f0 6f 0e              leave	0xe
  f0 0c 18              cmpi.s8	r0, 0x18
  d2 04                 brult8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x145
+		R_AVM_FAR24	.text.__avm_hex_value+0x140
 <L10>:
  f0 01 17              ldi8	r1, 0x17
  f2 38                 sub	r1, r0
@@ -211,7 +203,7 @@ Disassembly of section .text.__avm_hex_value:
  fb 66                 cmov.ne	r4, r6
  e2 00 00 00           jmpf	__avm_hex_value
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1c1
+		R_AVM_FAR24	.text.__avm_hex_value+0x1bb
  f1 20                 mov	r4, r0
  c8 e8                 addi.s8	r4, -0x18
  f1 14                 mov	r2, r4
@@ -249,14 +241,14 @@ Disassembly of section .text.__avm_hex_value:
  d2 04                 brult8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x1a5
+		R_AVM_FAR24	.text.__avm_hex_value+0x19f
 <L11>:
  c2 01                 ldi8	r6, 0x1
  af                    xor	r7, r7
  f7 6b                 add32	q2, q3
  e2 00 00 00           jmpf	__avm_hex_value
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1c1
+		R_AVM_FAR24	.text.__avm_hex_value+0x1bb
  c0 95                 ldi8	r4, 0x95
  18                    add	r6, r4
  af                    xor	r7, r7
@@ -265,20 +257,18 @@ Disassembly of section .text.__avm_hex_value:
  e3 00 00 00           callf	__avm_hex_value
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_ashlsi3
- e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+ f0 6f 0e              leave	0xe
  d0 04                 breq8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x1c1
+		R_AVM_FAR24	.text.__avm_hex_value+0x1bb
 <L12>:
  2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
  d0 04                 breq8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x18c
+		R_AVM_FAR24	.text.__avm_hex_value+0x187
 <L13>:
  08                    mov	r6, r4
  f0 00 01              ldi8	r0, 0x1
@@ -287,7 +277,7 @@ Disassembly of section .text.__avm_hex_value:
  d0 04                 breq8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x18c
+		R_AVM_FAR24	.text.__avm_hex_value+0x187
 <L14>:
  aa                    xor	r6, r6
  c7 00 01              ldi16	r7, 0x100
@@ -300,11 +290,14 @@ Disassembly of section .text.__avm_hex_value:
  f7 6c                 add32	q3, q0
  f0 00 7f              ldi8	r0, 0x7f
  f0 69 0c              cmp32	q0, q3
- d9 04                 brsge8	0x4 <L15>
+ d3 04                 brslt8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0xa0
+		R_AVM_FAR24	.text.__avm_hex_value+0x1e0
 <L15>:
+ a0                    xor	r4, r4
+ c5 80 7f              ldi16	r5, 0x7f80
+ f0 6f 0e              leave	0xe
  c3 7f                 ldi8	r7, 0x7f
  8d                    and	r7, r5
  fa 57                 lsl16i	r6, 0x7
@@ -314,12 +307,7 @@ Disassembly of section .text.__avm_hex_value:
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  f7 6b                 add32	q2, q3
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe
  c4 6a ff              ldi16	r4, 0xff6a
  22                    sub	r4, r6
  f1 04                 mov	r0, r4
@@ -356,33 +344,31 @@ Disassembly of section .text.__avm_hex_value:
  d2 04                 brult8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x24c
+		R_AVM_FAR24	.text.__avm_hex_value+0x248
 <L16>:
  c2 01                 ldi8	r6, 0x1
  af                    xor	r7, r7
  e2 00 00 00           jmpf	__avm_hex_value
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1eb
+		R_AVM_FAR24	.text.__avm_hex_value+0x1ec
  f8 05                 cset.eq	r5
  20                    ldsp16	r4, [sp+0x0]
  f6 2c                 tst16	r4
  f8 0c                 cset.ne	r4
  81                    and	r4, r5
  a5                    xor	r5, r5
- e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+ f0 6f 0e              leave	0xe
  d0 04                 breq8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+		R_AVM_FAR24	.text.__avm_hex_value+0x1ee
 <L17>:
  2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
  d0 04                 breq8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x238
+		R_AVM_FAR24	.text.__avm_hex_value+0x235
 <L18>:
  08                    mov	r6, r4
  f0 00 01              ldi8	r0, 0x1
@@ -391,22 +377,18 @@ Disassembly of section .text.__avm_hex_value:
  d1 04                 brne8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_hex_value
-		R_AVM_FAR24	.text.__avm_hex_value+0x1ed
+		R_AVM_FAR24	.text.__avm_hex_value+0x1ee
 <L19>:
  c2 01                 ldi8	r6, 0x1
  af                    xor	r7, r7
  e2 00 00 00           jmpf	__avm_hex_value
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_hex_value+0x1eb
+		R_AVM_FAR24	.text.__avm_hex_value+0x1ec
 
 Disassembly of section .text.__avm_decimal_value:
 
 <__avm_decimal_value>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ f0 6e 0c              enter	0xc
  70                    stsp16	[sp+0x2], r4
  f4 51                 stsp16	[sp+0x4], r5
  f0 34 17              ldsp16	r4, [sp+0x17]
@@ -420,29 +402,23 @@ Disassembly of section .text.__avm_decimal_value:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_FAR24	.text.__avm_decimal_value+0x33
+		R_AVM_FAR24	.text.__avm_decimal_value+0x30
 <L0>:
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_FAR24	.text.__avm_decimal_value+0x42
+		R_AVM_FAR24	.text.__avm_decimal_value+0x37
 <L1>:
  f0 69 80              cmp32	q2, q0
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_FAR24	.text.__avm_decimal_value+0x42
+		R_AVM_FAR24	.text.__avm_decimal_value+0x37
 <L2>:
- f2 42                 sub	r2, r2
- f0 07 80 7f           ldi16	r3, 0x7f80
- f2 69                 mov32	q2, q1
- d6 0c                 adjsp	0xc
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ a0                    xor	r4, r4
+ c5 80 7f              ldi16	r5, 0x7f80
+ f0 6f 0c              leave	0xc
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
  c4 ca ff              ldi16	r4, 0xffca
@@ -451,7 +427,7 @@ Disassembly of section .text.__avm_decimal_value:
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_FAR24	.text.__avm_decimal_value+0x39
+		R_AVM_FAR24	.text.__avm_decimal_value+0xdb
 <L3>:
  30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
@@ -474,7 +450,7 @@ Disassembly of section .text.__avm_decimal_value:
 		R_AVM_PROG_HI8	.rodata.__avm_decimal_value.powers
  e2 00 00 00           jmpf	__avm_decimal_value
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_decimal_value+0x9d
+		R_AVM_FAR24	.text.__avm_decimal_value+0x92
  2f                    ldsp16	r7, [sp+0x0]
  0b                    mov	r6, r7
  fa 9e                 lsr16i	r6, 0xe
@@ -496,7 +472,7 @@ Disassembly of section .text.__avm_decimal_value:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_FAR24	.text.__avm_decimal_value+0xd2
+		R_AVM_FAR24	.text.__avm_decimal_value+0xc7
 <L4>:
  f4 18                 ldsp16	r4, [sp+0x6]
  80                    tst8	r4
@@ -511,13 +487,13 @@ Disassembly of section .text.__avm_decimal_value:
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_FAR24	.text.__avm_decimal_value+0x8f
+		R_AVM_FAR24	.text.__avm_decimal_value+0x84
 <L5>:
  80                    tst8	r4
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_FAR24	.text.__avm_decimal_value+0x7b
+		R_AVM_FAR24	.text.__avm_decimal_value+0x70
 <L6>:
  3f                    ldsp16	r7, [sp+0x2]
  0b                    mov	r6, r7
@@ -535,7 +511,7 @@ Disassembly of section .text.__avm_decimal_value:
  f2 66                 mov32	q1, q2
  e2 00 00 00           jmpf	__avm_decimal_value
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_decimal_value+0x90
+		R_AVM_FAR24	.text.__avm_decimal_value+0x85
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 7f 7f           ldi16	r1, 0x7f7f
  f2 69                 mov32	q2, q1
@@ -544,6 +520,5 @@ Disassembly of section .text.__avm_decimal_value:
  ce 01                 cmpi.s8	r6, 0x1
  fb 10                 cmov.eq	r2, r0
  fb 19                 cmov.eq	r3, r1
- e2 00 00 00           jmpf	__avm_decimal_value
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_decimal_value+0x39
+ f2 69                 mov32	q2, q1
+ f0 6f 0c              leave	0xc

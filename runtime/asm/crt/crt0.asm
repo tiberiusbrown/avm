@@ -4,7 +4,7 @@ crt0.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 crt0.c
 00000000 l    d  .text._start	00000000 .text._start
-00000000 l     F .text.__avm_run_constructors	0000003f __avm_run_constructors
+00000000 l     F .text.__avm_run_constructors	0000003c __avm_run_constructors
 00000000 l    d  .text.__avm_run_constructors	00000000 .text.__avm_run_constructors
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text._start	00000014 _start
@@ -37,10 +37,7 @@ Disassembly of section .text._start:
 Disassembly of section .text.__avm_run_constructors:
 
 <__avm_run_constructors>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	__init_array_end
  c1 00                 ldi8	r5, 0x0
@@ -53,7 +50,7 @@ Disassembly of section .text.__avm_run_constructors:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_run_constructors
-		R_AVM_FAR24	.text.__avm_run_constructors+0x3a
+		R_AVM_FAR24	.text.__avm_run_constructors+0x39
 <L0>:
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	__init_array_start
@@ -74,10 +71,6 @@ Disassembly of section .text.__avm_run_constructors:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_run_constructors
-		R_AVM_FAR24	.text.__avm_run_constructors+0x25
+		R_AVM_FAR24	.text.__avm_run_constructors+0x24
 <L1>:
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0

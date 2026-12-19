@@ -12,17 +12,17 @@ SYMBOL TABLE:
 00000105 l     O .data	00000004 (anonymous namespace)::platform_float_result
 00000000 l    df *ABS*	00000000 sprites.cpp
 00000109 l     O .data	00000001 (anonymous namespace)::scroll
-00006ce9 l     O .rodata	00000022 (anonymous namespace)::tiles
-00006d0b l     O .rodata	00000022 (anonymous namespace)::actors
-00006d2d l     O .rodata	0000000a (anonymous namespace)::effect
-00006d37 l     O .rodata	0000000a (anonymous namespace)::image
-00006d41 l     O .rodata	00000008 (anonymous namespace)::mask
-00006d49 l     O .rodata	00000008 (anonymous namespace)::heart
+00006cd5 l     O .rodata	00000022 (anonymous namespace)::tiles
+00006cf7 l     O .rodata	00000022 (anonymous namespace)::actors
+00006d19 l     O .rodata	0000000a (anonymous namespace)::effect
+00006d23 l     O .rodata	0000000a (anonymous namespace)::image
+00006d2d l     O .rodata	00000008 (anonymous namespace)::mask
+00006d35 l     O .rodata	00000008 (anonymous namespace)::heart
 00000000 l    df *ABS*	00000000 hud.cpp
 0000010a l     O .data	00000002 (anonymous namespace)::written
 0000010c l     O .data	00000002 (anonymous namespace)::score
 00000000 l    df *ABS*	00000000 frame.cpp
-00006dad l     O .rodata	0000000a (anonymous namespace)::player
+00006d99 l     O .rodata	0000000a (anonymous namespace)::player
 0000010e l     O .data	00000001 (anonymous namespace)::points
 0000010f l     O .data	00000002 (anonymous namespace)::player_x
 00000000 l    df *ABS*	00000000 shapes.cpp
@@ -38,13 +38,13 @@ SYMBOL TABLE:
 00004afd l     F .text	0000029c void (anonymous namespace)::line<(unsigned char)1>(int, int, int, int)
 00004d99 l     F .text	0000029c void (anonymous namespace)::line<(unsigned char)0>(int, int, int, int)
 00005035 l     F .text	00000507 void (anonymous namespace)::line<(unsigned char)2>(int, int, int, int)
-000075c6 l     O .rodata	000003f0 arduboy2_shapes::corner_outlines
+000075b2 l     O .rodata	000003f0 arduboy2_shapes::corner_outlines
 00005701 l     F .text	00000211 void arduboy2_shapes::walk_corner<void (anonymous namespace)::drawRoundRect_impl<(unsigned char)0>(int, int, unsigned char, unsigned char, unsigned char)::'lambda0'(int, int), void (anonymous namespace)::drawRoundRect_impl<(unsigned char)0>(int, int, unsigned char, unsigned char, unsigned char)::'lambda1'(int, int)>(unsigned char, void (anonymous namespace)::drawRoundRect_impl<(unsigned char)0>(int, int, unsigned char, unsigned char, unsigned char)::'lambda0'(int, int), void (anonymous namespace)::drawRoundRect_impl<(unsigned char)0>(int, int, unsigned char, unsigned char, unsigned char)::'lambda1'(int, int))
 0000553c l     F .text	000001c5 void arduboy2_shapes::walk_corner<void (anonymous namespace)::drawRoundRect_impl<(unsigned char)1>(int, int, unsigned char, unsigned char, unsigned char)::'lambda0'(int, int), void (anonymous namespace)::drawRoundRect_impl<(unsigned char)1>(int, int, unsigned char, unsigned char, unsigned char)::'lambda1'(int, int)>(unsigned char, void (anonymous namespace)::drawRoundRect_impl<(unsigned char)1>(int, int, unsigned char, unsigned char, unsigned char)::'lambda0'(int, int), void (anonymous namespace)::drawRoundRect_impl<(unsigned char)1>(int, int, unsigned char, unsigned char, unsigned char)::'lambda1'(int, int))
-000079b6 l     O .rodata	000003f0 arduboy2_shapes::filled_corners
+000079a2 l     O .rodata	000003f0 arduboy2_shapes::filled_corners
 00005912 l     F .text	000001bd void (anonymous namespace)::fillTriangle_impl<(unsigned char)2>(int, int, int, int, int, int)::'lambda'(Point, Point, int, int)::operator()(Point, Point, int, int) const
-00006dbe l     O .rodata	00000404 arduboy2_shapes::circle_outlines
-000071c2 l     O .rodata	00000404 arduboy2_shapes::filled_circles
+00006daa l     O .rodata	00000404 arduboy2_shapes::circle_outlines
+000071ae l     O .rodata	00000404 arduboy2_shapes::filled_circles
 00000000 l    df *ABS*	00000000 audio_state.c
 00000000 l    df *ABS*	00000000 arduboy2_eeprom.cpp
 00000000 l    df *ABS*	00000000 eeprom.c
@@ -62,10 +62,10 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 integer.c
 00000000 l    df *ABS*	00000000 
 000009fe l       *ABS*	00000000 .hidden __avm_crt_termination_phase
-0000a6f9 l       .init_array	00000000 .hidden __init_array_end
-0000a6f9 l       .init_array	00000000 .hidden __init_array_start
-0000a6f9 l       .fini_array	00000000 .hidden __fini_array_start
-0000a6f9 l       .fini_array	00000000 .hidden __fini_array_end
+0000a6e5 l       .init_array	00000000 .hidden __init_array_end
+0000a6e5 l       .init_array	00000000 .hidden __init_array_start
+0000a6e5 l       .fini_array	00000000 .hidden __fini_array_start
+0000a6e5 l       .fini_array	00000000 .hidden __fini_array_end
 0000011f l       *ABS*	00000000 .hidden __avm_heap_start
 000060f6 g     F .text	00000015 __avm_trap_entry
 00000512 g     F .text	0000000f _start
@@ -128,25 +128,25 @@ SYMBOL TABLE:
 00003456 g     F .text	00000960 Arduboy2Base::fillTriangle(int, int, int, int, int, int, unsigned char)
 000021da g     F .text	00000bff Arduboy2Base::drawRoundRect(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
 00002dda g     F .text	0000067c Arduboy2Base::fillRoundRect(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
-00007dba g     O .rodata	00000479 _avm_font_5x7_storage
-0000a358 g     O .rodata	000003a1 _avm_font_br5n_storage
+00007da6 g     O .rodata	00000479 _avm_font_5x7_storage
+0000a344 g     O .rodata	000003a1 _avm_font_br5n_storage
 00000000  w      *UND*	00000000 __avm_run_local_dtors
 0000623f g     F .text	000006ef __avm_trap_lookup
 0000610b g     F .text	00000134 __avm_trap_report
 00006b36 g     F .text	00000005 memset
 00001d6e g     F .text	00000009 Arduboy2Base::clear()
-00006b3b g     F .text	0000003e __avm_umulhisi3
-00006bd9 g     F .text	00000110 __avm_udivmodsi4
-00008233 g     O .rodata	00000502 arduboy2_raw_font
-00008735 g     O .rodata	0000076e arduboy2_ascii_font_2x
-00008ea3 g     O .rodata	00001402 arduboy2_raw_font_2x
+00006b3b g     F .text	00000034 __avm_umulhisi3
+00006bc5 g     F .text	00000110 __avm_udivmodsi4
+0000821f g     O .rodata	00000502 arduboy2_raw_font
+00008721 g     O .rodata	0000076e arduboy2_ascii_font_2x
+00008e8f g     O .rodata	00001402 arduboy2_raw_font_2x
 0000011e g     O .data	00000001 Arduboy2::text_raw
 0000011a g     O .data	00000001 Arduboy2::text_color
 0000011b g     O .data	00000001 Arduboy2::text_background
 00005adc g     F .text	00000292 Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
 00005d6e g     F .text	000000bf Arduboy2::write(unsigned char const*, unsigned int)
 00000100 g       *ABS*	00000000 __avm_static_ram_start
-00006b79 g     F .text	00000060 __avm_mulsi3
+00006b6f g     F .text	00000056 __avm_mulsi3
 
 Disassembly of section .text:
 
@@ -164,15 +164,15 @@ Disassembly of section .text:
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
- c4 f9 a6              ldi16	r4, 0xa6f9
+ c4 e5 a6              ldi16	r4, 0xa6e5
  c1 00                 ldi8	r5, 0x0
- c6 f9 a6              ldi16	r6, 0xa6f9
+ c6 e5 a6              ldi16	r6, 0xa6e5
  c3 00                 ldi8	r7, 0x0
  f0 69 c8              cmp32	q3, q2
  d0 20                 breq8	0x20 <L1>
- f0 04 f9 a6           ldi16	r0, 0xa6f9
+ f0 04 e5 a6           ldi16	r0, 0xa6e5
  f0 01 00              ldi8	r1, 0x0
- f0 06 f9 a6           ldi16	r2, 0xa6f9
+ f0 06 e5 a6           ldi16	r2, 0xa6e5
  f0 03 00              ldi8	r3, 0x0
 <L0>:
  f0 63 80              ldp24	q2, [q0]
@@ -902,7 +902,7 @@ Disassembly of section .text:
  f0 90 09              ldm8u	r4, [0x109]
  f1 24                 mov	r5, r0
  24                    sub	r5, r4
- f0 06 e9 6c           ldi16	r2, 0x6ce9
+ f0 06 d5 6c           ldi16	r2, 0x6cd5
  f0 03 00              ldi8	r3, 0x0
  01                    mov	r4, r5
  a5                    xor	r5, r5
@@ -1346,7 +1346,7 @@ Disassembly of section .text:
  e1 4f 0f              call16	_ZN12Arduboy2Base10fillScreenEh
  d7 01                 sys	debug_break
  f2 30                 sub	r0, r0
- f0 06 0b 6d           ldi16	r2, 0x6d0b
+ f0 06 f7 6c           ldi16	r2, 0x6cf7
  f0 03 00              ldi8	r3, 0x0
  c3 03                 ldi8	r7, 0x3
  c1 03                 ldi8	r5, 0x3
@@ -1473,7 +1473,7 @@ Disassembly of section .text:
  b0                    push16	r0
  e1 bc 4b              call16	_ZN8Arduboy25clearEv
  d7 01                 sys	debug_break
- f0 06 2d 6d           ldi16	r2, 0x6d2d
+ f0 06 19 6d           ldi16	r2, 0x6d19
  f0 03 00              ldi8	r3, 0x0
  f2 30                 sub	r0, r0
  c1 03                 ldi8	r5, 0x3
@@ -1571,7 +1571,7 @@ Disassembly of section .text:
  e1 ae 0d              call16	_ZN12Arduboy2Base10fillScreenEh
  f2 4b                 sub	r3, r3
  d7 01                 sys	debug_break
- f0 04 37 6d           ldi16	r0, 0x6d37
+ f0 04 23 6d           ldi16	r0, 0x6d23
  f0 01 00              ldi8	r1, 0x0
  f1 13                 mov	r2, r3
  f1 2b                 mov	r6, r3
@@ -1579,7 +1579,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  d6 fb                 adjsp	-0x5
  f0 3b 03              stsp16	[sp+0x3], r3
- c4 41 6d              ldi16	r4, 0x6d41
+ c4 2d 6d              ldi16	r4, 0x6d2d
  c1 00                 ldi8	r5, 0x0
  f4 40                 stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
@@ -1635,7 +1635,7 @@ Disassembly of section .text:
  f4 40                 stsp16	[sp+0x0], r4
  f4 49                 stsp16	[sp+0x2], r5
  f0 03 0b              ldi8	r3, 0xb
- f0 04 49 6d           ldi16	r0, 0x6d49
+ f0 04 35 6d           ldi16	r0, 0x6d35
  f0 01 00              ldi8	r1, 0x0
 <L0>:
  d6 fd                 adjsp	-0x3
@@ -1825,7 +1825,7 @@ Disassembly of section .text:
  d7 01                 sys	debug_break
  f0 e8 18              stm16	[0x118], r2
  f0 e8 16              stm16	[0x116], r2
- c6 51 6d              ldi16	r6, 0x6d51
+ c6 3d 6d              ldi16	r6, 0x6d3d
  c3 00                 ldi8	r7, 0x0
  f0 04 00 01           ldi16	r0, 0x100
  f1 20                 mov	r4, r0
@@ -1845,7 +1845,7 @@ Disassembly of section .text:
  f0 d4 0a              ldm16	r5, [0x10a]
  14                    add	r5, r4
  f0 f4 0a              stm16	[0x10a], r5
- c6 58 6d              ldi16	r6, 0x6d58
+ c6 44 6d              ldi16	r6, 0x6d44
  c3 00                 ldi8	r7, 0x0
  f0 e8 16              stm16	[0x116], r2
  f1 20                 mov	r4, r0
@@ -1867,7 +1867,7 @@ Disassembly of section .text:
  f0 d4 0a              ldm16	r5, [0x10a]
  14                    add	r5, r4
  f0 f4 0a              stm16	[0x10a], r5
- c6 5e 6d              ldi16	r6, 0x6d5e
+ c6 4a 6d              ldi16	r6, 0x6d4a
  c3 00                 ldi8	r7, 0x0
  f1 20                 mov	r4, r0
  e1 f1 4b              call16	_ZN8Arduboy25printEPU3AS1Kc
@@ -1884,7 +1884,7 @@ Disassembly of section .text:
  f0 d4 0a              ldm16	r5, [0x10a]
  14                    add	r5, r4
  f0 f4 0a              stm16	[0x10a], r5
- c6 62 6d              ldi16	r6, 0x6d62
+ c6 4e 6d              ldi16	r6, 0x6d4e
  c3 00                 ldi8	r7, 0x0
  f1 20                 mov	r4, r0
  e1 ca 4b              call16	_ZN8Arduboy25printEPU3AS1Kc
@@ -1910,7 +1910,7 @@ Disassembly of section .text:
  f0 b0 1d              stm8	[0x11d], r4
  f0 b0 1c              stm8	[0x11c], r4
  d7 01                 sys	debug_break
- c6 66 6d              ldi16	r6, 0x6d66
+ c6 52 6d              ldi16	r6, 0x6d52
  c3 00                 ldi8	r7, 0x0
  c4 00 01              ldi16	r4, 0x100
  e1 96 4b              call16	_ZN8Arduboy25printEPU3AS1Kc
@@ -1937,7 +1937,7 @@ Disassembly of section .text:
  c0 0c                 ldi8	r4, 0xc
  f0 f0 18              stm16	[0x118], r4
  d7 01                 sys	debug_break
- c6 9b 6d              ldi16	r6, 0x6d9b
+ c6 87 6d              ldi16	r6, 0x6d87
  c3 00                 ldi8	r7, 0x0
  f0 04 00 01           ldi16	r0, 0x100
  f1 20                 mov	r4, r0
@@ -1949,7 +1949,7 @@ Disassembly of section .text:
  f0 f0 16              stm16	[0x116], r4
  c0 2a                 ldi8	r4, 0x2a
  f0 f0 18              stm16	[0x118], r4
- c6 a5 6d              ldi16	r6, 0x6da5
+ c6 91 6d              ldi16	r6, 0x6d91
  c3 00                 ldi8	r7, 0x0
  f1 20                 mov	r4, r0
  e1 3e 4b              call16	_ZN8Arduboy25printEPU3AS1Kc
@@ -2139,7 +2139,7 @@ Disassembly of section .text:
  f1 2f                 mov	r7, r3
  e1 94 09              call16	_ZN12Arduboy2Base8fillRectEiihhh
  d6 01                 adjsp	0x1
- f0 06 ad 6d           ldi16	r2, 0x6dad
+ f0 06 99 6d           ldi16	r2, 0x6d99
  f0 03 00              ldi8	r3, 0x0
  aa                    xor	r6, r6
  f1 21                 mov	r4, r1
@@ -2157,7 +2157,7 @@ Disassembly of section .text:
  c0 60                 ldi8	r4, 0x60
  c1 1b                 ldi8	r5, 0x1b
  d7 20                 sys	draw_sprite_self_masked
- c6 b7 6d              ldi16	r6, 0x6db7
+ c6 a3 6d              ldi16	r6, 0x6da3
  c3 00                 ldi8	r7, 0x0
  f0 e0 18              stm16	[0x118], r0
  f0 e0 16              stm16	[0x116], r0
@@ -3320,19 +3320,19 @@ Disassembly of section .text:
  d0 03                 breq8	0x3 <L0>
  e1 e2 e2              call16	-7454 <__avm_run_local_dtors>
 <L0>:
- c4 f9 a6              ldi16	r4, 0xa6f9
+ c4 e5 a6              ldi16	r4, 0xa6e5
  c1 00                 ldi8	r5, 0x0
- c6 f9 a6              ldi16	r6, 0xa6f9
+ c6 e5 a6              ldi16	r6, 0xa6e5
  c3 00                 ldi8	r7, 0x0
  f0 69 c8              cmp32	q3, q2
  d0 2b                 breq8	0x2b <L2>
- f0 06 f9 a6           ldi16	r2, 0xa6f9
+ f0 06 e5 a6           ldi16	r2, 0xa6e5
  f0 03 00              ldi8	r3, 0x0
  c4 fd ff              ldi16	r4, 0xfffd
  c5 ff ff              ldi16	r5, 0xffff
  f4 40                 stsp16	[sp+0x0], r4
  f4 49                 stsp16	[sp+0x2], r5
- f0 04 f9 a6           ldi16	r0, 0xa6f9
+ f0 04 e5 a6           ldi16	r0, 0xa6e5
  f0 01 00              ldi8	r1, 0x0
 <L1>:
  f4 00                 ldsp16	r4, [sp+0x0]
@@ -4127,12 +4127,12 @@ Disassembly of section .text:
  af                    xor	r7, r7
  88                    and	r6, r4
  f7 6f                 add32	q3, q3
- c4 c4 75              ldi16	r4, 0x75c4
+ c4 b0 75              ldi16	r4, 0x75b0
  c1 00                 ldi8	r5, 0x0
  f7 6b                 add32	q2, q3
  f0 62 88              ldp16	r4, [q2]
  a5                    xor	r5, r5
- f0 06 e6 75           ldi16	r2, 0x75e6
+ f0 06 d2 75           ldi16	r2, 0x75d2
  f0 03 00              ldi8	r3, 0x0
  f0 30 00              ldsp16	r0, [sp+0x0]
  f7 66                 add32	q1, q2
@@ -4472,12 +4472,12 @@ Disassembly of section .text:
  af                    xor	r7, r7
  88                    and	r6, r4
  f7 6f                 add32	q3, q3
- c4 c4 75              ldi16	r4, 0x75c4
+ c4 b0 75              ldi16	r4, 0x75b0
  c1 00                 ldi8	r5, 0x0
  f7 6b                 add32	q2, q3
  f0 62 88              ldp16	r4, [q2]
  a5                    xor	r5, r5
- f0 06 e6 75           ldi16	r2, 0x75e6
+ f0 06 d2 75           ldi16	r2, 0x75d2
  f0 03 00              ldi8	r3, 0x0
  f0 30 00              ldsp16	r0, [sp+0x0]
  f7 66                 add32	q1, q2
@@ -5745,12 +5745,12 @@ Disassembly of section .text:
  af                    xor	r7, r7
  88                    and	r6, r4
  f7 6f                 add32	q3, q3
- c4 b4 79              ldi16	r4, 0x79b4
+ c4 a0 79              ldi16	r4, 0x79a0
  c1 00                 ldi8	r5, 0x0
  f7 6b                 add32	q2, q3
  f0 62 88              ldp16	r4, [q2]
  a5                    xor	r5, r5
- c6 d6 79              ldi16	r6, 0x79d6
+ c6 c2 79              ldi16	r6, 0x79c2
  c3 00                 ldi8	r7, 0x0
  f7 6e                 add32	q3, q2
  f1 27                 mov	r5, r3
@@ -5868,12 +5868,12 @@ Disassembly of section .text:
  af                    xor	r7, r7
  88                    and	r6, r4
  f7 6f                 add32	q3, q3
- c4 b4 79              ldi16	r4, 0x79b4
+ c4 a0 79              ldi16	r4, 0x79a0
  c1 00                 ldi8	r5, 0x0
  f7 6b                 add32	q2, q3
  f0 62 88              ldp16	r4, [q2]
  a5                    xor	r5, r5
- c6 d6 79              ldi16	r6, 0x79d6
+ c6 c2 79              ldi16	r6, 0x79c2
  c3 00                 ldi8	r7, 0x0
  f7 6e                 add32	q3, q2
  f1 27                 mov	r5, r3
@@ -6844,7 +6844,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f1 2b                 mov	r6, r3
  af                    xor	r7, r7
- e1 e8 34              call16	__avm_udivmodsi4
+ e1 d4 34              call16	__avm_udivmodsi4
  f0 37 28              ldsp16	r7, [sp+0x28]
  d6 02                 adjsp	0x2
  f2 62                 mov32	q0, q2
@@ -6919,7 +6919,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f0 36 1e              ldsp16	r6, [sp+0x1e]
  af                    xor	r7, r7
- e1 53 34              call16	__avm_udivmodsi4
+ e1 3f 34              call16	__avm_udivmodsi4
  f1 2f                 mov	r7, r3
  d6 02                 adjsp	0x2
  a5                    xor	r5, r5
@@ -6999,7 +6999,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f0 36 2a              ldsp16	r6, [sp+0x2a]
  af                    xor	r7, r7
- e1 ad 33              call16	__avm_udivmodsi4
+ e1 99 33              call16	__avm_udivmodsi4
  f0 37 10              ldsp16	r7, [sp+0x10]
  d6 02                 adjsp	0x2
  f1 29                 mov	r6, r1
@@ -7141,7 +7141,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f1 2b                 mov	r6, r3
  af                    xor	r7, r7
- e1 8c 32              call16	__avm_udivmodsi4
+ e1 78 32              call16	__avm_udivmodsi4
  f0 37 28              ldsp16	r7, [sp+0x28]
  d6 02                 adjsp	0x2
  f2 62                 mov32	q0, q2
@@ -7216,7 +7216,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f0 36 1e              ldsp16	r6, [sp+0x1e]
  af                    xor	r7, r7
- e1 f7 31              call16	__avm_udivmodsi4
+ e1 e3 31              call16	__avm_udivmodsi4
  f1 2f                 mov	r7, r3
  d6 02                 adjsp	0x2
  a5                    xor	r5, r5
@@ -7296,7 +7296,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f0 36 2a              ldsp16	r6, [sp+0x2a]
  af                    xor	r7, r7
- e1 51 31              call16	__avm_udivmodsi4
+ e1 3d 31              call16	__avm_udivmodsi4
  f0 37 10              ldsp16	r7, [sp+0x10]
  d6 02                 adjsp	0x2
  f1 29                 mov	r6, r1
@@ -7441,7 +7441,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f1 28                 mov	r6, r0
  af                    xor	r7, r7
- e1 2c 30              call16	__avm_udivmodsi4
+ e1 18 30              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  a5                    xor	r5, r5
  24                    sub	r5, r4
@@ -7735,13 +7735,13 @@ Disassembly of section .text:
  f1 21                 mov	r4, r1
  a5                    xor	r5, r5
  f7 6a                 add32	q2, q2
- f0 04 bc 6d           ldi16	r0, 0x6dbc
+ f0 04 a8 6d           ldi16	r0, 0x6da8
  f0 01 00              ldi8	r1, 0x0
  f7 62                 add32	q0, q2
  f0 62 80              ldp16	r4, [q0]
  a5                    xor	r5, r5
  f1 03                 mov	r0, r3
- f0 06 de 6d           ldi16	r2, 0x6dde
+ f0 06 ca 6d           ldi16	r2, 0x6dca
  f0 03 00              ldi8	r3, 0x0
  f7 66                 add32	q1, q2
  f1 20                 mov	r4, r0
@@ -8637,13 +8637,13 @@ Disassembly of section .text:
  f1 06                 mov	r0, r6
  f2 39                 sub	r1, r1
  f7 60                 add32	q0, q0
- c6 c0 71              ldi16	r6, 0x71c0
+ c6 ac 71              ldi16	r6, 0x71ac
  c3 00                 ldi8	r7, 0x0
  f7 6c                 add32	q3, q0
  f0 62 8c              ldp16	r4, [q3]
  08                    mov	r6, r4
  af                    xor	r7, r7
- f0 06 e2 71           ldi16	r2, 0x71e2
+ f0 06 ce 71           ldi16	r2, 0x71ce
  f0 03 00              ldi8	r3, 0x0
  f7 67                 add32	q1, q3
  f0 34 12              ldsp16	r4, [sp+0x12]
@@ -9670,7 +9670,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f7 6b                 add32	q2, q3
  f1 2a                 mov	r6, r2
- e1 a2 1f              call16	__avm_udivmodsi4
+ e1 8e 1f              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  f1 10                 mov	r2, r0
  f2 44                 sub	r2, r4
@@ -9707,7 +9707,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f7 6b                 add32	q2, q3
  f1 2b                 mov	r6, r3
- e1 5c 1f              call16	__avm_udivmodsi4
+ e1 48 1f              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  08                    mov	r6, r4
  f1 2d                 mov	r7, r1
@@ -10037,7 +10037,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f7 6b                 add32	q2, q3
  f1 2a                 mov	r6, r2
- e1 06 1d              call16	__avm_udivmodsi4
+ e1 f2 1c              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  f1 10                 mov	r2, r0
  f2 44                 sub	r2, r4
@@ -10074,7 +10074,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f7 6b                 add32	q2, q3
  f1 2b                 mov	r6, r3
- e1 c0 1c              call16	__avm_udivmodsi4
+ e1 ac 1c              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  08                    mov	r6, r4
  f1 2d                 mov	r7, r1
@@ -10622,7 +10622,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f7 6b                 add32	q2, q3
  f1 2a                 mov	r6, r2
- e1 e6 18              call16	__avm_udivmodsi4
+ e1 d2 18              call16	__avm_udivmodsi4
  f0 36 14              ldsp16	r6, [sp+0x14]
  d6 02                 adjsp	0x2
  af                    xor	r7, r7
@@ -10725,7 +10725,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f7 6b                 add32	q2, q3
  f1 2b                 mov	r6, r3
- e1 2a 18              call16	__avm_udivmodsi4
+ e1 16 18              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  08                    mov	r6, r4
  f2 42                 sub	r2, r2
@@ -11540,7 +11540,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f0 36 12              ldsp16	r6, [sp+0x12]
  af                    xor	r7, r7
- e1 64 12              call16	__avm_udivmodsi4
+ e1 50 12              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  f2 66                 mov32	q1, q2
  a0                    xor	r4, r4
@@ -11766,9 +11766,9 @@ Disassembly of section .text:
  f4 a0                 tst8	r0
  fb 75                 cmov.ne	r6, r5
  f4 62                 stsp16	[sp+0x8], r6
- c4 56 80              ldi16	r4, 0x8056
+ c4 42 80              ldi16	r4, 0x8042
  c1 00                 ldi8	r5, 0x0
- c6 33 82              ldi16	r6, 0x8233
+ c6 1f 82              ldi16	r6, 0x821f
  c3 00                 ldi8	r7, 0x0
  fb 66                 cmov.ne	r4, r6
  fb 6f                 cmov.ne	r5, r7
@@ -11820,9 +11820,9 @@ Disassembly of section .text:
  f4 28                 ldsp16	r4, [sp+0xa]
  cc f1                 cmpi.s8	r4, -0xf
  de d6 01              brslt16	0x1d6 <L17>
- c4 35 87              ldi16	r4, 0x8735
+ c4 21 87              ldi16	r4, 0x8721
  c1 00                 ldi8	r5, 0x0
- c6 a3 8e              ldi16	r6, 0x8ea3
+ c6 8f 8e              ldi16	r6, 0x8e8f
  c3 00                 ldi8	r7, 0x0
  f4 a0                 tst8	r0
  fb 66                 cmov.ne	r4, r6
@@ -12336,7 +12336,7 @@ Disassembly of section .text:
  f4 42                 stsp16	[sp+0x0], r6
  f4 4b                 stsp16	[sp+0x2], r7
  f0 12 00              leasp	r2, 0x0
- c6 a6 7d              ldi16	r6, 0x7da6
+ c6 92 7d              ldi16	r6, 0x7d92
  c3 00                 ldi8	r7, 0x0
  f0 14 04              leasp	r4, 0x4
  c1 0c                 ldi8	r5, 0xc
@@ -12385,7 +12385,7 @@ Disassembly of section .text:
  da b3 00              breq16	0xb3 <L5>
  cc 08                 cmpi.s8	r4, 0x8
  d1 47                 brne8	0x47 <L3>
- c6 ae 7d              ldi16	r6, 0x7dae
+ c6 9a 7d              ldi16	r6, 0x7d9a
  c3 00                 ldi8	r7, 0x0
  e0 b3 00              jmp16	179 <L7>
 <L0>:
@@ -12416,7 +12416,7 @@ Disassembly of section .text:
  d0 7a                 breq8	0x7a <L6>
  cc 10                 cmpi.s8	r4, 0x10
  d1 07                 brne8	0x7 <L3>
- c6 b6 7d              ldi16	r6, 0x7db6
+ c6 a2 7d              ldi16	r6, 0x7da2
  c3 00                 ldi8	r7, 0x0
  d4 74                 jmp8	0x74 <L7>
 <L3>:
@@ -12434,7 +12434,7 @@ Disassembly of section .text:
  f2 68                 mov32	q2, q0
  f4 0a                 ldsp16	r6, [sp+0x2]
  f4 13                 ldsp16	r7, [sp+0x4]
- e1 be 0b              call16	__avm_udivmodsi4
+ e1 aa 0b              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
@@ -12468,11 +12468,11 @@ Disassembly of section .text:
  f1 28                 mov	r6, r0
  d4 26                 jmp8	0x26 <L8>
 <L5>:
- c6 aa 7d              ldi16	r6, 0x7daa
+ c6 96 7d              ldi16	r6, 0x7d96
  c3 00                 ldi8	r7, 0x0
  d4 05                 jmp8	0x5 <L7>
 <L6>:
- c6 b2 7d              ldi16	r6, 0x7db2
+ c6 9e 7d              ldi16	r6, 0x7d9e
  c3 00                 ldi8	r7, 0x0
 <L7>:
  f0 38 12              stsp16	[sp+0x12], r0
@@ -12569,7 +12569,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  c6 00 04              ldi16	r6, 0x400
  e1 11 0a              call16	memset
- c4 58 a3              ldi16	r4, 0xa358
+ c4 44 a3              ldi16	r4, 0xa344
  c1 00                 ldi8	r5, 0x0
  d7 31                 sys	set_text_font
  a0                    xor	r4, r4
@@ -12581,19 +12581,19 @@ Disassembly of section .text:
  d0 0b                 breq8	0xb <L0>
  cc 02                 cmpi.s8	r4, 0x2
  d1 15                 brne8	0x15 <L2>
- c6 29 a3              ldi16	r6, 0xa329
+ c6 15 a3              ldi16	r6, 0xa315
  c3 00                 ldi8	r7, 0x0
  d4 13                 jmp8	0x13 <L3>
 <L0>:
- c6 39 a3              ldi16	r6, 0xa339
+ c6 25 a3              ldi16	r6, 0xa325
  c3 00                 ldi8	r7, 0x0
  d4 0c                 jmp8	0xc <L3>
 <L1>:
- c6 1a a3              ldi16	r6, 0xa31a
+ c6 06 a3              ldi16	r6, 0xa306
  c3 00                 ldi8	r7, 0x0
  d4 05                 jmp8	0x5 <L3>
 <L2>:
- c6 4b a3              ldi16	r6, 0xa34b
+ c6 37 a3              ldi16	r6, 0xa337
  c3 00                 ldi8	r7, 0x0
 <L3>:
  a0                    xor	r4, r4
@@ -12604,7 +12604,7 @@ Disassembly of section .text:
  ed 90 24              ld16	r4, [r0+4]
  f4 50                 stsp16	[sp+0x4], r4
  f0 11 00              leasp	r1, 0x0
- c6 a5 a2              ldi16	r6, 0xa2a5
+ c6 91 a2              ldi16	r6, 0xa291
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 0b                 ldi8	r5, 0xb
@@ -12619,7 +12619,7 @@ Disassembly of section .text:
  d0 16                 breq8	0x16 <L4>
  f4 40                 stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
- c6 b6 a2              ldi16	r6, 0xa2b6
+ c6 a2 a2              ldi16	r6, 0xa2a2
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 11                 ldi8	r5, 0x11
@@ -12629,7 +12629,7 @@ Disassembly of section .text:
  f2 4b                 sub	r3, r3
  d4 0a                 jmp8	0xa <L5>
 <L4>:
- c6 bf a2              ldi16	r6, 0xa2bf
+ c6 ab a2              ldi16	r6, 0xa2ab
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 11                 ldi8	r5, 0x11
@@ -12647,14 +12647,14 @@ Disassembly of section .text:
  f4 4c                 stsp16	[sp+0x3], r4
  f4 55                 stsp16	[sp+0x5], r5
  f0 12 00              leasp	r2, 0x0
- c6 c4 a2              ldi16	r6, 0xa2c4
+ c6 b0 a2              ldi16	r6, 0xa2b0
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 17                 ldi8	r5, 0x17
  d7 36                 sys	draw_textfv_p
  d4 0a                 jmp8	0xa <L7>
 <L6>:
- c6 ce a2              ldi16	r6, 0xa2ce
+ c6 ba a2              ldi16	r6, 0xa2ba
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 17                 ldi8	r5, 0x17
@@ -12665,7 +12665,7 @@ Disassembly of section .text:
  ed 90 2a              ld16	r4, [r0+10]
  f4 48                 stsp16	[sp+0x2], r4
  f0 12 00              leasp	r2, 0x0
- c6 d2 a2              ldi16	r6, 0xa2d2
+ c6 be a2              ldi16	r6, 0xa2be
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 1d                 ldi8	r5, 0x1d
@@ -12674,7 +12674,7 @@ Disassembly of section .text:
  f4 40                 stsp16	[sp+0x0], r4
  ed 90 2e              ld16	r4, [r0+14]
  f4 48                 stsp16	[sp+0x2], r4
- c6 e2 a2              ldi16	r6, 0xa2e2
+ c6 ce a2              ldi16	r6, 0xa2ce
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 23                 ldi8	r5, 0x23
@@ -12683,7 +12683,7 @@ Disassembly of section .text:
  f4 40                 stsp16	[sp+0x0], r4
  ed 90 32              ld16	r4, [r0+18]
  f4 48                 stsp16	[sp+0x2], r4
- c6 f2 a2              ldi16	r6, 0xa2f2
+ c6 de a2              ldi16	r6, 0xa2de
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 29                 ldi8	r5, 0x29
@@ -12692,14 +12692,14 @@ Disassembly of section .text:
  f4 40                 stsp16	[sp+0x0], r4
  ed 90 36              ld16	r4, [r0+22]
  f4 48                 stsp16	[sp+0x2], r4
- c6 02 a3              ldi16	r6, 0xa302
+ c6 ee a2              ldi16	r6, 0xa2ee
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 2f                 ldi8	r5, 0x2f
  d7 36                 sys	draw_textfv_p
  ed 80 26              ld8u	r4, [r0+6]
  f4 40                 stsp16	[sp+0x0], r4
- c6 12 a3              ldi16	r6, 0xa312
+ c6 fe a2              ldi16	r6, 0xa2fe
  c3 00                 ldi8	r7, 0x0
  a0                    xor	r4, r4
  c1 35                 ldi8	r5, 0x35
@@ -13070,7 +13070,7 @@ Disassembly of section .text:
  f2 68                 mov32	q2, q0
  c2 0c                 ldi8	r6, 0xc
  af                    xor	r7, r7
- e1 0b 06              call16	__avm_mulsi3
+ e1 01 06              call16	__avm_mulsi3
  f4 22                 ldsp16	r6, [sp+0x8]
  f4 2b                 ldsp16	r7, [sp+0xa]
  f7 6b                 add32	q2, q3
@@ -13096,7 +13096,7 @@ Disassembly of section .text:
  c2 0c                 ldi8	r6, 0xc
  af                    xor	r7, r7
  f2 68                 mov32	q2, q0
- e1 d5 05              call16	__avm_mulsi3
+ e1 cb 05              call16	__avm_mulsi3
  f0 32 08              ldsp16	r2, [sp+0x8]
  f0 33 0a              ldsp16	r3, [sp+0xa]
  f7 66                 add32	q1, q2
@@ -13762,87 +13762,77 @@ Disassembly of section .text:
  ef                    ret
 
 <__avm_umulhisi3>:
- d6 fa                 adjsp	-0x6
- 09                    mov	r6, r5
- fa 98                 lsr16i	r6, 0x8
- f4 52                 stsp16	[sp+0x4], r6
- f1 75                 zext8	r5
- 0c                    mov	r7, r4
- f1 77                 zext8	r7
- 0b                    mov	r6, r7
- f3 19                 mulu8.w	r6, r5
- f4 4a                 stsp16	[sp+0x2], r6
- f4 12                 ldsp16	r6, [sp+0x4]
- f3 1b                 mulu8.w	r6, r7
- f4 42                 stsp16	[sp+0x0], r6
- fa 78                 lsr16i	r4, 0x8
- f4 13                 ldsp16	r7, [sp+0x4]
+ d6 fc                 adjsp	-0x4
+ 0d                    mov	r7, r5
+ f4 43                 stsp16	[sp+0x0], r7
  08                    mov	r6, r4
  f3 1b                 mulu8.w	r6, r7
+ f4 4a                 stsp16	[sp+0x2], r6
+ fa 88                 lsr16i	r5, 0x8
+ 0d                    mov	r7, r5
+ f3 1c                 mulu8.w	r7, r4
+ fa 78                 lsr16i	r4, 0x8
+ 08                    mov	r6, r4
+ f3 19                 mulu8.w	r6, r5
+ f4 01                 ldsp16	r5, [sp+0x0]
  f3 11                 mulu8.w	r4, r5
  04                    mov	r5, r4
  fa 88                 lsr16i	r5, 0x8
  16                    add	r5, r6
- f4 02                 ldsp16	r6, [sp+0x0]
- 0e                    mov	r7, r6
- fa a8                 lsr16i	r7, 0x8
- 1d                    add	r7, r5
+ 0b                    mov	r6, r7
+ fa 98                 lsr16i	r6, 0x8
+ 19                    add	r6, r5
  fa 38                 lsl16i	r4, 0x8
  f4 09                 ldsp16	r5, [sp+0x2]
  14                    add	r5, r4
  34                    cmp	r5, r4
  f8 14                 cset.ult	r4
- 13                    add	r4, r7
- fa 58                 lsl16i	r6, 0x8
- 19                    add	r6, r5
- 39                    cmp	r6, r5
+ 12                    add	r4, r6
+ fa 68                 lsl16i	r7, 0x8
+ 1d                    add	r7, r5
+ 3d                    cmp	r7, r5
  f8 15                 cset.ult	r5
  14                    add	r5, r4
- 02                    mov	r4, r6
- d6 06                 adjsp	0x6
+ 03                    mov	r4, r7
+ d6 04                 adjsp	0x4
  ef                    ret
 
 <__avm_mulsi3>:
  b1                    push16	r1
  b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ d6 f8                 adjsp	-0x8
  f1 05                 mov	r0, r5
  04                    mov	r5, r4
  fa 8f                 lsr16i	r5, 0xf
  f2 24                 add	r5, r0
- f4 61                 stsp16	[sp+0x8], r5
+ f4 59                 stsp16	[sp+0x6], r5
  06                    mov	r5, r6
  fa 8f                 lsr16i	r5, 0xf
  17                    add	r5, r7
  fe 2c                 mul16	r5, r4
  f4 49                 stsp16	[sp+0x2], r5
- f4 21                 ldsp16	r5, [sp+0x8]
+ f4 19                 ldsp16	r5, [sp+0x6]
  fe 2e                 mul16	r5, r6
- f4 61                 stsp16	[sp+0x8], r5
+ f4 59                 stsp16	[sp+0x6], r5
+ 04                    mov	r5, r4
+ f3 16                 mulu8.w	r5, r6
+ f4 41                 stsp16	[sp+0x0], r5
  06                    mov	r5, r6
  fa 88                 lsr16i	r5, 0x8
- f4 51                 stsp16	[sp+0x4], r5
- f1 76                 zext8	r6
- 04                    mov	r5, r4
- f1 75                 zext8	r5
  0d                    mov	r7, r5
- f3 1e                 mulu8.w	r7, r6
- f4 43                 stsp16	[sp+0x0], r7
- f4 13                 ldsp16	r7, [sp+0x4]
- f3 3d                 mulsu8.w	r7, r5
- f4 5b                 stsp16	[sp+0x6], r7
+ f3 3c                 mulsu8.w	r7, r4
+ f4 53                 stsp16	[sp+0x4], r7
  fa 78                 lsr16i	r4, 0x8
  0c                    mov	r7, r4
- f4 11                 ldsp16	r5, [sp+0x4]
  f3 2d                 muls8.w	r7, r5
  f3 32                 mulsu8.w	r4, r6
  04                    mov	r5, r4
  fa c8                 asr16i	r5, 0x8
  17                    add	r5, r7
- f4 1a                 ldsp16	r6, [sp+0x6]
+ f4 12                 ldsp16	r6, [sp+0x4]
  fa d8                 asr16i	r6, 0x8
  19                    add	r6, r5
- f4 21                 ldsp16	r5, [sp+0x8]
+ f4 19                 ldsp16	r5, [sp+0x6]
  19                    add	r6, r5
  fa 38                 lsl16i	r4, 0x8
  f4 03                 ldsp16	r7, [sp+0x0]
@@ -13852,14 +13842,14 @@ Disassembly of section .text:
  12                    add	r4, r6
  f4 09                 ldsp16	r5, [sp+0x2]
  11                    add	r4, r5
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 11                 ldsp16	r5, [sp+0x4]
  fa 48                 lsl16i	r5, 0x8
  1d                    add	r7, r5
  3d                    cmp	r7, r5
  f8 15                 cset.ult	r5
  14                    add	r5, r4
  03                    mov	r4, r7
- d6 0a                 adjsp	0xa
+ d6 08                 adjsp	0x8
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret

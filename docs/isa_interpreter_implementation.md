@@ -431,7 +431,7 @@ Taken control flow and program-space loads restart the external-flash stream and
 | Far jump/call | 149 / 149 |
 | Indirect jump/call | 110 / 119 |
 | Return | 110 |
-| Program-space load | 281-348 |
+| Program-space load | 279–346 |
 
 
 ### 5.3. Cycle-9 reference dispatch schedule and family latencies
@@ -842,15 +842,15 @@ the AS0 flash-window reader. [Encoding](arch.md#232-absolute-data-space-forms)
 
 | Secondary | Instruction | Total bytes | Cycles |
 |---:|---|---:|---:|
-| `60` | `LDP8U rD,[qA]` | 3 | 281 |
-| `61` | `LDP8S rD,[qA]` | 3 | 283 |
-| `62` | `LDP16 rD,[qA]` | 3 | 297 |
-| `63` | `LDP24 qD,[qA]` | 3 | 317 |
-| `64` | `LDP32 qD,[qA]` | 3 | 331 |
-| `65` | `LDP8U rD,[qA+]` | 3 | 298 |
-| `66` | `LDP16 rD,[qA+]` | 3 | 314 |
-| `67` | `LDP24 qD,[qA+]` | 3 | 334 |
-| `68` | `LDP32 qD,[qA+]` | 3 | 348 |
+| `60` | `LDP8U rD,[qA]` | 3 | 279 |
+| `61` | `LDP8S rD,[qA]` | 3 | 281 |
+| `62` | `LDP16 rD,[qA]` | 3 | 295 |
+| `63` | `LDP24 qD,[qA]` | 3 | 315 |
+| `64` | `LDP32 qD,[qA]` | 3 | 329 |
+| `65` | `LDP8U rD,[qA+]` | 3 | 296 |
+| `66` | `LDP16 rD,[qA+]` | 3 | 312 |
+| `67` | `LDP24 qD,[qA+]` | 3 | 332 |
+| `68` | `LDP32 qD,[qA+]` | 3 | 346 |
 
 Each operation-specific body calls `f0_program_prepare_func` once. After
 validating and decoding `PSPEC`, capturing the low 24 bits of the original
@@ -859,11 +859,17 @@ enter `fx_read_program_bytes_func` directly. The reader’s final `RET` returns
 through the original operation-body `RCALL` return address. The bodies do not
 issue a second `RCALL` to the reader. Relative to a prepare-`RET` followed by a
 reader-`RCALL`, this tail-call arrangement saves five cycles per instruction
-and nine AVR words across the nine program-load bodies.
+and nine AVR words across the nine program-load bodies. The reader releases
+FX before returning, so the handlers use `seek_and_dispatch_func_disabled`
+to restart the stream without a second chip-select write.
 
 The former register-padding validation consumed three AVR words and four successful-path cycles. It is omitted rather than replaced with delay instructions. On the shortest ordinary scalar path, `fx_disable` begins approximately 47 cycles after `f0_fetch_spec` launches the speculative following-primary transfer, well after that byte becomes complete on cycle 17. Advancing the independent program-data transaction by four cycles therefore does not affect SPI cadence.
 
-The fixed reader now shares its command/address transmission phase with an alternate entry used by program-memory SYS services. The fixed entry still launches `SFC_READ` inline, then calls the shared phase while the command byte is transferring. The alternate entry launches the same command and tail-jumps through a one-cycle landing. Both paths begin physical-address conversion on cycle 4 after the command `OUT`, transmit the three address bytes with the original 18-cycle cadence, and launch the first dummy transfer at the original cycle. The fixed reader’s count-one, count-greater-than-one, steady-state, and final-byte paths therefore retain their existing cycle counts. Factoring the alternate entry increases the shared reader from 45 to 53 AVR words without slowing any `F0` program load or `SYS memcpy_P`.
+The fixed reader, program-memory SYS services and formatter share the
+command and address transfers. Both entry points start physical-address
+conversion four cycles after the command `OUT`. They transmit address bytes
+18 cycles apart and start the first dummy transfer 17 cycles after the last
+address byte. The fixed reader uses the same schedule for all load widths.
 
 `LDP24` loads three packed little-endian bytes into bits `23:0` of `qD` and
 clears bits `31:24`, producing a canonical 24-bit program pointer. The
@@ -1114,7 +1120,7 @@ Fast dense memory instructions require pointers in upper registers. Two three-by
 
 | Secondary | Encoding | Operation | Total bytes | Measured cycles |
 |---:|---|---|---:|---:|
-| `6C` | `dddWaaaP` | Load | 3 | 75–82 (RAM), 296–320 (flash) |
+| `6C` | `dddWaaaP` | Load | 3 | 75–82 (RAM), 278–302 (flash) |
 | `6D` | `dddWaaaP` | Store | 3 | 68-74 |
 
 ```text
@@ -1233,7 +1239,14 @@ f0_coldmem_post_writeback:
     rjmp  cluster_a_tail_18
 ```
 
-Native `XH` remains zero throughout the load path, so no explicit clear is required.
+On the RAM path, native `XH` remains zero throughout the load.
+
+For the flash window, `f0_coldmem_flash` keeps the original address in
+`r25:r24` and decodes the width once in `r0`. A postincrement writes back
+the updated pointer before the reader uses the scratch registers. The
+alias check guarantees a distinct destination. The original address still
+selects the flash bytes if the pointer wraps to zero. This path needs no
+native stack saves around the reader call.
 
 #### 9.5.5. Direct-X unified store path
 
@@ -1271,9 +1284,9 @@ Loading the effective address directly into `X` removes the old address-copy seq
 | Load/store branch | 1 | 2 |
 | Unified load path including alias and flash checks | 18 | 36 |
 | Shared postincrement load writeback | 3 | 6 |
-| Flash-window load and optional pointer writeback | 34 | 68 |
+| Flash-window load and optional pointer writeback | 24 | 48 |
 | Direct-X unified store path | 12 | 24 |
-| **Cold general-pointer subsystem** | **85** | **170** |
+| **Cold general-pointer subsystem** | **75** | **150** |
 
 The two one-word `F0` veneers occupy four bytes in the fixed executable table but replace trap entries.
 
@@ -2284,8 +2297,13 @@ Conversion helpers preserve r18-r21 and save/restore r22:r23 (r7).
 S16TOF/U16TOF capture r4 before writing q2; FTOS16/FTOU16 write only r4 and
 preserve r5. Other conversions replace q2. General source/destination decoding,
 specifier validation, helper lookup tables, and dynamic result routing are removed.
-FCMP captures q2/q3 into scratch before using the existing numerical comparison
-logic, then writes only r20:r21 (r6), preserving q2 and r7. Every FF operation preserves CC in
+FCMP masks the sign bits of the two high bytes in scratch and compares the
+remaining bytes in place when the high bytes match. Testing the maximum magnitude against infinity detects any NaN. For
+unequal numeric magnitudes, the sign of the operand with greater magnitude
+determines the order. Equal numeric magnitudes compare equal for matching
+signs or two zeros. The result goes to r20:r21 (r6) after all reads,
+preserving q2 and r7. The 57-word handler takes 48–58 cycles on the
+instruction benchmark samples. Every FF operation preserves CC in
 GPIOR0, interpreter constants, VM stack pointer, and nondestination registers.
 Native numerical helpers leave the active SPI transaction open.
 
@@ -2337,16 +2355,13 @@ small-operand limitations; this is not a full-product correctly rounded FMA.
 The common fixed binary bridge preserves q3 and writes only q2. q0/q1 are
 untouched. Existing FPOLY arithmetic is unchanged.
 
-Linked flash accounting (RelWithDebInfo, FX and FX-C): the complete interpreter
-occupies 27,312 bytes. The contiguous FF dispatch table contains 30 two-word
-entries (120 bytes): 22 direct jumps and eight nearby sign entries. Removing
-the classification handler and its dispatch entry saves 88 linked bytes,
-including alignment, against the 27,400-byte baseline. Existing general
-floating-point helpers and the FF decoder remain shared infrastructure.
+The linked RelWithDebInfo interpreter occupies 28,516 bytes on FX and FX-C.
+The contiguous FF dispatch table contains 30 two-word entries (120 bytes),
+with 22 direct jumps and eight nearby sign entries.
 
 ### Accelerator validation and timing
 
-The native harness passes 12,980 FF/FPOLY cases on each of FX and FX-C,
+The native harness passes 14,488 FF/FPOLY cases on each of FX and FX-C,
 including Timer1 interference, all exponent boundaries, random
 bit patterns, pi/2 and half-quadrant neighbors, signed zeros, nonfinite inputs,
 three-input FMA, both FREMPIO2 outputs, reserved secondaries, PC carries, mixed
@@ -2373,22 +2388,18 @@ Measured representative complete instruction cycles (not worst-case bounds):
 | Instruction | Representative cycles | Observed native-test range |
 |---|---:|---:|
 | FSQRT | 629 | 92–784 |
-| FTRUNC | 377 | 46–407 |
-| FFLOOR | 382 | 46–412 |
-| FCEIL | 383 | 46–413 |
-| FROUND | 390 | 44–405 |
-| FMOD | 189 | 105–4,646 |
-| FREMPIO2 | 225 | 84–2,201 |
-| FMA (retained-product residual) | 464 | 192–613 |
+| FTRUNC | 376 | 45–406 |
+| FFLOOR | 381 | 45–411 |
+| FCEIL | 382 | 45–412 |
+| FROUND | 389 | 43–404 |
+| FMOD | 189 | 105–4,088 |
+| FREMPIO2 | 224 | 83–2,153 |
+| FMA (retained-product residual) | 464 | 192–570 |
 
-The compiler cost and scheduling models use these measurements. The shared
-rounding engine is 160 bytes plus 14 bytes of policy entries; sqrt's shared
-normalization helper is 14 bytes, already included in the component totals.
-No new common floating helper closure is imported. Compiler validation covers
-350 LLVM/MC tests and C/C++ integration at O0, O1, O2, O3, Os, and Oz. The math
-suite has 264 cases across those levels; the complete end-to-end suite has
-892. Benchmarks retain 876 instruction, 278 C, and 8 C++ timing rows plus their
-production disassemblies and instruction-mix report. FMA's documented flt40_t
+The shared rounding engine occupies 172 bytes including the policy entries.
+The [instruction timings](../bench/reference/cycles_instruction.txt) and
+[native test](../tests/interp/fpoly.cpp) cover different inputs, so the
+observed ranges are sample ranges. FMA's documented flt40_t
 cancellation and intermediate-range limits are intentional avr-libc behavior;
 no claim of full-product IEEE FMA rounding is made.
 
@@ -3583,7 +3594,10 @@ out   SPDR, r27
 
 It then tail-jumps through one `NOP` into the same physical-address and command/address transfer sequence used by `fx_read_program_bytes_func`. The caller’s original `RCALL` return address remains on the hardware stack, so the shared startup’s `RET` returns directly to the service body five cycles after the first data-byte transfer was launched.
 
-The fixed-count reader retains its own four-word command launch and reaches the shared address phase with `RCALL`. That call executes entirely inside the command-transfer window. Its first-byte and steady-state schedules are unchanged, so existing `F0 60-68` instructions have no performance regression. The `memcpy_P` setup change is listed in section 5.4.
+The fixed-count reader reaches the shared address phase with `RCALL` inside
+the command-transfer window. After the final data byte the reader releases
+FX. The copy and comparison services restart through
+`seek_and_dispatch_func_disabled` once they have released chip select.
 
 ### 30.1.2. Specialized comparison and scan loops
 
@@ -3643,19 +3657,11 @@ CLI 16, OUT 17
 
 ### 30.1.4. Code size
 
-The fixed 256-word SYS dispatch table does not grow: five formerly invalid entries now branch directly to the nearby program-memory handlers. No additional absolute veneer is needed.
-
-```text
-shared reader alternate entry and refactoring    8 words /  16 bytes
-five-service program-memory SYS subsystem      348 words / 696 bytes
-                                                   -------------------
-total added implementation                    356 words / 712 bytes
-```
-
-The 348-word subsystem includes shared pointer preparation and comparison
-results, all four cadence-critical loops, the bounded copy engine with its
-`strncpy_P` padding, and the RAM destination scan shared by `strncat_P` and
-its AS0 form.
+The program-memory string and comparison handlers occupy 346 words (692
+bytes), including the AS0 variants. Local relays use relative jumps.
+The formatter also calls `fx_start_program_read_func` for each chunk.
+This shares the command and address transfer while retaining the formatter’s
+own byte limit and NUL handling.
 
 ## 30.2. Data-memory string and comparison SYS services
 
@@ -3734,7 +3740,16 @@ The helper copies one byte, decrements the count, and uses `CPSE byte,ZERO` to s
 
 ### 30.2.4. Code size and existing-service impact
 
-The block occupies 95 AVR words (190 bytes), including the six-word copy helper and the AS0 flash-window relays.
+The block occupies 88 AVR words (176 bytes), including the six-word copy helper and the AS0 flash-window relays.
+
+### 30.2.5. RAM copy, move and fill
+
+`memcpy` and forward `memmove` share a pair loop. Each iteration subtracts
+two from the remaining byte count. After underflow, bit zero still records
+whether one byte remains. Backward `memmove` can enter its pair loop directly
+because the positive overlap distance is strictly less than the count.
+`memset` uses the same subtraction and stores the low byte of r5 directly.
+All three services return before touching memory for a zero count.
 
 ## 30.3. Runtime-decoded trailing families
 
@@ -3760,22 +3775,23 @@ The handlers, dispatcher and trap trampoline occupy about 190 bytes against 600 
 - **Draw reuse.** Each tile calls `.Lsprite_cached_load`, the cached-draw setup inside `sys_draw_cached_impl`, with `SREG.T` set. The interior fast path then ends with `RET` instead of restarting the bytecode stream. Any other tile runs the generic renderer: the fast path's fallback first pushes the nine-register text glyph frame (`r8`, `r9`, `r12-r15`, `r18`, `r19`, `r22`), and the renderer returns through `.Ltext_emit_char_restore` exactly as it does for text, including from its rejection of an empty sprite or an off-screen tile. Single draws clear `SREG.T`.
 - **Loop state.** `r8` holds the mode, `r9` the option bits, `r12`/`r17` the x coordinate, `r13` and `r14` the row and column counters, `r15` the sprite width, `r18:r19` the y coordinate, `r22` the column count and `Y` the next entry; both draw paths preserve all of them. Only the two-byte step from one row's end to the next lives in SRAM, in the call-lifetime workspace at `data_end_private`.
 - **Entries.** RAM entries are read through `Y`; an entry at `0x0B00` or above is read from the flash window with one `fx_read_program_bytes_func` transaction. With `TILEMAP_OPTION_SKIP` an all-ones entry is not drawn. Rows from the first one below the screen are not visited; other off-screen tiles are rejected one at a time.
-- **Registers and stack.** The service saves native `r8-r29` in a loop, restores them, and ends in `seek_and_dispatch_func`. The call nests deeper in the native stack than a single draw; `avm_audio_tilemap_stack_run` runs its codegen fixture with the sample interrupt and requires the deepest stack to stay clear of the private workspace.
-- **Audio.** Pending audio ticks are serviced at the seek after the call. A full-screen window of 16 x 16 tiles takes about 37,000 cycles (2.3 ms).
+- **Empty grids.** A zero row or column count returns through the ordinary dispatch tail with the next opcode still buffered. Text calls with no selected font also take this shortcut before reading a source or consuming arguments.
+- **Registers and stack.** A nonempty grid saves native `r8-r29` in a loop, restores them, and ends in `seek_and_dispatch_func`. The call nests deeper in the native stack than a single draw; `avm_audio_tilemap_stack_run` runs its codegen fixture with the sample interrupt and requires the deepest stack to stay clear of the private workspace.
+- **Audio.** Nonempty grids service pending audio ticks at the seek after the call. A full-screen window of 16 x 16 tiles takes about 37,000 cycles (2.3 ms).
 
 Instruction-benchmark rows (cycles, without interrupts, 16 x 16 tiles):
 
 | Case | Cycles |
 |---|---:|
-| empty grid | 444 |
-| 1 x 1, overwrite, page aligned | 1,228 |
-| 4 x 2, overwrite, page aligned | 6,505 |
-| 4 x 2, overwrite, unaligned | 7,825 |
-| 9 x 5, overwrite, clipped on every side | 36,874 |
-| 4 x 2, plus-mask, page aligned | 10,825 |
-| 4 x 2, flash-window map | 7,433 |
+| empty grid | 40 |
+| 1 x 1, overwrite, page aligned | 1,222 |
+| 4 x 2, overwrite, page aligned | 6,457 |
+| 4 x 2, overwrite, unaligned | 7,721 |
+| 9 x 5, overwrite, clipped on every side | 36,429 |
+| 4 x 2, plus-mask, page aligned | 10,777 |
+| 4 x 2, flash-window map | 7,385 |
 | 4 x 2, all entries skipped | 665 |
-| 4 x 1, right of the screen | 1,065 |
+| 4 x 1, right of the screen | 889 |
 
 The `tile_cache_render` workload (a scrolling 9 x 5 window with 8-bit entries and a skip value) takes 2,150,045 cycles with one call per frame against 3,001,681 with a loop of `draw_overwrite` calls. `tests/codegen/c/tilemap.c` compares every runtime tile map function with the equivalent loop of cached draws.
 

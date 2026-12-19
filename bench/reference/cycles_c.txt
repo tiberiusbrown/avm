@@ -11,17 +11,17 @@
      1124534   bubble2.c
      1631524   bubble4.c
       978511   byte_comparisons.c
-      692338   byte_load_liveout.c
-     9116645   byte_phi_stream.c
+      691826   byte_load_liveout.c
+     9100005   byte_phi_stream.c
       228224   call_args.c
-       40848   complex_cacosh.c
-       41680   complex_cacosh_O0.c
-       57613   complex_casinh.c
-       58445   complex_casinh_O0.c
-       22828   complex_catanh.c
-       23660   complex_catanh_O0.c
-       47714   complex_cpow.c
-       49418   complex_cpow_O0.c
+       40585   complex_cacosh.c
+       41417   complex_cacosh_O0.c
+       57140   complex_casinh.c
+       57972   complex_casinh_O0.c
+       22701   complex_catanh.c
+       23533   complex_catanh_O0.c
+       47539   complex_cpow.c
+       49243   complex_cpow_O0.c
          808   complex_creal.c
         1640   complex_creal_O0.c
       570375   conditional_fdiv_likely.c
@@ -31,7 +31,7 @@
       424395   conditional_fdiv_unlikely.c
       412405   conditional_record_scan.c
      6400064   constant_arith.c
-       20156   constant_init.c
+       20154   constant_init.c
       126138   count_leading_zeros.c
       211390   count_trailing_zeros.c
       736662   crc16.c
@@ -51,141 +51,141 @@
      1626112   ctype_toupper.c
      1415407   div_pow2.c
       456868   divmod.c
-       20902   draw_text.c
-       20949   draw_text_P.c
+       20889   draw_text.c
+       20936   draw_text_P.c
       698192   dynamic_stack.c
       227120   fibonacci.c
      2663462   fir8.c
      4998886   fixed_point.c
-     2547208   flash_row_selection.c
-      896726   float.c
-      805351   float_comparisons.c
+     2544104   flash_row_selection.c
+      884199   float.c
+      773527   float_comparisons.c
       587311   float_conversions.c
        81732   indirect_call.c
      5012588   loop_control.c
      3266708   loop_shapes.c
-      157509   math_acos.c
-      199473   math_acosh.c
-      155863   math_asin.c
-      161207   math_asin_general.c
-      200619   math_asinh.c
-      139374   math_atan.c
-      233646   math_atan2.c
-      205749   math_atan2_ratios.c
-      139143   math_atan_general.c
-      207679   math_atanh.c
-      213543   math_cbrt.c
-       36826   math_ceil.c
-      120087   math_classify.c
-       50597   math_classify_fpclassify_exceptional.c
-       63625   math_classify_fpclassify_normal.c
-       38013   math_classify_isfinite_exceptional.c
-       38013   math_classify_isfinite_normal.c
-       39741   math_classify_isinf_exceptional.c
-       39741   math_classify_isinf_normal.c
-       38621   math_classify_isnan_exceptional.c
-       38621   math_classify_isnan_normal.c
-       40765   math_classify_isnormal_exceptional.c
-       40765   math_classify_isnormal_normal.c
-       35389   math_classify_signbit_exceptional.c
-       35389   math_classify_signbit_normal.c
-      118197   math_cos.c
-      104186   math_cos_small.c
-      173899   math_cosh.c
-      155531   math_erf.c
-      340975   math_erf_tail.c
-      271141   math_erfc.c
-      119957   math_erfc_special.c
-      402973   math_erfc_tail.c
-      201140   math_exp.c
-      147813   math_exp2.c
-      169801   math_exp_primary.c
-      174169   math_exp_scaled.c
-      146257   math_expm1.c
-      143459   math_expm1_general.c
-       69192   math_fdim.c
-       36905   math_floor.c
-      102174   math_fmaxmag.c
-      103262   math_fminmag.c
+      157413   math_acos.c
+      199377   math_acosh.c
+      155767   math_asin.c
+      161111   math_asin_general.c
+      200523   math_asinh.c
+      139342   math_atan.c
+      232713   math_atan2.c
+      204885   math_atan2_ratios.c
+      139047   math_atan_general.c
+      207583   math_atanh.c
+      213447   math_cbrt.c
+       36794   math_ceil.c
+      118213   math_classify.c
+       50349   math_classify_fpclassify_exceptional.c
+       62553   math_classify_fpclassify_normal.c
+       37949   math_classify_isfinite_exceptional.c
+       37949   math_classify_isfinite_normal.c
+       39677   math_classify_isinf_exceptional.c
+       39677   math_classify_isinf_normal.c
+       38557   math_classify_isnan_exceptional.c
+       38557   math_classify_isnan_normal.c
+       40701   math_classify_isnormal_exceptional.c
+       40701   math_classify_isnormal_normal.c
+       35325   math_classify_signbit_exceptional.c
+       35325   math_classify_signbit_normal.c
+      118133   math_cos.c
+      104122   math_cos_small.c
+      173803   math_cosh.c
+      155435   math_erf.c
+      340855   math_erf_tail.c
+      271033   math_erfc.c
+      119881   math_erfc_special.c
+      402845   math_erfc_tail.c
+      201108   math_exp.c
+      147717   math_exp2.c
+      169769   math_exp_primary.c
+      174137   math_exp_scaled.c
+      146161   math_expm1.c
+      143363   math_expm1_general.c
+       68238   math_fdim.c
+       36873   math_floor.c
+      102110   math_fmaxmag.c
+      103198   math_fminmag.c
        79375   math_fmod.c
        67905   math_fmod_subnormal.c
-       94155   math_frexp.c
-      181748   math_gamma_special.c
+       94091   math_frexp.c
+      180449   math_gamma_special.c
       144983   math_hypot.c
       644670   math_hypot_boundary.c
       156614   math_hypot_scaled.c
-       46397   math_ilogb.c
-       93338   math_ldexp.c
-      417705   math_lgamma.c
-      435985   math_lgamma_large.c
-      680835   math_lgamma_negative.c
-      113643   math_llrint.c
-       85103   math_llround.c
-      210241   math_log.c
-      210260   math_log10.c
-      183094   math_log10_near_one.c
-      172478   math_log10_scaled.c
-      155065   math_log1p.c
-      157383   math_log1p_general.c
-      200122   math_log2.c
-      172971   math_log2_near_one.c
-      162356   math_log2_scaled.c
-      183125   math_log_near_one.c
-      172461   math_log_scaled.c
-       75603   math_logb.c
-       86763   math_lrint.c
-       60079   math_lround.c
-      101627   math_modf.c
+       46333   math_ilogb.c
+       93274   math_ldexp.c
+      411205   math_lgamma.c
+      430855   math_lgamma_large.c
+      673489   math_lgamma_negative.c
+      113579   math_llrint.c
+       85007   math_llround.c
+      210209   math_log.c
+      210228   math_log10.c
+      183062   math_log10_near_one.c
+      172446   math_log10_scaled.c
+      154969   math_log1p.c
+      157287   math_log1p_general.c
+      200090   math_log2.c
+      172939   math_log2_near_one.c
+      162324   math_log2_scaled.c
+      183093   math_log_near_one.c
+      172429   math_log_scaled.c
+       75539   math_logb.c
+       86699   math_lrint.c
+       59983   math_lround.c
+      101563   math_modf.c
        22785   math_nan.c
-       77043   math_nearbyint.c
-      124880   math_nextafter.c
-      480337   math_pow.c
-      472956   math_pow_bounded.c
-      407428   math_pow_crossover.c
-      478050   math_pow_extreme.c
-      449555   math_pow_integer.c
-      419634   math_pow_near_one.c
-      167318   math_remainder.c
-      229534   math_remquo.c
-       77043   math_rint.c
-       35502   math_round.c
-      115318   math_sin.c
-      100786   math_sin_small.c
-      175824   math_sincos.c
-      185071   math_sinh.c
+       76979   math_nearbyint.c
+      123976   math_nextafter.c
+      480275   math_pow.c
+      472892   math_pow_bounded.c
+      407366   math_pow_crossover.c
+      477490   math_pow_extreme.c
+      449499   math_pow_integer.c
+      419572   math_pow_near_one.c
+      165314   math_remainder.c
+      229470   math_remquo.c
+       76979   math_rint.c
+       35470   math_round.c
+      115254   math_sin.c
+      100722   math_sin_small.c
+      175728   math_sincos.c
+      184975   math_sinh.c
        51347   math_sqrt.c
        51311   math_sqrt_mantissas.c
       409917   math_sqrt_random.c
        46964   math_sqrt_special.c
-      136646   math_tan.c
-      113771   math_tan_quadrant_direct.c
-      117071   math_tan_quadrant_even.c
-      129422   math_tan_quadrant_odd.c
-      118414   math_tan_reduced.c
-      121074   math_tan_small.c
-      199439   math_tanh.c
-      305303   math_tgamma.c
-      583613   math_tgamma_large.c
-      630741   math_tgamma_negative.c
-       49345   math_trig_correction.c
-       99512   math_trig_cos_direct.c
-      110802   math_trig_cos_edge.c
-      105628   math_trig_cos_game.c
-      133042   math_trig_cos_large.c
-      105041   math_trig_cos_poles.c
-      113949   math_trig_polynomials.c
-       59324   math_trig_probe_correct_correction.c
-      106300   math_trig_probe_cos_boundary.c
-      109487   math_trig_probe_cos_cancel.c
-      116864   math_trig_probe_cos_cutoff.c
-      100658   math_trig_probe_cos_direct.c
-      109490   math_trig_probe_cos_even.c
-      127934   math_trig_probe_cos_extended.c
-      102823   math_trig_probe_cos_first.c
-      110544   math_trig_probe_cos_larger.c
-      106501   math_trig_probe_cos_modest.c
-      143401   math_trig_probe_cos_normal.c
-      103985   math_trig_probe_cos_odd.c
+      136582   math_tan.c
+      113707   math_tan_quadrant_direct.c
+      117007   math_tan_quadrant_even.c
+      129358   math_tan_quadrant_odd.c
+      118350   math_tan_reduced.c
+      121010   math_tan_small.c
+      199343   math_tanh.c
+      301117   math_tgamma.c
+      581579   math_tgamma_large.c
+      623443   math_tgamma_negative.c
+       47761   math_trig_correction.c
+       99448   math_trig_cos_direct.c
+      110738   math_trig_cos_edge.c
+      105564   math_trig_cos_game.c
+      132978   math_trig_cos_large.c
+      104977   math_trig_cos_poles.c
+      113885   math_trig_polynomials.c
+       58048   math_trig_probe_correct_correction.c
+      106236   math_trig_probe_cos_boundary.c
+      109423   math_trig_probe_cos_cancel.c
+      116800   math_trig_probe_cos_cutoff.c
+      100594   math_trig_probe_cos_direct.c
+      109426   math_trig_probe_cos_even.c
+      127870   math_trig_probe_cos_extended.c
+      102759   math_trig_probe_cos_first.c
+      110480   math_trig_probe_cos_larger.c
+      106437   math_trig_probe_cos_modest.c
+      143337   math_trig_probe_cos_normal.c
+      103921   math_trig_probe_cos_odd.c
        60866   math_trig_probe_detect_cancel.c
        33954   math_trig_probe_detectbaseline_cancel.c
        40484   math_trig_probe_identity_boundary.c
@@ -199,17 +199,17 @@
        40310   math_trig_probe_identity_modest.c
        40484   math_trig_probe_identity_normal.c
        40310   math_trig_probe_identity_odd.c
-      188068   math_trig_probe_inline_boundary.c
-      188532   math_trig_probe_inline_cancel.c
-      374644   math_trig_probe_inline_cutoff.c
+      187940   math_trig_probe_inline_boundary.c
+      188404   math_trig_probe_inline_cancel.c
+      373828   math_trig_probe_inline_cutoff.c
        45124   math_trig_probe_inline_direct.c
-      188316   math_trig_probe_inline_even.c
-     1089828   math_trig_probe_inline_extended.c
+      188188   math_trig_probe_inline_even.c
+     1089508   math_trig_probe_inline_extended.c
       119348   math_trig_probe_inline_first.c
-      199804   math_trig_probe_inline_larger.c
-      188228   math_trig_probe_inline_modest.c
-      515404   math_trig_probe_inline_normal.c
-      188500   math_trig_probe_inline_odd.c
+      199332   math_trig_probe_inline_larger.c
+      188100   math_trig_probe_inline_modest.c
+      515276   math_trig_probe_inline_normal.c
+      188372   math_trig_probe_inline_odd.c
        27556   math_trig_probe_loop_boundary.c
        27566   math_trig_probe_loop_cancel.c
        27628   math_trig_probe_loop_cutoff.c
@@ -221,107 +221,107 @@
        27382   math_trig_probe_loop_modest.c
        27556   math_trig_probe_loop_normal.c
        27382   math_trig_probe_loop_odd.c
-      216422   math_trig_probe_outline_boundary.c
-      216886   math_trig_probe_outline_cancel.c
-      382006   math_trig_probe_outline_cutoff.c
+      216294   math_trig_probe_outline_boundary.c
+      216758   math_trig_probe_outline_cancel.c
+      381190   math_trig_probe_outline_cutoff.c
        63654   math_trig_probe_outline_direct.c
-      216670   math_trig_probe_outline_even.c
-     1101350   math_trig_probe_outline_extended.c
+      216542   math_trig_probe_outline_even.c
+     1101030   math_trig_probe_outline_extended.c
       131254   math_trig_probe_outline_first.c
-      221870   math_trig_probe_outline_larger.c
-      216582   math_trig_probe_outline_modest.c
-      526926   math_trig_probe_outline_normal.c
-      216854   math_trig_probe_outline_odd.c
+      221398   math_trig_probe_outline_larger.c
+      216454   math_trig_probe_outline_modest.c
+      526798   math_trig_probe_outline_normal.c
+      216726   math_trig_probe_outline_odd.c
        54054   math_trig_probe_quotient_modest.c
        87445   math_trig_probe_reconstruct_modest.c
       113492   math_trig_probe_refine_cancel.c
-      101115   math_trig_probe_sin_boundary.c
-      104971   math_trig_probe_sin_cancel.c
-      111171   math_trig_probe_sin_cutoff.c
-       94947   math_trig_probe_sin_direct.c
-      101603   math_trig_probe_sin_even.c
-      127195   math_trig_probe_sin_extended.c
-      103747   math_trig_probe_sin_first.c
-      105379   math_trig_probe_sin_larger.c
-      103323   math_trig_probe_sin_modest.c
-      142131   math_trig_probe_sin_normal.c
-      105491   math_trig_probe_sin_odd.c
-      186419   math_trig_probe_sincos_boundary.c
-      185653   math_trig_probe_sincos_cancel.c
-      195852   math_trig_probe_sincos_cutoff.c
-      173130   math_trig_probe_sincos_direct.c
-      185511   math_trig_probe_sincos_even.c
-      207472   math_trig_probe_sincos_extended.c
-      183886   math_trig_probe_sincos_first.c
-      188056   math_trig_probe_sincos_larger.c
-      185272   math_trig_probe_sincos_modest.c
-      223268   math_trig_probe_sincos_normal.c
-      185306   math_trig_probe_sincos_odd.c
-      117571   math_trig_probe_tan_boundary.c
-      122003   math_trig_probe_tan_cancel.c
-      128867   math_trig_probe_tan_cutoff.c
-      108635   math_trig_probe_tan_direct.c
-      117891   math_trig_probe_tan_even.c
-      150931   math_trig_probe_tan_extended.c
-      129651   math_trig_probe_tan_first.c
-      122819   math_trig_probe_tan_larger.c
-      124059   math_trig_probe_tan_modest.c
-      165811   math_trig_probe_tan_normal.c
-      131419   math_trig_probe_tan_odd.c
-     1037990   math_trig_probe_window_extended.c
-      463566   math_trig_probe_window_normal.c
+      101051   math_trig_probe_sin_boundary.c
+      104907   math_trig_probe_sin_cancel.c
+      111107   math_trig_probe_sin_cutoff.c
+       94883   math_trig_probe_sin_direct.c
+      101539   math_trig_probe_sin_even.c
+      127131   math_trig_probe_sin_extended.c
+      103683   math_trig_probe_sin_first.c
+      105315   math_trig_probe_sin_larger.c
+      103259   math_trig_probe_sin_modest.c
+      142067   math_trig_probe_sin_normal.c
+      105427   math_trig_probe_sin_odd.c
+      186323   math_trig_probe_sincos_boundary.c
+      185557   math_trig_probe_sincos_cancel.c
+      195756   math_trig_probe_sincos_cutoff.c
+      173034   math_trig_probe_sincos_direct.c
+      185415   math_trig_probe_sincos_even.c
+      207376   math_trig_probe_sincos_extended.c
+      183790   math_trig_probe_sincos_first.c
+      187960   math_trig_probe_sincos_larger.c
+      185176   math_trig_probe_sincos_modest.c
+      223172   math_trig_probe_sincos_normal.c
+      185210   math_trig_probe_sincos_odd.c
+      117507   math_trig_probe_tan_boundary.c
+      121939   math_trig_probe_tan_cancel.c
+      128803   math_trig_probe_tan_cutoff.c
+      108571   math_trig_probe_tan_direct.c
+      117827   math_trig_probe_tan_even.c
+      150867   math_trig_probe_tan_extended.c
+      129587   math_trig_probe_tan_first.c
+      122755   math_trig_probe_tan_larger.c
+      123995   math_trig_probe_tan_modest.c
+      165747   math_trig_probe_tan_normal.c
+      131355   math_trig_probe_tan_odd.c
+     1037670   math_trig_probe_window_extended.c
+      463438   math_trig_probe_window_normal.c
        34250   math_trig_quotient_bias.c
        26754   math_trig_quotient_u16.c
        30253   math_trig_quotient_u32.c
        76195   math_trig_reconstruction.c
        62026   math_trig_reduce_direct.c
-      375537   math_trig_reduce_edge.c
-      185106   math_trig_reduce_game.c
-      453546   math_trig_reduce_large.c
-      161645   math_trig_reduce_poles.c
-       93516   math_trig_sin_direct.c
-      109280   math_trig_sin_edge.c
-      102862   math_trig_sin_game.c
-      131095   math_trig_sin_large.c
-      103312   math_trig_sin_poles.c
-      172757   math_trig_sincos_direct.c
-      190162   math_trig_sincos_edge.c
-      184530   math_trig_sincos_game.c
-      211994   math_trig_sincos_large.c
-      183533   math_trig_sincos_poles.c
-      107216   math_trig_tan_direct.c
-      130601   math_trig_tan_edge.c
-      122670   math_trig_tan_game.c
-      152735   math_trig_tan_large.c
-      125780   math_trig_tan_poles.c
-       35586   math_trunc.c
-       17828   memory_services.c
+      374767   math_trig_reduce_edge.c
+      184854   math_trig_reduce_game.c
+      453074   math_trig_reduce_large.c
+      161601   math_trig_reduce_poles.c
+       93452   math_trig_sin_direct.c
+      109216   math_trig_sin_edge.c
+      102798   math_trig_sin_game.c
+      131031   math_trig_sin_large.c
+      103248   math_trig_sin_poles.c
+      172661   math_trig_sincos_direct.c
+      190066   math_trig_sincos_edge.c
+      184434   math_trig_sincos_game.c
+      211898   math_trig_sincos_large.c
+      183437   math_trig_sincos_poles.c
+      107152   math_trig_tan_direct.c
+      130537   math_trig_tan_edge.c
+      122606   math_trig_tan_game.c
+      152671   math_trig_tan_large.c
+      125716   math_trig_tan_poles.c
+       35554   math_trunc.c
+       17821   memory_services.c
      1038448   mixed_width.c
       755610   multiply.c
       831065   narrow_arithmetic.c
-     1249833   normalized_loads.c
-      237063   packed_dispatch.c
+     1247785   normalized_loads.c
+      236615   packed_dispatch.c
       784606   packed_fields.c
       137226   packed_row_window.c
       280619   pointer_table.c
       695805   pointer_walk.c
       210826   poly12_guest.c
-      142677   poly12_native.c
+      142645   poly12_native.c
        36901   poly1_guest.c
-       36858   poly1_native.c
+       36826   poly1_native.c
        57200   poly2_guest.c
-       46839   poly2_native.c
+       46807   poly2_native.c
        87175   poly4_guest.c
-       66112   poly4_native.c
+       66080   poly4_native.c
       151144   poly8_guest.c
-      104485   poly8_native.c
+      104453   poly8_native.c
       285159   popcount.c
       378537   private_spill_join.c
-     1861058   progmem_record_index.c
-     2248914   progmem_walk.c
-      499056   progmem_widen_ldp16.c
-      688648   progmem_widen_ldp32_bytes.c
-      499082   progmem_widen_ldp32_words.c
+     1852866   progmem_record_index.c
+     2243794   progmem_walk.c
+      497504   progmem_widen_ldp16.c
+      687080   progmem_widen_ldp32_bytes.c
+      497530   progmem_widen_ldp32_words.c
       413335   record_field_lookup.c
      1412178   record_scan.c
       138473   record_stride.c
@@ -334,67 +334,67 @@
       323231   shifts.c
      1626323   short_circuit.c
       354586   sieve.c
-      284922   small_memops.c
+      283002   small_memops.c
        67806   spilled_complement.c
       149214   stack_array.c
       241989   stack_base_nested.c
      2376919   stack_frames.c
      6637682   state_machine.c
-     4127809   stdio_scan_float.c
-     4478241   stdio_scan_integer.c
-     2978433   stdio_scan_string.c
+     4127681   stdio_scan_float.c
+     4478113   stdio_scan_integer.c
+     2978305   stdio_scan_string.c
       153690   stdlib_abs.c
-      920780   stdlib_atoi.c
-     5645423   stdlib_atol.c
-    46720909   stdlib_atoll.c
-      214411   stdlib_div.c
+      917900   stdlib_atoi.c
+     5642543   stdlib_atol.c
+    46718029   stdlib_atoll.c
+      209803   stdlib_div.c
       185519   stdlib_labs.c
      1455288   stdlib_ldiv.c
       782733   stdlib_llabs.c
     33636095   stdlib_lldiv.c
-     4303240   stdlib_strtod.c
-     4285960   stdlib_strtof.c
-     6500743   stdlib_strtol.c
-    55173107   stdlib_strtoll.c
-     6572935   stdlib_strtoul.c
-    56468835   stdlib_strtoull.c
+     4299080   stdlib_strtod.c
+     4281800   stdlib_strtof.c
+     6497863   stdlib_strtol.c
+    55170227   stdlib_strtoll.c
+     6570055   stdlib_strtoul.c
+    56465955   stdlib_strtoull.c
      2127176   string_memchr.c
-     4527022   string_memchr_p.c
+     4515246   string_memchr_p.c
     24635949   string_scan.c
      1179176   string_strchr.c
-     2301262   string_strchr_p.c
+     2294478   string_strchr_p.c
      4779461   string_strcspn.c
-     5670556   string_strcspn_p.c
+     5654556   string_strcspn_p.c
      1549509   string_strncmp.c
-     2157018   string_strncmp_p.c
+     2151706   string_strncmp_p.c
       936133   string_strnlen.c
-     1843311   string_strnlen_p.c
+     1838511   string_strnlen_p.c
      4874504   string_strpbrk.c
-     4686514   string_strpbrk_p.c
+     4672754   string_strpbrk_p.c
      1598792   string_strrchr.c
-     3386254   string_strrchr_p.c
+     3376462   string_strrchr_p.c
      6485029   string_strspn.c
-     7745756   string_strspn_p.c
+     7721884   string_strspn_p.c
      1883944   string_strstr.c
-     2123890   string_strstr_p.c
-     3368502   string_strtok.c
-     4374537   string_strtok_p.c
-     3535343   string_strtok_r.c
-     4242889   string_strtok_r_p.c
+     2122674   string_strstr_p.c
+     3368246   string_strtok.c
+     4364681   string_strtok_p.c
+     3535087   string_strtok_r.c
+     4233033   string_strtok_r_p.c
       432399   struct_copy.c
       883159   switch.c
         2744   sys_memcmp.c
-        5036   sys_memcmp_p.c
+        5026   sys_memcmp_p.c
         2333   sys_strcmp.c
-        5528   sys_strcmp_p.c
+        5517   sys_strcmp_p.c
         2059   sys_strlen.c
-        6911   sys_strlen_p.c
+        6901   sys_strlen_p.c
         1976   sys_strncat.c
-        3340   sys_strncat_p.c
+        3330   sys_strncat_p.c
         1866   sys_strncpy.c
-        3380   sys_strncpy_p.c
+        3370   sys_strncpy_p.c
       467740   tail_calls.c
-       52081   text.c
+       52046   text.c
      2942893   tile_cache_render.c
      2095189   tile_cache_render_tilemap.c
        42351   tilesrect.c

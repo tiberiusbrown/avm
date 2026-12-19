@@ -231,12 +231,15 @@ struct harness {
         if(synchronous) quiet();
         freeze_commits=synchronous;
         word(16,uint16_t(ptr)); word(18,uint16_t(ptr>>16)); word(20,uint16_t(value)); word(22,uint16_t(command));
-        if(command==10) word(8,uint16_t(ticks));
+        auto code=command&255;
+        if(code==10) word(8,uint16_t(ticks));
         auto regs=c().data; auto flags=c().data[reg::addr::GPIOR0]; auto sp=c().sp();
+        auto start=c().cycle_count;
         c().pc=uint16_t(sym("sys_audio_impl")); tick();
-        auto t=until([&]{return boundary();});
+        until([&]{return boundary();});
+        auto t=c().cycle_count-start;
         freeze_commits=false;
-        for(unsigned i=2;i<24;++i) if(command!=9 || (i!=16 && i!=17))
+        for(unsigned i=2;i<24;++i) if(code!=9 || (i!=16 && i!=17))
             require(c().data[i]==regs[i],"audio SYS corrupted VM registers/PC/constants");
         require(c().data[28]==regs[28] && c().data[29]==regs[29],"audio SYS corrupted guest SP");
         require(c().data[reg::addr::GPIOR0]==flags,"audio SYS corrupted guest flags");
@@ -252,6 +255,7 @@ struct harness {
         require(c().data[28]==regs[28] && c().data[29]==regs[29],"service corrupted Y");
         require(c().data[reg::addr::GPIOR0]==regs[reg::addr::GPIOR0],"service corrupted guest flags");
         require(c().sp()==sp,"service leaked stack");
+        require(c().data[reg::addr::SREG]&128,"service returned with interrupts disabled");
         return t;
     }
     static uint16_t increment(unsigned note) {
@@ -323,6 +327,44 @@ struct harness {
     }
 };
 void sequence(harness& h) {
+    h.test("zero-tick audio service and reserved audio commands",[&]{
+        constexpr uint32_t song=0x20000, queued=0x21000;
+        h.asset(song,harness::midi_fixture({1,0,0x11,60,31,255,0,1}));
+        h.asset(queued,harness::midi_fixture({1,0,0x11,67,31,255,0,1}));
+        auto inactive=h.elapsed(0);
+        auto play=h.command(0xa500,song);
+        h.elapsed(1);
+        auto music_wait=h.word(music+3);
+        auto tone=h.tone((69u<<16)|(64u<<8)|1u,17,3);
+        auto fade=h.command(16,queued);
+        auto before=h.c().data;
+        auto unchanged=[&] {
+            return std::equal(before.begin()+pending,before.begin()+private_end,h.c().data.begin()+pending);
+        };
+        auto active=h.elapsed(0);
+        require(unchanged(),"zero elapsed changed active music, fade, or tone state");
+        auto status=h.command(0xa509);
+        require(h.word(16)==5 && unchanged(),"zero elapsed changed playback status or audio state");
+
+        auto reserved=[&](unsigned code) {
+            auto cycles=h.command(0xa500|code,song,2);
+            require(unchanged(),"reserved audio command changed audio state");
+            return cycles;
+        };
+        auto hole=reserved(15), above=reserved(21);
+        for(unsigned code=22;code<=255;++code) reserved(code);
+        h.c().data[pending]=1;
+        h.command(255,song,2);
+        require(!h.c().data[pending] && h.word(music+3)==music_wait-1 && h.word(sfx+3)==2 &&
+            h.c().data[musicvolume]==254,"reserved audio command failed to service elapsed time");
+        h.c().data[pending]=2;
+        h.command(9);
+        require(!h.c().data[pending] && h.word(16)==1 && h.c().data[musicvolume]==252,
+            "status read occurred before servicing elapsed time");
+        std::cout<<"zero-tick audio service (idle, active): "<<inactive<<", "<<active<<" cycles\n";
+        std::cout<<"audio SYS cycles (play, status, direct tone, fade, command 15, command 21): "
+            <<play<<", "<<status<<", "<<tone<<", "<<fade<<", "<<hole<<", "<<above<<'\n';
+    });
     h.test("End follows the current music loop setting without restarting playback",[&]{
         std::vector<uint8_t> song{1,0,0x11,0x49,0x04,0x8c,64,2,0,1};
         h.play(song);
@@ -2909,6 +2951,58 @@ void format_fields(char** args) {
     require(output.size()==65535 && std::equal(output.begin(),output.end(),source.begin()),
         "long %S debug output exceeded its precision or changed bytes");
 
+    // Exercise empty draws with cached assets, including a previously active font.
+    h.word(16,0); h.word(18,0);
+    run_sys(0x31); // Clear the font.
+    h.asset(0x32000,{1,8,0xff});
+    h.word(16,0x2000); h.word(18,3);
+    run_sys(0x22); // SET_SPRITE
+    constexpr unsigned empty_draw_pc=0x4fffe, text_address=0x32100;
+    h.asset(text_address,{'A','%','n',0});
+    set_format("A%n");
+    h.word(0x400,0x410); h.word(0x410,0x1234);
+    h.c().data[0x350]=0; // Tile map: one drawable frame.
+    std::fill_n(h.c().data.begin()+0x500,0x400,0x5a);
+    auto empty_draw=[&](uint8_t service, uint16_t arg, uint16_t arg_hi) {
+        h.quiet();
+        h.asset(empty_draw_pc,{0xd7,service,0xc0,0xa5,0x00});
+        h.word(4,uint16_t(empty_draw_pc)); h.c().data[6]=uint8_t(empty_draw_pc>>16);
+        h.word(8,0); h.word(12,service==0x3e ? 1 : 0x400);
+        h.word(16,3); h.word(18,8);
+        h.word(20,arg); h.word(22,arg_hi);
+        h.word(28,0x9ce);
+        h.c().data[reg::addr::GPIOR0]=5;
+        h.c().pc=uint16_t(h.sym("seek_and_dispatch_func")); h.tick();
+        h.until([&]{return h.boundary();});
+        auto regs=h.c().data; auto sp=h.c().sp(); auto start=h.c().cycle_count;
+        h.tick();
+        h.until([&]{return h.boundary();});
+        auto cycles=h.c().cycle_count-start;
+        require(std::equal(regs.begin()+8,regs.begin()+24,h.c().data.begin()+8),
+            "empty draw changed guest registers or the text cursor");
+        require(h.word(28)==0x9ce && h.c().sp()==sp && h.c().data[reg::addr::GPIOR0]==5,
+            "empty draw changed guest flags or stack state");
+        require(std::equal(regs.begin()+0x500,regs.begin()+0x900,h.c().data.begin()+0x500),
+            "empty draw changed the framebuffer");
+        require(h.word(0x410)==0x1234,"text draw without a font executed %n");
+        require(h.word(4)==0 && h.c().data[6]==5,"empty draw resumed at the wrong guest PC");
+        h.tick();
+        h.until([&]{return h.boundary();});
+        require(h.word(16)==0xa5,"empty draw lost the following instruction or its operand");
+        return cycles;
+    };
+    for(uint16_t dims : {0x0100,0x0001,0x0000}) {
+        auto cycles=empty_draw(0x3e,0x350,dims);
+        std::cout<<"empty tilemap ("<<(dims&0xff)<<" columns, "<<(dims>>8)<<" rows): "<<cycles<<" cycles\n";
+    }
+    constexpr std::array text_services{"draw_text","draw_text_P","draw_textfv","draw_textfv_P"};
+    for(uint8_t service=0x33; service<0x33+text_services.size(); ++service) {
+        auto program=service==0x34 || service==0x36;
+        auto cycles=empty_draw(service,program ? uint16_t(text_address) : 0x300,
+            program ? uint16_t(text_address>>16)|0xa500 : 0);
+        std::cout<<text_services[service-0x33]<<" without a font: "<<cycles<<" cycles\n";
+    }
+
     require(minsp>=scratch_end,"format field native stack collided with private workspace");
     std::cout<<"format fields: "<<cases<<" RAM/program width/precision cases passed; native stack "
         <<0xb00-minsp<<" bytes\nlong program strings: text, buffer, and debug cases passed\n";
@@ -3001,6 +3095,48 @@ void hex_fraction(char** args) {
     std::cout<<"hexadecimal fraction: "<<cases<<" byte-pattern/random/case/T checks passed; "
         <<minimum<<".."<<maximum<<" cycles\n";
 }
+// Check the final byte of each pair loop and both directions of overlap.
+// The expected source always comes from a snapshot, even for memmove.
+void ram_copy_and_fill(char** args) {
+    harness h(args);
+    constexpr unsigned base=0x100, end=0x900, src=0x300;
+    constexpr uint8_t copy=0x0f, fill=0x11, move=0x12;
+    auto& ram=h.c().data;
+    auto check=[&](uint8_t service,unsigned dst,unsigned n) {
+        h.quiet();
+        h.asset(0x7000,{0xd7,service,0});
+        h.word(4,0x7000);
+        ram[6]=0;
+        h.c().pc=uint16_t(h.sym("seek_and_dispatch_func"));
+        h.tick();
+        h.until([&]{return h.boundary();});
+        for(unsigned i=base;i<end;++i) ram[i]=uint8_t(i*37+(i>>8));
+        h.word(16,dst);
+        h.word(18,service==fill ? 0xb65a : src);
+        h.word(20,n);
+        ram[reg::addr::GPIOR0]=5;
+        auto expected=ram;
+        if(service==fill) std::fill_n(expected.begin()+dst,n,0x5a);
+        else std::copy_n(ram.begin()+src,n,expected.begin()+dst);
+        h.tick();
+        h.until([&]{return h.boundary();});
+        auto mismatch=std::mismatch(expected.begin()+base,expected.begin()+end,ram.begin()+base);
+        if(mismatch.first!=expected.begin()+end) {
+            std::ostringstream msg;
+            msg<<"RAM SYS "<<unsigned(service)<<" dst="<<dst<<" n="<<n
+               <<" differs at "<<mismatch.first-expected.begin();
+            throw std::runtime_error(msg.str());
+        }
+        require(std::equal(expected.begin()+8,expected.begin()+24,ram.begin()+8) &&
+            ram[reg::addr::GPIOR0]==5,"RAM copy or fill changed registers or flags");
+    };
+    for(unsigned n : {0u,1u,2u,3u,4u,5u,254u,255u,256u,257u,511u,512u,513u}) {
+        check(copy,0x600,n);
+        check(fill,0x600,n);
+        for(unsigned dst : {src-1,src,src+1,src+2,src+n,0x600u}) check(move,dst,n);
+    }
+}
+
 // Runs one flash-string SYS from a fresh harness. The copy engine returns through
 // fx_copy_image_string_return, so that PC gets the chip-select rule that tick()
 // applies at the seek entry: the final transfer must complete before the seek.
@@ -3049,7 +3185,7 @@ void core_isa(char** args) {
     decimal_division(args); cset(args); retired_math(args); format_fields(args);
     sys_bounds(args); float_precision(args); hex_fraction(args);
     phase_alignment(args); idle_continuation(args); idle_sleep_race(args);
-    flash_copy_exits(args); flash_strlen_exits(args);
+    ram_copy_and_fill(args); flash_copy_exits(args); flash_strlen_exits(args);
 }
 void core_audio(char** args) {
     harness h(args); sequence(h); synthesis(h); sentinels(h); rates(h);
@@ -3213,16 +3349,24 @@ void tones(char** args) {
     const std::array<unsigned,5> ram{1200,8,1400,8,tone_repeat};
     for(unsigned i=0;i<ram.size();++i) h.word(0x300+2*i,uint16_t(ram[i]));
     sequence(0x800300,{1500,8,1600,8,tone_repeat});
-    h.command(17,0x800300,1);
-    play(0,0x800300);
+    auto legacy_cycles=h.command(17,0x800300,1);
+    auto flash_cycles=h.command(0xa514,0x800300);
     require(period(1)==1200 && wait(1)==8 && status(1)==0x81,"SRAM sequence did not start");
     require(period(0)==1500 && wait(0)==8 && status(0)==1,"upper flash sequence did not start");
-    h.elapsed(2);
-    require(period(1)==1400 && wait(1)==8,"SRAM sequence did not advance");
-    require(period(0)==1600 && wait(0)==8,"upper flash sequence did not advance");
+    auto before=c.data;
+    auto zero_ticks=h.elapsed(0);
+    require(std::equal(before.begin()+pending,before.begin()+private_end,c.data.begin()+pending),
+        "zero elapsed changed tone mode state");
+    c.data[pending]=2;
+    h.command(15,0x800300,2);
+    require(!c.data[pending] && c.data[tones_mode]==1 && !status(2),"reserved SYS command disturbed tone mode");
+    require(period(1)==1400 && wait(1)==8 && status(1)==0x81,"reserved SYS command did not advance SRAM sequence");
+    require(period(0)==1600 && wait(0)==8 && status(0)==1,"reserved SYS command did not advance upper flash sequence");
     h.elapsed(2);
     require(period(1)==1200 && wait(1)==8,"SRAM sequence did not repeat");
     require(period(0)==1500 && wait(0)==8,"upper flash sequence did not repeat");
+    std::cout<<"zero-tick tone service: "<<zero_ticks<<" cycles\n"
+        <<"audio SYS cycles (legacy SRAM play, upper flash play): "<<legacy_cycles<<", "<<flash_cycles<<'\n';
     ++h.cases;
 
     // A record spans the 23-bit boundary. The last duration has only its high byte set.

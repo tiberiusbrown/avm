@@ -82,7 +82,7 @@ avm_round:
     movw  r16, r26
     mov   r18, r30
 .Lround_done:
-    jmp   ff_cluster_tail_18
+    rjmp  ff_cluster_tail_18
 .Lround_small:
     mov   r26, r19
     andi  r26, 0x7f
@@ -402,7 +402,7 @@ ff_rempio2:
     movw  r18, r24
     pop   r23
     pop   r22
-    jmp   ff_cluster_tail_18
+    rjmp  ff_cluster_tail_18
 native_rempio2_end:
 
 ; avr-libc fma.S convention: retain flt40_t through multiply and add,

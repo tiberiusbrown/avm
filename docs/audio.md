@@ -1656,8 +1656,11 @@ case, every pulse voice on a falling edge with a pending packet, is 373 cycles a
 default gain and 393 at gain 255, below the shortest 1024-cycle sample interval. Over
 the seven game songs the interrupt averages 138 to 161 cycles at 15625 Hz.
 PWM writes complete at 18 cycles at both rates. FX, FX-C and Mini
-firmware is 28,804 bytes, leaving 892 bytes below the 29,696-byte boundary.
-[Tone mode](#tone-mode) accounts for 686 of those bytes.
+firmware is 28,516 bytes, leaving 1,180 bytes below the 29,696-byte boundary.
+The audio command dispatcher uses a 21-entry jump table. Command 15 and
+values above 20 share a return path. All commands first drain pending time
+atomically. With no ticks to process the service returns in 13 cycles,
+including when a fade or a tone sequence is active.
 Independent attenuation adds 44 flash bytes and two SRAM bytes. Preparing a
 four-active-voice packet adds at most 44 cycles (2.75 us at 16 MHz), with no
 additional sample-interrupt work. At 250 packets/s this adds 0.069 percentage

@@ -151,8 +151,7 @@ Disassembly of section .text:
  f4 81                 lsl16.1	r1
  f9 32                 xor	r1, r4
  ed 04 1e              ld8u	r0, [r2-2]
- f1 20                 mov	r4, r0
- f2 21                 add	r4, r1
+ f4 c1                 add3	r4, r0, r1
  04                    mov	r5, r4
  15                    add	r5, r5
  14                    add	r5, r4
@@ -192,11 +191,11 @@ Disassembly of section .text:
  cb fc                 addi.s8	r7, -0x4
  f6 2f                 tst16	r7
  f1 1c                 mov	r3, r4
- d1 ae                 brne8	-0x52 <L1>
+ d1 b0                 brne8	-0x50 <L1>
  f0 30 00              ldsp16	r0, [sp+0x0]
  f4 a8                 inc16	r0
  f0 0c 20              cmpi.s8	r0, 0x20
- d1 9b                 brne8	-0x65 <L0>
+ d1 9d                 brne8	-0x63 <L0>
  a1                    xor	r4, r5
  f0 f0 00              stm16	[0x100], r4
  d7 01                 sys	debug_break

@@ -24,6 +24,7 @@ avm_fixture(interp/isa/cmp_upper.asm KIND ASM SUITE core STARTUP none EXPECTED i
 avm_fixture(interp/isa/cmpi_s8_lower.asm KIND ASM SUITE core STARTUP none EXPECTED interp/isa/cmpi_s8_lower_output.txt)
 avm_fixture(interp/isa/cmpi_s8_upper.asm KIND ASM SUITE core STARTUP none EXPECTED interp/isa/cmpi_s8_upper_output.txt)
 avm_fixture(interp/isa/compact_stack_word.asm KIND ASM SUITE core STARTUP none EXPECT_PASS)
+avm_fixture(interp/isa/add3.asm KIND ASM SUITE core STARTUP none EXPECT_PASS)
 avm_fixture(interp/isa/stack_pair.asm KIND ASM SUITE core STARTUP none EXPECT_PASS)
 avm_fixture(interp/isa/testand.asm KIND ASM SUITE core STARTUP none EXPECT_PASS)
 avm_fixture(interp/isa/cset.asm KIND ASM SUITE core STARTUP none EXPECTED interp/isa/cset_output.txt)

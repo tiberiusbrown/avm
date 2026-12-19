@@ -9,7 +9,7 @@ Disassembly of section .text:
  c5 04 01              ldi16	r5, 0x104
  c4 00 80              ldi16	r4, 0x8000
  50                    stsp16	[sp+0x0], r4
- f0 06 0d 0e           ldi16	r2, 0xe0d
+ f0 06 09 0e           ldi16	r2, 0xe09
  f0 03 00              ldi8	r3, 0x0
 <L0>:
  0b                    mov	r6, r7
@@ -36,17 +36,15 @@ Disassembly of section .text:
  f0 05 00 01           ldi16	r1, 0x100
  f0 06 80 01           ldi16	r2, 0x180
 <L1>:
- f1 20                 mov	r4, r0
- f2 21                 add	r4, r1
+ f4 c1                 add3	r4, r0, r1
  f0 6a 88              ld32	q2, [r4]
- e1 c1 09              call16	sqrtf
- f1 28                 mov	r6, r0
- f2 2a                 add	r6, r2
+ e1 bf 09              call16	sqrtf
+ f4 e2                 add3	r6, r0, r2
  f0 6b 8c              st32	[r6], q2
  f0 08 04              addi.s8	r0, 0x4
  c0 80                 ldi8	r4, 0x80
  f5 04                 cmp	r0, r4
- d1 e6                 brne8	-0x1a <L1>
+ d1 ea                 brne8	-0x16 <L1>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
  f0 6f 02              leave	0x2

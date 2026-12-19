@@ -1205,7 +1205,7 @@ The widening multiply result is the complete 16-bit product.
 
 ## 27. `F4` stack-word, shift, unary, and test page
 
-Valid secondary values are `00-B7`. The `LDSP16` and `STSP16` operands in `00-7F` are restricted to `r4-r7`.
+Valid secondary values are `00-B7` and `C0-FF`. The `LDSP16` and `STSP16` operands in `00-7F` are restricted to `r4-r7`.
 
 | Secondary | Encoding | Instruction | Semantics / `CC` |
 |---:|---|---|---|
@@ -1218,6 +1218,10 @@ Valid secondary values are `00-B7`. The `LDSP16` and `STSP16` operands in `00-7F
 | `A0-A7` | `A0 + rD` | `TST8 rD` | Compare signed/unsigned low byte with zero; replace |
 | `A8-AF` | `A8 + rD` | `INC16 rD` | Add one modulo `2^16`; preserve |
 | `B0-B7` | `B0 + rD` | `DEC16 rD` | Subtract one modulo `2^16`; preserve |
+| `C0-FF` | `11ddaabb` | `ADD3 rD,rA,rB` | Sum modulo 65536, preserve CC |
+
+ADD3 writes r4 through r7 selected by `dd`. Each source is independently
+selected from r0 through r3. Both sources are preserved.
 
 For `TST8`:
 

@@ -25,6 +25,7 @@ ADJSP simm8
 GETSP r0
 SETSP r0
 LEASP r0,32 (cold)
+ADD3 r4,r0,r1
 ADD r4,r5 (upper one-byte)
 ADD r0,r1 (full F2)
 SUB r4,r5 (upper one-byte)

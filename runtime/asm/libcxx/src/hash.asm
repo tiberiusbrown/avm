@@ -11,7 +11,7 @@ SYMBOL TABLE:
 00000000 l    d  .flash._ZNSt3__112_GLOBAL__N_17indicesE	00000000 .flash._ZNSt3__112_GLOBAL__N_17indicesE
 00000000 l    d  .flash._ZNSt3__112_GLOBAL__N_110incrementsE	00000000 .flash._ZNSt3__112_GLOBAL__N_110incrementsE
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text._ZNSt3__112__next_primeEj	000000fc std::__1::__next_prime(unsigned int)
+00000000 g     F .text._ZNSt3__112__next_primeEj	000000fa std::__1::__next_prime(unsigned int)
 
 Disassembly of section .text._ZNSt3__112__next_primeEj:
 
@@ -103,7 +103,7 @@ Disassembly of section .text._ZNSt3__112__next_primeEj:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112__next_primeEj
-		R_AVM_FAR24	.text._ZNSt3__112__next_primeEj+0xdb
+		R_AVM_FAR24	.text._ZNSt3__112__next_primeEj+0xd9
 <L4>:
  f4 b7                 dec16	r7
  f6 2f                 tst16	r7
@@ -114,8 +114,7 @@ Disassembly of section .text._ZNSt3__112__next_primeEj:
 <L5>:
  f2 39                 sub	r1, r1
  c3 d3                 ldi8	r7, 0xd3
- f1 25                 mov	r5, r1
- f2 26                 add	r5, r2
+ f4 d6                 add3	r5, r1, r2
  45                    ld8u	r5, [r5]
  17                    add	r5, r7
  08                    mov	r6, r4
@@ -132,7 +131,7 @@ Disassembly of section .text._ZNSt3__112__next_primeEj:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112__next_primeEj
-		R_AVM_FAR24	.text._ZNSt3__112__next_primeEj+0xdb
+		R_AVM_FAR24	.text._ZNSt3__112__next_primeEj+0xd9
 <L7>:
  f4 a9                 inc16	r1
  09                    mov	r6, r5

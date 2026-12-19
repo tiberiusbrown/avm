@@ -1449,7 +1449,10 @@ Native `r0:r1` are interpreter scratch, so multiply slots do not restore a zero 
 
 ## 13. `F4`: bounded 3-word table C
 
-Bounds: `secondary < 0xB8`.
+Secondaries below `0xB8` use the table. Values `B8-BF` trap.
+ADD3 (`C0-FF`) reads both low-bank operands through Z before writing the
+upper-bank destination. The register indices are independent and the
+instruction takes 55 cycles.
 
 | Secondary | Instruction | Entries | Final cadence |
 |---|---|---:|---:|

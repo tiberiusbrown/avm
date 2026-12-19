@@ -3006,11 +3006,40 @@ f4_decode:
     out  SPDR, ZERO
     nop
     cpi  SECONDARY_OPCODE, 0xB8
-    brsh invalid_secondary
+    brsh add3_entry
     mul  SECONDARY_OPCODE, SECONDARY_MULTIPLIER
     add  r30, r0
     adc  r31, r1
     ijmp
+
+; F4 11ddaabb. Read both lower source words before writing r4+dd.
+; Native status changes are private to the handler.
+add3_entry:
+    cpi   SECONDARY_OPCODE, 0xc0
+    brsh  .Ladd3_valid
+f4_f8_invalid:
+    rjmp  invalid_secondary_instruction_func
+.Ladd3_valid:
+    mov   r30, SECONDARY_OPCODE
+    andi  r30, 3
+    lsl   r30
+    clr   r31
+    ldd   r0, Z+8
+    ldd   r1, Z+9
+    mov   r30, r24
+    lsr   r30
+    andi  r30, 6
+    ldd   r25, Z+8
+    ldd   r26, Z+9
+    add   r0, r25
+    adc   r1, r26
+    swap  r24
+    andi  r24, 3
+    lsl   r24
+    mov   r30, r24
+    std   Z+16, r0
+    std   Z+17, r1
+    rjmp  cluster_tail_18
 
 ; F8 00-2F: CSET.EQ/NE/ULT/UGE/SLT/SGE r0-r7. The primary slot has
 ; captured VM_FLAGS in r25, selected Z in native T, and cleared XH.
@@ -3028,7 +3057,7 @@ f8_cset_decode:
     adc   VM_PCH, ZERO
 
     cpi   SECONDARY_OPCODE, 0x30
-    brsh  invalid_secondary
+    brsh  f4_f8_invalid
     sbrc  SECONDARY_OPCODE, 4
     bst   r25, SREG_C
     sbrc  SECONDARY_OPCODE, 5

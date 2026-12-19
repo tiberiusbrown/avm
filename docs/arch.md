@@ -645,7 +645,7 @@ EE dddWaaa0 off8    store
 | `ddd` bits `7:5` | Data register `rD` or `rS` |
 | `W` bit `4` | `0` byte, `1` word |
 | `aaa` bits `3:1` | Pointer register `rA` |
-| bit `0` | Reserved; MUST be zero |
+| bit `0` | Zero for a memory transfer. One selects LEA.SP only for ED with W=0 |
 | `off8` | Biased displacement byte |
 
 The architectural displacement is:
@@ -743,7 +743,7 @@ trailing count/coefficient data. See Section 35.1.
 | `E4-E7` | `JMPP qN` | 1 | Preserve |
 | `E8-EB` | `CALLP qN` | 1 | Preserve |
 | `EC` | `UDIV16` / `UREM16` / `SDIV16` / `SREM16` | 2 | Preserve |
-| `ED` | `LD8U` / `LD16 rD,[rA+disp]` | 3 | Preserve |
+| `ED` | `LD8U` / `LD16 rD,[rA+disp]` or `LEA.SP rD,rI,u8` | 3 | Preserve |
 | `EE` | `ST8` / `ST16 [rA+disp],rS` | 3 | Preserve |
 | `EF` | `RET` | 1 | Preserve |
 | `F0` | Cold-form page | 2-4 | Instruction-defined |
@@ -1000,6 +1000,11 @@ applicable one-byte or dense upper-pointer encoding first, then use `ED` or
 `EE` with `off8 = 0x20`. The ordinary `P=0` forms in `F0 6C-6D` remain valid
 but are noncanonical when the corresponding `ED` or `EE` encoding is
 available.
+
+`ED ddd0iii1 k` is the indexed address instruction `LEA.SP rD,rI,k`.
+It computes `low16(SP + original(rI) + unsigned8(k))`, preserving CC and SP.
+The offset is unbiased. The destination may be the index. All other odd
+ED or EE specifiers trap before memory access or writeback.
 
 ### 22.6. Stack adjustment and services
 

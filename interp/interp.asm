@@ -2298,6 +2298,35 @@ emit_primary_ld16_cont  primary_ld16_r7_cont, VM_R7L, VM_R7H
 ; the base is captured, so rS == rA is also legal. Architectural VM_FLAGS are
 ; preserved.
 
+; Only the load page with W=0 permits bit zero to select LEA.SP.
+; Capture rI before writing rD, including when rD and rI coincide.
+index_bad:
+    rjmp  invalid_secondary_instruction_func
+index_entry:
+    brts  index_bad
+    sbrc  r25, 4
+    rjmp  index_bad
+    mov   r26, r25
+    andi  r26, 14
+    subi  r26, -8
+    ld    r30, X+
+    ld    r31, X
+    add   r30, VM_SPL
+    adc   r31, VM_SPH
+    nop
+    in    r24, SPDR
+    out   SPDR, ZERO
+    mov   r26, r25
+    swap  r26
+    andi  r26, 14
+    subi  r26, -8
+    add   r30, r24
+    adc   r31, ZERO
+    st    X+, r30
+    st    X, r31
+    delay_3
+    rjmp  cluster_tail_18
+
 displaced_memory_start:
 displaced_memory_entry:
     adc   VM_PCH, ZERO
@@ -2306,10 +2335,9 @@ displaced_memory_entry:
     in    DISPLACED_SPEC, SPDR
     out   SPDR, ZERO             ; begin biased-offset transfer
 
-    ; Bit zero is reserved. Reject malformed specifiers before any architectural
-    ; destination writeback or data-space memory access.
+    ; Odd specifiers select LEA.SP or trap before any data-space access.
     sbrc  DISPLACED_SPEC, 0
-    rjmp  invalid_secondary_instruction_func
+    rjmp  index_entry
 
     ; Decode aaa into X and load the complete original base directly into Z.
     ; aaa is already positioned as twice the architectural register index.

@@ -3181,7 +3181,31 @@ void flash_strlen_exits(char** args) {
     });
     std::cout<<"flash string strlen exits: NUL exits keep chip select until completion\n";
 }
+void audio_continuation(char** args) {
+    harness h(args);
+    for(unsigned command : {5u,9u,15u}) {
+        h.quiet();
+        // The service byte is at the end of a 64 KiB page. If the seek
+        // replays 0x38 it executes CMP r6,r4, clobbering the saved flags.
+        h.asset(0x4fffe,{0xd7,0x38,0xc0,0xa5,0x00});
+        h.word(4,0xfffe); h.c().data[6]=4;
+        h.c().pc=uint16_t(h.sym("seek_and_dispatch_func")); h.tick();
+        h.until([&]{return h.boundary();});
+        h.word(16,128); h.word(20,1); h.word(22,command);
+        h.c().data[reg::addr::GPIOR0]=0x12;
+        auto sp=h.c().sp();
+        h.tick();
+        h.until([&]{return h.boundary();});
+        require(h.word(4)==0 && h.c().data[6]==5,"SYS audio resumed at the wrong guest PC");
+        require(h.c().sp()==sp && h.c().data[reg::addr::GPIOR0]==0x12,
+                "SYS audio changed the native stack or guest flags");
+        h.tick();
+        h.until([&]{return h.boundary();});
+        require(h.word(16)==0xa5,"SYS audio lost the following instruction");
+    }
+}
 void core_isa(char** args) {
+    audio_continuation(args);
     decimal_division(args); cset(args); retired_math(args); format_fields(args);
     sys_bounds(args); float_precision(args); hex_fraction(args);
     phase_alignment(args); idle_continuation(args); idle_sleep_race(args);

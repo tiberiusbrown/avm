@@ -66,11 +66,11 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt3__13pmr28unsynchronized_pool_resourceC2ERKNS0_12pool_optionsEPNS0_15memory_resourceE	0000008b std::__1::pmr::unsynchronized_pool_resource::unsynchronized_pool_resource(std::__1::pmr::pool_options const&, std::__1::pmr::memory_resource*)
 00000000 g     O .rodata._ZTVNSt3__13pmr28unsynchronized_pool_resourceE	00000015 vtable for std::__1::pmr::unsynchronized_pool_resource
 00000000 g     F .text._ZNKSt3__13pmr28unsynchronized_pool_resource7optionsEv	0000000e std::__1::pmr::unsynchronized_pool_resource::options() const
-00000000 g     F .text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv	000000ed std::__1::pmr::unsynchronized_pool_resource::release()
+00000000 g     F .text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv	000000e9 std::__1::pmr::unsynchronized_pool_resource::release()
 00000000 g     F .text._ZNSt3__13pmr28unsynchronized_pool_resource11do_allocateEjj	000001a6 std::__1::pmr::unsynchronized_pool_resource::do_allocate(unsigned int, unsigned int)
 00000000 g     F .text._ZNSt3__13pmr28unsynchronized_pool_resource13do_deallocateEPvjj	000000b8 std::__1::pmr::unsynchronized_pool_resource::do_deallocate(void*, unsigned int, unsigned int)
 00000000 g     F .text._ZNKSt3__13pmr26synchronized_pool_resource11do_is_equalERKNS0_15memory_resourceE	00000004 std::__1::pmr::synchronized_pool_resource::do_is_equal(std::__1::pmr::memory_resource const&) const
-00000000 g     F .text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj	00000125 std::__1::pmr::monotonic_buffer_resource::do_allocate(unsigned int, unsigned int)
+00000000 g     F .text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj	00000122 std::__1::pmr::monotonic_buffer_resource::do_allocate(unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__13pmr25monotonic_buffer_resourceD2Ev	00000067 std::__1::pmr::monotonic_buffer_resource::~monotonic_buffer_resource()
 00000000 g     O .rodata._ZTVNSt3__13pmr25monotonic_buffer_resourceE	00000015 vtable for std::__1::pmr::monotonic_buffer_resource
 00000000  w    F .text.__clang_call_terminate	00000008 .hidden __clang_call_terminate
@@ -494,11 +494,11 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
  f6 2c                 tst16	r4
  f0 02 09              ldi8	r2, 0x9
  f2 4b                 sub	r3, r3
- f4 52                 stsp16	[sp+0x4], r6
+ 5a                    stsp16	[sp+0x0], r6
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv
-		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x49
+		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x47
 <L0>:
  f1 25                 mov	r5, r1
  f7 2e                 ld16	r6, [r5+]
@@ -513,7 +513,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
  ed f8 24              ld16	r7, [r4+4]
  f1 21                 mov	r4, r1
  e9                    callp	q1
- f4 12                 ldsp16	r6, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
  f0 02 09              ldi8	r2, 0x9
  f2 4b                 sub	r3, r3
  ee 1c 25              st16	[r6+5], r0
@@ -522,14 +522,14 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv
-		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x1c
+		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x1b
 <L1>:
  ed bc 27              ld16	r5, [r6+7]
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv
-		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0xe6
+		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0xe2
 <L2>:
  ed 5c 29              ld16	r2, [r6+9]
  f0 0e 01              cmpi.s8	r2, 0x1
@@ -537,11 +537,11 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv
-		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0xc8
+		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0xc5
 <L3>:
  f1 23                 mov	r4, r3
- f0 3a 00              stsp16	[sp+0x0], r2
- 70                    stsp16	[sp+0x2], r4
+ f0 3a 04              stsp16	[sp+0x4], r2
+ f4 58                 stsp16	[sp+0x6], r4
  10                    add	r4, r4
  10                    add	r4, r4
  ed bc 27              ld16	r5, [r6+7]
@@ -556,9 +556,9 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv
-		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0xb0
+		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0xad
 <L4>:
- f4 59                 stsp16	[sp+0x6], r5
+ 75                    stsp16	[sp+0x2], r5
  f1 26                 mov	r5, r2
  f7 2e                 ld16	r6, [r5+]
  4d                    ld8u	r7, [r5]
@@ -574,25 +574,25 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
  e8                    callp	q0
  f0 00 09              ldi8	r0, 0x9
  f2 39                 sub	r1, r1
- f4 19                 ldsp16	r5, [sp+0x6]
+ 35                    ldsp16	r5, [sp+0x2]
  f5 57                 st16	[r5], r3
  f6 2b                 tst16	r3
  f1 23                 mov	r4, r3
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv
-		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x84
+		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x82
 <L5>:
- 30                    ldsp16	r4, [sp+0x2]
+ f4 18                 ldsp16	r4, [sp+0x6]
  f4 ac                 inc16	r4
- f0 32 00              ldsp16	r2, [sp+0x0]
+ f0 32 04              ldsp16	r2, [sp+0x4]
  f5 22                 cmp	r4, r2
- f4 12                 ldsp16	r6, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
  f2 4b                 sub	r3, r3
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv
-		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x67
+		R_AVM_FAR24	.text._ZNSt3__13pmr28unsynchronized_pool_resource7releaseEv+0x65
 <L6>:
  ed 5c 29              ld16	r2, [r6+9]
  ed bc 27              ld16	r5, [r6+7]
@@ -609,7 +609,7 @@ Disassembly of section .text._ZNSt3__13pmr28unsynchronized_pool_resource7release
  c3 01                 ldi8	r7, 0x1
  f1 2a                 mov	r6, r2
  e8                    callp	q0
- f4 10                 ldsp16	r4, [sp+0x4]
+ 20                    ldsp16	r4, [sp+0x0]
  ee 78 27              st16	[r4+7], r3
  d6 08                 adjsp	0x8
  b8                    pop16	r0
@@ -1046,35 +1046,35 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resource11do_alloca
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11e
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11b
 <L3>:
  ed f2 29              ld16	r7, [r1+9]
  f6 2f                 tst16	r7
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x6e
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x6c
 <L4>:
  ed 9e 22              ld16	r4, [r7+2]
  ed 5e 24              ld16	r2, [r7+4]
  f1 02                 mov	r0, r2
- f4 58                 stsp16	[sp+0x6], r4
+ 70                    stsp16	[sp+0x2], r4
  f2 34                 sub	r0, r4
  f5 05                 cmp	r0, r5
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x102
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0xff
 <L5>:
  c0 01                 ldi8	r4, 0x1
  ce 02                 cmpi.s8	r6, 0x2
  fc 66                 cmov.uge	r4, r6
  f4 60                 stsp16	[sp+0x8], r4
- f4 18                 ldsp16	r4, [sp+0x6]
+ 30                    ldsp16	r4, [sp+0x2]
  2c                    sub	r7, r4
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x83
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x81
  ed 92 23              ld16	r4, [r1+3]
  ed 12 27              ld16	r0, [r1+7]
  f1 2c                 mov	r7, r0
@@ -1098,24 +1098,24 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resource11do_alloca
  08                    mov	r6, r4
  f7 30                 ld16	r0, [r6+]
  f5 39                 ld8u	r1, [r6]
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
- f4 59                 stsp16	[sp+0x6], r5
- f4 53                 stsp16	[sp+0x4], r7
+ f0 38 04              stsp16	[sp+0x4], r0
+ f0 39 06              stsp16	[sp+0x6], r1
+ 75                    stsp16	[sp+0x2], r5
+ 5f                    stsp16	[sp+0x0], r7
  f0 00 06              ldi8	r0, 0x6
  f2 39                 sub	r1, r1
- 2a                    ldsp16	r6, [sp+0x0]
- 3f                    ldsp16	r7, [sp+0x2]
+ f4 12                 ldsp16	r6, [sp+0x4]
+ f4 1b                 ldsp16	r7, [sp+0x6]
  f7 63                 add32	q0, q3
  f0 63 00              ldp24	q0, [q0]
  f1 27                 mov	r5, r3
  f0 32 08              ldsp16	r2, [sp+0x8]
  f1 2a                 mov	r6, r2
  e8                    callp	q0
- f0 31 06              ldsp16	r1, [sp+0x6]
+ f0 31 02              ldsp16	r1, [sp+0x2]
  04                    mov	r5, r4
  f2 27                 add	r5, r3
- f4 13                 ldsp16	r7, [sp+0x4]
+ 2f                    ldsp16	r7, [sp+0x0]
  ed de 29              ld16	r6, [r7+9]
  ee da 18              st16	[r5-8], r6
  ee 9a 1a              st16	[r5-6], r4
@@ -1131,7 +1131,7 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resource11do_alloca
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11e
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11b
 <L6>:
  f1 04                 mov	r0, r4
  f4 23                 ldsp16	r7, [sp+0x8]
@@ -1145,13 +1145,13 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resource11do_alloca
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11e
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11b
 <L7>:
  ee fa 1c              st16	[r5-4], r7
  03                    mov	r4, r7
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11e
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x11b
  f2 4e                 sub	r3, r6
  f1 22                 mov	r4, r2
  21                    sub	r4, r5
@@ -1160,14 +1160,14 @@ Disassembly of section .text._ZNSt3__13pmr25monotonic_buffer_resource11do_alloca
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x5f
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x5e
 <L8>:
  f2 40                 sub	r2, r0
  f5 22                 cmp	r4, r2
  d8 04                 bruge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj
-		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x5f
+		R_AVM_FAR24	.text._ZNSt3__13pmr25monotonic_buffer_resource11do_allocateEjj+0x5e
 <L9>:
  ee 9e 24              st16	[r7+4], r4
  d6 0a                 adjsp	0xa

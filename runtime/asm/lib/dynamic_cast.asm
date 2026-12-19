@@ -7,7 +7,7 @@ SYMBOL TABLE:
 00000000 l     F .text.cross_edge	000002ac cross_edge
 00000000 l    d  .text.cross_edge	00000000 .text.cross_edge
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__dynamic_cast	000005e8 __dynamic_cast
+00000000 g     F .text.__dynamic_cast	000005e4 __dynamic_cast
 00000000         *UND*	00000000 vtable for __cxxabiv1::__class_type_info
 00000000         *UND*	00000000 vtable for __cxxabiv1::__si_class_type_info
 00000000         *UND*	00000000 vtable for __cxxabiv1::__vmi_class_type_info
@@ -45,7 +45,7 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L1>:
  c0 06                 ldi8	r4, 0x6
  a5                    xor	r5, r5
@@ -84,7 +84,7 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L4>:
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
@@ -92,7 +92,7 @@ Disassembly of section .text.__dynamic_cast:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x5cf
+		R_AVM_FAR24	.text.__dynamic_cast+0x5cb
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	vtable for __cxxabiv1::__vmi_class_type_info
  f0 01 00              ldi8	r1, 0x0
@@ -102,7 +102,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L5>:
  f0 30 38              ldsp16	r0, [sp+0x38]
  f0 31 3a              ldsp16	r1, [sp+0x3a]
@@ -114,7 +114,7 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L6>:
  f0 30 38              ldsp16	r0, [sp+0x38]
  f0 31 3a              ldsp16	r1, [sp+0x3a]
@@ -149,7 +149,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L9>:
  f0 3e 46              stsp16	[sp+0x46], r6
  f0 3f 48              stsp16	[sp+0x48], r7
@@ -159,7 +159,7 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L10>:
  0b                    mov	r6, r7
  f7 32                 ld16	r2, [r6+]
@@ -170,12 +170,12 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L11>:
  03                    mov	r4, r7
  a5                    xor	r5, r5
- f4 5c                 stsp16	[sp+0x7], r4
- f4 65                 stsp16	[sp+0x9], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f0 04 fa ff           ldi16	r0, 0xfffa
  f0 05 ff ff           ldi16	r1, 0xffff
  f7 61                 add32	q0, q1
@@ -195,17 +195,17 @@ Disassembly of section .text.__dynamic_cast:
  f0 33 3e              ldsp16	r3, [sp+0x3e]
  fb 20                 cmov.eq	r4, r0
  fb 29                 cmov.eq	r5, r1
- f4 1e                 ldsp16	r6, [sp+0x7]
- f4 27                 ldsp16	r7, [sp+0x9]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f7 6b                 add32	q2, q3
  c6 ff ff              ldi16	r6, 0xffff
  af                    xor	r7, r7
- f4 5c                 stsp16	[sp+0x7], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 69 c8              cmp32	q3, q2
  d8 04                 bruge8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L12>:
  c6 fd ff              ldi16	r6, 0xfffd
  c7 ff ff              ldi16	r7, 0xffff
@@ -225,7 +225,7 @@ Disassembly of section .text.__dynamic_cast:
  d2 04                 brult8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L13>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	vtable for __cxxabiv1::__vmi_class_type_info
@@ -262,55 +262,55 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x294
+		R_AVM_FAR24	.text.__dynamic_cast+0x28c
 <L14>:
- f4 1c                 ldsp16	r4, [sp+0x7]
- f4 50                 stsp16	[sp+0x4], r4
+ 20                    ldsp16	r4, [sp+0x0]
+ f4 60                 stsp16	[sp+0x8], r4
  c0 01                 ldi8	r4, 0x1
- f1 48                 stsp8	[sp+0x6], r4
+ f1 58                 stsp8	[sp+0xa], r4
  f0 2c 5b              stsp8	[sp+0x5b], r4
  f4 2c                 ldsp16	r4, [sp+0xb]
  f4 35                 ldsp16	r5, [sp+0xd]
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x409
+		R_AVM_FAR24	.text.__dynamic_cast+0x406
  c1 02                 ldi8	r5, 0x2
  f0 1c 5b              ldsp8u	r4, [sp+0x5b]
  80                    tst8	r4
  d1 04                 brne8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x212
+		R_AVM_FAR24	.text.__dynamic_cast+0x20c
 <L15>:
  f0 3d 36              stsp16	[sp+0x36], r5
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x294
- f4 1c                 ldsp16	r4, [sp+0x7]
- f4 50                 stsp16	[sp+0x4], r4
+		R_AVM_FAR24	.text.__dynamic_cast+0x28c
+ 20                    ldsp16	r4, [sp+0x0]
+ f4 60                 stsp16	[sp+0x8], r4
  f0 32 0b              ldsp16	r2, [sp+0xb]
  f0 33 0d              ldsp16	r3, [sp+0xd]
- f0 3a 00              stsp16	[sp+0x0], r2
- f0 3b 02              stsp16	[sp+0x2], r3
+ f0 3a 04              stsp16	[sp+0x4], r2
+ f0 3b 06              stsp16	[sp+0x6], r3
  c0 01                 ldi8	r4, 0x1
- f1 48                 stsp8	[sp+0x6], r4
+ f1 58                 stsp8	[sp+0xa], r4
  f0 2c 5b              stsp8	[sp+0x5b], r4
  c3 02                 ldi8	r7, 0x2
  f2 69                 mov32	q2, q1
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x44d
+		R_AVM_FAR24	.text.__dynamic_cast+0x44a
  f0 1c 5b              ldsp8u	r4, [sp+0x5b]
  80                    tst8	r4
  d0 04                 breq8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x28f
+		R_AVM_FAR24	.text.__dynamic_cast+0x287
 <L16>:
- f4 1c                 ldsp16	r4, [sp+0x7]
- f4 50                 stsp16	[sp+0x4], r4
+ 20                    ldsp16	r4, [sp+0x0]
+ f4 60                 stsp16	[sp+0x8], r4
  c3 01                 ldi8	r7, 0x1
- f1 4b                 stsp8	[sp+0x6], r7
+ f1 5b                 stsp8	[sp+0xa], r7
  f0 2f 5b              stsp8	[sp+0x5b], r7
  f4 2c                 ldsp16	r4, [sp+0xb]
  f4 35                 ldsp16	r5, [sp+0xd]
@@ -318,59 +318,59 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x44d
+		R_AVM_FAR24	.text.__dynamic_cast+0x44a
 <L17>:
- f4 12                 ldsp16	r6, [sp+0x4]
+ f4 22                 ldsp16	r6, [sp+0x8]
  f0 37 19              ldsp16	r7, [sp+0x19]
  3b                    cmp	r6, r7
  d0 04                 breq8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x3a4
+		R_AVM_FAR24	.text.__dynamic_cast+0x39f
 <L18>:
- f3 5a                 ldsp8u	r6, [sp+0x6]
+ f3 6a                 ldsp8u	r6, [sp+0xa]
  f4 3f                 ldsp16	r7, [sp+0xf]
  9e                    or	r7, r6
  f4 7f                 stsp16	[sp+0xf], r7
- f4 12                 ldsp16	r6, [sp+0x4]
+ f4 22                 ldsp16	r6, [sp+0x8]
  f0 69 80              cmp32	q2, q0
  d0 04                 breq8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x27b
+		R_AVM_FAR24	.text.__dynamic_cast+0x273
 <L19>:
  f0 34 1d              ldsp16	r4, [sp+0x1d]
  38                    cmp	r6, r4
  d1 04                 brne8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x289
+		R_AVM_FAR24	.text.__dynamic_cast+0x281
 <L20>:
  f0 1c 5c              ldsp8u	r4, [sp+0x5c]
  80                    tst8	r4
  d1 04                 brne8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x231
+		R_AVM_FAR24	.text.__dynamic_cast+0x22a
 <L21>:
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x58b
+		R_AVM_FAR24	.text.__dynamic_cast+0x587
  c3 01                 ldi8	r7, 0x1
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x462
+		R_AVM_FAR24	.text.__dynamic_cast+0x45f
  c0 01                 ldi8	r4, 0x1
  f0 3c 36              stsp16	[sp+0x36], r4
  f0 1a 5a              ldsp8u	r2, [sp+0x5a]
  c0 01                 ldi8	r4, 0x1
- f1 48                 stsp8	[sp+0x6], r4
- f4 1c                 ldsp16	r4, [sp+0x7]
- f4 50                 stsp16	[sp+0x4], r4
+ f1 58                 stsp8	[sp+0xa], r4
+ 20                    ldsp16	r4, [sp+0x0]
+ f4 60                 stsp16	[sp+0x8], r4
  f4 2c                 ldsp16	r4, [sp+0xb]
  f4 35                 ldsp16	r5, [sp+0xd]
- 50                    stsp16	[sp+0x0], r4
- 75                    stsp16	[sp+0x2], r5
+ f4 50                 stsp16	[sp+0x4], r4
+ f4 59                 stsp16	[sp+0x6], r5
  f6 2a                 tst16	r2
  f0 33 1f              ldsp16	r3, [sp+0x1f]
  f0 3a 3c              stsp16	[sp+0x3c], r2
@@ -379,12 +379,12 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x2e9
+		R_AVM_FAR24	.text.__dynamic_cast+0x2e4
 <L22>:
  ed a6 20              ld8u	r5, [r3+0]
  f4 b5                 dec16	r5
  95                    zext8	r5
- f0 14 00              leasp	r4, 0x0
+ f0 14 04              leasp	r4, 0x4
  08                    mov	r6, r4
  e3 00 00 00           callf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
@@ -394,7 +394,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L23>:
  f4 ab                 inc16	r3
  f4 b2                 dec16	r2
@@ -402,10 +402,10 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x2b9
+		R_AVM_FAR24	.text.__dynamic_cast+0x2b2
 <L24>:
- 20                    ldsp16	r4, [sp+0x0]
- 35                    ldsp16	r5, [sp+0x2]
+ f4 10                 ldsp16	r4, [sp+0x4]
+ f4 19                 ldsp16	r5, [sp+0x6]
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f0 04 05 06           ldi16	r0, 0x605
@@ -419,7 +419,7 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L25>:
  f0 63 48              ldp24	q1, [q2]
  f0 36 15              ldsp16	r6, [sp+0x15]
@@ -428,7 +428,7 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x390
+		R_AVM_FAR24	.text.__dynamic_cast+0x38b
 <L26>:
  f0 36 21              ldsp16	r6, [sp+0x21]
  f0 37 23              ldsp16	r7, [sp+0x23]
@@ -437,7 +437,7 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x380
+		R_AVM_FAR24	.text.__dynamic_cast+0x37b
 <L27>:
  f0 36 32              ldsp16	r6, [sp+0x32]
  f0 37 34              ldsp16	r7, [sp+0x34]
@@ -445,7 +445,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L28>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -455,7 +455,7 @@ Disassembly of section .text.__dynamic_cast:
  d2 04                 brult8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L29>:
  c2 08                 ldi8	r6, 0x8
  af                    xor	r7, r7
@@ -465,7 +465,7 @@ Disassembly of section .text.__dynamic_cast:
  d2 04                 brult8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L30>:
  f0 3e 1b              stsp16	[sp+0x1b], r6
  fa 9d                 lsr16i	r6, 0xd
@@ -488,7 +488,7 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L31>:
  f0 34 1f              ldsp16	r4, [sp+0x1f]
  f0 35 3c              ldsp16	r5, [sp+0x3c]
@@ -499,44 +499,44 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x3c7
+		R_AVM_FAR24	.text.__dynamic_cast+0x3c2
 <L32>:
  f0 32 3c              ldsp16	r2, [sp+0x3c]
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x590
+		R_AVM_FAR24	.text.__dynamic_cast+0x58c
 <L33>:
  f4 b2                 dec16	r2
  f0 2a 5a              stsp8	[sp+0x5a], r2
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x297
- f4 12                 ldsp16	r6, [sp+0x4]
+		R_AVM_FAR24	.text.__dynamic_cast+0x28f
+ f4 22                 ldsp16	r6, [sp+0x8]
  f0 69 80              cmp32	q2, q0
  d0 04                 breq8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x3b9
+		R_AVM_FAR24	.text.__dynamic_cast+0x3b4
 <L34>:
  f0 34 1d              ldsp16	r4, [sp+0x1d]
  38                    cmp	r6, r4
  d1 04                 brne8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x43e
+		R_AVM_FAR24	.text.__dynamic_cast+0x43b
 <L35>:
  f0 1c 5c              ldsp8u	r4, [sp+0x5c]
  80                    tst8	r4
  d1 04                 brne8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x1ff
+		R_AVM_FAR24	.text.__dynamic_cast+0x1f9
 <L36>:
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x5d6
+		R_AVM_FAR24	.text.__dynamic_cast+0x5d2
  f0 37 44              ldsp16	r7, [sp+0x44]
  f4 af                 inc16	r7
  c6 00 02              ldi16	r6, 0x200
@@ -545,19 +545,19 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L37>:
  f0 36 3c              ldsp16	r6, [sp+0x3c]
  ce 07                 cmpi.s8	r6, 0x7
  d2 04                 brult8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L38>:
  09                    mov	r6, r5
  f4 ae                 inc16	r6
  52                    st8	[r4], r6
- f0 14 00              leasp	r4, 0x0
+ f0 14 04              leasp	r4, 0x4
  08                    mov	r6, r4
  e3 00 00 00           callf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
@@ -567,7 +567,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5dc
+		R_AVM_FAR24	.text.__dynamic_cast+0x5d8
 <L39>:
  f0 1c 5a              ldsp8u	r4, [sp+0x5a]
  f4 ac                 inc16	r4
@@ -577,15 +577,15 @@ Disassembly of section .text.__dynamic_cast:
  11                    add	r4, r5
  a5                    xor	r5, r5
  51                    st8	[r4], r5
- 20                    ldsp16	r4, [sp+0x0]
- 35                    ldsp16	r5, [sp+0x2]
+ f4 10                 ldsp16	r4, [sp+0x4]
+ f4 19                 ldsp16	r5, [sp+0x6]
  f0 32 38              ldsp16	r2, [sp+0x38]
  f0 33 3a              ldsp16	r3, [sp+0x3a]
  f0 69 84              cmp32	q2, q1
  d0 04                 breq8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x444
+		R_AVM_FAR24	.text.__dynamic_cast+0x441
 <L40>:
  f0 37 36              ldsp16	r7, [sp+0x36]
  cf 01                 cmpi.s8	r7, 0x1
@@ -594,43 +594,43 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x253
+		R_AVM_FAR24	.text.__dynamic_cast+0x24b
 <L41>:
  f6 2f                 tst16	r7
  d0 04                 breq8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x44d
+		R_AVM_FAR24	.text.__dynamic_cast+0x44a
 <L42>:
- f3 5a                 ldsp8u	r6, [sp+0x6]
+ f3 6a                 ldsp8u	r6, [sp+0xa]
  f4 7e                 stsp16	[sp+0xf], r6
- f4 12                 ldsp16	r6, [sp+0x4]
+ f4 22                 ldsp16	r6, [sp+0x8]
  f0 3e 19              stsp16	[sp+0x19], r6
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x266
+		R_AVM_FAR24	.text.__dynamic_cast+0x25e
  c3 02                 ldi8	r7, 0x2
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x462
+		R_AVM_FAR24	.text.__dynamic_cast+0x45f
  f0 30 46              ldsp16	r0, [sp+0x46]
  f0 31 48              ldsp16	r1, [sp+0x48]
  f0 37 36              ldsp16	r7, [sp+0x36]
- f4 12                 ldsp16	r6, [sp+0x4]
+ f4 22                 ldsp16	r6, [sp+0x8]
  f0 69 80              cmp32	q2, q0
  d0 04                 breq8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x56e
+		R_AVM_FAR24	.text.__dynamic_cast+0x56a
 <L43>:
  f0 34 1d              ldsp16	r4, [sp+0x1d]
  38                    cmp	r6, r4
  d0 04                 breq8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x56e
+		R_AVM_FAR24	.text.__dynamic_cast+0x56a
 <L44>:
- f3 58                 ldsp8u	r4, [sp+0x6]
+ f3 68                 ldsp8u	r4, [sp+0xa]
  f0 35 40              ldsp16	r5, [sp+0x40]
  94                    or	r5, r4
  f0 3d 40              stsp16	[sp+0x40], r5
@@ -640,7 +640,7 @@ Disassembly of section .text.__dynamic_cast:
  f0 39 3c              stsp16	[sp+0x3c], r1
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x494
+		R_AVM_FAR24	.text.__dynamic_cast+0x491
  c0 01                 ldi8	r4, 0x1
  f0 35 42              ldsp16	r5, [sp+0x42]
  39                    cmp	r6, r5
@@ -654,12 +654,12 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x571
+		R_AVM_FAR24	.text.__dynamic_cast+0x56d
 <L45>:
  c0 01                 ldi8	r4, 0x1
  f0 3c 2e              stsp16	[sp+0x2e], r4
  f0 2c 2b              stsp8	[sp+0x2b], r4
- f4 1c                 ldsp16	r4, [sp+0x7]
+ 20                    ldsp16	r4, [sp+0x0]
  f0 3c 29              stsp16	[sp+0x29], r4
  f4 2c                 ldsp16	r4, [sp+0xb]
  f4 35                 ldsp16	r5, [sp+0xd]
@@ -671,7 +671,7 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x4e9
+		R_AVM_FAR24	.text.__dynamic_cast+0x4e5
 <L46>:
  f1 02                 mov	r0, r2
  f1 70                 zext8	r0
@@ -689,7 +689,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L47>:
  f4 a9                 inc16	r1
  f4 b0                 dec16	r0
@@ -697,7 +697,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x4be
+		R_AVM_FAR24	.text.__dynamic_cast+0x4ba
 <L48>:
  f0 34 25              ldsp16	r4, [sp+0x25]
  f0 35 27              ldsp16	r5, [sp+0x27]
@@ -708,7 +708,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x487
+		R_AVM_FAR24	.text.__dynamic_cast+0x484
 <L49>:
  c1 01                 ldi8	r5, 0x1
  f0 2d 2b              stsp8	[sp+0x2b], r5
@@ -719,7 +719,7 @@ Disassembly of section .text.__dynamic_cast:
  d2 04                 brult8	0x4 <L50>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x544
+		R_AVM_FAR24	.text.__dynamic_cast+0x540
 <L50>:
  f0 3e 1b              stsp16	[sp+0x1b], r6
  f0 30 1f              ldsp16	r0, [sp+0x1f]
@@ -737,7 +737,7 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L51>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x57f
+		R_AVM_FAR24	.text.__dynamic_cast+0x57b
 <L51>:
  f4 a8                 inc16	r0
  f4 ab                 inc16	r3
@@ -745,7 +745,7 @@ Disassembly of section .text.__dynamic_cast:
  d8 04                 bruge8	0x4 <L52>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x513
+		R_AVM_FAR24	.text.__dynamic_cast+0x50f
 <L52>:
  f0 1c 2b              ldsp8u	r4, [sp+0x2b]
  80                    tst8	r4
@@ -754,7 +754,7 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L53>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x487
+		R_AVM_FAR24	.text.__dynamic_cast+0x484
 <L53>:
  f0 34 30              ldsp16	r4, [sp+0x30]
  90                    zext8	r4
@@ -762,13 +762,13 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L54>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x47a
+		R_AVM_FAR24	.text.__dynamic_cast+0x477
 <L54>:
  80                    tst8	r4
  d0 04                 breq8	0x4 <L55>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x487
+		R_AVM_FAR24	.text.__dynamic_cast+0x484
 <L55>:
  f0 3d 30              stsp16	[sp+0x30], r5
  f0 3e 42              stsp16	[sp+0x42], r6
@@ -779,31 +779,31 @@ Disassembly of section .text.__dynamic_cast:
  d2 04                 brult8	0x4 <L56>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x494
+		R_AVM_FAR24	.text.__dynamic_cast+0x491
 <L56>:
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x571
+		R_AVM_FAR24	.text.__dynamic_cast+0x56d
  f0 3f 36              stsp16	[sp+0x36], r7
  f0 1c 5c              ldsp8u	r4, [sp+0x5c]
  80                    tst8	r4
  d1 04                 brne8	0x4 <L57>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x1e2
+		R_AVM_FAR24	.text.__dynamic_cast+0x1dd
 <L57>:
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x590
+		R_AVM_FAR24	.text.__dynamic_cast+0x58c
  cc 01                 cmpi.s8	r4, 0x1
  d0 04                 breq8	0x4 <L58>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L58>:
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x59a
+		R_AVM_FAR24	.text.__dynamic_cast+0x596
  c0 01                 ldi8	r4, 0x1
  f0 3c 36              stsp16	[sp+0x36], r4
  f0 34 2e              ldsp16	r4, [sp+0x2e]
@@ -811,7 +811,7 @@ Disassembly of section .text.__dynamic_cast:
  d1 04                 brne8	0x4 <L59>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5e4
+		R_AVM_FAR24	.text.__dynamic_cast+0x5e0
 <L59>:
  f0 34 30              ldsp16	r4, [sp+0x30]
  90                    zext8	r4
@@ -819,33 +819,33 @@ Disassembly of section .text.__dynamic_cast:
  d0 04                 breq8	0x4 <L60>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5ad
+		R_AVM_FAR24	.text.__dynamic_cast+0x5a9
 <L60>:
  f0 34 42              ldsp16	r4, [sp+0x42]
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x5cf
+		R_AVM_FAR24	.text.__dynamic_cast+0x5cb
  a0                    xor	r4, r4
  f0 35 40              ldsp16	r5, [sp+0x40]
  85                    tst8	r5
  d1 04                 brne8	0x4 <L61>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5cf
+		R_AVM_FAR24	.text.__dynamic_cast+0x5cb
 <L61>:
  f0 35 36              ldsp16	r5, [sp+0x36]
  cd 01                 cmpi.s8	r5, 0x1
  d0 04                 breq8	0x4 <L62>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5cf
+		R_AVM_FAR24	.text.__dynamic_cast+0x5cb
 <L62>:
  f4 3d                 ldsp16	r5, [sp+0xf]
  85                    tst8	r5
  d1 04                 brne8	0x4 <L63>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x5cf
+		R_AVM_FAR24	.text.__dynamic_cast+0x5cb
 <L63>:
  f0 34 19              ldsp16	r4, [sp+0x19]
  d6 5d                 adjsp	0x5d
@@ -857,12 +857,12 @@ Disassembly of section .text.__dynamic_cast:
  c0 02                 ldi8	r4, 0x2
  e2 00 00 00           jmpf	__dynamic_cast
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__dynamic_cast+0x58d
+		R_AVM_FAR24	.text.__dynamic_cast+0x589
  cc 01                 cmpi.s8	r4, 0x1
  d1 04                 brne8	0x4 <L64>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__dynamic_cast
-		R_AVM_FAR24	.text.__dynamic_cast+0x590
+		R_AVM_FAR24	.text.__dynamic_cast+0x58c
 <L64>:
  e3 00 00 00           callf	__dynamic_cast
 		R_AVM_RELAX	*ABS*

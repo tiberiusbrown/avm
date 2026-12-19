@@ -7,17 +7,17 @@ SYMBOL TABLE:
 00000000 l     F .text.avm_gamma_reflection_small	00000142 avm_gamma_reflection_small
 00000000 l     F .text.avm_gamma_positive_small	000000df avm_gamma_positive_small
 00000000 l     F .text.avm_lgamma_stirling	00000096 avm_lgamma_stirling
-00000000 l     F .text.avm_lgamma_reflection_large	000000b5 avm_lgamma_reflection_large
+00000000 l     F .text.avm_lgamma_reflection_large	000000b3 avm_lgamma_reflection_large
 00000000 l    d  .text.avm_gamma_positive_small	00000000 .text.avm_gamma_positive_small
 00000000 l    d  .text.avm_lgamma_stirling	00000000 .text.avm_lgamma_stirling
 00000000 l    d  .text.avm_gamma_reflection_small	00000000 .text.avm_gamma_reflection_small
 00000000 l    d  .text.avm_lgamma_reflection_large	00000000 .text.avm_lgamma_reflection_large
 00000000 l    d  .text.tgammaf	00000000 .text.tgammaf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.lgammaf	0000019d lgammaf
+00000000 g     F .text.lgammaf	00000196 lgammaf
 00000000         *UND*	00000000 __avm_errno
 00000000         *UND*	00000000 logf
-00000000 g     F .text.tgammaf	000001d8 tgammaf
+00000000 g     F .text.tgammaf	000001d6 tgammaf
 00000000         *UND*	00000000 __avm_expf_noerrno
 
 Disassembly of section .text.lgammaf:
@@ -109,7 +109,7 @@ Disassembly of section .text.lgammaf:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	lgammaf
-		R_AVM_FAR24	.text.lgammaf+0x149
+		R_AVM_FAR24	.text.lgammaf+0x143
 <L6>:
  e2 00 00 00           jmpf	lgammaf
 		R_AVM_RELAX	*ABS*
@@ -152,8 +152,8 @@ Disassembly of section .text.lgammaf:
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
- 7a                    stsp16	[sp+0x2], r6
- f4 53                 stsp16	[sp+0x4], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  ff 14                 fcmp
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L9>
@@ -161,38 +161,38 @@ Disassembly of section .text.lgammaf:
  e2 00 00 00           jmpf	lgammaf
 		R_AVM_FAR24	.text.lgammaf+0x44
 <L9>:
- 3a                    ldsp16	r6, [sp+0x2]
- f4 13                 ldsp16	r7, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 01                 fsub
- 70                    stsp16	[sp+0x2], r4
- f4 51                 stsp16	[sp+0x4], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  aa                    xor	r6, r6
  c7 00 3f              ldi16	r7, 0x3f00
  ff 14                 fcmp
- 5a                    stsp16	[sp+0x0], r6
+ f4 52                 stsp16	[sp+0x4], r6
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
- 3a                    ldsp16	r6, [sp+0x2]
- f4 13                 ldsp16	r7, [sp+0x4]
- ff 01                 fsub
  2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
+ ff 01                 fsub
+ f4 12                 ldsp16	r6, [sp+0x4]
  ce 01                 cmpi.s8	r6, 0x1
- 3a                    ldsp16	r6, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
  fd 74                 cmov.sge	r6, r4
  fd 7d                 cmov.sge	r7, r5
  02                    mov	r4, r6
  07                    mov	r5, r7
  ff 02                 fmul
  ff 15 06 b5 c0 19 bb 03 34 d6 3c 72 54 43 be 5a ce 4f 3f 33 8d d2 bf 00 00 80 3f      fpoly	6, -0.00234608096, 0.026147848, -0.190751821, 0.811742424, -1.64493406, 1.0
- 70                    stsp16	[sp+0x2], r4
- f4 51                 stsp16	[sp+0x4], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  02                    mov	r4, r6
  07                    mov	r5, r7
- 3a                    ldsp16	r6, [sp+0x2]
- f4 13                 ldsp16	r7, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 02                 fmul
- 70                    stsp16	[sp+0x2], r4
- f4 51                 stsp16	[sp+0x4], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  aa                    xor	r6, r6
  c7 e0 c0              ldi16	r7, 0xc0e0
  f2 68                 mov32	q2, q0
@@ -202,10 +202,10 @@ Disassembly of section .text.lgammaf:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	lgammaf
-		R_AVM_FAR24	.text.lgammaf+0x192
+		R_AVM_FAR24	.text.lgammaf+0x18c
 <L10>:
- 3a                    ldsp16	r6, [sp+0x2]
- f4 13                 ldsp16	r7, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  e3 00 00 00           callf	lgammaf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.avm_gamma_reflection_small
@@ -222,7 +222,7 @@ Disassembly of section .text.lgammaf:
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	lgammaf
-		R_AVM_FAR24	.text.lgammaf+0x163
+		R_AVM_FAR24	.text.lgammaf+0x15d
 <L11>:
  e3 00 00 00           callf	lgammaf
 		R_AVM_RELAX	*ABS*
@@ -263,8 +263,8 @@ Disassembly of section .text.lgammaf:
  e2 00 00 00           jmpf	lgammaf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.lgammaf+0xad
- 3a                    ldsp16	r6, [sp+0x2]
- f4 13                 ldsp16	r7, [sp+0x4]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  e3 00 00 00           callf	lgammaf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.avm_lgamma_reflection_large
@@ -611,8 +611,8 @@ Disassembly of section .text.avm_lgamma_reflection_large:
  b1                    push16	r1
  b0                    push16	r0
  d6 f0                 adjsp	-0x10
- f4 72                 stsp16	[sp+0xc], r6
- f4 7b                 stsp16	[sp+0xe], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  aa                    xor	r6, r6
  c7 80 3f              ldi16	r7, 0x3f80
  ff 00                 fadd
@@ -621,29 +621,29 @@ Disassembly of section .text.avm_lgamma_reflection_large:
  07                    mov	r5, r7
  f2 6a                 mov32	q3, q0
  ff 03                 fdiv
- f4 60                 stsp16	[sp+0x8], r4
- f4 69                 stsp16	[sp+0xa], r5
+ f4 70                 stsp16	[sp+0xc], r4
+ f4 79                 stsp16	[sp+0xe], r5
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 02                 fmul
  f2 66                 mov32	q1, q2
- f4 30                 ldsp16	r4, [sp+0xc]
- f4 39                 ldsp16	r5, [sp+0xe]
- e3 00 00 00           callf	avm_lgamma_reflection_large
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	logf
- f4 70                 stsp16	[sp+0xc], r4
- f4 79                 stsp16	[sp+0xe], r5
- f2 69                 mov32	q2, q1
- ff 15 03 01 0d 50 3a 61 0b 36 bb ab aa aa 3d  fpoly	3, 7.93650805E-4, -0.00277777785, 0.0833333358
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
- f2 68                 mov32	q2, q0
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  e3 00 00 00           callf	avm_lgamma_reflection_large
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	logf
  50                    stsp16	[sp+0x0], r4
  75                    stsp16	[sp+0x2], r5
+ f2 69                 mov32	q2, q1
+ ff 15 03 01 0d 50 3a 61 0b 36 bb ab aa aa 3d  fpoly	3, 7.93650805E-4, -0.00277777785, 0.0833333358
+ f4 60                 stsp16	[sp+0x8], r4
+ f4 69                 stsp16	[sp+0xa], r5
+ f2 68                 mov32	q2, q0
+ e3 00 00 00           callf	avm_lgamma_reflection_large
+		R_AVM_RELAX	*ABS*
+		R_AVM_FAR24	logf
+ f4 50                 stsp16	[sp+0x4], r4
+ f4 59                 stsp16	[sp+0x6], r5
  aa                    xor	r6, r6
  c7 00 bf              ldi16	r7, 0xbf00
  f2 68                 mov32	q2, q0
@@ -656,11 +656,11 @@ Disassembly of section .text.avm_lgamma_reflection_large:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_lgamma_reflection_large
-		R_AVM_FAR24	.text.avm_lgamma_reflection_large+0x72
+		R_AVM_FAR24	.text.avm_lgamma_reflection_large+0x70
 <L0>:
  f2 69                 mov32	q2, q1
- 2a                    ldsp16	r6, [sp+0x0]
- 3f                    ldsp16	r7, [sp+0x2]
+ f4 12                 ldsp16	r6, [sp+0x4]
+ f4 1b                 ldsp16	r7, [sp+0x6]
  ff 02                 fmul
  f2 6a                 mov32	q3, q0
  ff 01                 fsub
@@ -669,8 +669,8 @@ Disassembly of section .text.avm_lgamma_reflection_large:
 		R_AVM_FAR24	.text.avm_lgamma_reflection_large+0x86
  aa                    xor	r6, r6
  c7 80 bf              ldi16	r7, 0xbf80
- 20                    ldsp16	r4, [sp+0x0]
- 35                    ldsp16	r5, [sp+0x2]
+ f4 10                 ldsp16	r4, [sp+0x4]
+ f4 19                 ldsp16	r5, [sp+0x6]
  ff 00                 fadd
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -680,10 +680,10 @@ Disassembly of section .text.avm_lgamma_reflection_large:
  c7 00 bf              ldi16	r7, 0xbf00
  ff 00                 fadd
  f2 62                 mov32	q0, q2
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
- f4 12                 ldsp16	r6, [sp+0x4]
- f4 1b                 ldsp16	r7, [sp+0x6]
+ f4 30                 ldsp16	r4, [sp+0xc]
+ f4 39                 ldsp16	r5, [sp+0xe]
+ f4 22                 ldsp16	r6, [sp+0x8]
+ f4 2b                 ldsp16	r7, [sp+0xa]
  ff 02                 fmul
  f2 66                 mov32	q1, q2
  c6 8e 3f              ldi16	r6, 0x3f8e
@@ -696,8 +696,8 @@ Disassembly of section .text.avm_lgamma_reflection_large:
  ff 00                 fadd
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 30                 ldsp16	r4, [sp+0xc]
- f4 39                 ldsp16	r5, [sp+0xe]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 06                 fneg	q2
  ff 01                 fsub
  d6 10                 adjsp	0x10
@@ -732,14 +732,14 @@ Disassembly of section .text.tgammaf:
  ff 00                 fadd
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
  f2 30                 sub	r0, r0
  f0 05 80 7f           ldi16	r1, 0x7f80
  f0 69 80              cmp32	q2, q0
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tgammaf
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
 <L1>:
  f2 30                 sub	r0, r0
  f0 05 80 ff           ldi16	r1, 0xff80
@@ -756,7 +756,7 @@ Disassembly of section .text.tgammaf:
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
  f0 69 c0              cmp32	q3, q0
@@ -789,14 +789,14 @@ Disassembly of section .text.tgammaf:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tgammaf
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
 <L5>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -805,7 +805,7 @@ Disassembly of section .text.tgammaf:
  06                    mov	r5, r6
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
  f0 69 80              cmp32	q2, q0
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
@@ -820,14 +820,14 @@ Disassembly of section .text.tgammaf:
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tgammaf
-		R_AVM_FAR24	.text.tgammaf+0x182
+		R_AVM_FAR24	.text.tgammaf+0x180
 <L7>:
  e3 00 00 00           callf	tgammaf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.avm_gamma_positive_small
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
  f2 30                 sub	r0, r0
  f0 05 00 4b           ldi16	r1, 0x4b00
  f0 69 c0              cmp32	q3, q0
@@ -836,13 +836,13 @@ Disassembly of section .text.tgammaf:
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_FAR24	.text.tgammaf+0x44
 <L8>:
- f4 60                 stsp16	[sp+0x8], r4
- f4 69                 stsp16	[sp+0xa], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 66                 mov32	q1, q2
  ff 05                 fneg	q1
  f2 69                 mov32	q2, q1
  ff 13                 ftou32
- f4 50                 stsp16	[sp+0x4], r4
+ f4 60                 stsp16	[sp+0x8], r4
  ff 11                 u32tof
  f2 62                 mov32	q0, q2
  f2 69                 mov32	q2, q1
@@ -854,15 +854,15 @@ Disassembly of section .text.tgammaf:
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_FAR24	.text.tgammaf+0x44
 <L9>:
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 38 04              stsp16	[sp+0x4], r0
+ f0 39 06              stsp16	[sp+0x6], r1
  aa                    xor	r6, r6
  c7 2c c2              ldi16	r7, 0xc22c
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 14                 fcmp
  c4 ff ff              ldi16	r4, 0xffff
- f0 30 04              ldsp16	r0, [sp+0x4]
+ f0 30 08              ldsp16	r0, [sp+0x8]
  f9 82                 xor	r4, r0
  fa 3f                 lsl16i	r4, 0xf
  04                    mov	r5, r4
@@ -873,22 +873,22 @@ Disassembly of section .text.tgammaf:
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_FAR24	.text.tgammaf+0x8c
 <L10>:
- f4 59                 stsp16	[sp+0x6], r5
+ f4 69                 stsp16	[sp+0xa], r5
  f2 61                 mov32	q0, q1
  f2 68                 mov32	q2, q0
- 2a                    ldsp16	r6, [sp+0x0]
- 3f                    ldsp16	r7, [sp+0x2]
+ f4 12                 ldsp16	r6, [sp+0x4]
+ f4 1b                 ldsp16	r7, [sp+0x6]
  ff 01                 fsub
  f2 66                 mov32	q1, q2
  aa                    xor	r6, r6
  c7 00 3f              ldi16	r7, 0x3f00
  ff 14                 fcmp
- 5a                    stsp16	[sp+0x0], r6
+ f4 52                 stsp16	[sp+0x4], r6
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  f2 6b                 mov32	q3, q1
  ff 01                 fsub
- 2a                    ldsp16	r6, [sp+0x0]
+ f4 12                 ldsp16	r6, [sp+0x4]
  ce 01                 cmpi.s8	r6, 0x1
  fd 54                 cmov.sge	r2, r4
  fd 5d                 cmov.sge	r3, r5
@@ -903,15 +903,15 @@ Disassembly of section .text.tgammaf:
  f2 66                 mov32	q1, q2
  aa                    xor	r6, r6
  c7 e0 c0              ldi16	r7, 0xc0e0
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 14                 fcmp
  f2 68                 mov32	q2, q0
  ce 01                 cmpi.s8	r6, 0x1
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tgammaf
-		R_AVM_FAR24	.text.tgammaf+0x1b8
+		R_AVM_FAR24	.text.tgammaf+0x1b6
 <L11>:
  f2 6b                 mov32	q3, q1
  e3 00 00 00           callf	tgammaf
@@ -919,14 +919,14 @@ Disassembly of section .text.tgammaf:
 		R_AVM_FAR24	.text.avm_gamma_reflection_small
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tgammaf+0x1d1
+		R_AVM_FAR24	.text.tgammaf+0x1cf
  c6 10 29              ldi16	r6, 0x2910
  c7 0c 42              ldi16	r7, 0x420c
  f0 69 0c              cmp32	q0, q3
  d2 04                 brult8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tgammaf
-		R_AVM_FAR24	.text.tgammaf+0x1a7
+		R_AVM_FAR24	.text.tgammaf+0x1a5
 <L12>:
  e3 00 00 00           callf	tgammaf
 		R_AVM_RELAX	*ABS*
@@ -942,7 +942,7 @@ Disassembly of section .text.tgammaf:
  d0 04                 breq8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tgammaf
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af
 <L13>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
@@ -967,13 +967,13 @@ Disassembly of section .text.tgammaf:
  d8 04                 bruge8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tgammaf
-		R_AVM_FAR24	.text.tgammaf+0x1d1
+		R_AVM_FAR24	.text.tgammaf+0x1cf
 <L14>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
- f4 1b                 ldsp16	r7, [sp+0x6]
+ f4 2b                 ldsp16	r7, [sp+0xa]
  97                    or	r5, r7
  e2 00 00 00           jmpf	tgammaf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tgammaf+0x1b1
+		R_AVM_FAR24	.text.tgammaf+0x1af

@@ -19,7 +19,7 @@ SYMBOL TABLE:
 00000000         *UND*	00000000 operator delete(void*, unsigned int)
 00000000  w    F .text._ZNSt3__18valarrayIjE6resizeEjj	0000006c std::__1::valarray<unsigned int>::resize(unsigned int, unsigned int)
 00000000 g     F .text._ZNSt3__16gslice6__initEj	0000009f std::__1::gslice::__init(unsigned int)
-00000000 g     F .text._ZNSt3__16gslice18__avm_init_indicesEj	0000007e std::__1::gslice::__avm_init_indices(unsigned int)
+00000000 g     F .text._ZNSt3__16gslice18__avm_init_indicesEj	0000007d std::__1::gslice::__avm_init_indices(unsigned int)
 00000000         *UND*	00000000 __cxa_allocate_exception
 00000000         *UND*	00000000 std::bad_array_new_length::bad_array_new_length()
 00000000         *UND*	00000000 std::bad_array_new_length::~bad_array_new_length()
@@ -310,38 +310,38 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
  b1                    push16	r1
  b0                    push16	r0
  d6 f2                 adjsp	-0xe
- f4 61                 stsp16	[sp+0x8], r5
+ 55                    stsp16	[sp+0x0], r5
  ed b8 28              ld16	r5, [r4+8]
  ed f8 2a              ld16	r7, [r4+10]
- f4 59                 stsp16	[sp+0x6], r5
+ f4 69                 stsp16	[sp+0xa], r5
  0b                    mov	r6, r7
  3d                    cmp	r7, r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16gslice18__avm_init_indicesEj
-		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x77
+		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x76
 <L0>:
  29                    sub	r6, r5
  f4 96                 asr16.1	r6
- f4 52                 stsp16	[sp+0x4], r6
+ f4 62                 stsp16	[sp+0x8], r6
  f2 42                 sub	r2, r2
  ed 38 24              ld16	r1, [r4+4]
  6c                    ld16	r7, [r4]
  ed 98 22              ld16	r4, [r4+2]
- 70                    stsp16	[sp+0x2], r4
+ f4 58                 stsp16	[sp+0x6], r4
  23                    sub	r4, r7
  f4 94                 asr16.1	r4
- 50                    stsp16	[sp+0x0], r4
- f4 73                 stsp16	[sp+0xc], r7
- 30                    ldsp16	r4, [sp+0x2]
+ f4 50                 stsp16	[sp+0x4], r4
+ 7f                    stsp16	[sp+0x2], r7
+ f4 18                 ldsp16	r4, [sp+0x6]
  33                    cmp	r4, r7
- f4 21                 ldsp16	r5, [sp+0x8]
- f0 33 00              ldsp16	r3, [sp+0x0]
- f0 3a 0a              stsp16	[sp+0xa], r2
+ 25                    ldsp16	r5, [sp+0x0]
+ f0 33 04              ldsp16	r3, [sp+0x4]
+ f0 3a 0c              stsp16	[sp+0xc], r2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16gslice18__avm_init_indicesEj
-		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x61
+		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x60
 <L1>:
  f4 b3                 dec16	r3
  f1 23                 mov	r4, r3
@@ -360,20 +360,20 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
  14                    add	r5, r4
  f6 2b                 tst16	r3
  f1 17                 mov	r2, r7
- f4 33                 ldsp16	r7, [sp+0xc]
+ 3f                    ldsp16	r7, [sp+0x2]
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16gslice18__avm_init_indicesEj
 		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x3d
 <L2>:
- f0 32 0a              ldsp16	r2, [sp+0xa]
+ f0 32 0c              ldsp16	r2, [sp+0xc]
  f1 22                 mov	r4, r2
  10                    add	r4, r4
- f4 1a                 ldsp16	r6, [sp+0x6]
+ f4 2a                 ldsp16	r6, [sp+0xa]
  12                    add	r4, r6
  71                    st16	[r4], r5
  f4 aa                 inc16	r2
- f4 10                 ldsp16	r4, [sp+0x4]
+ f4 20                 ldsp16	r4, [sp+0x8]
  f5 14                 cmp	r2, r4
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*

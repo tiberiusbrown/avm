@@ -1,6 +1,6 @@
 {
-  "compiler_sha256": "4b95f15863ab9a2da07e67effac1c6fb10c8ae364fc614da499687d1e7e88eae",
-  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git c4c459e384c3418c9c88ea6454c2232c17f8ce01)",
+  "compiler_sha256": "10dec07d478f36376cbba48495b93fef2219d738889fc56e304468beeb761a70",
+  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git ee34cb8f1f94596ec785ac2031674759ad079a04)",
   "configuration": "RelWithDebInfo",
   "interpreter_sha256": "99bf1ed2f62d17e79fe21734501d1e6d8efe97022fe7d09dcc0664583558e547",
   "optimization": "-O2",
@@ -51,6 +51,7 @@
     "codegen/c/multiply.c": "0e89ea65ad88a0de9e098b9ab0607426ebb811e2d61cb9dfa552c618741b599a",
     "codegen/c/narrow_arithmetic.c": "1771798d0cbe1c97f26d7ad65735ce41737d5682ba7f455867cbbaa5ed3a076f",
     "codegen/c/normalized_loads.c": "2f8ef033b45411f9395df84614b9b9226842687c7fd8297b1909e2a8226c276a",
+    "codegen/c/packed_dispatch.c": "160130c8beca89b7d6f44eba305a5b09af473d6cd0a94d42aa9dfc6d78a136c5",
     "codegen/c/packed_fields.c": "b27b308b55fa2e4b28df0844c5ddf705c0c9a984dd53d4c874f7c4b17b28fd40",
     "codegen/c/packed_row_window.c": "6a0a6d06d018738ec7f747885429eb420092687e51b26880f724b2abb078f257",
     "codegen/c/pointer_table.c": "927de0fca09fce93c3910175e470c325770dd8fb4bb26e77eb58f408528b5d05",

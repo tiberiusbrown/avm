@@ -4,11 +4,7 @@ div_pow2.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 ec                 adjsp	-0x14
+ f0 6e 14              enter	0x14
  c4 88 96              ldi16	r4, 0x9688
  f0 f0 04              stm16	[0x104], r4
  c4 80 7b              ldi16	r4, 0x7b80
@@ -234,12 +230,7 @@ Disassembly of section .text:
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 14                 adjsp	0x14
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 14              leave	0x14
 
 <memset>:
  0c                    mov	r7, r4

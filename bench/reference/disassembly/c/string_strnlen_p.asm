@@ -4,27 +4,23 @@ string_strnlen_p.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 ea                 adjsp	-0x16
+ f0 6e 16              enter	0x16
  f2 42                 sub	r2, r2
  c0 20                 ldi8	r4, 0x20
  d7 01                 sys	debug_break
- c6 6d 0e              ldi16	r6, 0xe6d
+ c6 4c 0e              ldi16	r6, 0xe4c
  c3 00                 ldi8	r7, 0x0
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
- c6 8d 0e              ldi16	r6, 0xe8d
+ c6 6c 0e              ldi16	r6, 0xe6c
  c3 00                 ldi8	r7, 0x0
  f0 3e 12              stsp16	[sp+0x12], r6
  f0 3f 14              stsp16	[sp+0x14], r7
- c6 ad 0e              ldi16	r6, 0xead
+ c6 8c 0e              ldi16	r6, 0xe8c
  c3 00                 ldi8	r7, 0x0
  f4 7a                 stsp16	[sp+0xe], r6
  f0 3f 10              stsp16	[sp+0x10], r7
- c6 cd 0e              ldi16	r6, 0xecd
+ c6 ac 0e              ldi16	r6, 0xeac
  c3 00                 ldi8	r7, 0x0
  f4 6a                 stsp16	[sp+0xa], r6
  f4 73                 stsp16	[sp+0xc], r7
@@ -158,18 +154,10 @@ Disassembly of section .text:
  f0 e8 03              stm16	[0x103], r2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 16                 adjsp	0x16
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 16              leave	0x16
 
 <strnlen_P>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 62                 mov32	q0, q2
  a0                    xor	r4, r4
  f6 2e                 tst16	r6
@@ -186,11 +174,7 @@ Disassembly of section .text:
  d1 ef                 brne8	-0x11 <L0>
  02                    mov	r4, r6
 <L1>:
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

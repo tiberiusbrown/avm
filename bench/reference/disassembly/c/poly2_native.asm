@@ -4,10 +4,7 @@ poly2_native.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  a0                    xor	r4, r4
  c5 80 3e              ldi16	r5, 0x3e80
  c6 04 01              ldi16	r6, 0x104
@@ -130,11 +127,7 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

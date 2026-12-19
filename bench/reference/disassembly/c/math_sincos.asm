@@ -4,11 +4,7 @@ math_sincos.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  a0                    xor	r4, r4
  c5 a0 c0              ldi16	r5, 0xc0a0
  f0 04 00 01           ldi16	r0, 0x100
@@ -116,7 +112,7 @@ Disassembly of section .text:
  f0 6a 88              ld32	q2, [r4]
  f0 16 04              leasp	r6, 0x4
  f0 17 00              leasp	r7, 0x0
- e1 7c 0a              call16	sincosf
+ e1 64 0a              call16	sincosf
  f1 22                 mov	r4, r2
  c8 fc                 addi.s8	r4, -0x4
  f4 12                 ldsp16	r6, [sp+0x4]
@@ -131,12 +127,7 @@ Disassembly of section .text:
  d1 d6                 brne8	-0x2a <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <memset>:
  0c                    mov	r7, r4
@@ -145,18 +136,14 @@ Disassembly of section .text:
  ef                    ret
 
 <sincosf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ f0 6e 0c              enter	0xc
  f4 6b                 stsp16	[sp+0xa], r7
  f4 62                 stsp16	[sp+0x8], r6
  c6 ff 7f              ldi16	r6, 0x7fff
  89                    and	r6, r5
  c7 80 7f              ldi16	r7, 0x7f80
  3b                    cmp	r6, r7
- d0 76                 breq8	0x76 <L1>
+ d0 72                 breq8	0x72 <L1>
 <L0>:
  ff 1c                 frempio2
  f2 62                 mov32	q0, q2
@@ -203,18 +190,13 @@ Disassembly of section .text:
  fb 29                 cmov.eq	r5, r1
  f4 2a                 ldsp16	r6, [sp+0xa]
  f0 6b 8c              st32	[r6], q2
- d6 0c                 adjsp	0xc
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0c              leave	0xc
 <L1>:
  f6 2c                 tst16	r4
- d1 86                 brne8	-0x7a <L0>
+ d1 8a                 brne8	-0x76 <L0>
  c2 21                 ldi8	r6, 0x21
  f0 f9 80              stm16	[0x280], r6
- e0 7e ff              jmp16	-130 <L0>
+ d4 83                 jmp8	-0x7d <L0>
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

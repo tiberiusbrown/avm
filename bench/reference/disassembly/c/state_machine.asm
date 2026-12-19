@@ -4,11 +4,7 @@ state_machine.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  c0 80                 ldi8	r4, 0x80
  c1 0b                 ldi8	r5, 0xb
  c6 02 01              ldi16	r6, 0x102
@@ -114,12 +110,7 @@ Disassembly of section .text:
  f0 f4 00              stm16	[0x100], r5
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 <memset>:
  0c                    mov	r7, r4

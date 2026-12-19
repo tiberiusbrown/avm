@@ -5,17 +5,13 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_sincos.c
 00000000 l    d  .text.sincosf	00000000 .text.sincosf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.sincosf	000000a0 sincosf
+00000000 g     F .text.sincosf	00000099 sincosf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.sincosf:
 
 <sincosf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ f0 6e 0c              enter	0xc
  f4 6b                 stsp16	[sp+0xa], r7
  f4 62                 stsp16	[sp+0x8], r6
  c6 ff 7f              ldi16	r6, 0x7fff
@@ -25,7 +21,7 @@ Disassembly of section .text.sincosf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sincosf
-		R_AVM_FAR24	.text.sincosf+0x8e
+		R_AVM_FAR24	.text.sincosf+0x87
 <L0>:
  ff 1c                 frempio2
  f2 62                 mov32	q0, q2
@@ -72,21 +68,16 @@ Disassembly of section .text.sincosf:
  fb 29                 cmov.eq	r5, r1
  f4 2a                 ldsp16	r6, [sp+0xa]
  f0 6b 8c              st32	[r6], q2
- d6 0c                 adjsp	0xc
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0c              leave	0xc
  f6 2c                 tst16	r4
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sincosf
-		R_AVM_FAR24	.text.sincosf+0x18
+		R_AVM_FAR24	.text.sincosf+0x15
 <L1>:
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	sincosf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.sincosf+0x18
+		R_AVM_FAR24	.text.sincosf+0x15

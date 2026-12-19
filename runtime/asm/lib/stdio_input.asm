@@ -14,7 +14,7 @@ SYMBOL TABLE:
 00000000 g     F .text.getc	0000005e getc
 00000000 g     F .text.ungetc	0000007a ungetc
 00000000 g     F .text.fgets	000000a4 fgets
-00000000 g     F .text.fread	000000de fread
+00000000 g     F .text.fread	000000d7 fread
 00000000         *UND*	00000000 __avm_umulhisi3
 
 Disassembly of section .text.fgetc:
@@ -354,30 +354,26 @@ Disassembly of section .text.fgets:
 Disassembly of section .text.fread:
 
 <fread>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f1 04                 mov	r0, r4
  a0                    xor	r4, r4
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x5f
+		R_AVM_FAR24	.text.fread+0xbc
 <L0>:
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x5f
+		R_AVM_FAR24	.text.fread+0xbc
 <L1>:
  f6 2f                 tst16	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x59
+		R_AVM_FAR24	.text.fread+0x56
 <L2>:
  f5 3d                 ld8u	r1, [r7]
  f0 02 21              ldi8	r2, 0x21
@@ -386,7 +382,7 @@ Disassembly of section .text.fread:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x53
+		R_AVM_FAR24	.text.fread+0x50
 <L3>:
  f0 02 c0              ldi8	r2, 0xc0
  f9 44                 and	r2, r1
@@ -394,13 +390,13 @@ Disassembly of section .text.fread:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x66
+		R_AVM_FAR24	.text.fread+0x5f
 <L4>:
  f4 a2                 tst8	r2
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0xc8
+		R_AVM_FAR24	.text.fread+0xbf
 <L5>:
  c0 40                 ldi8	r4, 0x40
  f9 31                 or	r1, r4
@@ -408,19 +404,14 @@ Disassembly of section .text.fread:
  f3 0d                 st8	[r7], r1
  e2 00 00 00           jmpf	fread
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fread+0x68
+		R_AVM_FAR24	.text.fread+0x61
  c1 08                 ldi8	r5, 0x8
  f9 35                 or	r1, r5
  f3 0d                 st8	[r7], r1
  c1 09                 ldi8	r5, 0x9
  f0 5d 00 00           stm16	[0x0], r5
 		R_AVM_RELAX_DATA16	__avm_errno
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
  f1 1f                 mov	r3, r7
  75                    stsp16	[sp+0x2], r5
  01                    mov	r4, r5
@@ -434,7 +425,7 @@ Disassembly of section .text.fread:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x8c
+		R_AVM_FAR24	.text.fread+0x84
 <L6>:
  c0 08                 ldi8	r4, 0x8
  f9 31                 or	r1, r4
@@ -443,9 +434,7 @@ Disassembly of section .text.fread:
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
- e2 00 00 00           jmpf	fread
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fread+0x5f
+ f0 6f 04              leave	0x4
  a0                    xor	r4, r4
  f0 3a 00              stsp16	[sp+0x0], r2
  f0 32 02              ldsp16	r2, [sp+0x2]
@@ -458,7 +447,7 @@ Disassembly of section .text.fread:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0xd4
+		R_AVM_FAR24	.text.fread+0xce
 <L7>:
  c2 ef                 ldi8	r6, 0xef
  86                    and	r5, r6
@@ -470,7 +459,7 @@ Disassembly of section .text.fread:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x97
+		R_AVM_FAR24	.text.fread+0x8f
 <L8>:
  f4 ac                 inc16	r4
  25                    ldsp16	r5, [sp+0x0]
@@ -478,22 +467,18 @@ Disassembly of section .text.fread:
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fread
-		R_AVM_FAR24	.text.fread+0x95
+		R_AVM_FAR24	.text.fread+0x8d
 <L9>:
  20                    ldsp16	r4, [sp+0x0]
- e2 00 00 00           jmpf	fread
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fread+0x5f
+ f0 6f 04              leave	0x4
  c1 08                 ldi8	r5, 0x8
  f9 35                 or	r1, r5
  f3 0d                 st8	[r7], r1
  c1 16                 ldi8	r5, 0x16
- e2 00 00 00           jmpf	fread
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fread+0x5b
+ f0 5d 00 00           stm16	[0x0], r5
+		R_AVM_RELAX_DATA16	__avm_errno
+ f0 6f 04              leave	0x4
  c2 04                 ldi8	r6, 0x4
  96                    or	r5, r6
  ee a6 20              st8	[r3+0], r5
- e2 00 00 00           jmpf	fread
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fread+0x5f
+ f0 6f 04              leave	0x4

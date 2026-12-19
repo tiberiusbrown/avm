@@ -4,11 +4,7 @@ string_strstr.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
  c5 05 01              ldi16	r5, 0x105
@@ -77,12 +73,7 @@ Disassembly of section .text:
  f0 e8 00              stm16	[0x100], r2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <strstr>:
  b2                    push16	r2

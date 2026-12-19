@@ -57,7 +57,7 @@ SYMBOL TABLE:
 00000000 g     F .text.wcslen	00000003 wcslen
 00000000 g     F .text.wmemset	00000004 wmemset
 00000000         *UND*	00000000 memset
-00000000 g     F .text.wcstok	00000063 wcstok
+00000000 g     F .text.wcstok	0000005f wcstok
 
 Disassembly of section .text.wcscpy:
 
@@ -203,10 +203,7 @@ Disassembly of section .text.wmemset:
 Disassembly of section .text.wcstok:
 
 <wcstok>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f1 06                 mov	r0, r6
  f1 0d                 mov	r1, r5
  f1 14                 mov	r2, r4
@@ -214,14 +211,14 @@ Disassembly of section .text.wcstok:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstok
-		R_AVM_FAR24	.text.wcstok+0x1d
+		R_AVM_FAR24	.text.wcstok+0x1c
 <L0>:
  ed 50 20              ld16	r2, [r0+0]
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstok
-		R_AVM_FAR24	.text.wcstok+0x5e
+		R_AVM_FAR24	.text.wcstok+0x5b
 <L1>:
  f2 4b                 sub	r3, r3
  f1 22                 mov	r4, r2
@@ -235,7 +232,7 @@ Disassembly of section .text.wcstok:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstok
-		R_AVM_FAR24	.text.wcstok+0x4c
+		R_AVM_FAR24	.text.wcstok+0x4d
 <L2>:
  f1 14                 mov	r2, r4
  f1 25                 mov	r5, r1
@@ -250,26 +247,16 @@ Disassembly of section .text.wcstok:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcstok
-		R_AVM_FAR24	.text.wcstok+0x54
+		R_AVM_FAR24	.text.wcstok+0x55
 <L3>:
  aa                    xor	r6, r6
  f6 0e                 st8	[r5+], r6
- e2 00 00 00           jmpf	wcstok
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.wcstok+0x56
- f1 27                 mov	r5, r3
- f1 23                 mov	r4, r3
- e2 00 00 00           jmpf	wcstok
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.wcstok+0x56
- f1 27                 mov	r5, r3
  ee b0 20              st16	[r0+0], r5
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
+ f1 23                 mov	r4, r3
+ ee 70 20              st16	[r0+0], r3
+ f0 6f 00              leave	0x0
+ ee 70 20              st16	[r0+0], r3
+ f0 6f 00              leave	0x0
  a0                    xor	r4, r4
- e2 00 00 00           jmpf	wcstok
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.wcstok+0x59
+ f0 6f 00              leave	0x0

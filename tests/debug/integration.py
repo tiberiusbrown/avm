@@ -155,7 +155,9 @@ def frame_offsets(code, pc):
     for address, mnemonic, operands in code:
         if address >= pc:
             break
-        if mnemonic == "push16" and sp is not None:
+        if mnemonic == "enter" and sp is not None:
+            sp -= 8 + int(operands, 0)
+        elif mnemonic == "push16" and sp is not None:
             sp -= 2
         elif mnemonic == "pop16" and sp is not None:
             sp += 2
@@ -391,17 +393,17 @@ def relax_debug_checks(executable, relax_image):
 RELAX_VARIABLE_STOPS = (
     ("main", 0x0b, (("input", 6, "0x"),
              ("*(volatile unsigned char *)$sp", 6, None))),
-    ("relax_debug_outer", 0x06, (("seed", 6, "r0"),)),
-    ("relax_debug_outer", 0x30, (("seed", 6, "r0"), ("mixed", 5, "r1"))),
-    ("relax_debug_outer", 0x44, (("scaled", 12, "r3"),)),
-    ("relax_debug_outer", 0x4f, (("a", 17, "r1"), ("b", 6, "r0"))),
-    ("relax_debug_outer", 0x5f, (("total", 17, "r1"), ("tail", 23, "r0"))),
+    ("relax_debug_outer", 0x05, (("seed", 6, "r0"),)),
+    ("relax_debug_outer", 0x2f, (("seed", 6, "r0"), ("mixed", 5, "r1"))),
+    ("relax_debug_outer", 0x43, (("scaled", 12, "r3"),)),
+    ("relax_debug_outer", 0x4e, (("a", 17, "r1"), ("b", 6, "r0"))),
+    ("relax_debug_outer", 0x5e, (("total", 17, "r1"), ("tail", 23, "r0"))),
     ("relax_debug_base_outer", 0x00, (("seed", 6, "r4"),)),
-    ("relax_debug_base_outer", 0x06, (("seed", 6, "r0"),)),
-    ("relax_debug_base_outer", 0x0f, (("folded", 7, "r2"), ("a", 6, "r0"))),
-    ("relax_debug_base_outer", 0x1b, (("seed", 6, "r0"), ("first", 7, "r2"))),
-    ("relax_debug_base_outer", 0x22, (("folded", 13, "r0"),)),
-    ("relax_debug_base_outer", 0x31, (("second", 13, "r0"),)),
+    ("relax_debug_base_outer", 0x05, (("seed", 6, "r0"),)),
+    ("relax_debug_base_outer", 0x0e, (("folded", 7, "r2"), ("a", 6, "r0"))),
+    ("relax_debug_base_outer", 0x1a, (("seed", 6, "r0"), ("first", 7, "r2"))),
+    ("relax_debug_base_outer", 0x21, (("folded", 13, "r0"),)),
+    ("relax_debug_base_outer", 0x30, (("second", 13, "r0"),)),
 )
 
 

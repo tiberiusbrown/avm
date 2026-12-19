@@ -5,16 +5,12 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_canonicalize.c
 00000000 l    d  .text.canonicalizef	00000000 .text.canonicalizef
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.canonicalizef	00000032 canonicalizef
+00000000 g     F .text.canonicalizef	0000002b canonicalizef
 
 Disassembly of section .text.canonicalizef:
 
 <canonicalizef>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  50                    stsp16	[sp+0x0], r4
  f0 6a ca              ld32	q3, [r5]
  c1 40                 ldi8	r5, 0x40
@@ -31,9 +27,4 @@ Disassembly of section .text.canonicalizef:
  20                    ldsp16	r4, [sp+0x0]
  f0 6b c8              st32	[r4], q3
  a0                    xor	r4, r4
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2

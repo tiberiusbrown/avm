@@ -4,11 +4,7 @@ stdlib_strtoul.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  aa                    xor	r6, r6
  af                    xor	r7, r7
  a5                    xor	r5, r5
@@ -62,19 +58,10 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <parse_ulong>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 e8                 adjsp	-0x18
+ f0 6e 18              enter	0x18
  f1 0e                 mov	r1, r6
  f1 04                 mov	r0, r4
  f0 36 27              ldsp16	r6, [sp+0x27]
@@ -111,7 +98,7 @@ Disassembly of section .text:
 <L2>:
  f1 10                 mov	r2, r0
  f0 6c 81              ld8u	r4, [r0+]
- e1 af 01              call16	isspace
+ e1 ac 01              call16	isspace
  f6 2c                 tst16	r4
  d1 f4                 brne8	-0xc <L2>
  ed 84 20              ld8u	r4, [r2+0]
@@ -220,7 +207,7 @@ Disassembly of section .text:
  f0 3d 12              stsp16	[sp+0x12], r5
  f4 72                 stsp16	[sp+0xc], r6
  f4 7b                 stsp16	[sp+0xe], r7
- e1 c2 0b              call16	__avm_udivmodsi4
+ e1 ab 0b              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  f2 62                 mov32	q0, q2
  a0                    xor	r4, r4
@@ -280,7 +267,7 @@ Disassembly of section .text:
  d1 af                 brne8	-0x51 <L13>
  f4 2a                 ldsp16	r6, [sp+0xa]
  f4 33                 ldsp16	r7, [sp+0xc]
- e1 09 0b              call16	__avm_mulsi3
+ e1 f2 0a              call16	__avm_mulsi3
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f1 22                 mov	r4, r2
@@ -291,7 +278,7 @@ Disassembly of section .text:
 <L19>:
  2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
- d0 1a                 breq8	0x1a <L22>
+ d0 1b                 breq8	0x1b <L23>
  f0 36 12              ldsp16	r6, [sp+0x12]
  f6 2e                 tst16	r6
  d0 02                 breq8	0x2 <L20>
@@ -299,23 +286,18 @@ Disassembly of section .text:
 <L20>:
  6b                    ld16	r6, [r7]
  f6 2e                 tst16	r6
- d0 0e                 breq8	0xe <L23>
+ d0 0a                 breq8	0xa <L22>
  c2 22                 ldi8	r6, 0x22
  f4 38                 ldsp16	r4, [sp+0xe]
  f0 35 10              ldsp16	r5, [sp+0x10]
 <L21>:
  f0 f8 07              stm16	[0x107], r6
- d4 02                 jmp8	0x2 <L23>
 <L22>:
+ f0 6f 18              leave	0x18
+<L23>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
-<L23>:
- d6 18                 adjsp	0x18
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 18              leave	0x18
 
 <strtoul>:
  b1                    push16	r1
@@ -332,7 +314,7 @@ Disassembly of section .text:
  f0 39 06              stsp16	[sp+0x6], r1
  f0 38 00              stsp16	[sp+0x0], r0
  f0 39 02              stsp16	[sp+0x2], r1
- e1 17 fe              call16	parse_ulong
+ e1 1d fe              call16	parse_ulong
  d6 0c                 adjsp	0xc
  2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
@@ -462,11 +444,7 @@ Disassembly of section .text:
  ef                    ret
 
 <__avm_udivmodsi4>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f6                 adjsp	-0xa
+ f0 6e 0a              enter	0xa
  f0 32 15              ldsp16	r2, [sp+0x15]
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
@@ -477,12 +455,12 @@ Disassembly of section .text:
  f0 6b 84              st32	[r2], q2
  a0                    xor	r4, r4
  a5                    xor	r5, r5
- e0 e4 00              jmp16	228 <L7>
+ f0 6f 0a              leave	0xa
 <L0>:
  f0 6b 84              st32	[r2], q2
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
- e0 d8 00              jmp16	216 <L7>
+ f0 6f 0a              leave	0xa
 <L1>:
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
@@ -491,7 +469,7 @@ Disassembly of section .text:
  aa                    xor	r6, r6
  af                    xor	r7, r7
  f0 6b c4              st32	[r2], q3
- e0 c6 00              jmp16	198 <L7>
+ f0 6f 0a              leave	0xa
 <L2>:
  f0 3a 00              stsp16	[sp+0x0], r2
  f2 63                 mov32	q0, q3
@@ -512,7 +490,7 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  01                    mov	r4, r5
  a5                    xor	r5, r5
- e0 a0 00              jmp16	160 <L7>
+ f0 6f 0a              leave	0xa
 <L3>:
  f2 62                 mov32	q0, q2
  f1 21                 mov	r4, r1
@@ -601,10 +579,4 @@ Disassembly of section .text:
 <L6>:
  2a                    ldsp16	r6, [sp+0x0]
  f0 6b 4c              st32	[r6], q1
-<L7>:
- d6 0a                 adjsp	0xa
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0a              leave	0xa

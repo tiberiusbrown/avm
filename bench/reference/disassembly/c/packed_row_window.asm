@@ -4,11 +4,7 @@ packed_row_window.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  af                    xor	r7, r7
  c6 00 02              ldi16	r6, 0x200
  f0 04 00 ff           ldi16	r0, 0xff00
@@ -46,13 +42,13 @@ Disassembly of section .text:
  c3 0d                 ldi8	r7, 0xd
  c4 00 01              ldi16	r4, 0x100
  f1 2a                 mov	r6, r2
- d5 25                 call8	row_window
+ d5 21                 call8	row_window
  f2 04                 add	r0, r4
  c3 0f                 ldi8	r7, 0xf
  c4 00 02              ldi16	r4, 0x200
  25                    ldsp16	r5, [sp+0x0]
  f1 2a                 mov	r6, r2
- e1 bb 00              call16	row_window.width
+ e1 b7 00              call16	row_window.width
  f2 04                 add	r0, r4
  f0 09 02              addi.s8	r1, 0x2
  f4 b3                 dec16	r3
@@ -61,12 +57,7 @@ Disassembly of section .text:
  f0 e2 00              stm16	[0x300], r0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 <row_window>:
  b1                    push16	r1

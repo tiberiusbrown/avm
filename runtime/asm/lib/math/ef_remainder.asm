@@ -5,17 +5,13 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_remainder.c
 00000000 l    d  .text.remainderf	00000000 .text.remainderf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.remainderf	000000d1 remainderf
+00000000 g     F .text.remainderf	000000c8 remainderf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.remainderf:
 
 <remainderf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ f0 6e 0c              enter	0xc
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
@@ -26,7 +22,7 @@ Disassembly of section .text.remainderf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xb8
+		R_AVM_FAR24	.text.remainderf+0xb4
 <L0>:
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
@@ -38,7 +34,7 @@ Disassembly of section .text.remainderf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xb8
+		R_AVM_FAR24	.text.remainderf+0xb4
 <L1>:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
@@ -46,7 +42,7 @@ Disassembly of section .text.remainderf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xc3
+		R_AVM_FAR24	.text.remainderf+0xbb
 <L2>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -54,7 +50,7 @@ Disassembly of section .text.remainderf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xc3
+		R_AVM_FAR24	.text.remainderf+0xbb
 <L3>:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
@@ -62,7 +58,7 @@ Disassembly of section .text.remainderf:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xbc
+		R_AVM_FAR24	.text.remainderf+0xb1
 <L4>:
  f4 60                 stsp16	[sp+0x8], r4
  f4 69                 stsp16	[sp+0xa], r5
@@ -117,23 +113,14 @@ Disassembly of section .text.remainderf:
  f9 a4                 and	r5, r1
  a2                    xor	r4, r6
  a7                    xor	r5, r7
- e2 00 00 00           jmpf	remainderf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.remainderf+0xbc
+ f0 6f 0c              leave	0xc
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
  ff 00                 fadd
- d6 0c                 adjsp	0xc
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0c              leave	0xc
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
- e2 00 00 00           jmpf	remainderf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.remainderf+0xbc
+ f0 6f 0c              leave	0xc

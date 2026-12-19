@@ -4,13 +4,10 @@ math_rint.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 a7 0d           ldi16	r2, 0xda7
+ f0 06 89 0d           ldi16	r2, 0xd89
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -22,18 +19,14 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
- e1 6a 0a              call16	rintf
+ e1 54 0a              call16	rintf
  f0 6b 82              st32	[r1], q2
  f4 a8                 inc16	r0
  f0 0c 20              cmpi.s8	r0, 0x20
  d1 e6                 brne8	-0x1a <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4
@@ -42,10 +35,7 @@ Disassembly of section .text:
  ef                    ret
 
 <rintf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 63                 mov32	q0, q3
@@ -53,7 +43,7 @@ Disassembly of section .text:
  f1 21                 mov	r4, r1
  c5 00 4b              ldi16	r5, 0x4b00
  31                    cmp	r4, r5
- d2 15                 brult8	0x15 <L0>
+ d2 18                 brult8	0x18 <L0>
  02                    mov	r4, r6
  07                    mov	r5, r7
  ff 00                 fadd
@@ -62,7 +52,9 @@ Disassembly of section .text:
  f0 69 40              cmp32	q1, q0
  fc 34                 cmov.ult	r6, r4
  fc 3d                 cmov.ult	r7, r5
- d4 17                 jmp8	0x17 <L1>
+ 02                    mov	r4, r6
+ 07                    mov	r5, r7
+ f0 6f 00              leave	0x0
 <L0>:
  f0 06 00 80           ldi16	r2, 0x8000
  f9 5c                 and	r2, r7
@@ -73,16 +65,7 @@ Disassembly of section .text:
  c7 00 cb              ldi16	r7, 0xcb00
  ff 00                 fadd
  f9 a9                 or	r5, r2
- 08                    mov	r6, r4
- 0d                    mov	r7, r5
-<L1>:
- 02                    mov	r4, r6
- 07                    mov	r5, r7
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

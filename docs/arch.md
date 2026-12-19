@@ -1017,7 +1017,15 @@ SP = low16(SP + sign_extend8(simm8))
 
 ## 23. `F0` cold-form page
 
-Valid secondary values are `00-6D` and `80-FF`. Values `6E-7F` are invalid.
+Valid secondary values are `00-6F` and `80-FF`. Values `70-7F` are invalid.
+
+`F0 6E n` (ENTER) pushes r3, r2, r1 and r0 in that order and reserves
+`n` additional bytes below the saved words. `F0 6F n` (LEAVE) releases
+the locals, restores r0 through r3 and returns through the three-byte
+return record. Both forms preserve CC and take an unsigned byte count.
+A bounds failure traps with the original SP, registers and stack memory.
+The PC in the trap record names the count byte. Each instruction has one
+debugger boundary, with no intermediate frame states.
 
 ### 23.1. Immediate and stack-relative forms
 

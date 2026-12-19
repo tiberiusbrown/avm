@@ -5,17 +5,13 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_tan.c
 00000000 l    d  .text.tanf	00000000 .text.tanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.tanf	00000070 tanf
+00000000 g     F .text.tanf	00000065 tanf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.tanf:
 
 <tanf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  c6 ff 7f              ldi16	r6, 0x7fff
  89                    and	r6, r5
  c7 80 7f              ldi16	r7, 0x7f80
@@ -23,7 +19,7 @@ Disassembly of section .text.tanf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanf
-		R_AVM_FAR24	.text.tanf+0x55
+		R_AVM_FAR24	.text.tanf+0x4e
 <L0>:
  ff 1c                 frempio2
  5a                    stsp16	[sp+0x0], r6
@@ -49,32 +45,22 @@ Disassembly of section .text.tanf:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanf
-		R_AVM_FAR24	.text.tanf+0x67
+		R_AVM_FAR24	.text.tanf+0x60
 <L1>:
  ff 03                 fdiv
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
  f6 2c                 tst16	r4
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanf
-		R_AVM_FAR24	.text.tanf+0x14
+		R_AVM_FAR24	.text.tanf+0x11
 <L2>:
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	tanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.tanf+0x14
+		R_AVM_FAR24	.text.tanf+0x11
  02                    mov	r4, r6
  07                    mov	r5, r7
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2

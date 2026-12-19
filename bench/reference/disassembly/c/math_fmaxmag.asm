@@ -4,10 +4,7 @@ math_fmaxmag.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 42                 sub	r2, r2
  d7 01                 sys	debug_break
  f2 30                 sub	r0, r0
@@ -20,23 +17,19 @@ Disassembly of section .text:
  10                    add	r4, r4
  10                    add	r4, r4
  a5                    xor	r5, r5
- c6 1b 0e              ldi16	r6, 0xe1b
+ c6 fc 0d              ldi16	r6, 0xdfc
  c3 00                 ldi8	r7, 0x0
  f7 6b                 add32	q2, q3
  f0 64 88              ldp32	q2, [q2]
  f2 6a                 mov32	q3, q0
- e1 6a 0a              call16	fmaxmagf
+ e1 54 0a              call16	fmaxmagf
  f0 6b 86              st32	[r3], q2
  f4 aa                 inc16	r2
  f0 0e 20              cmpi.s8	r2, 0x20
  d1 df                 brne8	-0x21 <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4
@@ -45,11 +38,7 @@ Disassembly of section .text:
  ef                    ret
 
 <fmaxmagf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f0                 adjsp	-0x10
+ f0 6e 10              enter	0x10
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff 7f           ldi16	r1, 0x7fff
  5a                    stsp16	[sp+0x0], r6
@@ -70,21 +59,21 @@ Disassembly of section .text:
  f0 69 c0              cmp32	q3, q0
  f8 16                 cset.ult	r6
  f4 6a                 stsp16	[sp+0xa], r6
- d2 1d                 brult8	0x1d <L0>
+ d2 1e                 brult8	0x1e <L0>
  f2 6b                 mov32	q3, q1
  f0 02 01              ldi8	r2, 0x1
  f0 07 80 7f           ldi16	r3, 0x7f80
  f0 69 c4              cmp32	q3, q1
- d8 0f                 bruge8	0xf <L0>
+ d8 10                 bruge8	0x10 <L0>
  f0 69 0c              cmp32	q0, q3
- d1 4c                 brne8	0x4c <L2>
+ d1 4e                 brne8	0x4e <L2>
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
  f4 32                 ldsp16	r6, [sp+0xc]
  f4 3b                 ldsp16	r7, [sp+0xe]
  82                    and	r4, r6
  87                    and	r5, r7
- d4 5b                 jmp8	0x5b <L4>
+ f0 6f 10              leave	0x10
 <L0>:
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
@@ -114,12 +103,12 @@ Disassembly of section .text:
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
  80                    tst8	r4
- d1 15                 brne8	0x15 <L3>
+ d1 17                 brne8	0x17 <L3>
 <L1>:
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  ff 00                 fadd
- d4 19                 jmp8	0x19 <L4>
+ f0 6f 10              leave	0x10
 <L2>:
  f0 69 c0              cmp32	q3, q0
  2a                    ldsp16	r6, [sp+0x0]
@@ -128,7 +117,7 @@ Disassembly of section .text:
  fc 3d                 cmov.ult	r7, r5
  02                    mov	r4, r6
  07                    mov	r5, r7
- d4 0c                 jmp8	0xc <L4>
+ f0 6f 10              leave	0x10
 <L3>:
  f9 14                 and	r0, r5
  f4 a0                 tst8	r0
@@ -136,13 +125,7 @@ Disassembly of section .text:
  f4 19                 ldsp16	r5, [sp+0x6]
  fb 66                 cmov.ne	r4, r6
  fb 6f                 cmov.ne	r5, r7
-<L4>:
- d6 10                 adjsp	0x10
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 10              leave	0x10
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

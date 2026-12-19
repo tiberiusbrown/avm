@@ -5,24 +5,20 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 kf_rem_pio2.c
 00000000 l    d  .text.__kernel_rem_pio2f	00000000 .text.__kernel_rem_pio2f
 00000000 l     O .rodata.avm_reduce_windows	00000500 avm_reduce_windows
-00000000 l     F .text.avm_reduce_extended	000003cf avm_reduce_extended
+00000000 l     F .text.avm_reduce_extended	000003c8 avm_reduce_extended
 00000000 l    d  .text.avm_reduce_extended	00000000 .text.avm_reduce_extended
 00000000 l    d  .text.avm_rem_pio2f_medium	00000000 .text.avm_rem_pio2f_medium
 00000000 l    d  .rodata.avm_reduce_windows	00000000 .rodata.avm_reduce_windows
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__kernel_rem_pio2f	0000024f __kernel_rem_pio2f
+00000000 g     F .text.__kernel_rem_pio2f	00000248 __kernel_rem_pio2f
 00000000         *UND*	00000000 __avm_umulhisi3
-00000000 g     F .text.avm_rem_pio2f_medium	0000010d avm_rem_pio2f_medium
+00000000 g     F .text.avm_rem_pio2f_medium	00000106 avm_rem_pio2f_medium
 00000000 g     O .rodata.avm_small_pio2	00001468 avm_small_pio2
 
 Disassembly of section .text.__kernel_rem_pio2f:
 
 <__kernel_rem_pio2f>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 d6                 adjsp	-0x2a
+ f0 6e 2a              enter	0x2a
  f0 3e 22              stsp16	[sp+0x22], r6
  70                    stsp16	[sp+0x2], r4
  f4 51                 stsp16	[sp+0x4], r5
@@ -233,7 +229,7 @@ Disassembly of section .text.__kernel_rem_pio2f:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__kernel_rem_pio2f
-		R_AVM_FAR24	.text.__kernel_rem_pio2f+0x23f
+		R_AVM_FAR24	.text.__kernel_rem_pio2f+0x238
 <L0>:
  c2 02                 ldi8	r6, 0x2
  af                    xor	r7, r7
@@ -250,7 +246,7 @@ Disassembly of section .text.__kernel_rem_pio2f:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__kernel_rem_pio2f
-		R_AVM_FAR24	.text.__kernel_rem_pio2f+0x23f
+		R_AVM_FAR24	.text.__kernel_rem_pio2f+0x238
 <L1>:
  f0 36 28              ldsp16	r6, [sp+0x28]
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -328,12 +324,7 @@ Disassembly of section .text.__kernel_rem_pio2f:
  25                    ldsp16	r5, [sp+0x0]
  71                    st16	[r4], r5
  f2 68                 mov32	q2, q0
- d6 2a                 adjsp	0x2a
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 2a              leave	0x2a
  30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  f0 36 22              ldsp16	r6, [sp+0x22]
@@ -349,11 +340,7 @@ Disassembly of section .text.__kernel_rem_pio2f:
 Disassembly of section .text.avm_reduce_extended:
 
 <avm_reduce_extended>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 c4                 adjsp	-0x3c
+ f0 6e 3c              enter	0x3c
  f0 3e 3a              stsp16	[sp+0x3a], r6
  f0 3c 12              stsp16	[sp+0x12], r4
  f0 3d 14              stsp16	[sp+0x14], r5
@@ -795,7 +782,7 @@ Disassembly of section .text.avm_reduce_extended:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_reduce_extended
-		R_AVM_FAR24	.text.avm_reduce_extended+0x37c
+		R_AVM_FAR24	.text.avm_reduce_extended+0x379
 <L0>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
@@ -812,7 +799,7 @@ Disassembly of section .text.avm_reduce_extended:
  f4 ae                 inc16	r6
  e2 00 00 00           jmpf	avm_reduce_extended
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_reduce_extended+0x380
+		R_AVM_FAR24	.text.avm_reduce_extended+0x37d
  f2 61                 mov32	q0, q1
  f4 38                 ldsp16	r4, [sp+0xe]
  7a                    stsp16	[sp+0x2], r6
@@ -848,21 +835,12 @@ Disassembly of section .text.avm_reduce_extended:
  fd 01                 cmov.slt	r0, r1
  f0 36 3a              ldsp16	r6, [sp+0x3a]
  f5 58                 st16	[r6], r0
- d6 3c                 adjsp	0x3c
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 3c              leave	0x3c
 
 Disassembly of section .text.avm_rem_pio2f_medium:
 
 <avm_rem_pio2f_medium>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  f4 72                 stsp16	[sp+0xc], r6
  f2 62                 mov32	q0, q2
  c6 83 f9              ldi16	r6, 0xf983
@@ -908,7 +886,7 @@ Disassembly of section .text.avm_rem_pio2f_medium:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_rem_pio2f_medium
-		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0x86
+		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0x83
 <L0>:
  c6 da 0f              ldi16	r6, 0xfda
  c7 c9 bf              ldi16	r7, 0xbfc9
@@ -923,11 +901,11 @@ Disassembly of section .text.avm_rem_pio2f_medium:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_rem_pio2f_medium
-		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xce
+		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xcb
 <L1>:
  e2 00 00 00           jmpf	avm_rem_pio2f_medium
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xb3
+		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xb0
  c6 db 0f              ldi16	r6, 0xfdb
  c7 49 bf              ldi16	r7, 0xbf49
  ff 14                 fcmp
@@ -935,7 +913,7 @@ Disassembly of section .text.avm_rem_pio2f_medium:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_rem_pio2f_medium
-		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xa8
+		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xa5
 <L2>:
  c6 da 0f              ldi16	r6, 0xfda
  c7 c9 3f              ldi16	r7, 0x3fc9
@@ -950,7 +928,7 @@ Disassembly of section .text.avm_rem_pio2f_medium:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_rem_pio2f_medium
-		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xce
+		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xcb
 <L3>:
  09                    mov	r6, r5
  1a                    add	r6, r6
@@ -959,7 +937,7 @@ Disassembly of section .text.avm_rem_pio2f_medium:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_rem_pio2f_medium
-		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xef
+		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xec
 <L4>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -985,7 +963,7 @@ Disassembly of section .text.avm_rem_pio2f_medium:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_rem_pio2f_medium
-		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xbe
+		R_AVM_FAR24	.text.avm_rem_pio2f_medium+0xbb
 <L5>:
  aa                    xor	r6, r6
  f2 58                 sub	r6, r0
@@ -1001,9 +979,4 @@ Disassembly of section .text.avm_rem_pio2f_medium:
  fd 7d                 cmov.sge	r7, r5
  02                    mov	r4, r6
  07                    mov	r5, r7
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe

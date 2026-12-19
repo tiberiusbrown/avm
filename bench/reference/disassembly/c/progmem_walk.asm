@@ -4,14 +4,10 @@ progmem_walk.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  aa                    xor	r6, r6
  d7 01                 sys	debug_break
- f0 06 9b 0d           ldi16	r2, 0xd9b
+ f0 06 7d 0d           ldi16	r2, 0xd7d
  f0 03 00              ldi8	r3, 0x0
  06                    mov	r5, r6
 <L0>:
@@ -38,7 +34,7 @@ Disassembly of section .text:
  f2 39                 sub	r1, r1
  f1 01                 mov	r0, r1
  06                    mov	r5, r6
- f0 06 9b 0d           ldi16	r2, 0xd9b
+ f0 06 7d 0d           ldi16	r2, 0xd7d
  f0 03 00              ldi8	r3, 0x0
 <L2>:
  f2 24                 add	r5, r0
@@ -64,12 +60,7 @@ Disassembly of section .text:
  f0 f8 00              stm16	[0x100], r6
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 <memset>:
  0c                    mov	r7, r4

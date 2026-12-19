@@ -4,11 +4,7 @@ select.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  c4 a0 f6              ldi16	r4, 0xf6a0
  f0 f0 02              stm16	[0x102], r4
  c4 08 07              ldi16	r4, 0x708
@@ -214,7 +210,7 @@ Disassembly of section .text:
  f0 6c 91              ld16	r4, [r0+]
  f0 6c b5              ld16	r5, [r2+]
  f0 6c d7              ld16	r6, [r3+]
- d5 1c                 call8	select_kernel
+ d5 18                 call8	select_kernel
  3a                    ldsp16	r6, [sp+0x2]
  18                    add	r6, r4
  f4 b1                 dec16	r1
@@ -227,12 +223,7 @@ Disassembly of section .text:
  f0 f8 00              stm16	[0x100], r6
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <select_kernel>:
  34                    cmp	r5, r4

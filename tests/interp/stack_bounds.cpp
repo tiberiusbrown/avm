@@ -326,6 +326,50 @@ int main(int argc, char** argv)
                     });
             h.resume(state);
         }
+        if(h.checked) {
+            auto enter = symbol(argv[4], "frame_enter", false);
+            auto leave = symbol(argv[4], "frame_leave", false);
+            auto target = symbol(argv[4], "frame_return", false);
+            auto state = h.at(enter);
+            for(unsigned flags = 0; flags < 8; ++flags) {
+                h.test(state, "full frame", [&] {
+                    h.seed(0x09fd, flags);
+                    auto regs = h.registers();
+                    auto cc = h.cpu().data[absim::reg::addr::GPIOR0];
+                    require(h.instruction() == 66 && guest_pc(h.cpu()) == leave,
+                            "ENTER timing or continuation changed");
+                    require(word(h.cpu(), 28) == 0x0900 && h.registers() == regs,
+                            "incorrect stack pointer or registers after ENTER");
+                    for(unsigned i = 0; i < 4; ++i) {
+                        require(word(h.cpu(), 0x09f5 + 2*i) == regs[i], "incorrect save order");
+                        write_word(h.cpu(), 8 + 2*i, 0);
+                    }
+                    require(h.cpu().data[absim::reg::addr::GPIOR0] == cc, "ENTER changed flags");
+                    auto cycles = h.instruction();
+                    require(guest_pc(h.cpu()) == target, "LEAVE returned to the wrong address");
+                    require(cycles == 160 + h.seek_overhead,
+                            "incorrect LEAVE timing");
+                    require(word(h.cpu(), 28) == 0x0a00 && h.registers() == regs,
+                            "incorrect stack pointer or registers after LEAVE");
+                    require(h.cpu().data[absim::reg::addr::GPIOR0] == cc, "LEAVE changed flags");
+                });
+            }
+            auto checkOverflow = [&](uint16_t sp) {
+                h.seed(sp, 7);
+                auto before = h.memory();
+                auto regs = h.registers();
+                auto flags = h.cpu().data[absim::reg::addr::GPIOR0];
+                h.instruction();
+                require(h.memory() == before && h.registers() == regs && word(h.cpu(), 28) == sp &&
+                        h.cpu().data[absim::reg::addr::GPIOR0] == flags,
+                        "invalid frame changed the stack, registers or flags");
+                h.fatal();
+            };
+            h.test(state, "ENTER overflow", [&] { checkOverflow(0x09fc); });
+            h.resume(state);
+            auto exit = h.at(leave);
+            h.test(exit, "LEAVE overflow", [&] { checkOverflow(0x0901); });
+        }
         std::cout << "Passed " << h.cases << (h.checked ? " checked" : " baseline")
                   << " stack-bound cases: all calls/RET/carries, signed ADJSP, SETSP r0-r7, C/Z/S, memory and fatal paths.\n"
                   << "Measured ADJSP=35, CALL8=" << (h.checked ? 127 : 128)+h.seek_overhead

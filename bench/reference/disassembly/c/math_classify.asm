@@ -4,11 +4,7 @@ math_classify.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  a0                    xor	r4, r4
  d7 01                 sys	debug_break
  f0 02 02              ldi8	r2, 0x2
@@ -72,7 +68,7 @@ Disassembly of section .text:
  10                    add	r4, r4
  10                    add	r4, r4
  a5                    xor	r5, r5
- c6 f7 0d              ldi16	r6, 0xdf7
+ c6 d9 0d              ldi16	r6, 0xdd9
  c3 00                 ldi8	r7, 0x0
  f7 6b                 add32	q2, q3
  f0 64 08              ldp32	q0, [q2]
@@ -115,12 +111,7 @@ Disassembly of section .text:
 <L3>:
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <memset>:
  0c                    mov	r7, r4

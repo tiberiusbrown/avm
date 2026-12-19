@@ -69,4 +69,15 @@ setsp_site_\n:
     .irp n, 0, 1, 2, 3, 4, 5, 6, 7
         assign_case \n
     .endr
+    ldi16 r4, 0x0a00
+    setsp r4
+    call8 frame_enter
+.globl frame_return
+frame_return:
     sys debug_break
+
+.globl frame_enter, frame_leave
+frame_enter:
+    enter 245
+frame_leave:
+    leave 245

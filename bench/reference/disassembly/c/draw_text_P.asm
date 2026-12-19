@@ -6,10 +6,10 @@ Disassembly of section .text:
 <avm_test_main>:
  b0                    push16	r0
  d7 01                 sys	debug_break
- c4 75 0c              ldi16	r4, 0xc75
+ c4 5e 0c              ldi16	r4, 0xc5e
  c1 00                 ldi8	r5, 0x0
  d7 31                 sys	set_text_font
- c6 49 0c              ldi16	r6, 0xc49
+ c6 32 0c              ldi16	r6, 0xc32
  c3 00                 ldi8	r7, 0x0
  f2 30                 sub	r0, r0
  a0                    xor	r4, r4

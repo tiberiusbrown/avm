@@ -4,16 +4,12 @@ packed_dispatch.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  c4 a9 37              ldi16	r4, 0x37a9
  a5                    xor	r5, r5
  d7 01                 sys	debug_break
  f0 05 00 01           ldi16	r1, 0x100
- f0 06 96 0d           ldi16	r2, 0xd96
+ f0 06 78 0d           ldi16	r2, 0xd78
  f0 03 00              ldi8	r3, 0x0
  09                    mov	r6, r5
  d4 07                 jmp8	0x7 <L1>
@@ -52,12 +48,7 @@ Disassembly of section .text:
  f0 f0 1c              stm16	[0x11c], r4
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 <advance_state>:
  c5 34 12              ldi16	r5, 0x1234

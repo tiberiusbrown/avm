@@ -4,11 +4,7 @@ aggregate_return.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 ef                 adjsp	-0x11
+ f0 6e 11              enter	0x11
  d7 01                 sys	debug_break
  c4 78 56              ldi16	r4, 0x5678
  c5 34 12              ldi16	r5, 0x1234
@@ -28,7 +24,7 @@ Disassembly of section .text:
 <L0>:
  55                    stsp16	[sp+0x0], r5
  f0 14 08              leasp	r4, 0x8
- d5 3f                 call8	advance
+ d5 3b                 call8	advance
  f4 30                 ldsp16	r4, [sp+0xc]
  08                    mov	r6, r4
  af                    xor	r7, r7
@@ -59,12 +55,7 @@ Disassembly of section .text:
  f0 6b 8c              st32	[r6], q2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 11                 adjsp	0x11
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 11              leave	0x11
 
 <advance>:
  b2                    push16	r2
@@ -75,7 +66,7 @@ Disassembly of section .text:
  f1 04                 mov	r0, r4
  ed 50 24              ld16	r2, [r0+4]
  f1 22                 mov	r4, r2
- e1 85 0a              call16	__avm_umulhisi3
+ e1 71 0a              call16	__avm_umulhisi3
  f0 6a c0              ld32	q3, [r0]
  f7 6e                 add32	q3, q2
  f2 11                 add	r2, r1

@@ -4,10 +4,7 @@ battle_masks.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  f0 03 11              ldi8	r3, 0x11
  d7 01                 sys	debug_break
@@ -17,44 +14,44 @@ Disassembly of section .text:
  f1 14                 mov	r2, r4
  f0 44 00 0b           ldm8u	r4, [0xb00]
  f0 45 01 0b           ldm8u	r5, [0xb01]
- d5 7d                 call8	score_position
+ d5 7b                 call8	score_position
  f1 0c                 mov	r1, r4
  f2 08                 add	r1, r0
  fe 0a                 mul16	r1, r2
  f0 44 02 0b           ldm8u	r4, [0xb02]
  f0 45 03 0b           ldm8u	r5, [0xb03]
- d5 6d                 call8	score_position
+ d5 6b                 call8	score_position
  f1 04                 mov	r0, r4
  f2 01                 add	r0, r1
  fe 02                 mul16	r0, r2
  f0 44 04 0b           ldm8u	r4, [0xb04]
  f0 45 05 0b           ldm8u	r5, [0xb05]
- d5 5d                 call8	score_position
+ d5 5b                 call8	score_position
  f1 0c                 mov	r1, r4
  f2 08                 add	r1, r0
  fe 0a                 mul16	r1, r2
  f0 44 06 0b           ldm8u	r4, [0xb06]
  f0 45 07 0b           ldm8u	r5, [0xb07]
- d5 4d                 call8	score_position
+ d5 4b                 call8	score_position
  f1 04                 mov	r0, r4
  f2 01                 add	r0, r1
  fe 02                 mul16	r0, r2
  f0 44 08 0b           ldm8u	r4, [0xb08]
  f0 45 09 0b           ldm8u	r5, [0xb09]
- d5 3d                 call8	score_position
+ d5 3b                 call8	score_position
  f1 0c                 mov	r1, r4
  f2 08                 add	r1, r0
  fe 0a                 mul16	r1, r2
  f1 02                 mov	r0, r2
  f0 44 0a 0b           ldm8u	r4, [0xb0a]
  f0 45 0b 0b           ldm8u	r5, [0xb0b]
- d5 2b                 call8	score_position
+ d5 29                 call8	score_position
  f1 14                 mov	r2, r4
  f2 11                 add	r2, r1
  fe 10                 mul16	r2, r0
  f0 44 0c 0b           ldm8u	r4, [0xb0c]
  f0 45 0d 0b           ldm8u	r5, [0xb0d]
- d5 1b                 call8	score_position
+ d5 19                 call8	score_position
  f1 04                 mov	r0, r4
  f2 02                 add	r0, r2
  f4 b3                 dec16	r3
@@ -65,20 +62,12 @@ Disassembly of section .text:
  f5 04                 cmp	r0, r4
  f8 0c                 cset.ne	r4
  d7 01                 sys	debug_break
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <score_position>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  80                    tst8	r4
- da f0 00              breq16	0xf0 <L10>
+ da f3 00              breq16	0xf3 <L10>
  f0 05 00 08           ldi16	r1, 0x800
  f2 4b                 sub	r3, r3
  f0 3b 00              stsp16	[sp+0x0], r3
@@ -212,17 +201,11 @@ Disassembly of section .text:
  f2 01                 add	r0, r1
  20                    ldsp16	r4, [sp+0x0]
  f2 34                 sub	r0, r4
- d4 04                 jmp8	0x4 <L11>
-<L10>:
- f0 04 00 08           ldi16	r0, 0x800
-<L11>:
  f1 20                 mov	r4, r0
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe
+<L10>:
+ c4 00 08              ldi16	r4, 0x800
+ f0 6f 0e              leave	0xe
 
 <memset>:
  0c                    mov	r7, r4

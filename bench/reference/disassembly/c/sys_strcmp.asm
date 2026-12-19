@@ -4,10 +4,7 @@ sys_strcmp.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f0 00 61              ldi8	r0, 0x61
  a0                    xor	r4, r4
  f0 06 55 01           ldi16	r2, 0x155
@@ -89,11 +86,7 @@ Disassembly of section .text:
  f0 f8 42              stm16	[0x142], r6
  d7 01                 sys	debug_break
  f1 20                 mov	r4, r0
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

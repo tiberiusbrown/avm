@@ -4,7 +4,7 @@ math_sf_fdim.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_fdim.c
 00000000 l    d  .text.fdimf	00000000 .text.fdimf
-00000000 l     F .text.unlikely.avm_fdim_special	00000063 avm_fdim_special
+00000000 l     F .text.unlikely.avm_fdim_special	0000005b avm_fdim_special
 00000000 l    d  .text.unlikely.avm_fdim_special	00000000 .text.unlikely.avm_fdim_special
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.fdimf	0000005f fdimf
@@ -84,11 +84,7 @@ Disassembly of section .text.fdimf:
 Disassembly of section .text.unlikely.avm_fdim_special:
 
 <avm_fdim_special>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
  c6 ff ff              ldi16	r6, 0xffff
@@ -104,7 +100,7 @@ Disassembly of section .text.unlikely.avm_fdim_special:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_fdim_special
-		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x58
+		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x54
 <L0>:
  f9 c8                 and	r6, r2
  f9 ec                 and	r7, r3
@@ -114,7 +110,7 @@ Disassembly of section .text.unlikely.avm_fdim_special:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_fdim_special
-		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x58
+		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x54
 <L1>:
  f2 6b                 mov32	q3, q1
  ff 14                 fcmp
@@ -129,14 +125,7 @@ Disassembly of section .text.unlikely.avm_fdim_special:
  f0 0e 01              cmpi.s8	r2, 0x1
  fb 26                 cmov.eq	r4, r6
  fb 2f                 cmov.eq	r5, r7
- e2 00 00 00           jmpf	avm_fdim_special
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x5c
+ f0 6f 04              leave	0x4
  f2 6b                 mov32	q3, q1
  ff 00                 fadd
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4

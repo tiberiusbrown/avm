@@ -794,7 +794,11 @@ When the pointer is in a lower register, the three-byte `F0` cold fallback forms
 
 ## 9. `F0`: bounded 1-word cold-form veneer table
 
-Bounds: `secondary < 0x6E`.
+The veneer table covers secondaries below `0x6E`. The decoder routes
+`6E` and `6F` to ENTER and LEAVE, with an unsigned local byte count.
+ENTER checks the address below all four saves and locals before writing
+through Y. LEAVE validates the saved words and return record before
+loading through Y and restarting the fetch stream. They take 66 and 160 cycles respectively.
 
 Every dense entry is exactly one word:
 

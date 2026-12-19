@@ -4,11 +4,7 @@ math_sqrt_random.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fa                 adjsp	-0x6
+ f0 6e 06              enter	0x6
  c4 ff ff              ldi16	r4, 0xffff
  c5 7f 7f              ldi16	r5, 0x7f7f
  70                    stsp16	[sp+0x2], r4
@@ -23,7 +19,7 @@ Disassembly of section .text:
  f0 03 7f              ldi8	r3, 0x7f
 <L0>:
  f2 6a                 mov32	q3, q0
- e1 17 0b              call16	__avm_mulsi3
+ e1 ff 0a              call16	__avm_mulsi3
  08                    mov	r6, r4
  0d                    mov	r7, r5
  c4 5f f3              ldi16	r4, 0xf35f
@@ -52,7 +48,7 @@ Disassembly of section .text:
  f1 23                 mov	r4, r3
  f2 22                 add	r4, r2
  f0 6a 88              ld32	q2, [r4]
- e1 83 0a              call16	sqrtf
+ e1 6b 0a              call16	sqrtf
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
@@ -64,7 +60,7 @@ Disassembly of section .text:
  d1 e4                 brne8	-0x1c <L1>
  30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
- e1 6b 0a              call16	sqrtf
+ e1 53 0a              call16	sqrtf
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
@@ -72,12 +68,7 @@ Disassembly of section .text:
  f0 6b 84              st32	[r2], q2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 06                 adjsp	0x6
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 06              leave	0x6
 
 <memset>:
  0c                    mov	r7, r4

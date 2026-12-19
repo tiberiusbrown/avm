@@ -4,11 +4,7 @@ stdlib_lldiv.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 e4                 adjsp	-0x1c
+ f0 6e 1c              enter	0x1c
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
  a0                    xor	r4, r4
@@ -101,19 +97,10 @@ Disassembly of section .text:
  f0 6b 48              st32	[r4], q1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 1c                 adjsp	0x1c
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 1c              leave	0x1c
 
 <lldiv>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  f1 04                 mov	r0, r4
  d6 f6                 adjsp	-0xa
  f0 14 0a              leasp	r4, 0xa
@@ -130,7 +117,7 @@ Disassembly of section .text:
  f0 35 1f              ldsp16	r5, [sp+0x1f]
  f0 36 21              ldsp16	r6, [sp+0x21]
  f0 37 23              ldsp16	r7, [sp+0x23]
- e1 02 0b              call16	__avm_divmoddi4
+ e1 ea 0a              call16	__avm_divmoddi4
  d6 0a                 adjsp	0xa
  f1 08                 mov	r1, r0
  f0 09 0c              addi.s8	r1, 0xc
@@ -147,12 +134,7 @@ Disassembly of section .text:
  3f                    ldsp16	r7, [sp+0x2]
  f0 6b c8              st32	[r4], q3
  f1 20                 mov	r4, r0
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <memset>:
  0c                    mov	r7, r4
@@ -254,11 +236,7 @@ Disassembly of section .text:
  ef                    ret
 
 <__avm_divmoddi4>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 c8                 adjsp	-0x38
+ f0 6e 38              enter	0x38
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
  f0 32 47              ldsp16	r2, [sp+0x47]
@@ -576,9 +554,4 @@ Disassembly of section .text:
  f0 6b 0c              st32	[r6], q0
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
- d6 38                 adjsp	0x38
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 38              leave	0x38

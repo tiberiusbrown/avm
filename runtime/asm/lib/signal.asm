@@ -9,7 +9,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.__avm_signal_abort	00000000 .text.__avm_signal_abort
 00000000 l    d  .data.handlers	00000000 .data.handlers
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.signal	00000048 signal
+00000000 g     F .text.signal	00000044 signal
 00000000         *UND*	00000000 __avm_errno
 00000000 g     F .text.raise	00000058 raise
 00000000         *UND*	00000000 avm_halt
@@ -18,10 +18,7 @@ SYMBOL TABLE:
 Disassembly of section .text.signal:
 
 <signal>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f1 04                 mov	r0, r4
  c8 f9                 addi.s8	r4, -0x7
  cc fa                 cmpi.s8	r4, -0x6
@@ -30,7 +27,7 @@ Disassembly of section .text.signal:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	signal
-		R_AVM_FAR24	.text.signal+0x3d
+		R_AVM_FAR24	.text.signal+0x3b
 <L0>:
  f2 67                 mov32	q1, q3
  f1 73                 zext8	r3
@@ -38,7 +35,7 @@ Disassembly of section .text.signal:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	signal
-		R_AVM_FAR24	.text.signal+0x3d
+		R_AVM_FAR24	.text.signal+0x3b
 <L1>:
  f1 20                 mov	r4, r0
  10                    add	r4, r4
@@ -51,17 +48,11 @@ Disassembly of section .text.signal:
  ed a2 20              ld8u	r5, [r1+0]
  f0 6d d1              st16	[r0+], r6
  ee e0 20              st8	[r0+0], r7
- e2 00 00 00           jmpf	signal
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.signal+0x43
+ f0 6f 00              leave	0x0
  c2 16                 ldi8	r6, 0x16
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text.raise:
 

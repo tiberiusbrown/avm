@@ -4,11 +4,7 @@ fixed_point.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  f2 42                 sub	r2, r2
  f0 00 80              ldi8	r0, 0x80
  c6 38 ff              ldi16	r6, 0xff38
@@ -72,7 +68,7 @@ Disassembly of section .text:
  f2 24                 add	r5, r0
  ed 94 22              ld16	r4, [r2+2]
  ee b4 1c              st16	[r2-4], r5
- e1 85 0a              call16	__avm_mulhisi3
+ e1 6d 0a              call16	__avm_mulhisi3
  c2 80                 ldi8	r6, 0x80
  af                    xor	r7, r7
  f7 6e                 add32	q3, q2
@@ -93,12 +89,7 @@ Disassembly of section .text:
  f0 e5 00              stm16	[0x200], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 <memset>:
  0c                    mov	r7, r4

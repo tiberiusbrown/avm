@@ -4,10 +4,7 @@ math_trig_probe_tan_cancel.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 42                 sub	r2, r2
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
@@ -21,7 +18,7 @@ Disassembly of section .text:
  10                    add	r4, r4
  f2 23                 add	r4, r3
  f0 6a 88              ld32	q2, [r4]
- e1 7d 0a              call16	tanf
+ e1 67 0a              call16	tanf
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
@@ -38,11 +35,7 @@ Disassembly of section .text:
  f0 6b c8              st32	[r4], q3
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4
@@ -51,16 +44,12 @@ Disassembly of section .text:
  ef                    ret
 
 <tanf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fe                 adjsp	-0x2
+ f0 6e 02              enter	0x2
  c6 ff 7f              ldi16	r6, 0x7fff
  89                    and	r6, r5
  c7 80 7f              ldi16	r7, 0x7f80
  3b                    cmp	r6, r7
- d0 3d                 breq8	0x3d <L1>
+ d0 39                 breq8	0x39 <L1>
 <L0>:
  ff 1c                 frempio2
  5a                    stsp16	[sp+0x0], r6
@@ -83,29 +72,19 @@ Disassembly of section .text:
  a0                    xor	r4, r4
  c5 80 bf              ldi16	r5, 0xbf80
  f4 a0                 tst8	r0
- d0 14                 breq8	0x14 <L2>
+ d0 10                 breq8	0x10 <L2>
  ff 03                 fdiv
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 <L1>:
  f6 2c                 tst16	r4
- d1 bf                 brne8	-0x41 <L0>
+ d1 c3                 brne8	-0x3d <L0>
  c2 21                 ldi8	r6, 0x21
  f0 f8 28              stm16	[0x128], r6
- d4 b8                 jmp8	-0x48 <L0>
+ d4 bc                 jmp8	-0x44 <L0>
 <L2>:
  02                    mov	r4, r6
  07                    mov	r5, r7
- d6 02                 adjsp	0x2
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 02              leave	0x2
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

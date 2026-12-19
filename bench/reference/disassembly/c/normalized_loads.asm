@@ -4,14 +4,10 @@ normalized_loads.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f0 05 02 01           ldi16	r1, 0x102
  f1 21                 mov	r4, r1
- c6 ef 0d              ldi16	r6, 0xdef
+ c6 d1 0d              ldi16	r6, 0xdd1
  c3 00                 ldi8	r7, 0x0
  c1 20                 ldi8	r5, 0x20
  d7 10                 sys	memcpy_p
@@ -19,7 +15,7 @@ Disassembly of section .text:
  d7 01                 sys	debug_break
  c2 1f                 ldi8	r6, 0x1f
  c3 03                 ldi8	r7, 0x3
- f0 06 c3 0d           ldi16	r2, 0xdc3
+ f0 06 a5 0d           ldi16	r2, 0xda5
  f0 03 00              ldi8	r3, 0x0
  01                    mov	r4, r5
  f1 05                 mov	r0, r5
@@ -43,13 +39,13 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f7 6d                 add32	q3, q1
  f0 63 4c              ldp24	q1, [q3]
- d5 3c                 call8	mix_byte
+ d5 38                 call8	mix_byte
  f1 0c                 mov	r1, r4
  f1 28                 mov	r6, r0
  f2 69                 mov32	q2, q1
- f0 06 c3 0d           ldi16	r2, 0xdc3
+ f0 06 a5 0d           ldi16	r2, 0xda5
  f0 03 00              ldi8	r3, 0x0
- d5 32                 call8	read_page
+ d5 2e                 call8	read_page
  c3 03                 ldi8	r7, 0x3
  c2 1f                 ldi8	r6, 0x1f
  04                    mov	r5, r4
@@ -68,12 +64,7 @@ Disassembly of section .text:
  f0 f4 00              stm16	[0x100], r5
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <mix_byte>:
  09                    mov	r6, r5

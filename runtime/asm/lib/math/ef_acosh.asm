@@ -5,17 +5,14 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_acosh.c
 00000000 l    d  .text.acoshf	00000000 .text.acoshf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.acoshf	000000ab acoshf
+00000000 g     F .text.acoshf	000000a4 acoshf
 00000000         *UND*	00000000 logf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.acoshf:
 
 <acoshf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  08                    mov	r6, r4
  f7 8e                 bool	r6
  0d                    mov	r7, r5
@@ -26,7 +23,7 @@ Disassembly of section .text.acoshf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acoshf
-		R_AVM_FAR24	.text.acoshf+0xa3
+		R_AVM_FAR24	.text.acoshf+0x9d
 <L0>:
  09                    mov	r6, r5
  c7 7f 3f              ldi16	r7, 0x3f7f
@@ -34,14 +31,14 @@ Disassembly of section .text.acoshf:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acoshf
-		R_AVM_FAR24	.text.acoshf+0x95
+		R_AVM_FAR24	.text.acoshf+0x90
 <L1>:
  c7 80 45              ldi16	r7, 0x4580
  3b                    cmp	r6, r7
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acoshf
-		R_AVM_FAR24	.text.acoshf+0x39
+		R_AVM_FAR24	.text.acoshf+0x37
 <L2>:
  e3 00 00 00           callf	acoshf
 		R_AVM_RELAX	*ABS*
@@ -49,15 +46,13 @@ Disassembly of section .text.acoshf:
  c6 18 72              ldi16	r6, 0x7218
  c7 31 3f              ldi16	r7, 0x3f31
  ff 00                 fadd
- e2 00 00 00           jmpf	acoshf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acoshf+0x90
+ f0 6f 00              leave	0x0
  c7 00 40              ldi16	r7, 0x4000
  3b                    cmp	r6, r7
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	acoshf
-		R_AVM_FAR24	.text.acoshf+0x63
+		R_AVM_FAR24	.text.acoshf+0x60
 <L3>:
  f2 42                 sub	r2, r2
  f0 07 80 bf           ldi16	r3, 0xbf80
@@ -74,9 +69,7 @@ Disassembly of section .text.acoshf:
  e3 00 00 00           callf	acoshf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	logf
- e2 00 00 00           jmpf	acoshf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acoshf+0x90
+ f0 6f 00              leave	0x0
  aa                    xor	r6, r6
  c7 80 bf              ldi16	r7, 0xbf80
  ff 00                 fadd
@@ -92,22 +85,14 @@ Disassembly of section .text.acoshf:
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
  ff 02                 fmul
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
- e2 00 00 00           jmpf	acoshf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acoshf+0x90
+ f0 6f 00              leave	0x0
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
- e2 00 00 00           jmpf	acoshf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.acoshf+0x90
+ f0 6f 00              leave	0x0

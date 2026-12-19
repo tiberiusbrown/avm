@@ -4,11 +4,7 @@ conditional_fdiv_skipped.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fa                 adjsp	-0x6
+ f0 6e 06              enter	0x6
  c5 84 01              ldi16	r5, 0x184
  f2 4b                 sub	r3, r3
  f1 13                 mov	r2, r3
@@ -67,7 +63,7 @@ Disassembly of section .text:
  f0 6c 17              ld16	r0, [r3+]
  d6 fe                 adjsp	-0x2
  f0 38 00              stsp16	[sp+0x0], r0
- d5 30                 call8	conditional_division
+ d5 2c                 call8	conditional_division
  d6 02                 adjsp	0x2
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -90,12 +86,7 @@ Disassembly of section .text:
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 06                 adjsp	0x6
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 06              leave	0x6
 
 <conditional_division>:
  b1                    push16	r1

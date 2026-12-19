@@ -4,10 +4,7 @@ math_fdim.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 42                 sub	r2, r2
  d7 01                 sys	debug_break
  f2 30                 sub	r0, r0
@@ -20,23 +17,19 @@ Disassembly of section .text:
  10                    add	r4, r4
  10                    add	r4, r4
  a5                    xor	r5, r5
- c6 0e 0e              ldi16	r6, 0xe0e
+ c6 ed 0d              ldi16	r6, 0xded
  c3 00                 ldi8	r7, 0x0
  f7 6b                 add32	q2, q3
  f0 64 88              ldp32	q2, [q2]
  f2 6a                 mov32	q3, q0
- e1 6a 0a              call16	fdimf
+ e1 54 0a              call16	fdimf
  f0 6b 86              st32	[r3], q2
  f4 aa                 inc16	r2
  f0 0e 20              cmpi.s8	r2, 0x20
  d1 df                 brne8	-0x21 <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4
@@ -98,11 +91,7 @@ Disassembly of section .text:
  ef                    ret
 
 <avm_fdim_special>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
  c6 ff ff              ldi16	r6, 0xffff
@@ -115,13 +104,13 @@ Disassembly of section .text:
  f0 69 04              cmp32	q0, q1
  f0 32 00              ldsp16	r2, [sp+0x0]
  f0 33 02              ldsp16	r3, [sp+0x2]
- d2 29                 brult8	0x29 <L0>
+ d2 2a                 brult8	0x2a <L0>
  f9 c8                 and	r6, r2
  f9 ec                 and	r7, r3
  f0 00 01              ldi8	r0, 0x1
  f0 05 80 7f           ldi16	r1, 0x7f80
  f0 69 c0              cmp32	q3, q0
- d8 19                 bruge8	0x19 <L0>
+ d8 1a                 bruge8	0x1a <L0>
  f2 6b                 mov32	q3, q1
  ff 14                 fcmp
  f2 61                 mov32	q0, q1
@@ -135,17 +124,11 @@ Disassembly of section .text:
  f0 0e 01              cmpi.s8	r2, 0x1
  fb 26                 cmov.eq	r4, r6
  fb 2f                 cmov.eq	r5, r7
- d4 04                 jmp8	0x4 <L1>
+ f0 6f 04              leave	0x4
 <L0>:
  f2 6b                 mov32	q3, q1
  ff 00                 fadd
-<L1>:
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

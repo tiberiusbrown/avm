@@ -5,17 +5,13 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_fma.c
 00000000 l    d  .text.fmaf	00000000 .text.fmaf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.fmaf	00000100 fmaf
+00000000 g     F .text.fmaf	000000ff fmaf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.fmaf:
 
 <fmaf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 ec                 adjsp	-0x14
+ f0 6e 14              enter	0x14
  f2 67                 mov32	q1, q3
  f0 30 1f              ldsp16	r0, [sp+0x1f]
  f0 31 21              ldsp16	r1, [sp+0x21]
@@ -32,16 +28,11 @@ Disassembly of section .text.fmaf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0x2c
+		R_AVM_FAR24	.text.fmaf+0x25
 <L0>:
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
- d6 14                 adjsp	0x14
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 14              leave	0x14
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff 7f              ldi16	r5, 0x7fff
  f0 3a 0c              stsp16	[sp+0xc], r2
@@ -63,7 +54,7 @@ Disassembly of section .text.fmaf:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0x23
+		R_AVM_FAR24	.text.fmaf+0x20
 <L1>:
  f2 64                 mov32	q1, q0
  f4 62                 stsp16	[sp+0x8], r6
@@ -80,7 +71,7 @@ Disassembly of section .text.fmaf:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0xaa
+		R_AVM_FAR24	.text.fmaf+0xa3
 <L2>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff 7f              ldi16	r5, 0x7fff
@@ -90,7 +81,7 @@ Disassembly of section .text.fmaf:
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0xaa
+		R_AVM_FAR24	.text.fmaf+0xa3
 <L3>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -99,7 +90,7 @@ Disassembly of section .text.fmaf:
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0xf6
+		R_AVM_FAR24	.text.fmaf+0xf4
 <L4>:
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
@@ -110,7 +101,7 @@ Disassembly of section .text.fmaf:
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0x23
+		R_AVM_FAR24	.text.fmaf+0x20
 <L5>:
  c5 ff 7f              ldi16	r5, 0x7fff
  8d                    and	r7, r5
@@ -119,7 +110,7 @@ Disassembly of section .text.fmaf:
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0x23
+		R_AVM_FAR24	.text.fmaf+0x20
 <L6>:
  f4 83                 lsl16.1	r3
  c4 00 ff              ldi16	r4, 0xff00
@@ -132,7 +123,7 @@ Disassembly of section .text.fmaf:
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0x23
+		R_AVM_FAR24	.text.fmaf+0x20
 <L7>:
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
@@ -140,15 +131,17 @@ Disassembly of section .text.fmaf:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaf
-		R_AVM_FAR24	.text.fmaf+0x23
+		R_AVM_FAR24	.text.fmaf+0x20
 <L8>:
  c2 22                 ldi8	r6, 0x22
- e2 00 00 00           jmpf	fmaf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fmaf+0xf8
+ f0 5e 00 00           stm16	[0x0], r6
+		R_AVM_RELAX_DATA16	__avm_errno
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
+ f0 6f 14              leave	0x14
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
- e2 00 00 00           jmpf	fmaf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fmaf+0x23
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
+ f0 6f 14              leave	0x14

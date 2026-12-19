@@ -4,84 +4,73 @@ register_cleanup.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  d7 01                 sys	debug_break
  c4 01 01              ldi16	r4, 0x101
- e1 88 00              call16	run
+ e1 85 00              call16	run
  f2 66                 mov32	q1, q2
  c4 20 01              ldi16	r4, 0x120
- e1 80 00              call16	run
+ d5 7e                 call8	run
  f2 62                 mov32	q0, q2
  f9 0a                 xor	r0, r2
  f9 2e                 xor	r1, r3
  c4 3f 01              ldi16	r4, 0x13f
- d5 75                 call8	run
+ d5 73                 call8	run
  f2 66                 mov32	q1, q2
  f9 42                 xor	r2, r0
  f9 66                 xor	r3, r1
  c4 5e 01              ldi16	r4, 0x15e
- d5 6a                 call8	run
+ d5 68                 call8	run
  f2 62                 mov32	q0, q2
  f9 0a                 xor	r0, r2
  f9 2e                 xor	r1, r3
  c4 7d 01              ldi16	r4, 0x17d
- d5 5f                 call8	run
+ d5 5d                 call8	run
  f2 66                 mov32	q1, q2
  f9 42                 xor	r2, r0
  f9 66                 xor	r3, r1
  c4 9c 01              ldi16	r4, 0x19c
- d5 54                 call8	run
+ d5 52                 call8	run
  f2 62                 mov32	q0, q2
  f9 0a                 xor	r0, r2
  f9 2e                 xor	r1, r3
  c4 bb 01              ldi16	r4, 0x1bb
- d5 49                 call8	run
+ d5 47                 call8	run
  f2 66                 mov32	q1, q2
  f9 42                 xor	r2, r0
  f9 66                 xor	r3, r1
  c4 da 01              ldi16	r4, 0x1da
- d5 3e                 call8	run
+ d5 3c                 call8	run
  f2 62                 mov32	q0, q2
  f9 0a                 xor	r0, r2
  f9 2e                 xor	r1, r3
  c4 f9 01              ldi16	r4, 0x1f9
- d5 33                 call8	run
+ d5 31                 call8	run
  f2 66                 mov32	q1, q2
  f9 42                 xor	r2, r0
  f9 66                 xor	r3, r1
  c4 18 02              ldi16	r4, 0x218
- d5 28                 call8	run
+ d5 26                 call8	run
  f2 62                 mov32	q0, q2
  f9 0a                 xor	r0, r2
  f9 2e                 xor	r1, r3
  c4 37 02              ldi16	r4, 0x237
- d5 1d                 call8	run
+ d5 1b                 call8	run
  f2 66                 mov32	q1, q2
  f9 42                 xor	r2, r0
  f9 66                 xor	r3, r1
  c4 56 02              ldi16	r4, 0x256
- d5 12                 call8	run
+ d5 10                 call8	run
  f9 8a                 xor	r4, r2
  f9 ae                 xor	r5, r3
  c6 00 01              ldi16	r6, 0x100
  f0 6b 8c              st32	[r6], q2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <run>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ f0 6e 0c              enter	0xc
  f1 04                 mov	r0, r4
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -97,11 +86,11 @@ Disassembly of section .text:
  f0 14 04              leasp	r4, 0x4
  50                    stsp16	[sp+0x0], r4
  f1 25                 mov	r5, r1
- d5 30                 call8	step
+ d5 2c                 call8	step
  f2 04                 add	r0, r4
  20                    ldsp16	r4, [sp+0x0]
  f1 24                 mov	r5, r0
- d5 29                 call8	step
+ d5 25                 call8	step
  f1 28                 mov	r6, r0
  af                    xor	r7, r7
  f7 67                 add32	q1, q3
@@ -121,12 +110,7 @@ Disassembly of section .text:
  f7 66                 add32	q1, q2
  f4 18                 ldsp16	r4, [sp+0x6]
  f7 69                 add32	q2, q1
- d6 0c                 adjsp	0xc
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0c              leave	0xc
 
 <step>:
  b2                    push16	r2

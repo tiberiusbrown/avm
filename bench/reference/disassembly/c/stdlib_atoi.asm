@@ -4,10 +4,7 @@ stdlib_atoi.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  f0 02 10              ldi8	r2, 0x10
  d7 01                 sys	debug_break
@@ -75,23 +72,15 @@ Disassembly of section .text:
  f0 e0 03              stm16	[0x103], r0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <atoi>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  f1 04                 mov	r0, r4
 <L0>:
  f1 08                 mov	r1, r0
  f0 6c 81              ld8u	r4, [r0+]
- e1 a9 00              call16	isspace
+ e1 a5 00              call16	isspace
  f6 2c                 tst16	r4
  d1 f4                 brne8	-0xc <L0>
  ed 82 20              ld8u	r4, [r1+0]
@@ -189,12 +178,7 @@ Disassembly of section .text:
  3a                    ldsp16	r6, [sp+0x2]
  8a                    tst8	r6
  fb 65                 cmov.ne	r4, r5
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 04              leave	0x4
 
 <isspace>:
  cc 20                 cmpi.s8	r4, 0x20

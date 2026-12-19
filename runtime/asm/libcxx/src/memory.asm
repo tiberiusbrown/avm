@@ -36,14 +36,14 @@ SYMBOL TABLE:
 00000000         *UND*	00000000 abort
 00000000 g     F .text.unlikely._ZNSt3__119__shared_weak_countD0Ev	00000004 std::__1::__shared_weak_count::~__shared_weak_count()
 00000000 g     F .text._ZNSt3__114__shared_count12__add_sharedEv	00000014 std::__1::__shared_count::__add_shared()
-00000000 g     F .text._ZNSt3__114__shared_count16__release_sharedEv	0000003c std::__1::__shared_count::__release_shared()
+00000000 g     F .text._ZNSt3__114__shared_count16__release_sharedEv	0000003e std::__1::__shared_count::__release_shared()
 00000000 g     F .text._ZNSt3__119__shared_weak_count12__add_sharedEv	00000014 std::__1::__shared_weak_count::__add_shared()
 00000000 g     F .text._ZNSt3__119__shared_weak_count10__add_weakEv	00000014 std::__1::__shared_weak_count::__add_weak()
-00000000 g     F .text._ZNSt3__119__shared_weak_count16__release_sharedEv	00000070 std::__1::__shared_weak_count::__release_shared()
+00000000 g     F .text._ZNSt3__119__shared_weak_count16__release_sharedEv	0000006f std::__1::__shared_weak_count::__release_shared()
 00000000 g     F .text._ZNSt3__119__shared_weak_count14__release_weakEv	0000003a std::__1::__shared_weak_count::__release_weak()
 00000000 g     F .text._ZNSt3__119__shared_weak_count4lockEv	0000002b std::__1::__shared_weak_count::lock()
 00000000 g     F .text._ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info	00000002 std::__1::__shared_weak_count::__get_deleter(std::type_info const&) const
-00000000 g     F .text._ZNSt3__15alignEjjRPvRj	0000003f std::__1::align(unsigned int, unsigned int, void*&, unsigned int&)
+00000000 g     F .text._ZNSt3__15alignEjjRPvRj	0000003a std::__1::align(unsigned int, unsigned int, void*&, unsigned int&)
 00000000 g     O .rodata._ZTVNSt3__114__shared_countE	0000000f vtable for std::__1::__shared_count
 00000000 g     O .avm.rtti.type._ZTINSt3__114__shared_countE	00000006 typeinfo for std::__1::__shared_count
 00000000         *UND*	00000000 __cxa_pure_virtual
@@ -136,11 +136,8 @@ Disassembly of section .text._ZNSt3__114__shared_count12__add_sharedEv:
 Disassembly of section .text._ZNSt3__114__shared_count16__release_sharedEv:
 
 <std::__1::__shared_count::__release_shared()>:
- b3                    push16	r3
+ f0 6e 00              enter	0x0
 		R_AVM_ALIGN	*ABS*+0x81
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
  04                    mov	r5, r4
  c9 03                 addi.s8	r5, 0x3
  f0 6a ca              ld32	q3, [r5]
@@ -152,11 +149,13 @@ Disassembly of section .text._ZNSt3__114__shared_count16__release_sharedEv:
  f2 39                 sub	r1, r1
  f0 69 c0              cmp32	q3, q0
  f8 00                 cset.eq	r0
- d0 04                 breq8	0x4 <L0>
+ d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__114__shared_count16__release_sharedEv
-		R_AVM_FAR24	.text._ZNSt3__114__shared_count16__release_sharedEv+0x35
+		R_AVM_FAR24	.text._ZNSt3__114__shared_count16__release_sharedEv+0x2a
 <L0>:
+ f1 20                 mov	r4, r0
+ f0 6f 00              leave	0x0
  04                    mov	r5, r4
  f7 2e                 ld16	r6, [r5+]
  4d                    ld8u	r7, [r5]
@@ -166,11 +165,7 @@ Disassembly of section .text._ZNSt3__114__shared_count16__release_sharedEv:
  f0 63 c4              ldp24	q3, [q1]
  eb                    callp	q3
  f1 20                 mov	r4, r0
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text._ZNSt3__119__shared_weak_count12__add_sharedEv:
 
@@ -207,11 +202,8 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count10__add_weakEv:
 Disassembly of section .text._ZNSt3__119__shared_weak_count16__release_sharedEv:
 
 <std::__1::__shared_weak_count::__release_shared()>:
- b3                    push16	r3
+ f0 6e 00              enter	0x0
 		R_AVM_ALIGN	*ABS*+0x81
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
  04                    mov	r5, r4
  c9 03                 addi.s8	r5, 0x3
  f0 6a ca              ld32	q3, [r5]
@@ -223,11 +215,12 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count16__release_sharedEv:
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
  f0 69 c4              cmp32	q3, q1
- d0 04                 breq8	0x4 <L0>
+ d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__119__shared_weak_count16__release_sharedEv
-		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count16__release_sharedEv+0x6b
+		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count16__release_sharedEv+0x28
 <L0>:
+ f0 6f 00              leave	0x0
  04                    mov	r5, r4
  f7 2e                 ld16	r6, [r5+]
  4d                    ld8u	r7, [r5]
@@ -245,16 +238,14 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count16__release_sharedEv:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__119__shared_weak_count16__release_sharedEv
-		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count16__release_sharedEv+0x5a
+		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count16__release_sharedEv+0x5b
 <L1>:
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
  f7 6b                 add32	q2, q3
  f0 09 07              addi.s8	r1, 0x7
  f0 6b 82              st32	[r1], q2
- e2 00 00 00           jmpf	_ZNSt3__119__shared_weak_count16__release_sharedEv
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count16__release_sharedEv+0x6b
+ f0 6f 00              leave	0x0
  f1 25                 mov	r5, r1
  01                    mov	r4, r5
  f7 2e                 ld16	r6, [r5+]
@@ -264,11 +255,7 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count16__release_sharedEv:
  f7 63                 add32	q0, q3
  f0 63 c0              ldp24	q3, [q0]
  eb                    callp	q3
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text._ZNSt3__119__shared_weak_count14__release_weakEv:
 
@@ -346,21 +333,16 @@ Disassembly of section .text._ZNKSt3__119__shared_weak_count13__get_deleterERKSt
 Disassembly of section .text._ZNSt3__15alignEjjRPvRj:
 
 <std::__1::align(unsigned int, unsigned int, void*&, unsigned int&)>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f5 4d                 ld16	r1, [r7]
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15alignEjjRPvRj
-		R_AVM_FAR24	.text._ZNSt3__15alignEjjRPvRj+0x14
+		R_AVM_FAR24	.text._ZNSt3__15alignEjjRPvRj+0x11
 <L0>:
- f2 30                 sub	r0, r0
- e2 00 00 00           jmpf	_ZNSt3__15alignEjjRPvRj
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15alignEjjRPvRj+0x38
+ a0                    xor	r4, r4
+ f0 6f 00              leave	0x0
  f5 4a                 ld16	r2, [r6]
  f2 30                 sub	r0, r0
  f1 18                 mov	r3, r0
@@ -376,15 +358,11 @@ Disassembly of section .text._ZNSt3__15alignEjjRPvRj:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15alignEjjRPvRj
-		R_AVM_FAR24	.text._ZNSt3__15alignEjjRPvRj+0x38
+		R_AVM_FAR24	.text._ZNSt3__15alignEjjRPvRj+0x35
 <L1>:
  78                    st16	[r6], r4
  f2 3d                 sub	r1, r5
  f5 5d                 st16	[r7], r1
  f1 04                 mov	r0, r4
  f1 20                 mov	r4, r0
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0

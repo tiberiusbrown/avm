@@ -4,13 +4,10 @@ math_asin_general.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 2c 0e           ldi16	r2, 0xe2c
+ f0 06 0d 0e           ldi16	r2, 0xe0d
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -22,18 +19,14 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
- e1 6a 0a              call16	asinf
+ e1 54 0a              call16	asinf
  f0 6b 82              st32	[r1], q2
  f4 a8                 inc16	r0
  f0 0c 20              cmpi.s8	r0, 0x20
  d1 e6                 brne8	-0x1a <L0>
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4
@@ -42,11 +35,7 @@ Disassembly of section .text:
  ef                    ret
 
 <asinf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fc                 adjsp	-0x4
+ f0 6e 04              enter	0x4
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 67                 mov32	q1, q3
@@ -54,7 +43,7 @@ Disassembly of section .text:
  c0 01                 ldi8	r4, 0x1
  c5 80 3f              ldi16	r5, 0x3f80
  f0 69 48              cmp32	q1, q2
- dd 95 00              bruge16	0x95 <L3>
+ dd 91 00              bruge16	0x91 <L2>
  a0                    xor	r4, r4
  c5 00 3f              ldi16	r5, 0x3f00
  f0 69 84              cmp32	q2, q1
@@ -117,31 +106,25 @@ Disassembly of section .text:
  f0 31 02              ldsp16	r1, [sp+0x2]
  f9 c4                 and	r6, r1
  96                    or	r5, r6
+ f0 6f 04              leave	0x4
 <L2>:
- d6 04                 adjsp	0x4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
-<L3>:
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  f0 69 84              cmp32	q2, q1
- d8 08                 bruge8	0x8 <L4>
+ d8 09                 bruge8	0x9 <L3>
  c4 c0 7f              ldi16	r4, 0x7fc0
  93                    or	r4, r7
  04                    mov	r5, r4
  02                    mov	r4, r6
- d4 e8                 jmp8	-0x18 <L2>
-<L4>:
+ f0 6f 04              leave	0x4
+<L3>:
  c0 21                 ldi8	r4, 0x21
  f0 f0 04              stm16	[0x104], r4
  c4 c0 7f              ldi16	r4, 0x7fc0
  93                    or	r4, r7
  04                    mov	r5, r4
  02                    mov	r4, r6
- d4 db                 jmp8	-0x25 <L2>
+ f0 6f 04              leave	0x4
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

@@ -7,7 +7,7 @@ Disassembly of section .text:
  b1                    push16	r1
  b0                    push16	r0
  d7 01                 sys	debug_break
- f0 04 f7 0d           ldi16	r0, 0xdf7
+ f0 04 d9 0d           ldi16	r0, 0xdd9
  f0 01 00              ldi8	r1, 0x0
  c2 80                 ldi8	r6, 0x80
  f2 68                 mov32	q2, q0
@@ -17,7 +17,7 @@ Disassembly of section .text:
  f2 68                 mov32	q2, q0
  d5 15                 call8	sum_bytes
  f0 f0 02              stm16	[0x102], r4
- c4 f8 0d              ldi16	r4, 0xdf8
+ c4 da 0d              ldi16	r4, 0xdda
  c1 00                 ldi8	r5, 0x0
  c2 7f                 ldi8	r6, 0x7f
  d5 09                 call8	sum_bytes
@@ -29,11 +29,7 @@ Disassembly of section .text:
  ef                    ret
 
 <sum_bytes>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ f0 6e 08              enter	0x8
  70                    stsp16	[sp+0x2], r4
  f4 51                 stsp16	[sp+0x4], r5
  a0                    xor	r4, r4
@@ -122,12 +118,7 @@ Disassembly of section .text:
  f0 0d 08              cmpi.s8	r1, 0x8
  d1 80                 brne8	-0x80 <L0>
 <L6>:
- d6 08                 adjsp	0x8
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 08              leave	0x8
 
 <memset>:
  0c                    mov	r7, r4

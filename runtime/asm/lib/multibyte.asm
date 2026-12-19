@@ -26,8 +26,8 @@ SYMBOL TABLE:
 00000000 g     F .text.mbrtowc	00000024 mbrtowc
 00000000 g     F .text.mbrlen	0000001b mbrlen
 00000000 g     F .text.wcrtomb	0000000c wcrtomb
-00000000 g     F .text.mbsrtowcs	00000069 mbsrtowcs
-00000000 g     F .text.wcsrtombs	00000069 wcsrtombs
+00000000 g     F .text.mbsrtowcs	00000067 mbsrtowcs
+00000000 g     F .text.wcsrtombs	00000067 wcsrtombs
 00000000 g     F .text.mbstowcs	0000004b mbstowcs
 00000000 g     F .text.wcstombs	0000004b wcstombs
 
@@ -198,17 +198,14 @@ Disassembly of section .text.wcrtomb:
 Disassembly of section .text.mbsrtowcs:
 
 <mbsrtowcs>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f1 06                 mov	r0, r6
  f5 46                 ld16	r2, [r5]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbsrtowcs
-		R_AVM_FAR24	.text.mbsrtowcs+0x3e
+		R_AVM_FAR24	.text.mbsrtowcs+0x3d
 <L0>:
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L1>
@@ -234,7 +231,7 @@ Disassembly of section .text.mbsrtowcs:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbsrtowcs
-		R_AVM_FAR24	.text.mbsrtowcs+0x1e
+		R_AVM_FAR24	.text.mbsrtowcs+0x1d
 <L3>:
  f2 16                 add	r2, r6
  e2 00 00 00           jmpf	mbsrtowcs
@@ -246,7 +243,7 @@ Disassembly of section .text.mbsrtowcs:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbsrtowcs
-		R_AVM_FAR24	.text.mbsrtowcs+0x62
+		R_AVM_FAR24	.text.mbsrtowcs+0x57
 <L4>:
  f4 a8                 inc16	r0
  ed 84 21              ld8u	r4, [r2+1]
@@ -255,35 +252,27 @@ Disassembly of section .text.mbsrtowcs:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mbsrtowcs
-		R_AVM_FAR24	.text.mbsrtowcs+0x4a
+		R_AVM_FAR24	.text.mbsrtowcs+0x49
 <L5>:
- e2 00 00 00           jmpf	mbsrtowcs
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.mbsrtowcs+0x62
+ f1 20                 mov	r4, r0
+ f0 6f 00              leave	0x0
  f1 11                 mov	r2, r1
  f1 06                 mov	r0, r6
  f5 56                 st16	[r5], r2
  f1 20                 mov	r4, r0
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text.wcsrtombs:
 
 <wcsrtombs>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f1 06                 mov	r0, r6
  f5 46                 ld16	r2, [r5]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcsrtombs
-		R_AVM_FAR24	.text.wcsrtombs+0x3e
+		R_AVM_FAR24	.text.wcsrtombs+0x3d
 <L0>:
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L1>
@@ -309,7 +298,7 @@ Disassembly of section .text.wcsrtombs:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcsrtombs
-		R_AVM_FAR24	.text.wcsrtombs+0x1e
+		R_AVM_FAR24	.text.wcsrtombs+0x1d
 <L3>:
  f2 16                 add	r2, r6
  e2 00 00 00           jmpf	wcsrtombs
@@ -321,7 +310,7 @@ Disassembly of section .text.wcsrtombs:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcsrtombs
-		R_AVM_FAR24	.text.wcsrtombs+0x62
+		R_AVM_FAR24	.text.wcsrtombs+0x57
 <L4>:
  f4 a8                 inc16	r0
  ed 84 21              ld8u	r4, [r2+1]
@@ -330,20 +319,15 @@ Disassembly of section .text.wcsrtombs:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	wcsrtombs
-		R_AVM_FAR24	.text.wcsrtombs+0x4a
+		R_AVM_FAR24	.text.wcsrtombs+0x49
 <L5>:
- e2 00 00 00           jmpf	wcsrtombs
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.wcsrtombs+0x62
+ f1 20                 mov	r4, r0
+ f0 6f 00              leave	0x0
  f1 11                 mov	r2, r1
  f1 06                 mov	r0, r6
  f5 56                 st16	[r5], r2
  f1 20                 mov	r4, r0
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 Disassembly of section .text.mbstowcs:
 

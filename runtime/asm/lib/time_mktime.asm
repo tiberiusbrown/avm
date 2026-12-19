@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 time_mktime.c
 00000000 l    d  .text.mktime	00000000 .text.mktime
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.mktime	00000192 mktime
+00000000 g     F .text.mktime	0000018c mktime
 00000000         *UND*	00000000 __avm_time_floor
 00000000         *UND*	00000000 __avm_mulsi3
 00000000         *UND*	00000000 __avm_time_days
@@ -15,11 +15,7 @@ SYMBOL TABLE:
 Disassembly of section .text.mktime:
 
 <mktime>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 d8                 adjsp	-0x28
+ f0 6e 28              enter	0x28
  ed 18 2a              ld16	r0, [r4+10]
  ed b8 28              ld16	r5, [r4+8]
  f1 14                 mov	r2, r4
@@ -211,23 +207,17 @@ Disassembly of section .text.mktime:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mktime
-		R_AVM_FAR24	.text.mktime+0x181
+		R_AVM_FAR24	.text.mktime+0x17f
 <L0>:
  f0 34 14              ldsp16	r4, [sp+0x14]
  f4 39                 ldsp16	r5, [sp+0xe]
  c2 12                 ldi8	r6, 0x12
  d7 0f                 sys	memcpy
  f2 69                 mov32	q2, q1
- e2 00 00 00           jmpf	mktime
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.mktime+0x189
+ f2 6a                 mov32	q3, q0
+ f0 6f 28              leave	0x28
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
  f2 62                 mov32	q0, q2
  f2 6a                 mov32	q3, q0
- d6 28                 adjsp	0x28
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 28              leave	0x28

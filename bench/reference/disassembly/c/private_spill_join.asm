@@ -55,11 +55,7 @@ Disassembly of section .text:
  ef                    ret
 
 <update>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f2                 adjsp	-0xe
+ f0 6e 0e              enter	0xe
  04                    mov	r5, r4
  f0 01 10              ldi8	r1, 0x10
  f9 34                 and	r1, r5
@@ -119,12 +115,7 @@ Disassembly of section .text:
  f4 29                 ldsp16	r5, [sp+0xa]
  fe 25                 mul16	r4, r5
  a2                    xor	r4, r6
- d6 0e                 adjsp	0xe
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 0e              leave	0xe
 
 <memset>:
  0c                    mov	r7, r4

@@ -4,31 +4,27 @@ string_strncmp_p.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 d8                 adjsp	-0x28
+ f0 6e 28              enter	0x28
  f2 42                 sub	r2, r2
  c0 20                 ldi8	r4, 0x20
  d7 01                 sys	debug_break
- c6 36 0f              ldi16	r6, 0xf36
+ c6 18 0f              ldi16	r6, 0xf18
  c3 00                 ldi8	r7, 0x0
  f0 3e 10              stsp16	[sp+0x10], r6
  f0 3f 12              stsp16	[sp+0x12], r7
- c6 16 0f              ldi16	r6, 0xf16
+ c6 f8 0e              ldi16	r6, 0xef8
  c3 00                 ldi8	r7, 0x0
  f4 72                 stsp16	[sp+0xc], r6
  f4 7b                 stsp16	[sp+0xe], r7
- c6 03 0f              ldi16	r6, 0xf03
+ c6 e5 0e              ldi16	r6, 0xee5
  c3 00                 ldi8	r7, 0x0
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
- c6 56 0f              ldi16	r6, 0xf56
+ c6 38 0f              ldi16	r6, 0xf38
  c3 00                 ldi8	r7, 0x0
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
- c6 76 0f              ldi16	r6, 0xf76
+ c6 58 0f              ldi16	r6, 0xf58
  c3 00                 ldi8	r7, 0x0
  f4 52                 stsp16	[sp+0x4], r6
  f4 5b                 stsp16	[sp+0x6], r7
@@ -205,12 +201,7 @@ Disassembly of section .text:
  f0 e8 00              stm16	[0x100], r2
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 28                 adjsp	0x28
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 28              leave	0x28
 
 <strncmp_P>:
  b1                    push16	r1

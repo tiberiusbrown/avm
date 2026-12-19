@@ -4,11 +4,7 @@ record_field_lookup.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 fa                 adjsp	-0x6
+ f0 6e 06              enter	0x6
  f0 06 04 01           ldi16	r2, 0x104
  f2 4b                 sub	r3, r3
  c2 22                 ldi8	r6, 0x22
@@ -69,7 +65,7 @@ Disassembly of section .text:
  f3 12                 mulu8.w	r4, r6
  f2 20                 add	r4, r0
  f1 27                 mov	r5, r3
- d5 6d                 call8	record_at
+ d5 69                 call8	record_at
  c2 22                 ldi8	r6, 0x22
  90                    zext8	r4
  f2 0c                 add	r1, r4
@@ -84,7 +80,7 @@ Disassembly of section .text:
  f9 88                 and	r4, r2
  f3 12                 mulu8.w	r4, r6
  f2 20                 add	r4, r0
- d5 52                 call8	record_at
+ d5 4e                 call8	record_at
  c2 22                 ldi8	r6, 0x22
  90                    zext8	r4
  f2 0c                 add	r1, r4
@@ -100,7 +96,7 @@ Disassembly of section .text:
  f3 12                 mulu8.w	r4, r6
  f2 20                 add	r4, r0
  f1 27                 mov	r5, r3
- d5 35                 call8	record_at
+ d5 31                 call8	record_at
  c2 22                 ldi8	r6, 0x22
  90                    zext8	r4
  f2 0c                 add	r1, r4
@@ -115,7 +111,7 @@ Disassembly of section .text:
  f3 12                 mulu8.w	r4, r6
  f2 20                 add	r4, r0
  f1 27                 mov	r5, r3
- d5 19                 call8	record_at
+ d5 15                 call8	record_at
  c2 22                 ldi8	r6, 0x22
  90                    zext8	r4
  f2 0c                 add	r1, r4
@@ -125,12 +121,7 @@ Disassembly of section .text:
  f0 e4 00              stm16	[0x100], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 06                 adjsp	0x6
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 06              leave	0x6
 
 <record_at>:
  b1                    push16	r1

@@ -5,16 +5,12 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_fminmag.c
 00000000 l    d  .text.fminmagf	00000000 .text.fminmagf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.fminmagf	000000ce fminmagf
+00000000 g     F .text.fminmagf	000000c4 fminmagf
 
 Disassembly of section .text.fminmagf:
 
 <fminmagf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
- d6 f0                 adjsp	-0x10
+ f0 6e 10              enter	0x10
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff 7f           ldi16	r1, 0x7fff
  5a                    stsp16	[sp+0x0], r6
@@ -38,7 +34,7 @@ Disassembly of section .text.fminmagf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fminmagf
-		R_AVM_FAR24	.text.fminmagf+0x5e
+		R_AVM_FAR24	.text.fminmagf+0x5a
 <L0>:
  f2 6b                 mov32	q3, q1
  f0 02 01              ldi8	r2, 0x1
@@ -47,13 +43,13 @@ Disassembly of section .text.fminmagf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fminmagf
-		R_AVM_FAR24	.text.fminmagf+0x5e
+		R_AVM_FAR24	.text.fminmagf+0x5a
 <L1>:
  f0 69 0c              cmp32	q0, q3
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fminmagf
-		R_AVM_FAR24	.text.fminmagf+0xaa
+		R_AVM_FAR24	.text.fminmagf+0xa5
 <L2>:
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
@@ -61,9 +57,7 @@ Disassembly of section .text.fminmagf:
  f4 3b                 ldsp16	r7, [sp+0xe]
  92                    or	r4, r6
  97                    or	r5, r7
- e2 00 00 00           jmpf	fminmagf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fminmagf+0xc7
+ f0 6f 10              leave	0x10
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
  f2 42                 sub	r2, r2
@@ -84,7 +78,7 @@ Disassembly of section .text.fminmagf:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fminmagf
-		R_AVM_FAR24	.text.fminmagf+0xa0
+		R_AVM_FAR24	.text.fminmagf+0x9c
 <L3>:
  c4 ff ff              ldi16	r4, 0xffff
  f0 31 08              ldsp16	r1, [sp+0x8]
@@ -99,14 +93,12 @@ Disassembly of section .text.fminmagf:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fminmagf
-		R_AVM_FAR24	.text.fminmagf+0xbb
+		R_AVM_FAR24	.text.fminmagf+0xb5
 <L4>:
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  ff 00                 fadd
- e2 00 00 00           jmpf	fminmagf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fminmagf+0xc7
+ f0 6f 10              leave	0x10
  f0 69 c0              cmp32	q3, q0
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -116,18 +108,11 @@ Disassembly of section .text.fminmagf:
  fc 3d                 cmov.ult	r7, r5
  02                    mov	r4, r6
  07                    mov	r5, r7
- e2 00 00 00           jmpf	fminmagf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fminmagf+0xc7
+ f0 6f 10              leave	0x10
  f9 14                 and	r0, r5
  f4 a0                 tst8	r0
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  fb 66                 cmov.ne	r4, r6
  fb 6f                 cmov.ne	r5, r7
- d6 10                 adjsp	0x10
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 10              leave	0x10

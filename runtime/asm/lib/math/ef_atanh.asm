@@ -5,17 +5,14 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_atanh.c
 00000000 l    d  .text.atanhf	00000000 .text.atanhf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.atanhf	000000b5 atanhf
+00000000 g     F .text.atanhf	000000ae atanhf
 00000000         *UND*	00000000 log1pf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.atanhf:
 
 <atanhf>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  f2 62                 mov32	q0, q2
  f2 6a                 mov32	q3, q0
  ff 0b                 fabs	q3
@@ -25,7 +22,7 @@ Disassembly of section .text.atanhf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atanhf
-		R_AVM_FAR24	.text.atanhf+0x3e
+		R_AVM_FAR24	.text.atanhf+0x3c
 <L0>:
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
@@ -35,30 +32,26 @@ Disassembly of section .text.atanhf:
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
  ff 02                 fmul
- e2 00 00 00           jmpf	atanhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atanhf+0x81
+ f0 6f 00              leave	0x0
  c0 01                 ldi8	r4, 0x1
  c5 80 7f              ldi16	r5, 0x7f80
  f0 69 c8              cmp32	q3, q2
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atanhf
-		R_AVM_FAR24	.text.atanhf+0x56
+		R_AVM_FAR24	.text.atanhf+0x53
 <L1>:
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
- e2 00 00 00           jmpf	atanhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atanhf+0x81
+ f0 6f 00              leave	0x0
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  f0 69 c8              cmp32	q3, q2
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atanhf
-		R_AVM_FAR24	.text.atanhf+0x86
+		R_AVM_FAR24	.text.atanhf+0x81
 <L2>:
  ff 01                 fsub
  f2 66                 mov32	q1, q2
@@ -76,11 +69,7 @@ Disassembly of section .text.atanhf:
  c7 00 3f              ldi16	r7, 0x3f00
  ff 02                 fmul
  f9 a1                 or	r5, r0
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
  f0 00 21              ldi8	r0, 0x21
  f0 02 22              ldi8	r2, 0x22
  fb 02                 cmov.eq	r0, r2
@@ -89,7 +78,7 @@ Disassembly of section .text.atanhf:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	atanhf
-		R_AVM_FAR24	.text.atanhf+0xad
+		R_AVM_FAR24	.text.atanhf+0xa7
 <L3>:
  c4 00 80              ldi16	r4, 0x8000
  f9 84                 and	r4, r1
@@ -100,11 +89,7 @@ Disassembly of section .text.atanhf:
  fb 77                 cmov.ne	r6, r7
  06                    mov	r5, r6
  a0                    xor	r4, r4
- e2 00 00 00           jmpf	atanhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atanhf+0x81
+ f0 6f 00              leave	0x0
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
- e2 00 00 00           jmpf	atanhf
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.atanhf+0x81
+ f0 6f 00              leave	0x0

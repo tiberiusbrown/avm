@@ -4,13 +4,10 @@ math_sqrt.elf:	file format elf32-avm
 Disassembly of section .text:
 
 <avm_test_main>:
- b3                    push16	r3
- b2                    push16	r2
- b1                    push16	r1
- b0                    push16	r0
+ f0 6e 00              enter	0x0
  a0                    xor	r4, r4
  c5 04 01              ldi16	r5, 0x104
- f0 04 b9 0d           ldi16	r0, 0xdb9
+ f0 04 9f 0d           ldi16	r0, 0xd9f
  f0 01 00              ldi8	r1, 0x0
 <L0>:
  08                    mov	r6, r4
@@ -37,7 +34,7 @@ Disassembly of section .text:
  f1 22                 mov	r4, r2
  f2 23                 add	r4, r3
  f0 6a 88              ld32	q2, [r4]
- e1 77 0a              call16	sqrtf
+ e1 61 0a              call16	sqrtf
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 68                 mov32	q2, q0
@@ -51,11 +48,7 @@ Disassembly of section .text:
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- b8                    pop16	r0
- b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
- ef                    ret
+ f0 6f 00              leave	0x0
 
 <memset>:
  0c                    mov	r7, r4

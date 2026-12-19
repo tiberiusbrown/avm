@@ -749,10 +749,10 @@ trailing count/coefficient data. See Section 35.1.
 | `F0` | Cold-form page | 2-4 | Instruction-defined |
 | `F1` | Dense page 1 | 2 | Instruction-defined |
 | `F2` | Dense page 2 | 2 | Preserve |
-| `F3` | Dense page 3 | 2 | Preserve |
+| `F3` | Byte store, widening multiply, and short stack byte load | 2 | Preserve |
 | `F4` | Dense page 4 | 2 | Instruction-defined |
 | `F5` | Dense page 5 | 2 | Instruction-defined |
-| `F6` | Dense page 6 | 2 | Instruction-defined |
+| `F6` | Postincrement byte store, unary operations, and byte multiply | 2 | Instruction-defined |
 | `F7` | Dense page 7 | 2 | Preserve |
 | `F8` | `CSET` page | 2 | Preserve |
 | `F9` | General bitwise and mask-test page | 2 | TESTAND replaces CC |

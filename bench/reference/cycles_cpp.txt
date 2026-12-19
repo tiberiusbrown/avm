@@ -1,9 +1,9 @@
      1186152   aggregate_byte_dispatch.cpp
      1438157   aggregate_byte_packing.cpp
      2152184   aggregate_byte_packing_hoisted.cpp
-     1031229   lambda_capture.cpp
+     1038909   lambda_capture.cpp
       532186   member_pointers.cpp
-     8194076   ranges_sort.cpp
+     8224796   ranges_sort.cpp
       587133   scoped_lifetime.cpp
      1769528   template_specialization.cpp
       677985   virtual_dispatch.cpp

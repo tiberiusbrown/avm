@@ -9,14 +9,14 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Particle simulation and pixel plotting | 1899 | 47784 | 25.16x |
 | Fixed-point platform movement | 3498 | 80847 | 23.11x |
 | Input release and held-state checks | 105 | 2247 | 21.40x |
-| Headerless bitmap icons | 21939 | 396697 | 18.08x |
-| External-mask actors | 24305 | 408412 | 16.80x |
+| Headerless bitmap icons | 21939 | 397097 | 18.10x |
+| External-mask actors | 24305 | 408732 | 16.82x |
 | Enemy pursuit and hitbox checks | 13601 | 215329 | 15.83x |
 | Input press and action dispatch | 179 | 2181 | 12.18x |
 | Triangle outlines | 41456 | 478002 | 11.53x |
 | Axis-aligned and diagonal lines | 25489 | 205625 | 8.07x |
 | Floating-point platform movement | 20186 | 114713 | 5.68x |
-| Filled triangles | 122414 | 512912 | 4.19x |
+| Filled triangles | 122414 | 513152 | 4.19x |
 | Lines, circles and health bars | 57371 | 133093 | 2.32x |
 | Rounded rectangle outlines | 32989 | 74680 | 2.26x |
 | Rectangle outlines | 21049 | 32247 | 1.53x |

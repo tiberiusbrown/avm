@@ -97,6 +97,14 @@ set(CLANG_ENABLE_STATIC_ANALYZER       OFF         CACHE BOOL   "" FORCE)
 set(CLANG_ENABLE_ARCMT                 OFF         CACHE BOOL   "" FORCE)
 # ClangIR is unused by AVM and would build MLIR into the compiler.
 set(CLANG_ENABLE_CIR                   OFF         CACHE BOOL   "" FORCE)
+# AVM tools never symbolize Windows PDB debug info.
+set(LLVM_SYMBOLIZE_PDB                 OFF         CACHE BOOL   "" FORCE)
+# AVM has no vector registers, no offload targets, and no use for the
+# scalable static analysis framework, API extraction, or the modules driver.
+set(LLVM_ENABLE_VECTORIZERS            OFF         CACHE BOOL   "" FORCE)
+set(CLANG_ENABLE_SSAF                  OFF         CACHE BOOL   "" FORCE)
+set(CLANG_ENABLE_EXTRACT_API           OFF         CACHE BOOL   "" FORCE)
+set(CLANG_ENABLE_MODULES_DRIVER        OFF         CACHE BOOL   "" FORCE)
 set(LLVM_BUILD_TESTS                   OFF         CACHE BOOL   "" FORCE)
 set(LLVM_BUILD_EXAMPLES                OFF         CACHE BOOL   "" FORCE)
 set(LLVM_BUILD_BENCHMARKS              OFF         CACHE BOOL   "" FORCE)
@@ -117,6 +125,65 @@ if(AVM_NEEDS_ARDENS)
         set(avm_protocol_servers ON)
     endif()
     set(LLDB_ENABLE_PROTOCOL_SERVERS ${avm_protocol_servers} CACHE BOOL "" FORCE)
+
+    # The debugger drives AVM guests through Process/AVM and evaluates
+    # expressions with the Clang plugins. Build only the plugins that needs,
+    # plus the host platform, so LLDB does not compile support for other
+    # targets, operating systems, and debug-info formats.
+    set(avm_lldb_plugins
+        ABI/AVM
+        Disassembler/LLVMC
+        DynamicLoader/Static
+        ExpressionParser/Clang
+        Highlighter/Clang
+        Highlighter/Default
+        Language/CPlusPlus
+        LanguageRuntime/CPlusPlus
+        # DWARF, the type system, and the expression parser use these.
+        Language/ObjC
+        LanguageRuntime/ObjC
+        LanguageRuntime/ObjC/AppleObjCRuntime
+        ObjectFile/ELF
+        Platform/POSIX
+        Platform/gdb-server
+        Process/AVM
+        Process/gdb-remote
+        Process/Utility
+        REPL/Clang
+        Register/Core
+        RegisterTypeBuilder
+        ScriptInterpreter/None
+        SymbolFile/DWARF
+        SymbolFile/Symtab
+        SymbolLocator/Default
+        SymbolVendor/ELF
+        TypeSystem/Clang
+        TypeSystem/Clike
+        UnwindAssembly/InstEmulation
+        BugReporter/None)
+    # Host platform support, and for native-launch tests the matching process
+    # plugins.
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        list(APPEND avm_lldb_plugins Platform/Linux Process/Linux Process/POSIX
+            DynamicLoader/POSIX-DYLD Process/elf-core ObjectFile/Placeholder
+            Register/Native)
+    elseif(APPLE)
+        list(APPEND avm_lldb_plugins Platform/MacOSX DynamicLoader/MacOSX-DYLD
+            ObjectFile/Mach-O ObjectContainer/Universal-Mach-O
+            Register/Darwin SymbolVendor/MacOSX SymbolLocator/DebugSymbols)
+    elseif(WIN32)
+        list(APPEND avm_lldb_plugins Platform/Windows Process/Windows/Common
+            DynamicLoader/Windows-DYLD ObjectFile/PECOFF SymbolVendor/PECOFF
+            Register/Native)
+    endif()
+    if(avm_protocol_servers)
+        # The native-launch tests run lldb-server, which links these.
+        list(APPEND avm_lldb_plugins Protocol/MCP Instruction/ARM
+            Instruction/LoongArch Instruction/MIPS Instruction/MIPS64
+            Instruction/RISCV)
+    endif()
+    set(LLDB_PLUGINS_TO_BUILD "${avm_lldb_plugins}" CACHE STRING "" FORCE)
+    set(LLDB_ENABLE_PDB OFF CACHE BOOL "" FORCE)
 
     # Define the adapter before entering LLVM so LLDB can discover it as an
     # ordinary CMake target. Ardens's own LLVM loader remains disabled.

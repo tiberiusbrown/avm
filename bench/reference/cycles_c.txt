@@ -54,7 +54,7 @@
       698192   dynamic_stack.c
       227120   fibonacci.c
      2663462   fir8.c
-     6332966   fixed_point.c
+     5363430   fixed_point.c
       896726   float.c
       805351   float_comparisons.c
       587311   float_conversions.c

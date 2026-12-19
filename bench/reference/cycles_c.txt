@@ -298,6 +298,7 @@
       831065   narrow_arithmetic.c
      1249833   normalized_loads.c
       784606   packed_fields.c
+      154562   packed_row_window.c
       280619   pointer_table.c
       695805   pointer_walk.c
       210826   poly12_guest.c

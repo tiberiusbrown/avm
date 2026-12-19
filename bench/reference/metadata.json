@@ -1,6 +1,6 @@
 {
-  "compiler_sha256": "e6460e44b4f662907502f9df62ae323a8b3b49254388a0069607d0dd5fa953af",
-  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git 4f95268d20958f50ae8b8e24fe81fba379c2fa1d)",
+  "compiler_sha256": "4df710d45727edd8e053f3510db07f25f65ed06370b19fc089dd909b6e882e02",
+  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git 72029c80f8b5f952d4816d01c12577393f05b604)",
   "configuration": "RelWithDebInfo",
   "interpreter_sha256": "99bf1ed2f62d17e79fe21734501d1e6d8efe97022fe7d09dcc0664583558e547",
   "optimization": "-O2",
@@ -9,6 +9,7 @@
     "codegen/c/aggregate_args.c": "1660101b14f0e5b2284fc271b582d6939c79807895c8269c10382bac247951e7",
     "codegen/c/aggregate_return.c": "c4ca0a5d159c3e98ed3d6b08c3b5877b339f718f9f7e6a74ad092fc5d80b2239",
     "codegen/c/aliasing.c": "ea1aee0c90b70bdefe7522e5a520974c688ddff340a17dbf06aa83e45e30a25e",
+    "codegen/c/battle_masks.c": "6a5c0fab97ff74826813a93484eaabefb2525f001dafc6853ece5d9f17cbea7f",
     "codegen/c/bit_count.c": "dc0319136fe62b5d1746f203537178e548a2acdfc7ab3f0d196d1d243bb9e75e",
     "codegen/c/bitfields.c": "b6990a66bf094d8b1ecb31cfac4a0913b616bd2648acab1af3a9f9a422c8b562",
     "codegen/c/boolean_select.c": "71b7e13468e57838072562ad26ce5da8de2bbae9957f8a9bb8150b8ab0160267",

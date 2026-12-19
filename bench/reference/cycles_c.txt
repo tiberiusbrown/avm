@@ -1,6 +1,7 @@
      1068307   aggregate_args.c
       929884   aggregate_return.c
      1256375   aliasing.c
+     5117086   battle_masks.c
      1691915   bit_count.c
      1645150   bitfields.c
       728686   boolean_select.c

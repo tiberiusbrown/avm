@@ -11,7 +11,7 @@
      1123400   bubble2.c
      1590700   bubble4.c
       978511   byte_comparisons.c
-      663922   byte_load_liveout.c
+      659826   byte_load_liveout.c
      9095909   byte_phi_stream.c
       221696   call_args.c
        38625   complex_cacosh.c
@@ -50,7 +50,7 @@
      1626112   ctype_tolower.c
      1626112   ctype_toupper.c
      1363207   div_pow2.c
-      434476   divmod.c
+      434152   divmod.c
        20889   draw_text.c
        20936   draw_text_P.c
       679616   dynamic_stack.c
@@ -75,7 +75,7 @@
       138023   math_atan_general.c
       202463   math_atanh.c
       207167   math_cbrt.c
-       36794   math_ceil.c
+       36282   math_ceil.c
       115909   math_classify.c
        50349   math_classify_fpclassify_exceptional.c
        62553   math_classify_fpclassify_normal.c
@@ -104,11 +104,11 @@
       144913   math_expm1.c
       142115   math_expm1_general.c
        67662   math_fdim.c
-       36873   math_floor.c
+       36361   math_floor.c
        92606   math_fmaxmag.c
        93694   math_fminmag.c
        76495   math_fmod.c
-       67905   math_fmod_subnormal.c
+       67393   math_fmod_subnormal.c
        88307   math_frexp.c
       171337   math_gamma_special.c
       133719   math_hypot.c
@@ -141,22 +141,22 @@
       114516   math_nextafter.c
       455174   math_pow.c
       448916   math_pow_bounded.c
-      392632   math_pow_crossover.c
+      392120   math_pow_crossover.c
       449876   math_pow_extreme.c
       429431   math_pow_integer.c
-      404776   math_pow_near_one.c
+      404264   math_pow_near_one.c
       153570   math_remainder.c
       218046   math_remquo.c
        73779   math_rint.c
-       35470   math_round.c
+       34958   math_round.c
       112534   math_sin.c
        98002   math_sin_small.c
-      166128   math_sincos.c
+      165616   math_sincos.c
       179567   math_sinh.c
-       51347   math_sqrt.c
+       50835   math_sqrt.c
        51311   math_sqrt_mantissas.c
-      409899   math_sqrt_random.c
-       46964   math_sqrt_special.c
+      405819   math_sqrt_random.c
+       45940   math_sqrt_special.c
       131174   math_tan.c
       108299   math_tan_quadrant_direct.c
       111599   math_tan_quadrant_even.c
@@ -167,7 +167,7 @@
       291155   math_tgamma.c
       562635   math_tgamma_large.c
       601963   math_tgamma_negative.c
-       46573   math_trig_correction.c
+       46061   math_trig_correction.c
        96728   math_trig_cos_direct.c
       108018   math_trig_cos_edge.c
       102844   math_trig_cos_game.c
@@ -294,20 +294,20 @@
       117198   math_trig_tan_game.c
       147263   math_trig_tan_large.c
       120308   math_trig_tan_poles.c
-       35554   math_trunc.c
+       35042   math_trunc.c
        17821   memory_services.c
-     1001584   mixed_width.c
+      993392   mixed_width.c
       736890   multiply.c
-      812633   narrow_arithmetic.c
+      804441   narrow_arithmetic.c
      1210633   normalized_loads.c
-      236039   packed_dispatch.c
+      232455   packed_dispatch.c
       763006   packed_fields.c
       135390   packed_row_window.c
       280619   pointer_table.c
-      676797   pointer_walk.c
+      668605   pointer_walk.c
       207370   poly12_guest.c
       142645   poly12_native.c
-       36901   poly1_guest.c
+       36389   poly1_guest.c
        36826   poly1_native.c
        54896   poly2_guest.c
        46807   poly2_native.c
@@ -317,7 +317,7 @@
       104453   poly8_native.c
       285159   popcount.c
       352297   private_spill_join.c
-     1852290   progmem_record_index.c
+     1835906   progmem_record_index.c
      2224786   progmem_walk.c
       494771   progmem_widen_ldp16.c
       656306   progmem_widen_ldp32_bytes.c
@@ -327,7 +327,7 @@
       133865   record_stride.c
       366077   record_stride_nested.c
      2052542   register_cleanup.c
-     1276623   reverse_walk.c
+     1260239   reverse_walk.c
       867455   rotate32.c
      1176392   saturating_math.c
       668230   select.c
@@ -337,7 +337,7 @@
       281850   small_memops.c
        67765   spilled_complement.c
       144126   stack_array.c
-      241413   stack_base_nested.c
+      239365   stack_base_nested.c
      2372743   stack_frames.c
      6202208   state_machine.c
      3887617   stdio_scan_float.c
@@ -354,9 +354,9 @@
     29759391   stdlib_lldiv.c
      4026392   stdlib_strtod.c
      4009112   stdlib_strtof.c
-     6158823   stdlib_strtol.c
+     6154727   stdlib_strtol.c
     50589723   stdlib_strtoll.c
-     6225543   stdlib_strtoul.c
+     6221447   stdlib_strtoul.c
     51811691   stdlib_strtoull.c
      2105896   string_memchr.c
      4444334   string_memchr_p.c

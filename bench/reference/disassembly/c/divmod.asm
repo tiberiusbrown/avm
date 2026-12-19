@@ -205,10 +205,9 @@ Disassembly of section .text:
  c5 04 01              ldi16	r5, 0x104
  11                    add	r4, r5
  f0 6a 88              ld32	q2, [r4]
- f1 28                 mov	r6, r0
- f2 29                 add	r6, r1
+ f4 e1                 add3	r6, r0, r1
  f0 6a cc              ld32	q3, [r6]
- e1 54 0a              call16	__avm_udivmodsi4
+ e1 53 0a              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  f7 66                 add32	q1, q2
  f4 10                 ldsp16	r4, [sp+0x4]
@@ -217,13 +216,13 @@ Disassembly of section .text:
  f9 76                 xor	r3, r5
  f0 08 04              addi.s8	r0, 0x4
  f0 0c 10              cmpi.s8	r0, 0x10
- d1 d3                 brne8	-0x2d <L2>
+ d1 d5                 brne8	-0x2b <L2>
  25                    ldsp16	r5, [sp+0x0]
  f4 ad                 inc16	r5
  01                    mov	r4, r5
  90                    zext8	r4
  cc 04                 cmpi.s8	r4, 0x4
- db 7d ff              brne16	-0x83 <L0>
+ d1 80                 brne8	-0x80 <L0>
  c4 00 01              ldi16	r4, 0x100
  f0 6b 48              st32	[r4], q1
  d7 01                 sys	debug_break

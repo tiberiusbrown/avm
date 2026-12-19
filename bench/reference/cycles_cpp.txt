@@ -5,5 +5,5 @@
       532186   member_pointers.cpp
      8194076   ranges_sort.cpp
       587133   scoped_lifetime.cpp
-     1781816   template_specialization.cpp
+     1769528   template_specialization.cpp
       689761   virtual_dispatch.cpp

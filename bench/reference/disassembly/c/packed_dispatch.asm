@@ -9,7 +9,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  d7 01                 sys	debug_break
  f0 05 00 01           ldi16	r1, 0x100
- f0 06 df 0c           ldi16	r2, 0xcdf
+ f0 06 dd 0c           ldi16	r2, 0xcdd
  f0 03 00              ldi8	r3, 0x0
  09                    mov	r6, r5
  d4 07                 jmp8	0x7 <L1>
@@ -17,7 +17,7 @@ Disassembly of section .text:
  2a                    ldsp16	r6, [sp+0x0]
  f4 ae                 inc16	r6
  ce 10                 cmpi.s8	r6, 0x10
- d0 29                 breq8	0x29 <L4>
+ d0 27                 breq8	0x27 <L4>
 <L1>:
  5a                    stsp16	[sp+0x0], r6
  f2 30                 sub	r0, r0
@@ -26,8 +26,7 @@ Disassembly of section .text:
  f0 0c 1c              cmpi.s8	r0, 0x1c
  d0 ef                 breq8	-0x11 <L0>
 <L3>:
- f1 24                 mov	r5, r0
- f2 25                 add	r5, r1
+ f4 d1                 add3	r5, r0, r1
  65                    ld16	r5, [r5]
  09                    mov	r6, r5
  1a                    add	r6, r6
@@ -39,11 +38,11 @@ Disassembly of section .text:
  97                    or	r5, r7
  f0 08 02              addi.s8	r0, 0x2
  f6 2d                 tst16	r5
- d0 e4                 breq8	-0x1c <L2>
+ d0 e6                 breq8	-0x1a <L2>
  eb                    callp	q3
  f0 0c 1c              cmpi.s8	r0, 0x1c
- d1 e3                 brne8	-0x1d <L3>
- d4 d0                 jmp8	-0x30 <L0>
+ d1 e5                 brne8	-0x1b <L3>
+ d4 d2                 jmp8	-0x2e <L0>
 <L4>:
  f0 f0 1c              stm16	[0x11c], r4
  d7 01                 sys	debug_break

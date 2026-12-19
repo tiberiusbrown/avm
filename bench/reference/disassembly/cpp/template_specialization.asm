@@ -80,8 +80,7 @@ Disassembly of section .text:
  f4 51                 stsp16	[sp+0x4], r5
  f7 21                 ld16	r1, [r4+]
  70                    stsp16	[sp+0x2], r4
- f1 21                 mov	r4, r1
- f2 20                 add	r4, r0
+ f4 c4                 add3	r4, r1, r0
  d5 31                 call8	_ZL9transformILj3EEjj
  f1 14                 mov	r2, r4
  f9 42                 xor	r2, r0
@@ -99,11 +98,11 @@ Disassembly of section .text:
  f9 0e                 xor	r0, r3
  f4 b5                 dec16	r5
  f6 2d                 tst16	r5
- d1 d4                 brne8	-0x2c <L1>
+ d1 d6                 brne8	-0x2a <L1>
  25                    ldsp16	r5, [sp+0x0]
  f4 ad                 inc16	r5
  cd 18                 cmpi.s8	r5, 0x18
- d1 c7                 brne8	-0x39 <L0>
+ d1 c9                 brne8	-0x37 <L0>
  f0 e0 00              stm16	[0x100], r0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4

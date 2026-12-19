@@ -22,15 +22,14 @@ Disassembly of section .text:
  d1 f1                 brne8	-0xf <L0>
  a0                    xor	r4, r4
  d7 01                 sys	debug_break
- f0 06 e7 0f           ldi16	r2, 0xfe7
+ f0 06 e5 0f           ldi16	r2, 0xfe5
  f0 03 00              ldi8	r3, 0x0
  08                    mov	r6, r4
 <L1>:
  50                    stsp16	[sp+0x0], r4
  f2 30                 sub	r0, r0
 <L2>:
- f1 24                 mov	r5, r0
- f2 25                 add	r5, r1
+ f4 d1                 add3	r5, r0, r1
  45                    ld8u	r5, [r5]
  c0 06                 ldi8	r4, 0x6
  f3 14                 mulu8.w	r5, r4
@@ -39,7 +38,7 @@ Disassembly of section .text:
  f7 69                 add32	q2, q1
  f0 67 48              ldp24	q1, [q2+]
  f0 60 e4              ldp8u	r7, [q1]
- f0 06 e7 0f           ldi16	r2, 0xfe7
+ f0 06 e5 0f           ldi16	r2, 0xfe5
  f0 03 00              ldi8	r3, 0x0
  1b                    add	r6, r7
  f0 63 88              ldp24	q2, [q2]
@@ -47,11 +46,11 @@ Disassembly of section .text:
  18                    add	r6, r4
  f4 a8                 inc16	r0
  f0 0c 40              cmpi.s8	r0, 0x40
- d1 d7                 brne8	-0x29 <L2>
+ d1 d9                 brne8	-0x27 <L2>
  20                    ldsp16	r4, [sp+0x0]
  f4 ac                 inc16	r4
  cc 10                 cmpi.s8	r4, 0x10
- d1 cd                 brne8	-0x33 <L1>
+ d1 cf                 brne8	-0x31 <L1>
  f0 f8 00              stm16	[0x100], r6
  d7 01                 sys	debug_break
  a0                    xor	r4, r4

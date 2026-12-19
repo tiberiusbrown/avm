@@ -25,6 +25,7 @@
    48   GETSP r0
    55   SETSP r0
    60   LEASP r0,32 (cold)
+   55   ADD3 r4,r0,r1
    17   ADD r4,r5 (upper one-byte)
    36   ADD r0,r1 (full F2)
    17   SUB r4,r5 (upper one-byte)

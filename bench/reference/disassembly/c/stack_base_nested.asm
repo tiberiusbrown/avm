@@ -30,7 +30,7 @@ Disassembly of section .text:
  25                    ldsp16	r5, [sp+0x0]
  f4 ad                 inc16	r5
  cd 10                 cmpi.s8	r5, 0x10
- d0 30                 breq8	0x30 <L6>
+ d0 2e                 breq8	0x2e <L6>
 <L1>:
  55                    stsp16	[sp+0x0], r5
  f1 1a                 mov	r3, r2
@@ -44,24 +44,23 @@ Disassembly of section .text:
  f0 0f 08              cmpi.s8	r3, 0x8
  d0 e9                 breq8	-0x17 <L0>
 <L4>:
- f1 27                 mov	r5, r3
- f2 25                 add	r5, r1
+ f4 dd                 add3	r5, r3, r1
  45                    ld8u	r5, [r5]
  f6 2b                 tst16	r3
  f1 2e                 mov	r7, r2
- d0 ec                 breq8	-0x14 <L3>
+ d0 ee                 breq8	-0x12 <L3>
  f1 2f                 mov	r7, r3
 <L5>:
  08                    mov	r6, r4
  1b                    add	r6, r7
  ed 0c 1f              ld8u	r0, [r6-1]
  f5 24                 cmp	r5, r0
- d8 e1                 bruge8	-0x1f <L3>
+ d8 e3                 bruge8	-0x1d <L3>
  f3 08                 st8	[r6], r0
  f4 b7                 dec16	r7
  f6 2f                 tst16	r7
  d1 ef                 brne8	-0x11 <L5>
- d4 d5                 jmp8	-0x2b <L2>
+ d4 d7                 jmp8	-0x29 <L2>
 <L6>:
  f3 48                 ldsp8u	r4, [sp+0x2]
  04                    mov	r5, r4

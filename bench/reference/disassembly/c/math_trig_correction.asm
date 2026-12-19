@@ -130,16 +130,15 @@ Disassembly of section .text:
  f0 0a 04              addi.s8	r2, 0x4
  c0 80                 ldi8	r4, 0x80
  f5 14                 cmp	r2, r4
- d0 35                 breq8	0x35 <L4>
+ d0 33                 breq8	0x33 <L4>
 <L2>:
- f1 22                 mov	r4, r2
- f2 23                 add	r4, r3
+ f4 cb                 add3	r4, r2, r3
  f0 6a 88              ld32	q2, [r4]
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
  ff 14                 fcmp
  ce 01                 cmpi.s8	r6, 0x1
- d0 ca                 breq8	-0x36 <L0>
+ d0 cc                 breq8	-0x34 <L0>
  c6 db 0f              ldi16	r6, 0xfdb
  c7 49 bf              ldi16	r7, 0xbf49
  ff 14                 fcmp
@@ -153,11 +152,11 @@ Disassembly of section .text:
  ff 00                 fadd
  aa                    xor	r6, r6
  c7 80 bf              ldi16	r7, 0xbf80
- d4 bc                 jmp8	-0x44 <L1>
+ d4 be                 jmp8	-0x42 <L1>
 <L3>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
- d4 b8                 jmp8	-0x48 <L1>
+ d4 ba                 jmp8	-0x46 <L1>
 <L4>:
  c4 00 01              ldi16	r4, 0x100
  f0 6b 08              st32	[r4], q0

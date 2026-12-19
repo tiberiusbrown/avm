@@ -56,6 +56,7 @@
       227120   fibonacci.c
      2663462   fir8.c
      4998886   fixed_point.c
+     2547208   flash_row_selection.c
       896726   float.c
       805351   float_comparisons.c
       587311   float_conversions.c

@@ -1,6 +1,6 @@
 {
-  "compiler_sha256": "7ce3394bbac9a16db72ea5d6627203f7e798197e0482f7c6a23e880b24818280",
-  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git 1cc2286c2247e8ce85bfc4c1c144db674083773d)",
+  "compiler_sha256": "adb4493972a9e22e7957d43d570310c9fb9a9fd5369ddb37077a52be5e5a0de4",
+  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git 70ad3a711ccba0b49aee934c577a94221899358d)",
   "configuration": "RelWithDebInfo",
   "interpreter_sha256": "99bf1ed2f62d17e79fe21734501d1e6d8efe97022fe7d09dcc0664583558e547",
   "optimization": "-O2",
@@ -27,6 +27,7 @@
     "codegen/c/conditional_fdiv_skipped.c": "467f1db049f9a71a0d959a83363a94a3b90a9bd5fad0029136e36da91e2cbfff",
     "codegen/c/conditional_fdiv_taken.c": "cf244344735a111d08d863f8f0394ac92b7edfd0ae507318d0cee033295fe9a3",
     "codegen/c/conditional_fdiv_unlikely.c": "022a080cb317e84899d58efea9cfac6fb00208c05fb8579f26f8e35106c28b34",
+    "codegen/c/conditional_record_scan.c": "cd4b8b19e664a0e963abe1685ee0c33b796e82b0c0843c22df2b1ec5ab61f363",
     "codegen/c/constant_arith.c": "bf6a38dd550355e892463d9398f1fbc22fc7cbb93eecd7ecc20bf25bf2f088c7",
     "codegen/c/constant_init.c": "c069d96edfa8a20abd1d9a3bf78a2d6bfb6ea2e5dcddfee03ce1db86bb082f77",
     "codegen/c/count_leading_zeros.c": "119d2318469c1ed8e961130dad5c128da1eefc7a7d0b79d8b45c702ff1fd934b",

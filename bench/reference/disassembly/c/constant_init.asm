@@ -7,23 +7,29 @@ Disassembly of section .text:
  b1                    push16	r1
  b0                    push16	r0
  d7 01                 sys	debug_break
- d5 21                 call8	populate
- a5                    xor	r5, r5
+ d5 2d                 call8	populate
+ aa                    xor	r6, r6
  f0 04 02 01           ldi16	r0, 0x102
  f0 01 80              ldi8	r1, 0x80
- 09                    mov	r6, r5
- c3 1f                 ldi8	r7, 0x1f
+ 02                    mov	r4, r6
 <L0>:
- 01                    mov	r4, r5
- 83                    and	r4, r7
- 10                    add	r4, r4
- f2 20                 add	r4, r0
- 60                    ld16	r4, [r4]
- 18                    add	r6, r4
- f4 ad                 inc16	r5
- f5 25                 cmp	r5, r1
- d1 f3                 brne8	-0xd <L0>
- f0 f8 00              stm16	[0x100], r6
+ 06                    mov	r5, r6
+ 15                    add	r5, r5
+ c3 38                 ldi8	r7, 0x38
+ 87                    and	r5, r7
+ f2 24                 add	r5, r0
+ 6d                    ld16	r7, [r5]
+ 1c                    add	r7, r4
+ ed 9a 22              ld16	r4, [r5+2]
+ 13                    add	r4, r7
+ ed fa 24              ld16	r7, [r5+4]
+ 1c                    add	r7, r4
+ ed 9a 26              ld16	r4, [r5+6]
+ 13                    add	r4, r7
+ ca 04                 addi.s8	r6, 0x4
+ f5 29                 cmp	r6, r1
+ d1 e5                 brne8	-0x1b <L0>
+ f0 f0 00              stm16	[0x100], r4
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
  b8                    pop16	r0
@@ -32,7 +38,7 @@ Disassembly of section .text:
 
 <populate>:
  c4 02 01              ldi16	r4, 0x102
- c6 c2 0d              ldi16	r6, 0xdc2
+ c6 cf 0d              ldi16	r6, 0xdcf
  c3 00                 ldi8	r7, 0x0
  c1 40                 ldi8	r5, 0x40
  d7 10                 sys	memcpy_p

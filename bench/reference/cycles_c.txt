@@ -29,7 +29,7 @@
       569607   conditional_fdiv_taken.c
       423627   conditional_fdiv_unlikely.c
      6393920   constant_arith.c
-       42462   constant_init.c
+       20156   constant_init.c
       126138   count_leading_zeros.c
       211390   count_trailing_zeros.c
       736662   crc16.c
@@ -59,7 +59,7 @@
       805351   float_comparisons.c
       587311   float_conversions.c
        81732   indirect_call.c
-    10421377   loop_control.c
+     5012588   loop_control.c
      3266708   loop_shapes.c
       157509   math_acos.c
       199473   math_acosh.c
@@ -295,11 +295,11 @@
        17828   memory_services.c
      1036912   mixed_width.c
       754074   multiply.c
-     1149563   narrow_arithmetic.c
+      831065   narrow_arithmetic.c
      1249833   normalized_loads.c
       784606   packed_fields.c
       280619   pointer_table.c
-      903071   pointer_walk.c
+      695805   pointer_walk.c
       210826   poly12_guest.c
       142677   poly12_native.c
        36901   poly1_guest.c
@@ -320,7 +320,7 @@
       138473   record_stride.c
       379037   record_stride_nested.c
      2126351   register_cleanup.c
-     1817334   reverse_walk.c
+     1350351   reverse_walk.c
       946559   rotate32.c
      1218632   saturating_math.c
       701062   select.c

@@ -8,38 +8,49 @@ Disassembly of section .text:
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
- f0 04 02 01           ldi16	r0, 0x102
- f1 20                 mov	r4, r0
- c6 d9 0d              ldi16	r6, 0xdd9
+ d6 fe                 adjsp	-0x2
+ c4 02 01              ldi16	r4, 0x102
+ c6 f0 0d              ldi16	r6, 0xdf0
  c3 00                 ldi8	r7, 0x0
  c1 20                 ldi8	r5, 0x20
  d7 10                 sys	memcpy_p
- c4 34 12              ldi16	r4, 0x1234
- f2 4b                 sub	r3, r3
+ c5 34 12              ldi16	r5, 0x1234
+ f2 42                 sub	r2, r2
  d7 01                 sys	debug_break
- f0 06 00 03           ldi16	r2, 0x300
- c3 1f                 ldi8	r7, 0x1f
- c5 00 01              ldi16	r5, 0x100
+ c4 00 03              ldi16	r4, 0x300
+ f4 40                 stsp16	[sp+0x0], r4
+ c2 1c                 ldi8	r6, 0x1c
+ f0 07 03 01           ldi16	r3, 0x103
+ f0 05 00 01           ldi16	r1, 0x100
 <L0>:
- c8 18                 addi.s8	r4, 0x18
- f9 8a                 xor	r4, r2
- f2 39                 sub	r1, r1
+ c9 18                 addi.s8	r5, 0x18
+ f4 00                 ldsp16	r4, [sp+0x0]
+ a4                    xor	r5, r4
+ a0                    xor	r4, r4
 <L1>:
- f1 29                 mov	r6, r1
- 8b                    and	r6, r7
- f2 28                 add	r6, r0
- 4a                    ld8u	r6, [r6]
- 12                    add	r4, r6
- f4 a9                 inc16	r1
- f5 0d                 cmp	r1, r5
- d1 f3                 brne8	-0xd <L1>
- f4 ab                 inc16	r3
- c2 80                 ldi8	r6, 0x80
- f5 1e                 cmp	r3, r6
- d1 e5                 brne8	-0x1b <L0>
- f0 f0 00              stm16	[0x100], r4
+ 0c                    mov	r7, r4
+ 8e                    and	r7, r6
+ f2 2f                 add	r7, r3
+ ed 0e 1f              ld8u	r0, [r7-1]
+ f2 24                 add	r5, r0
+ 4b                    ld8u	r6, [r7]
+ 19                    add	r6, r5
+ ed 0e 21              ld8u	r0, [r7+1]
+ f2 06                 add	r0, r6
+ c2 1c                 ldi8	r6, 0x1c
+ ed ae 22              ld8u	r5, [r7+2]
+ f2 24                 add	r5, r0
+ c8 04                 addi.s8	r4, 0x4
+ f5 21                 cmp	r4, r1
+ d1 e3                 brne8	-0x1d <L1>
+ f4 aa                 inc16	r2
+ c3 80                 ldi8	r7, 0x80
+ f5 17                 cmp	r2, r7
+ d1 d5                 brne8	-0x2b <L0>
+ f0 f4 00              stm16	[0x100], r5
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
+ d6 02                 adjsp	0x2
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2

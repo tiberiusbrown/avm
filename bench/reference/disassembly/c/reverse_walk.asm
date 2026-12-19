@@ -17,31 +17,52 @@ Disassembly of section .text:
  f4 b4                 dec16	r4
  f6 2c                 tst16	r4
  d1 f6                 brne8	-0xa <L0>
- f2 42                 sub	r2, r2
+ af                    xor	r7, r7
  d7 01                 sys	debug_break
- f0 05 80 01           ldi16	r1, 0x180
- f0 07 82 01           ldi16	r3, 0x182
- f1 22                 mov	r4, r2
+ f0 07 7f 01           ldi16	r3, 0x17f
+ f1 17                 mov	r2, r7
 <L1>:
- f1 29                 mov	r6, r1
- c5 02 02              ldi16	r5, 0x202
+ c5 01 02              ldi16	r5, 0x201
+ f2 39                 sub	r1, r1
 <L2>:
- f4 b5                 dec16	r5
- 4d                    ld8u	r7, [r5]
- f1 04                 mov	r0, r4
- f2 07                 add	r0, r7
- ac                    xor	r7, r4
- 03                    mov	r4, r7
- f1 74                 zext8	r4
- f2 20                 add	r4, r0
- f4 b6                 dec16	r6
- 5b                    st8	[r6], r7
- f5 27                 cmp	r5, r3
- d1 ec                 brne8	-0x14 <L2>
+ 49                    ld8u	r6, [r5]
+ f1 07                 mov	r0, r7
+ f2 06                 add	r0, r6
+ ab                    xor	r6, r7
+ f1 21                 mov	r4, r1
+ f2 23                 add	r4, r3
+ 52                    st8	[r4], r6
+ f1 76                 zext8	r6
+ f2 28                 add	r6, r0
+ ed 0a 1f              ld8u	r0, [r5-1]
+ 0e                    mov	r7, r6
+ f2 2c                 add	r7, r0
+ f9 c2                 xor	r6, r0
+ ee c8 1f              st8	[r4-1], r6
+ f1 76                 zext8	r6
+ 1b                    add	r6, r7
+ ed 0a 1e              ld8u	r0, [r5-2]
+ 0e                    mov	r7, r6
+ f2 2c                 add	r7, r0
+ f9 c2                 xor	r6, r0
+ ee c8 1e              st8	[r4-2], r6
+ f1 76                 zext8	r6
+ 1b                    add	r6, r7
+ ed 0a 1d              ld8u	r0, [r5-3]
+ f1 2c                 mov	r7, r0
+ ae                    xor	r7, r6
+ ee e8 1d              st8	[r4-3], r7
+ f2 28                 add	r6, r0
+ f1 77                 zext8	r7
+ 1e                    add	r7, r6
+ c9 fc                 addi.s8	r5, -0x4
+ f0 09 fc              addi.s8	r1, -0x4
+ f0 0d 80              cmpi.s8	r1, -0x80
+ d1 bd                 brne8	-0x43 <L2>
  f4 aa                 inc16	r2
  f0 0e 20              cmpi.s8	r2, 0x20
- d1 e0                 brne8	-0x20 <L1>
- f0 f0 80              stm16	[0x180], r4
+ d1 b1                 brne8	-0x4f <L1>
+ f0 fc 80              stm16	[0x180], r7
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
  b8                    pop16	r0

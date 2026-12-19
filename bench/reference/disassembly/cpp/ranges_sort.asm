@@ -9,22 +9,21 @@ Disassembly of section .text:
  b1                    push16	r1
  b0                    push16	r0
  d6 fd                 adjsp	-0x3
- f2 39                 sub	r1, r1
+ f2 42                 sub	r2, r2
  f0 cc 00              ldm16	r3, [0x100]
  d7 01                 sys	debug_break
- f0 04 04 01           ldi16	r0, 0x104
- f1 11                 mov	r2, r1
+ f1 0a                 mov	r1, r2
 <L0>:
- f0 39 00              stsp16	[sp+0x0], r1
+ f0 3a 00              stsp16	[sp+0x0], r2
  c0 03                 ldi8	r4, 0x3
- f9 30                 and	r1, r4
- f1 24                 mov	r5, r0
+ f9 50                 and	r2, r4
+ c5 04 01              ldi16	r5, 0x104
  c2 3f                 ldi8	r6, 0x3f
  af                    xor	r7, r7
  c0 6d                 ldi8	r4, 0x6d
  fe 1c                 mul16	r3, r4
  f0 0b 59              addi.s8	r3, 0x59
- f4 a1                 tst8	r1
+ f4 a2                 tst8	r2
  f1 07                 mov	r0, r7
  d1 17                 brne8	0x17 <L2>
 <L1>:
@@ -36,39 +35,54 @@ Disassembly of section .text:
  c0 6d                 ldi8	r4, 0x6d
  fe 1c                 mul16	r3, r4
  f0 0b 59              addi.s8	r3, 0x59
- f4 a1                 tst8	r1
+ f4 a2                 tst8	r2
  f1 07                 mov	r0, r7
  d0 e9                 breq8	-0x17 <L1>
 <L2>:
- f0 0d 01              cmpi.s8	r1, 0x1
+ f0 0e 01              cmpi.s8	r2, 0x1
  f1 06                 mov	r0, r6
  d0 e2                 breq8	-0x1e <L1>
  c0 1f                 ldi8	r4, 0x1f
  f9 8c                 and	r4, r3
  f0 00 07              ldi8	r0, 0x7
- f0 0d 02              cmpi.s8	r1, 0x2
+ f0 0e 02              cmpi.s8	r2, 0x2
  fb 04                 cmov.eq	r0, r4
  d4 d4                 jmp8	-0x2c <L1>
 <L3>:
  f0 16 02              leasp	r6, 0x2
- f0 04 04 01           ldi16	r0, 0x104
- f1 20                 mov	r4, r0
+ c4 04 01              ldi16	r4, 0x104
  c5 84 01              ldi16	r5, 0x184
- d5 27                 call8	_ZNSt3__115__sort_dispatchB11n240000in23INS_15_RangeAlgPolicyEPiNS_7greaterIvEEEEvT0_S5_RT1_
- c0 01                 ldi8	r4, 0x1
- f1 24                 mov	r5, r0
+ d5 48                 call8	_ZNSt3__115__sort_dispatchB11n240000in23INS_15_RangeAlgPolicyEPiNS_7greaterIvEEEEvT0_S5_RT1_
+ c0 04                 ldi8	r4, 0x4
+ c5 08 01              ldi16	r5, 0x108
 <L4>:
- f7 2e                 ld16	r6, [r5+]
- fe 34                 mul16	r6, r4
- f2 16                 add	r2, r6
- f4 ac                 inc16	r4
- cc 41                 cmpi.s8	r4, 0x41
- d1 f4                 brne8	-0xc <L4>
- f0 31 00              ldsp16	r1, [sp+0x0]
- f4 a9                 inc16	r1
- f0 0d 18              cmpi.s8	r1, 0x18
- d1 93                 brne8	-0x6d <L0>
- f0 e8 02              stm16	[0x102], r2
+ 08                    mov	r6, r4
+ ca fe                 addi.s8	r6, -0x2
+ ed 1a 1e              ld16	r0, [r5-2]
+ fe 06                 mul16	r0, r6
+ 08                    mov	r6, r4
+ ca fd                 addi.s8	r6, -0x3
+ ed fa 1c              ld16	r7, [r5-4]
+ fe 3e                 mul16	r7, r6
+ f2 2d                 add	r7, r1
+ f2 2c                 add	r7, r0
+ f1 04                 mov	r0, r4
+ f4 b0                 dec16	r0
+ 69                    ld16	r6, [r5]
+ fe 30                 mul16	r6, r0
+ 1b                    add	r6, r7
+ ed 3a 22              ld16	r1, [r5+2]
+ fe 0c                 mul16	r1, r4
+ f2 0e                 add	r1, r6
+ c9 08                 addi.s8	r5, 0x8
+ c8 04                 addi.s8	r4, 0x4
+ cc 44                 cmpi.s8	r4, 0x44
+ d1 d5                 brne8	-0x2b <L4>
+ f0 32 00              ldsp16	r2, [sp+0x0]
+ f4 aa                 inc16	r2
+ f0 0e 18              cmpi.s8	r2, 0x18
+ db 74 ff              brne16	-0x8c <L0>
+ f0 e4 02              stm16	[0x102], r1
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
  d6 03                 adjsp	0x3

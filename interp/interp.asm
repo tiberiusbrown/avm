@@ -3855,6 +3855,11 @@ sys_dispatch_table_end:
 sys_memcpy_func:
     jmp   sys_memcpy_impl
 sys_audio_func:
+    ; Audio takes the flash bus and resumes by seeking to VM_PC. Skip the
+    ; service byte before deselecting FX, including carries into the high byte.
+    add   VM_PCL, ONE
+    adc   VM_PCM, ZERO
+    adc   VM_PCH, ZERO
     jmp   sys_audio_impl
 sys_send_display_command_func:
     jmp   sys_send_display_command_impl

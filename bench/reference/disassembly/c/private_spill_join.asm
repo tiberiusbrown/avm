@@ -58,7 +58,6 @@ Disassembly of section .text:
  f0 6e 0e              enter	0xe
  04                    mov	r5, r4
  f0 01 10              ldi8	r1, 0x10
- f9 34                 and	r1, r5
  f0 c0 08              ldm16	r0, [0x108]
  f0 d8 0a              ldm16	r6, [0x10a]
  f0 d0 0c              ldm16	r4, [0x10c]
@@ -78,7 +77,7 @@ Disassembly of section .text:
  f0 d0 1c              ldm16	r4, [0x11c]
  f0 dc 16              ldm16	r7, [0x116]
  7f                    stsp16	[sp+0x2], r7
- f4 a1                 tst8	r1
+ f9 37                 testand8	r1, r5
  d1 11                 brne8	0x11 <L0>
  f0 dc 02              ldm16	r7, [0x102]
  f1 0d                 mov	r1, r5

@@ -7,7 +7,7 @@ Disassembly of section .text:
  f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 92 0f           ldi16	r2, 0xf92
+ f0 06 91 0f           ldi16	r2, 0xf91
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -58,7 +58,7 @@ Disassembly of section .text:
  ff 07                 fneg	q3
  f2 68                 mov32	q2, q0
  ff 02                 fmul
- e1 0c 01              call16	__avm_expf_noerrno
+ e1 0b 01              call16	__avm_expf_noerrno
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
@@ -72,11 +72,11 @@ Disassembly of section .text:
  ff 0a                 fabs	q2
  f0 04 80 7f           ldi16	r0, 0x7f80
  f5 24                 cmp	r5, r0
- dd aa 00              bruge16	0xaa <L3>
+ dd a9 00              bruge16	0xa9 <L3>
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
  f0 69 84              cmp32	q2, q1
- da c3 00              breq16	0xc3 <L4>
+ da c2 00              breq16	0xc2 <L4>
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff ff           ldi16	r3, 0xffff
  f0 69 4c              cmp32	q1, q3
@@ -103,7 +103,7 @@ Disassembly of section .text:
  f8 12                 cset.ult	r2
  f9 59                 or	r2, r6
  f4 a2                 tst8	r2
- da 96 00              breq16	0x96 <L6>
+ da 95 00              breq16	0x95 <L6>
  c6 ff ff              ldi16	r6, 0xffff
  c7 9f 3f              ldi16	r7, 0x3f9f
  f0 69 c8              cmp32	q3, q2
@@ -130,11 +130,10 @@ Disassembly of section .text:
  0d                    mov	r7, r5
  20                    ldsp16	r4, [sp+0x0]
  80                    tst8	r4
- d1 0e                 brne8	0xe <L2>
+ d1 0d                 brne8	0xd <L2>
  03                    mov	r4, r7
  c5 80 7f              ldi16	r5, 0x7f80
- 81                    and	r4, r5
- f6 2c                 tst16	r4
+ f9 b3                 testand16	r5, r4
  d0 4d                 breq8	0x4d <L7>
  02                    mov	r4, r6
  07                    mov	r5, r7

@@ -2712,7 +2712,7 @@ ec_divrem16_end:
 ; Encoding: F9 dddsssoo
 ;   bits 7:5  destination register r0-r7
 ;   bits 4:2  source register r0-r7
-;   bits 1:0  00=AND, 01=OR, 10=XOR, 11=invalid
+;   bits 1:0  00=AND, 01=OR, 10=XOR, 11=TESTAND8/16
 ;
 ; Primary-slot execution begins on cycle 9 after the OUT that started the
 ; secondary byte. The slot RJMP reaches this handler on cycle 11. Clearing XH
@@ -2754,7 +2754,7 @@ f9_bitop_entry:
     ldd   r31, Z+9                 ; Z is dead after this non-updating load
 
     ; SECONDARY_OPCODE bit 1 selects low (AND/OR) versus high
-    ; (XOR/invalid) operation groups.
+    ; (XOR/TESTAND) operation groups.
     sbrc  SECONDARY_OPCODE, 1
     rjmp  .Lf9_high_operation
 
@@ -2775,18 +2775,32 @@ f9_bitop_entry:
     rjmp  cluster_a_tail_18
 
 .Lf9_high_operation:
-    ; High group: carry selects XOR=0 or invalid=1.
-    brcs  .Lf9_invalid
+    ; High group: carry selects XOR=0 or TESTAND=1.
+    brcs  .Lf9_test
     eor   r0, r25
     eor   r1, r31
     rjmp  .Lf9_store
 
-.Lf9_invalid:
-    rjmp  invalid_secondary_instruction_func
+.Lf9_test:
+    ; X still points at the high byte of rD. Compare its doubled
+    ; register index with rS in ZL to select byte (d < s) or word.
+    and   r0, r25
+    and   r1, r31
+    subi  r26, 9
+    cp    r26, r30
+    brsh  .Lf9_test_word
+    cp    r0, ZERO
+    rjmp  .Lf9_test_commit
+.Lf9_test_word:
+    cp    r0, ZERO
+    cpc   r1, ZERO
+.Lf9_test_commit:
+    in    PRIMARY_OPCODE, SREG
+    rjmp  flags_commit_18
 
 f9_bitop_end:
-.if (f9_bitop_end - f9_bitop_entry) != 72
-    .error "dedicated F9 runtime bitwise handler must occupy exactly 36 AVR words"
+.if (f9_bitop_end - f9_bitop_entry) != 92
+    .error "dedicated F9 runtime bitwise handler must occupy exactly 46 AVR words"
 .endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

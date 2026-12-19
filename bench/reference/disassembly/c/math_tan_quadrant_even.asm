@@ -146,7 +146,7 @@ Disassembly of section .text:
  89                    and	r6, r5
  c7 80 7f              ldi16	r7, 0x7f80
  3b                    cmp	r6, r7
- d0 39                 breq8	0x39 <L1>
+ d0 37                 breq8	0x37 <L1>
 <L0>:
  ff 1c                 frempio2
  5a                    stsp16	[sp+0x0], r6
@@ -165,19 +165,18 @@ Disassembly of section .text:
  0d                    mov	r7, r5
  f0 00 01              ldi8	r0, 0x1
  20                    ldsp16	r4, [sp+0x0]
- f9 10                 and	r0, r4
+ f9 13                 testand8	r0, r4
  a0                    xor	r4, r4
  c5 80 bf              ldi16	r5, 0xbf80
- f4 a0                 tst8	r0
  d0 10                 breq8	0x10 <L2>
  ff 03                 fdiv
  f0 6f 02              leave	0x2
 <L1>:
  f6 2c                 tst16	r4
- d1 c3                 brne8	-0x3d <L0>
+ d1 c5                 brne8	-0x3b <L0>
  c2 21                 ldi8	r6, 0x21
  f0 f8 84              stm16	[0x184], r6
- d4 bc                 jmp8	-0x44 <L0>
+ d4 be                 jmp8	-0x42 <L0>
 <L2>:
  02                    mov	r4, r6
  07                    mov	r5, r7

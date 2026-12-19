@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_fmaxmag.c
 00000000 l    d  .text.fmaxmagf	00000000 .text.fmaxmagf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.fmaxmagf	000000c2 fmaxmagf
+00000000 g     F .text.fmaxmagf	000000bf fmaxmagf
 
 Disassembly of section .text.fmaxmagf:
 
@@ -49,7 +49,7 @@ Disassembly of section .text.fmaxmagf:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaxmagf
-		R_AVM_FAR24	.text.fmaxmagf+0xa5
+		R_AVM_FAR24	.text.fmaxmagf+0xa4
 <L2>:
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
@@ -71,14 +71,13 @@ Disassembly of section .text.fmaxmagf:
  f0 69 80              cmp32	q2, q0
  f8 06                 cset.eq	r6
  f0 30 0a              ldsp16	r0, [sp+0xa]
- f9 c0                 and	r6, r0
- 8a                    tst8	r6
+ f9 1b                 testand8	r0, r6
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaxmagf
-		R_AVM_FAR24	.text.fmaxmagf+0x9c
+		R_AVM_FAR24	.text.fmaxmagf+0x9b
 <L3>:
  c4 ff ff              ldi16	r4, 0xffff
  f0 31 08              ldsp16	r1, [sp+0x8]
@@ -93,7 +92,7 @@ Disassembly of section .text.fmaxmagf:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fmaxmagf
-		R_AVM_FAR24	.text.fmaxmagf+0xb3
+		R_AVM_FAR24	.text.fmaxmagf+0xb2
 <L4>:
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
@@ -107,8 +106,7 @@ Disassembly of section .text.fmaxmagf:
  02                    mov	r4, r6
  07                    mov	r5, r7
  f0 6f 10              leave	0x10
- f9 14                 and	r0, r5
- f4 a0                 tst8	r0
+ f9 17                 testand8	r0, r5
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  fb 66                 cmov.ne	r4, r6

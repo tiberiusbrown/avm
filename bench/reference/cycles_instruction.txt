@@ -324,6 +324,8 @@
    82   CMP32 q0,q1 (cold F0)
    35   CMPI.S8 r4,simm8 (upper)
    55   CMPI.S8 r0,simm8 (cold lower)
+   54   TESTAND8 r0,r4
+   54   TESTAND16 r4,r0
    18   TST8 r4
    36   TST8 r0
    38   TST16 r0

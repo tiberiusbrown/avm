@@ -26,7 +26,7 @@ SYMBOL TABLE:
 00000000 g     F .text.__avm_mulhisi3	00000030 __avm_mulhisi3
 00000000 g     F .text.__avm_umulhisi3	00000030 __avm_umulhisi3
 00000000 g     F .text.__avm_mulsi3	0000004f __avm_mulsi3
-00000000 g     F .text.__avm_udivmodsi4	0000011d __avm_udivmodsi4
+00000000 g     F .text.__avm_udivmodsi4	0000011c __avm_udivmodsi4
 00000000 g     F .text.__avm_udivsi3	00000015 __avm_udivsi3
 00000000 g     F .text.__avm_umodsi3	00000017 __avm_umodsi3
 00000000 g     F .text.__avm_divmodsi4	00000081 __avm_divmodsi4
@@ -449,7 +449,7 @@ Disassembly of section .text.__avm_udivmodsi4:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_udivmodsi4
-		R_AVM_FAR24	.text.__avm_udivmodsi4+0x10e
+		R_AVM_FAR24	.text.__avm_udivmodsi4+0x10d
 <L4>:
  c1 0f                 ldi8	r5, 0xf
  f1 20                 mov	r4, r0
@@ -463,10 +463,9 @@ Disassembly of section .text.__avm_udivmodsi4:
  fa 0d                 shl16v	r7, r5
  9c                    or	r7, r4
  c0 10                 ldi8	r4, 0x10
- f9 80                 and	r4, r0
  fa 09                 shl16v	r6, r5
  a5                    xor	r5, r5
- 80                    tst8	r4
+ f9 13                 testand8	r0, r4
  fb 7e                 cmov.ne	r7, r6
  fb 75                 cmov.ne	r6, r5
  f1 06                 mov	r0, r6
@@ -498,11 +497,11 @@ Disassembly of section .text.__avm_udivmodsi4:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_udivmodsi4
-		R_AVM_FAR24	.text.__avm_udivmodsi4+0xe5
+		R_AVM_FAR24	.text.__avm_udivmodsi4+0xe4
 <L5>:
  e2 00 00 00           jmpf	__avm_udivmodsi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_udivmodsi4+0x116
+		R_AVM_FAR24	.text.__avm_udivmodsi4+0x115
  f0 32 06              ldsp16	r2, [sp+0x6]
  f0 33 08              ldsp16	r3, [sp+0x8]
  a0                    xor	r4, r4

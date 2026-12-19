@@ -43,7 +43,7 @@ Disassembly of section .text:
  25                    ldsp16	r5, [sp+0x0]
  f4 ad                 inc16	r5
  cd 20                 cmpi.s8	r5, 0x20
- d0 4b                 breq8	0x4b <L8>
+ d0 4a                 breq8	0x4a <L8>
 <L3>:
  55                    stsp16	[sp+0x0], r5
  a5                    xor	r5, r5
@@ -76,18 +76,17 @@ Disassembly of section .text:
  f4 b2                 dec16	r2
  f5 39                 ld8u	r1, [r6]
  c2 07                 ldi8	r6, 0x7
- f9 c4                 and	r6, r1
- 8a                    tst8	r6
- d0 eb                 breq8	-0x15 <L6>
+ f9 3b                 testand8	r1, r6
+ d0 ec                 breq8	-0x14 <L6>
  f2 2d                 add	r7, r1
  c2 f0                 ldi8	r6, 0xf0
  f5 29                 cmp	r6, r1
- d8 e3                 bruge8	-0x1d <L6>
+ d8 e4                 bruge8	-0x1c <L6>
  f0 0b 03              addi.s8	r3, 0x3
  f4 ad                 inc16	r5
  cd 20                 cmpi.s8	r5, 0x20
- d1 c6                 brne8	-0x3a <L5>
- d4 ae                 jmp8	-0x52 <L2>
+ d1 c7                 brne8	-0x39 <L5>
+ d4 af                 jmp8	-0x51 <L2>
 <L8>:
  f0 fc 00              stm16	[0x100], r7
  d7 01                 sys	debug_break

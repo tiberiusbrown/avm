@@ -8,11 +8,11 @@ SYMBOL TABLE:
 00000000 l    d  .text.srand	00000000 .text.srand
 00000000 l    d  .text.atoi	00000000 .text.atoi
 00000000 l    d  .text.strtol	00000000 .text.strtol
-00000000 l     F .text.parse_ulong	0000023f parse_ulong
+00000000 l     F .text.parse_ulong	0000023d parse_ulong
 00000000 l    d  .text.parse_ulong	00000000 .text.parse_ulong
 00000000 l    d  .text.strtoul	00000000 .text.strtoul
 00000000 l    d  .text.strtoll	00000000 .text.strtoll
-00000000 l     F .text.parse_ullong	0000030e parse_ullong
+00000000 l     F .text.parse_ullong	0000030c parse_ullong
 00000000 l    d  .text.parse_ullong	00000000 .text.parse_ullong
 00000000 l    d  .text.strtoull	00000000 .text.strtoull
 00000000 l    d  .text.atol	00000000 .text.atol
@@ -324,7 +324,7 @@ Disassembly of section .text.parse_ulong:
  c2 16                 ldi8	r6, 0x16
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0x233
+		R_AVM_FAR24	.text.parse_ulong+0x231
  f0 3a 00              stsp16	[sp+0x0], r2
  f0 3d 12              stsp16	[sp+0x12], r5
  f4 7a                 stsp16	[sp+0xe], r6
@@ -359,21 +359,20 @@ Disassembly of section .text.parse_ulong:
  f1 10                 mov	r2, r0
  f0 3b 08              stsp16	[sp+0x8], r3
  c0 2f                 ldi8	r4, 0x2f
- f9 84                 and	r4, r1
- 80                    tst8	r4
+ f9 33                 testand8	r1, r4
  f4 38                 ldsp16	r4, [sp+0xe]
  f0 35 10              ldsp16	r5, [sp+0x10]
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0xfd
+		R_AVM_FAR24	.text.parse_ulong+0xfc
 <L6>:
  ed c4 20              ld8u	r6, [r2+0]
  ce 30                 cmpi.s8	r6, 0x30
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0xfd
+		R_AVM_FAR24	.text.parse_ulong+0xfc
 <L7>:
  ed c4 21              ld8u	r6, [r2+1]
  c3 20                 ldi8	r7, 0x20
@@ -382,7 +381,7 @@ Disassembly of section .text.parse_ulong:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0xfd
+		R_AVM_FAR24	.text.parse_ulong+0xfc
 <L8>:
  f0 00 10              ldi8	r0, 0x10
  f1 1a                 mov	r3, r2
@@ -395,7 +394,7 @@ Disassembly of section .text.parse_ulong:
  d8 04                 bruge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x14d
+		R_AVM_FAR24	.text.parse_ulong+0x14b
 <L9>:
  0e                    mov	r7, r6
  cb 9f                 addi.s8	r7, -0x61
@@ -404,7 +403,7 @@ Disassembly of section .text.parse_ulong:
  d2 04                 brult8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0xe5
+		R_AVM_FAR24	.text.parse_ulong+0xe4
 <L10>:
  c7 a9 ff              ldi16	r7, 0xffa9
  1e                    add	r7, r6
@@ -412,11 +411,11 @@ Disassembly of section .text.parse_ulong:
  d8 04                 bruge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x14d
+		R_AVM_FAR24	.text.parse_ulong+0x14b
 <L11>:
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0xfd
+		R_AVM_FAR24	.text.parse_ulong+0xfc
  0e                    mov	r7, r6
  cb bf                 addi.s8	r7, -0x41
  9f                    zext8	r7
@@ -424,7 +423,7 @@ Disassembly of section .text.parse_ulong:
  d2 04                 brult8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0xfd
+		R_AVM_FAR24	.text.parse_ulong+0xfc
 <L12>:
  c7 c9 ff              ldi16	r7, 0xffc9
  1e                    add	r7, r6
@@ -432,27 +431,26 @@ Disassembly of section .text.parse_ulong:
  d8 04                 bruge8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x14d
+		R_AVM_FAR24	.text.parse_ulong+0x14b
 <L13>:
  c2 3d                 ldi8	r6, 0x3d
- f9 c4                 and	r6, r1
- 8a                    tst8	r6
+ f9 3b                 testand8	r1, r6
  d1 04                 brne8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x110
+		R_AVM_FAR24	.text.parse_ulong+0x10e
 <L14>:
  f1 1a                 mov	r3, r2
  f1 01                 mov	r0, r1
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0x14d
+		R_AVM_FAR24	.text.parse_ulong+0x14b
  ed c4 20              ld8u	r6, [r2+0]
  ce 30                 cmpi.s8	r6, 0x30
  d0 04                 breq8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x144
+		R_AVM_FAR24	.text.parse_ulong+0x142
 <L15>:
  ed c4 21              ld8u	r6, [r2+1]
  c3 20                 ldi8	r7, 0x20
@@ -462,7 +460,7 @@ Disassembly of section .text.parse_ulong:
  d0 04                 breq8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x147
+		R_AVM_FAR24	.text.parse_ulong+0x145
 <L16>:
  ed c4 22              ld8u	r6, [r2+2]
  c3 fe                 ldi8	r7, 0xfe
@@ -471,13 +469,13 @@ Disassembly of section .text.parse_ulong:
  d0 04                 breq8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x147
+		R_AVM_FAR24	.text.parse_ulong+0x145
 <L17>:
  f0 00 02              ldi8	r0, 0x2
  f0 0a 02              addi.s8	r2, 0x2
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0x14b
+		R_AVM_FAR24	.text.parse_ulong+0x149
  f0 00 0a              ldi8	r0, 0xa
  f6 29                 tst16	r1
  fb 41                 cmov.ne	r0, r1
@@ -511,7 +509,7 @@ Disassembly of section .text.parse_ulong:
  f4 1b                 ldsp16	r7, [sp+0x6]
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0x18d
+		R_AVM_FAR24	.text.parse_ulong+0x18b
  c2 01                 ldi8	r6, 0x1
  7e                    st16	[r7], r6
  2a                    ldsp16	r6, [sp+0x0]
@@ -526,12 +524,12 @@ Disassembly of section .text.parse_ulong:
  d2 04                 brult8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x1a4
+		R_AVM_FAR24	.text.parse_ulong+0x1a2
 <L18>:
  f0 0a d0              addi.s8	r2, -0x30
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0x1cd
+		R_AVM_FAR24	.text.parse_ulong+0x1cb
  f1 2a                 mov	r6, r2
  ca 9f                 addi.s8	r6, -0x61
  9a                    zext8	r6
@@ -539,12 +537,12 @@ Disassembly of section .text.parse_ulong:
  d2 04                 brult8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x1b8
+		R_AVM_FAR24	.text.parse_ulong+0x1b6
 <L19>:
  f0 0a a9              addi.s8	r2, -0x57
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0x1cd
+		R_AVM_FAR24	.text.parse_ulong+0x1cb
  f1 2a                 mov	r6, r2
  ca c9                 addi.s8	r6, -0x37
  f0 0a bf              addi.s8	r2, -0x41
@@ -559,32 +557,32 @@ Disassembly of section .text.parse_ulong:
  d2 04                 brult8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x20d
+		R_AVM_FAR24	.text.parse_ulong+0x20b
 <L20>:
  f0 69 08              cmp32	q0, q2
  d8 04                 bruge8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x184
+		R_AVM_FAR24	.text.parse_ulong+0x182
 <L21>:
  d0 04                 breq8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x1ef
+		R_AVM_FAR24	.text.parse_ulong+0x1ed
 <L22>:
  f4 22                 ldsp16	r6, [sp+0x8]
  f5 2a                 cmp	r6, r2
  d8 04                 bruge8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x184
+		R_AVM_FAR24	.text.parse_ulong+0x182
 <L23>:
  6b                    ld16	r6, [r7]
  f6 2e                 tst16	r6
  d0 04                 breq8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x187
+		R_AVM_FAR24	.text.parse_ulong+0x185
 <L24>:
  f4 2a                 ldsp16	r6, [sp+0xa]
  f4 33                 ldsp16	r7, [sp+0xc]
@@ -599,20 +597,20 @@ Disassembly of section .text.parse_ulong:
  f4 1b                 ldsp16	r7, [sp+0x6]
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ulong+0x187
+		R_AVM_FAR24	.text.parse_ulong+0x185
  2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x23a
+		R_AVM_FAR24	.text.parse_ulong+0x238
 <L25>:
  f0 36 12              ldsp16	r6, [sp+0x12]
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x223
+		R_AVM_FAR24	.text.parse_ulong+0x221
 <L26>:
  f5 5b                 st16	[r6], r3
  6b                    ld16	r6, [r7]
@@ -620,7 +618,7 @@ Disassembly of section .text.parse_ulong:
  d1 04                 brne8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ulong
-		R_AVM_FAR24	.text.parse_ulong+0x237
+		R_AVM_FAR24	.text.parse_ulong+0x235
 <L27>:
  c2 22                 ldi8	r6, 0x22
  f4 38                 ldsp16	r4, [sp+0xe]
@@ -791,7 +789,7 @@ Disassembly of section .text.parse_ullong:
  f0 39 02              stsp16	[sp+0x2], r1
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x2f5
+		R_AVM_FAR24	.text.parse_ullong+0x2f3
  f0 3e 24              stsp16	[sp+0x24], r6
  f1 18                 mov	r3, r0
  f0 6c 81              ld8u	r4, [r0+]
@@ -822,19 +820,18 @@ Disassembly of section .text.parse_ullong:
  ee 92 20              st16	[r1+0], r4
  f1 18                 mov	r3, r0
  c0 2f                 ldi8	r4, 0x2f
- f9 88                 and	r4, r2
- 80                    tst8	r4
+ f9 53                 testand8	r2, r4
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x10d
+		R_AVM_FAR24	.text.parse_ullong+0x10c
 <L6>:
  ed 86 20              ld8u	r4, [r3+0]
  cc 30                 cmpi.s8	r4, 0x30
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x10d
+		R_AVM_FAR24	.text.parse_ullong+0x10c
 <L7>:
  ed 86 21              ld8u	r4, [r3+1]
  c1 20                 ldi8	r5, 0x20
@@ -843,7 +840,7 @@ Disassembly of section .text.parse_ullong:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x10d
+		R_AVM_FAR24	.text.parse_ullong+0x10c
 <L8>:
  c2 10                 ldi8	r6, 0x10
  f1 23                 mov	r4, r3
@@ -857,7 +854,7 @@ Disassembly of section .text.parse_ullong:
  d8 04                 bruge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x15c
+		R_AVM_FAR24	.text.parse_ullong+0x15a
 <L9>:
  04                    mov	r5, r4
  c9 9f                 addi.s8	r5, -0x61
@@ -866,7 +863,7 @@ Disassembly of section .text.parse_ullong:
  d2 04                 brult8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0xf5
+		R_AVM_FAR24	.text.parse_ullong+0xf4
 <L10>:
  c5 a9 ff              ldi16	r5, 0xffa9
  14                    add	r5, r4
@@ -874,11 +871,11 @@ Disassembly of section .text.parse_ullong:
  d8 04                 bruge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x15c
+		R_AVM_FAR24	.text.parse_ullong+0x15a
 <L11>:
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x10d
+		R_AVM_FAR24	.text.parse_ullong+0x10c
  04                    mov	r5, r4
  c9 bf                 addi.s8	r5, -0x41
  95                    zext8	r5
@@ -886,7 +883,7 @@ Disassembly of section .text.parse_ullong:
  d2 04                 brult8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x10d
+		R_AVM_FAR24	.text.parse_ullong+0x10c
 <L12>:
  c5 c9 ff              ldi16	r5, 0xffc9
  14                    add	r5, r4
@@ -894,27 +891,26 @@ Disassembly of section .text.parse_ullong:
  d8 04                 bruge8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x15c
+		R_AVM_FAR24	.text.parse_ullong+0x15a
 <L13>:
  c0 3d                 ldi8	r4, 0x3d
- f9 88                 and	r4, r2
- 80                    tst8	r4
+ f9 53                 testand8	r2, r4
  d1 04                 brne8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x121
+		R_AVM_FAR24	.text.parse_ullong+0x11f
 <L14>:
  f0 3b 2e              stsp16	[sp+0x2e], r3
  f1 2a                 mov	r6, r2
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x15c
+		R_AVM_FAR24	.text.parse_ullong+0x15a
  ed 86 20              ld8u	r4, [r3+0]
  cc 30                 cmpi.s8	r4, 0x30
  d0 04                 breq8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x153
+		R_AVM_FAR24	.text.parse_ullong+0x151
 <L15>:
  ed 86 21              ld8u	r4, [r3+1]
  c1 20                 ldi8	r5, 0x20
@@ -924,7 +920,7 @@ Disassembly of section .text.parse_ullong:
  d0 04                 breq8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x155
+		R_AVM_FAR24	.text.parse_ullong+0x153
 <L16>:
  ed 86 22              ld8u	r4, [r3+2]
  c1 fe                 ldi8	r5, 0xfe
@@ -933,13 +929,13 @@ Disassembly of section .text.parse_ullong:
  d0 04                 breq8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x155
+		R_AVM_FAR24	.text.parse_ullong+0x153
 <L17>:
  c2 02                 ldi8	r6, 0x2
  f0 0b 02              addi.s8	r3, 0x2
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x159
+		R_AVM_FAR24	.text.parse_ullong+0x157
  c2 0a                 ldi8	r6, 0xa
  f6 2a                 tst16	r2
  fb 72                 cmov.ne	r6, r2
@@ -991,7 +987,7 @@ Disassembly of section .text.parse_ullong:
  f0 33 2e              ldsp16	r3, [sp+0x2e]
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x1de
+		R_AVM_FAR24	.text.parse_ullong+0x1dc
  c0 01                 ldi8	r4, 0x1
  f4 29                 ldsp16	r5, [sp+0xa]
  74                    st16	[r5], r4
@@ -1006,12 +1002,12 @@ Disassembly of section .text.parse_ullong:
  d2 04                 brult8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x1f3
+		R_AVM_FAR24	.text.parse_ullong+0x1f1
 <L18>:
  ca d0                 addi.s8	r6, -0x30
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x213
+		R_AVM_FAR24	.text.parse_ullong+0x211
  02                    mov	r4, r6
  c8 9f                 addi.s8	r4, -0x61
  90                    zext8	r4
@@ -1019,12 +1015,12 @@ Disassembly of section .text.parse_ullong:
  d2 04                 brult8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x205
+		R_AVM_FAR24	.text.parse_ullong+0x203
 <L19>:
  ca a9                 addi.s8	r6, -0x57
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x213
+		R_AVM_FAR24	.text.parse_ullong+0x211
  02                    mov	r4, r6
  c8 c9                 addi.s8	r4, -0x37
  ca bf                 addi.s8	r6, -0x41
@@ -1038,7 +1034,7 @@ Disassembly of section .text.parse_ullong:
  d2 04                 brult8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x2c5
+		R_AVM_FAR24	.text.parse_ullong+0x2c3
 <L20>:
  f4 62                 stsp16	[sp+0x8], r6
  f0 3b 2e              stsp16	[sp+0x2e], r3
@@ -1057,7 +1053,7 @@ Disassembly of section .text.parse_ullong:
  d0 04                 breq8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x1d2
+		R_AVM_FAR24	.text.parse_ullong+0x1d0
 <L21>:
  20                    ldsp16	r4, [sp+0x0]
  35                    ldsp16	r5, [sp+0x2]
@@ -1082,7 +1078,7 @@ Disassembly of section .text.parse_ullong:
  d0 04                 breq8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x276
+		R_AVM_FAR24	.text.parse_ullong+0x274
 <L22>:
  f0 36 12              ldsp16	r6, [sp+0x12]
  f4 23                 ldsp16	r7, [sp+0x8]
@@ -1090,7 +1086,7 @@ Disassembly of section .text.parse_ullong:
  d8 04                 bruge8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x1d2
+		R_AVM_FAR24	.text.parse_ullong+0x1d0
 <L23>:
  f4 2a                 ldsp16	r6, [sp+0xa]
  6a                    ld16	r6, [r6]
@@ -1098,7 +1094,7 @@ Disassembly of section .text.parse_ullong:
  d0 04                 breq8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x1d7
+		R_AVM_FAR24	.text.parse_ullong+0x1d5
 <L24>:
  d6 f8                 adjsp	-0x8
  f4 50                 stsp16	[sp+0x4], r4
@@ -1132,19 +1128,19 @@ Disassembly of section .text.parse_ullong:
  f7 62                 add32	q0, q2
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x1d7
+		R_AVM_FAR24	.text.parse_ullong+0x1d5
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x2fd
+		R_AVM_FAR24	.text.parse_ullong+0x2fb
 <L25>:
  f0 34 24              ldsp16	r4, [sp+0x24]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x2da
+		R_AVM_FAR24	.text.parse_ullong+0x2d8
 <L26>:
  f5 53                 st16	[r4], r3
  f4 28                 ldsp16	r4, [sp+0xa]
@@ -1153,7 +1149,7 @@ Disassembly of section .text.parse_ullong:
  d1 04                 brne8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	parse_ullong
-		R_AVM_FAR24	.text.parse_ullong+0x307
+		R_AVM_FAR24	.text.parse_ullong+0x305
 <L27>:
  c0 22                 ldi8	r4, 0x22
  f0 36 18              ldsp16	r6, [sp+0x18]
@@ -1166,7 +1162,7 @@ Disassembly of section .text.parse_ullong:
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.parse_ullong+0x307
+		R_AVM_FAR24	.text.parse_ullong+0x305
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
  f0 38 00              stsp16	[sp+0x0], r0

@@ -755,7 +755,7 @@ trailing count/coefficient data. See Section 35.1.
 | `F6` | Dense page 6 | 2 | Instruction-defined |
 | `F7` | Dense page 7 | 2 | Preserve |
 | `F8` | `CSET` page | 2 | Preserve |
-| `F9` | General bitwise page | 2 | Preserve |
+| `F9` | General bitwise and mask-test page | 2 | TESTAND replaces CC |
 | `FA` | Upper-register 16-bit shift page | 2 | Preserve |
 | `FB-FD` | Conditional-move pages | 2 | Preserve |
 | `FE` | `MUL16` page | 2 | Preserve |
@@ -1295,7 +1295,7 @@ The low three bits select `rD`. Results are 16-bit zero or one.
 ## 32. `F9` full-register bitwise page
 
 ```text
-F9 oodddsss
+F9 dddsssoo
 ```
 
 | Field | Meaning |
@@ -1310,12 +1310,14 @@ Operation codes:
 00  AND rD,rS
 01  OR  rD,rS
 10  XOR rD,rS
-11  invalid
+11  TESTAND8 if d < s, TESTAND16 otherwise
 ```
 
-Semantics are 16-bit bitwise operations. All aliases, including `rD == rS`, are legal.
-
-Combinations where both operands are upper registers are valid but noncanonical; assemblers SHOULD emit the corresponding one-byte form.
+TESTAND sets C, Z and S as TST of the masked byte or word and preserves
+both registers. Its operands commute. The assembler sorts them for the
+requested width and emits TST8 for a byte test with equal operands.
+AND, OR and XOR preserve CC and write rD. For two upper registers the
+assembler selects the equivalent one-byte operation.
 
 ## 33. `FA` upper-register 16-bit shift page
 

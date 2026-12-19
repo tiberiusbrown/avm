@@ -66,7 +66,7 @@ Disassembly of section .text:
 <L1>:
  f4 a9                 inc16	r1
  f0 0d 20              cmpi.s8	r1, 0x20
- d0 36                 breq8	0x36 <L5>
+ d0 34                 breq8	0x34 <L5>
 <L2>:
  c2 30                 ldi8	r6, 0x30
  c5 00 01              ldi16	r5, 0x100
@@ -90,12 +90,11 @@ Disassembly of section .text:
  f2 1f                 add	r3, r7
  ed ea 22              ld8u	r7, [r5+2]
  f0 00 01              ldi8	r0, 0x1
- f9 1c                 and	r0, r7
- f4 a0                 tst8	r0
- d0 d7                 breq8	-0x29 <L3>
+ f9 1f                 testand8	r0, r7
+ d0 d9                 breq8	-0x27 <L3>
  ed ea 23              ld8u	r7, [r5+3]
  13                    add	r4, r7
- d4 d1                 jmp8	-0x2f <L3>
+ d4 d3                 jmp8	-0x2d <L3>
 <L5>:
  f9 4e                 xor	r2, r3
  f9 52                 xor	r2, r4

@@ -12,8 +12,8 @@ SYMBOL TABLE:
 00000000 g     F .text.fgetc	0000005e fgetc
 00000000         *UND*	00000000 __avm_errno
 00000000 g     F .text.getc	0000005e getc
-00000000 g     F .text.ungetc	0000007a ungetc
-00000000 g     F .text.fgets	000000a4 fgets
+00000000 g     F .text.ungetc	00000077 ungetc
+00000000 g     F .text.fgets	000000a3 fgets
 00000000 g     F .text.fread	000000d7 fread
 00000000         *UND*	00000000 __avm_umulhisi3
 
@@ -166,7 +166,7 @@ Disassembly of section .text.ungetc:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetc
-		R_AVM_FAR24	.text.ungetc+0x61
+		R_AVM_FAR24	.text.ungetc+0x5e
 <L0>:
  f5 35                 ld8u	r1, [r5]
  c2 21                 ldi8	r6, 0x21
@@ -175,7 +175,7 @@ Disassembly of section .text.ungetc:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetc
-		R_AVM_FAR24	.text.ungetc+0x5b
+		R_AVM_FAR24	.text.ungetc+0x58
 <L1>:
  c2 c0                 ldi8	r6, 0xc0
  f9 c4                 and	r6, r1
@@ -189,7 +189,7 @@ Disassembly of section .text.ungetc:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetc
-		R_AVM_FAR24	.text.ungetc+0x6e
+		R_AVM_FAR24	.text.ungetc+0x6b
 <L3>:
  c2 40                 ldi8	r6, 0x40
  f9 39                 or	r1, r6
@@ -199,16 +199,14 @@ Disassembly of section .text.ungetc:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetc
-		R_AVM_FAR24	.text.ungetc+0x6a
+		R_AVM_FAR24	.text.ungetc+0x67
 <L4>:
  f0 00 10              ldi8	r0, 0x10
- f1 2d                 mov	r7, r1
- f9 e0                 and	r7, r0
- 8f                    tst8	r7
+ f9 07                 testand8	r0, r1
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetc
-		R_AVM_FAR24	.text.ungetc+0x6a
+		R_AVM_FAR24	.text.ungetc+0x67
 <L5>:
  c2 eb                 ldi8	r6, 0xeb
  f9 38                 and	r1, r6
@@ -219,7 +217,7 @@ Disassembly of section .text.ungetc:
  08                    mov	r6, r4
  e2 00 00 00           jmpf	ungetc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.ungetc+0x6a
+		R_AVM_FAR24	.text.ungetc+0x67
  c0 08                 ldi8	r4, 0x8
  f9 31                 or	r1, r4
  f3 05                 st8	[r5], r1
@@ -237,7 +235,7 @@ Disassembly of section .text.ungetc:
  c0 16                 ldi8	r4, 0x16
  e2 00 00 00           jmpf	ungetc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.ungetc+0x63
+		R_AVM_FAR24	.text.ungetc+0x60
 
 Disassembly of section .text.fgets:
 
@@ -248,7 +246,7 @@ Disassembly of section .text.fgets:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x62
+		R_AVM_FAR24	.text.fgets+0x61
 <L0>:
  f5 39                 ld8u	r1, [r6]
  c3 21                 ldi8	r7, 0x21
@@ -257,7 +255,7 @@ Disassembly of section .text.fgets:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x5c
+		R_AVM_FAR24	.text.fgets+0x5b
 <L1>:
  c3 c0                 ldi8	r7, 0xc0
  f9 e4                 and	r7, r1
@@ -271,7 +269,7 @@ Disassembly of section .text.fgets:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x6c
+		R_AVM_FAR24	.text.fgets+0x6b
 <L3>:
  c3 40                 ldi8	r7, 0x40
  f9 3d                 or	r1, r7
@@ -281,22 +279,21 @@ Disassembly of section .text.fgets:
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x56
+		R_AVM_FAR24	.text.fgets+0x55
 <L4>:
  f4 b5                 dec16	r5
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x9d
+		R_AVM_FAR24	.text.fgets+0x9c
 <L5>:
  c3 10                 ldi8	r7, 0x10
- f9 e4                 and	r7, r1
- 8f                    tst8	r7
+ f9 3f                 testand8	r1, r7
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x78
+		R_AVM_FAR24	.text.fgets+0x77
 <L6>:
  c0 04                 ldi8	r4, 0x4
  f9 31                 or	r1, r4
@@ -304,7 +301,7 @@ Disassembly of section .text.fgets:
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	fgets
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fgets+0x69
+		R_AVM_FAR24	.text.fgets+0x68
  c0 08                 ldi8	r4, 0x8
  f9 31                 or	r1, r4
  f3 09                 st8	[r6], r1
@@ -321,7 +318,7 @@ Disassembly of section .text.fgets:
  c0 16                 ldi8	r4, 0x16
  e2 00 00 00           jmpf	fgets
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fgets+0x64
+		R_AVM_FAR24	.text.fgets+0x63
  c3 ef                 ldi8	r7, 0xef
  f9 3c                 and	r1, r7
  f3 09                 st8	[r6], r1
@@ -332,13 +329,13 @@ Disassembly of section .text.fgets:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x9b
+		R_AVM_FAR24	.text.fgets+0x9a
 <L7>:
  cd 01                 cmpi.s8	r5, 0x1
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgets
-		R_AVM_FAR24	.text.fgets+0x9d
+		R_AVM_FAR24	.text.fgets+0x9c
 <L8>:
  c1 04                 ldi8	r5, 0x4
  f9 35                 or	r1, r5
@@ -349,7 +346,7 @@ Disassembly of section .text.fgets:
  56                    st8	[r5], r6
  e2 00 00 00           jmpf	fgets
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fgets+0x69
+		R_AVM_FAR24	.text.fgets+0x68
 
 Disassembly of section .text.fread:
 

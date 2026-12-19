@@ -11,7 +11,7 @@ SYMBOL TABLE:
 00000000 l     F .text.number	000000ec number
 00000000 l     F .text.text	00000034 text
 00000000 l     F .text.hms	00000075 hms
-00000000 l     F .text.iso	000001c8 iso
+00000000 l     F .text.iso	000001c5 iso
 00000000 l     F .text.date	00000088 date
 00000000 l     F .text.ampm	0000001d ampm
 00000000 l    d  .text.text	00000000 .text.text
@@ -1556,25 +1556,24 @@ Disassembly of section .text.iso:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x8a
+		R_AVM_FAR24	.text.iso+0x89
 <L0>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
  f7 62                 add32	q0, q2
  f0 6b 06              st32	[r3], q0
  c0 03                 ldi8	r4, 0x3
- f9 80                 and	r4, r0
- 80                    tst8	r4
+ f9 13                 testand8	r0, r4
  f8 03                 cset.eq	r3
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x110
+		R_AVM_FAR24	.text.iso+0x10f
 <L1>:
  aa                    xor	r6, r6
  e2 00 00 00           jmpf	iso
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.iso+0x14e
+		R_AVM_FAR24	.text.iso+0x14d
  f0 3b 0a              stsp16	[sp+0xa], r3
  f0 38 02              stsp16	[sp+0x2], r0
  f0 39 04              stsp16	[sp+0x4], r1
@@ -1583,13 +1582,13 @@ Disassembly of section .text.iso:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0xed
+		R_AVM_FAR24	.text.iso+0xec
 <L2>:
  f0 0e 03              cmpi.s8	r2, 0x3
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0xea
+		R_AVM_FAR24	.text.iso+0xe9
 <L3>:
  c0 03                 ldi8	r4, 0x3
  3a                    ldsp16	r6, [sp+0x2]
@@ -1598,7 +1597,7 @@ Disassembly of section .text.iso:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0xea
+		R_AVM_FAR24	.text.iso+0xe9
 <L4>:
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7
@@ -1624,13 +1623,13 @@ Disassembly of section .text.iso:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0xed
+		R_AVM_FAR24	.text.iso+0xec
 <L5>:
  f0 69 8c              cmp32	q2, q3
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0xed
+		R_AVM_FAR24	.text.iso+0xec
 <L6>:
  f0 03 34              ldi8	r3, 0x34
  f1 23                 mov	r4, r3
@@ -1641,7 +1640,7 @@ Disassembly of section .text.iso:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x1c5
+		R_AVM_FAR24	.text.iso+0x1c2
 <L7>:
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
@@ -1652,7 +1651,7 @@ Disassembly of section .text.iso:
  f0 6b c8              st32	[r4], q3
  e2 00 00 00           jmpf	iso
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.iso+0x1c1
+		R_AVM_FAR24	.text.iso+0x1be
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7
  f2 68                 mov32	q2, q0
@@ -1665,12 +1664,12 @@ Disassembly of section .text.iso:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x12b
+		R_AVM_FAR24	.text.iso+0x12a
 <L8>:
  c6 ff ff              ldi16	r6, 0xffff
  e2 00 00 00           jmpf	iso
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.iso+0x14e
+		R_AVM_FAR24	.text.iso+0x14d
  c6 90 01              ldi16	r6, 0x190
  af                    xor	r7, r7
  f2 68                 mov32	q2, q0
@@ -1709,21 +1708,20 @@ Disassembly of section .text.iso:
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x1bd
+		R_AVM_FAR24	.text.iso+0x1ba
 <L9>:
  ce 03                 cmpi.s8	r6, 0x3
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x1ba
+		R_AVM_FAR24	.text.iso+0x1b7
 <L10>:
  c0 01                 ldi8	r4, 0x1
- f9 70                 and	r3, r4
- f4 a3                 tst8	r3
+ f9 73                 testand8	r3, r4
  d1 04                 brne8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x1ba
+		R_AVM_FAR24	.text.iso+0x1b7
 <L11>:
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7
@@ -1747,13 +1745,13 @@ Disassembly of section .text.iso:
  d0 04                 breq8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x1bd
+		R_AVM_FAR24	.text.iso+0x1ba
 <L12>:
  f0 69 8c              cmp32	q2, q3
  d1 04                 brne8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iso
-		R_AVM_FAR24	.text.iso+0x1bd
+		R_AVM_FAR24	.text.iso+0x1ba
 <L13>:
  f0 02 34              ldi8	r2, 0x34
  f1 02                 mov	r0, r2

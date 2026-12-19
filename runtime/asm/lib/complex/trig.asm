@@ -7,7 +7,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.ccosf	00000000 .text.ccosf
 00000000 l    d  .text.ctanf	00000000 .text.ctanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.csinf	00000074 csinf
+00000000 g     F .text.csinf	00000072 csinf
 00000000         *UND*	00000000 csinhf
 00000000 g     F .text.ccosf	00000048 ccosf
 00000000         *UND*	00000000 ccoshf
@@ -42,13 +42,12 @@ Disassembly of section .text.csinf:
  f5 0c                 cmp	r1, r4
  f8 04                 cset.eq	r4
  f0 00 01              ldi8	r0, 0x1
- f9 10                 and	r0, r4
+ f9 13                 testand8	r0, r4
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
  30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  ff 06                 fneg	q2
- f4 a0                 tst8	r0
  f2 62                 mov32	q0, q2
  fb 46                 cmov.ne	r0, r6
  fb 4f                 cmov.ne	r1, r7

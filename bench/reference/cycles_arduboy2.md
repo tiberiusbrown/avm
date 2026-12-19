@@ -13,11 +13,11 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | External-mask actors | 24305 | 416188 | 17.12x |
 | Enemy pursuit and hitbox checks | 13601 | 215329 | 15.83x |
 | Input press and action dispatch | 179 | 2181 | 12.18x |
-| Triangle outlines | 41456 | 478306 | 11.54x |
-| Axis-aligned and diagonal lines | 25489 | 206361 | 8.10x |
+| Triangle outlines | 41456 | 478258 | 11.54x |
+| Axis-aligned and diagonal lines | 25489 | 206329 | 8.09x |
 | Floating-point platform movement | 20186 | 118529 | 5.87x |
 | Filled triangles | 122414 | 512912 | 4.19x |
-| Lines, circles and health bars | 57371 | 133913 | 2.33x |
+| Lines, circles and health bars | 57371 | 133909 | 2.33x |
 | Rounded rectangle outlines | 32989 | 74936 | 2.27x |
 | Rectangle outlines | 21049 | 32247 | 1.53x |
 | Score HUD and integer formatting | 133500 | 176341 | 1.32x |

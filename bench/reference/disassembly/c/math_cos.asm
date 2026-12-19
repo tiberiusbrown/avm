@@ -43,7 +43,7 @@ Disassembly of section .text:
  89                    and	r6, r5
  c7 80 7f              ldi16	r7, 0x7f80
  3b                    cmp	r6, r7
- d0 48                 breq8	0x48 <L3>
+ d0 46                 breq8	0x46 <L3>
 <L0>:
  ff 1c                 frempio2
  5a                    stsp16	[sp+0x0], r6
@@ -51,10 +51,9 @@ Disassembly of section .text:
  0d                    mov	r7, r5
  f0 00 01              ldi8	r0, 0x1
  20                    ldsp16	r4, [sp+0x0]
- f9 10                 and	r0, r4
+ f9 13                 testand8	r0, r4
  02                    mov	r4, r6
  ff 02                 fmul
- f4 a0                 tst8	r0
  d1 15                 brne8	0x15 <L1>
  ff 15 04 bf 12 b2 ba 76 9e 2a 3d d0 ff ff be 00 00 80 3f      fpoly	4, -0.0013585909, 0.0416550264, -0.499998569, 1.0
  d4 11                 jmp8	0x11 <L2>
@@ -74,10 +73,10 @@ Disassembly of section .text:
  ef                    ret
 <L3>:
  f6 2c                 tst16	r4
- d1 b4                 brne8	-0x4c <L0>
+ d1 b6                 brne8	-0x4a <L0>
  c2 21                 ldi8	r6, 0x21
  f0 f8 84              stm16	[0x184], r6
- d4 ad                 jmp8	-0x53 <L0>
+ d4 af                 jmp8	-0x51 <L0>
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

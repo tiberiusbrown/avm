@@ -7,7 +7,7 @@ Disassembly of section .text:
  f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 4e 0f           ldi16	r2, 0xf4e
+ f0 06 4d 0f           ldi16	r2, 0xf4d
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -83,7 +83,7 @@ Disassembly of section .text:
 <L3>:
  f2 66                 mov32	q1, q2
  f2 68                 mov32	q2, q0
- d5 45                 call8	avm_erfc_positive_tail
+ d5 44                 call8	avm_erfc_positive_tail
  f2 62                 mov32	q0, q2
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
@@ -112,9 +112,8 @@ Disassembly of section .text:
 <L6>:
  09                    mov	r6, r5
  c7 80 7f              ldi16	r7, 0x7f80
- 8b                    and	r6, r7
- f6 2e                 tst16	r6
- d1 ba                 brne8	-0x46 <L2>
+ f9 fb                 testand16	r7, r6
+ d1 bb                 brne8	-0x45 <L2>
  c2 22                 ldi8	r6, 0x22
  f0 f8 04              stm16	[0x104], r6
  f0 6f 00              leave	0x0

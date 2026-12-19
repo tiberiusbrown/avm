@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_asinh.c
 00000000 l    d  .text.asinhf	00000000 .text.asinhf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.asinhf	000000a0 asinhf
+00000000 g     F .text.asinhf	0000009c asinhf
 00000000         *UND*	00000000 logf
 
 Disassembly of section .text.asinhf:
@@ -37,7 +37,7 @@ Disassembly of section .text.asinhf:
  ff 02                 fmul
  e2 00 00 00           jmpf	asinhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.asinhf+0x99
+		R_AVM_FAR24	.text.asinhf+0x95
  c5 80 7f              ldi16	r5, 0x7f80
  31                    cmp	r4, r5
  d8 04                 bruge8	0x4 <L1>
@@ -50,7 +50,7 @@ Disassembly of section .text.asinhf:
  ff 00                 fadd
  e2 00 00 00           jmpf	asinhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.asinhf+0x99
+		R_AVM_FAR24	.text.asinhf+0x95
  c5 80 45              ldi16	r5, 0x4580
  31                    cmp	r4, r5
  d8 04                 bruge8	0x4 <L2>
@@ -67,16 +67,16 @@ Disassembly of section .text.asinhf:
  ff 00                 fadd
  e2 00 00 00           jmpf	asinhf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.asinhf+0x93
+		R_AVM_FAR24	.text.asinhf+0x8f
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
  ff 02                 fmul
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 00                 fadd
  ff 16                 fsqrt
  08                    mov	r6, r4

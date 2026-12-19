@@ -781,6 +781,24 @@ For `00-AF`, the low nibble is the upper-register matrix from Section 18.1. Ever
 | `90-9F` | `OR rD,rS` | `rD = rD | rS` |
 | `A0-AF` | `XOR rD,rS` | `rD = rD ^ rS` |
 
+The following entries override the table when both fields have the same
+code `u`. Each opcode is `base + 5*u`, where `rN` is `r4` through `r7`.
+The one-byte forms have the same register, memory and flag effects as their
+longer encodings.
+
+| Base | Instruction |
+|---|---|
+| `20` | `LDSP16 rN,[SP+0]` |
+| `30` | `LDSP16 rN,[SP+2]` |
+| `50` | `STSP16 [SP+0],rN` |
+| `70` | `STSP16 [SP+2],rN` |
+| `80` | `TST8 rN` |
+| `90` | `ZEXT8 rN` |
+
+For these registers the assembler translates self subtraction to self XOR,
+self comparison to `CMP r0,r0`, self AND and OR to NOP, and self stores to
+displaced stores with zero displacement.
+
 Canonical aliases:
 
 ```text
@@ -6519,7 +6537,7 @@ Required ELF header fields:
 ```text
 e_machine = EM_AVM = 0x4156
 e_version = EV_CURRENT
-e_flags   = EF_AVM_ABI_V3 = 0x00000003
+e_flags   = EF_AVM_ABI_V4 = 0x00000004
 ```
 
 Relocatable objects use `ET_REL`.
@@ -6885,8 +6903,8 @@ ELF has no usable function or source-line data, and when the packer runs with
 `--no-crash-info`. The interpreter does not cache it. The guest reads it from
 program memory at offset `0x0F` when a fatal trap is reported.
 
-The interpreter requires `runtimeVersion` 6, which passes save buffers
-explicitly and reserves the former size field at offset `0x0A`.
+The interpreter requires `runtimeVersion` 7. Save buffers are passed
+explicitly and the former size field at offset `0x0A` is reserved.
 
 ### 69.1. Fatal trap dispatch
 
@@ -8372,8 +8390,8 @@ runtimeVersion   complete execution-contract revision
 The fixed-register FF ISA uses:
 
 ```text
-runtimeVersion = 6
-EF_AVM_ABI_V3 = 3
+runtimeVersion = 7
+EF_AVM_ABI_V4 = 4
 ```
 
 Version 3 adds the header `trapEntry` field and the fatal-trap contract in
@@ -8382,6 +8400,9 @@ in Section 69.2, which the packer includes by default. Version 5 adds compact
 absolute SRAM encodings without changing the calling convention, ELF ABI flag
 `EF_AVM_ABI_V2`, image magic, header size, or tail format. Version 6 adds the RAM-buffer
 arguments to the persistence services and keeps the flash record format.
+Version 7 reassigns 24 primary opcodes and requires ELF ABI 4. Rebuild
+assembly, bitcode and objects together. Earlier images must be rejected
+before dispatch because the same byte can perform a different operation.
 
 `runtimeVersion` covers:
 
@@ -8472,7 +8493,7 @@ Assembly:
 
 ELF:
     EM_AVM = 0x4156
-    EF_AVM_ABI_V3 = 3
+    EF_AVM_ABI_V4 = 4
     SHT_RELA only
     R_AVM_PCREL8 and R_AVM_PCREL16
     24-bit absolute relocation and iterative relaxation

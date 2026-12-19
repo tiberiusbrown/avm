@@ -10,12 +10,12 @@ SYMBOL TABLE:
 00000000 l    d  .text.stream_unread	00000000 .text.stream_unread
 00000000 l    d  .text.fscanf	00000000 .text.fscanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.vfscanf	0000008f vfscanf
+00000000 g     F .text.vfscanf	0000008e vfscanf
 00000000         *UND*	00000000 __avm_vscan
 00000000         *UND*	00000000 __avm_errno
 00000000         *UND*	00000000 fgetc
 00000000         *UND*	00000000 ungetc
-00000000 g     F .text.fscanf	0000009d fscanf
+00000000 g     F .text.fscanf	0000009c fscanf
 
 Disassembly of section .text.vfscanf:
 
@@ -27,7 +27,7 @@ Disassembly of section .text.vfscanf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfscanf
-		R_AVM_FAR24	.text.vfscanf+0x75
+		R_AVM_FAR24	.text.vfscanf+0x74
 <L0>:
  f5 31                 ld8u	r1, [r4]
  c3 21                 ldi8	r7, 0x21
@@ -36,7 +36,7 @@ Disassembly of section .text.vfscanf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfscanf
-		R_AVM_FAR24	.text.vfscanf+0x6f
+		R_AVM_FAR24	.text.vfscanf+0x6e
 <L1>:
  f0 00 c0              ldi8	r0, 0xc0
  f9 04                 and	r0, r1
@@ -50,13 +50,13 @@ Disassembly of section .text.vfscanf:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	vfscanf
-		R_AVM_FAR24	.text.vfscanf+0x83
+		R_AVM_FAR24	.text.vfscanf+0x82
 <L3>:
  c3 40                 ldi8	r7, 0x40
  f9 3d                 or	r1, r7
  f3 01                 st8	[r4], r1
  f4 60                 stsp16	[sp+0x8], r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	.text.stream_read
  f0 01 00              ldi8	r1, 0x0
@@ -83,7 +83,7 @@ Disassembly of section .text.vfscanf:
 		R_AVM_FAR24	__avm_vscan
  e2 00 00 00           jmpf	vfscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.vfscanf+0x7e
+		R_AVM_FAR24	.text.vfscanf+0x7d
  c1 08                 ldi8	r5, 0x8
  f9 35                 or	r1, r5
  f3 01                 st8	[r4], r1
@@ -101,7 +101,7 @@ Disassembly of section .text.vfscanf:
  c0 16                 ldi8	r4, 0x16
  e2 00 00 00           jmpf	vfscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.vfscanf+0x77
+		R_AVM_FAR24	.text.vfscanf+0x76
 
 Disassembly of section .text.stream_read:
 
@@ -129,12 +129,12 @@ Disassembly of section .text.fscanf:
  f0 35 1b              ldsp16	r5, [sp+0x1b]
  f0 31 19              ldsp16	r1, [sp+0x19]
  f0 16 1d              leasp	r6, 0x1d
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f6 29                 tst16	r1
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fscanf
-		R_AVM_FAR24	.text.fscanf+0x83
+		R_AVM_FAR24	.text.fscanf+0x82
 <L0>:
  ed e2 20              ld8u	r7, [r1+0]
  c0 21                 ldi8	r4, 0x21
@@ -143,7 +143,7 @@ Disassembly of section .text.fscanf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fscanf
-		R_AVM_FAR24	.text.fscanf+0x7d
+		R_AVM_FAR24	.text.fscanf+0x7c
 <L1>:
  f0 00 c0              ldi8	r0, 0xc0
  f9 1c                 and	r0, r7
@@ -151,13 +151,13 @@ Disassembly of section .text.fscanf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fscanf
-		R_AVM_FAR24	.text.fscanf+0x41
+		R_AVM_FAR24	.text.fscanf+0x40
 <L2>:
  f4 a0                 tst8	r0
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fscanf
-		R_AVM_FAR24	.text.fscanf+0x91
+		R_AVM_FAR24	.text.fscanf+0x90
 <L3>:
  c0 40                 ldi8	r4, 0x40
  9c                    or	r7, r4
@@ -190,7 +190,7 @@ Disassembly of section .text.fscanf:
 		R_AVM_FAR24	__avm_vscan
  e2 00 00 00           jmpf	fscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fscanf+0x8c
+		R_AVM_FAR24	.text.fscanf+0x8b
  c0 08                 ldi8	r4, 0x8
  9c                    or	r7, r4
  ee e2 20              st8	[r1+0], r7
@@ -208,4 +208,4 @@ Disassembly of section .text.fscanf:
  c0 16                 ldi8	r4, 0x16
  e2 00 00 00           jmpf	fscanf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.fscanf+0x85
+		R_AVM_FAR24	.text.fscanf+0x84

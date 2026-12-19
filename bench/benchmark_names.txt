@@ -11,6 +11,7 @@ LDI8 r4,imm8 (upper)
 LDI8 r0,imm8 (cold lower)
 LDI16 r4,imm16 (upper)
 LDI16 r0,imm16 (cold lower)
+ZEXT8 r4
 ZEXT8 r0
 SEXT8 r0
 SWAP8 r0
@@ -322,6 +323,7 @@ CMP r0,r1 (full F5)
 CMP32 q0,q1 (cold F0)
 CMPI.S8 r4,simm8 (upper)
 CMPI.S8 r0,simm8 (cold lower)
+TST8 r4
 TST8 r0
 TST16 r0
 CSET.EQ r0 (true)
@@ -386,6 +388,10 @@ ST8 [r1+],r0 (cold general F0)
 ST16 [r1+],r0 (cold general F0)
 LDSP8U r4,[SP+8] (upper short)
 STSP8 [SP+8],r4 (upper short)
+LDSP16 r4,[SP+0] (primary)
+STSP16 [SP+0],r4 (primary)
+LDSP16 r4,[SP+2] (primary)
+STSP16 [SP+2],r4 (primary)
 LDSP16 r4,[SP+8] (upper short)
 STSP16 [SP+8],r4 (upper short)
 LDSP8U r0,[SP+32] (cold)

@@ -17,15 +17,15 @@ SYMBOL TABLE:
 00000003 l     O .data..L_MergedGlobals	0000000e (anonymous namespace)::tone_sequence
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text._ZN12ArduboyTonesC2EPFbvE	00000007 ArduboyTones::ArduboyTones(bool (*)())
-00000000 g     F .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj	00000047 ArduboyTones::tone(ArduboyToneFrequency, unsigned int)
+00000000 g     F .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj	00000045 ArduboyTones::tone(ArduboyToneFrequency, unsigned int)
 00000000         *UND*	00000000 avm_audio_get_volume
 00000000         *UND*	00000000 avm_tones_stop
 00000000         *UND*	00000000 avm_tones_play_ram
-00000000 g     F .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j	00000055 ArduboyTones::tone(ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int)
-00000000 g     F .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j	00000068 ArduboyTones::tone(ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int)
-00000000 g     F .text._ZN12ArduboyTones5tonesEPU3AS1Kj	00000044 ArduboyTones::tones(unsigned int const AS1*)
+00000000 g     F .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j	00000053 ArduboyTones::tone(ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int)
+00000000 g     F .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j	00000066 ArduboyTones::tone(ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int, ArduboyToneFrequency, unsigned int)
+00000000 g     F .text._ZN12ArduboyTones5tonesEPU3AS1Kj	00000042 ArduboyTones::tones(unsigned int const AS1*)
 00000000         *UND*	00000000 avm_tones_play
-00000000 g     F .text._ZN12ArduboyTones10tonesInRAMEPj	0000003e ArduboyTones::tonesInRAM(unsigned int*)
+00000000 g     F .text._ZN12ArduboyTones10tonesInRAMEPj	0000003c ArduboyTones::tonesInRAM(unsigned int*)
 00000000 g     F .text._ZN12ArduboyTones6noToneEv	00000006 ArduboyTones::noTone()
 00000000 g     F .text._ZN12ArduboyTones10volumeModeEh	00000004 ArduboyTones::volumeMode(unsigned char)
 00000000         *UND*	00000000 avm_tones_volume_mode
@@ -64,25 +64,25 @@ Disassembly of section .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyj
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj+0x3e
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj+0x3c
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyj
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj+0x3e
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj+0x3c
 <L1>:
  e3 00 00 00           callf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyj
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj+0x3e
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyj+0x3c
 <L2>:
  c0 04                 ldi8	r4, 0x4
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyj
@@ -121,25 +121,25 @@ Disassembly of section .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j+0x4a
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j+0x48
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j+0x4a
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j+0x48
 <L1>:
  e3 00 00 00           callf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j+0x4a
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j+0x48
 <L2>:
  c0 04                 ldi8	r4, 0x4
  e3 00 00 00           callf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_j
@@ -189,25 +189,25 @@ Disassembly of section .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x5b
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x59
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x5b
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x59
 <L1>:
  e3 00 00 00           callf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x5b
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x59
 <L2>:
  c0 04                 ldi8	r4, 0x4
  e3 00 00 00           callf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j
@@ -215,7 +215,7 @@ Disassembly of section .text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS
 		R_AVM_FAR24	avm_tones_stop
  e2 00 00 00           jmpf	_ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x64
+		R_AVM_FAR24	.text._ZN12ArduboyTones4toneE20ArduboyToneFrequencyjS0_jS0_j+0x62
  c0 02                 ldi8	r4, 0x2
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	.data..L_MergedGlobals+0x3
@@ -244,25 +244,25 @@ Disassembly of section .text._ZN12ArduboyTones5tonesEPU3AS1Kj:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones5tonesEPU3AS1Kj
-		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x37
+		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x35
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones5tonesEPU3AS1Kj
-		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x37
+		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x35
 <L1>:
  e3 00 00 00           callf	_ZN12ArduboyTones5tonesEPU3AS1Kj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones5tonesEPU3AS1Kj
-		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x37
+		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x35
 <L2>:
  c0 04                 ldi8	r4, 0x4
  e3 00 00 00           callf	_ZN12ArduboyTones5tonesEPU3AS1Kj
@@ -270,7 +270,7 @@ Disassembly of section .text._ZN12ArduboyTones5tonesEPU3AS1Kj:
 		R_AVM_FAR24	avm_tones_stop
  e2 00 00 00           jmpf	_ZN12ArduboyTones5tonesEPU3AS1Kj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x41
+		R_AVM_FAR24	.text._ZN12ArduboyTones5tonesEPU3AS1Kj+0x3f
  f1 71                 zext8	r1
  c0 02                 ldi8	r4, 0x2
  f2 6a                 mov32	q3, q0
@@ -297,25 +297,25 @@ Disassembly of section .text._ZN12ArduboyTones10tonesInRAMEPj:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones10tonesInRAMEPj
-		R_AVM_FAR24	.text._ZN12ArduboyTones10tonesInRAMEPj+0x34
+		R_AVM_FAR24	.text._ZN12ArduboyTones10tonesInRAMEPj+0x32
 <L0>:
  ea                    callp	q2
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones10tonesInRAMEPj
-		R_AVM_FAR24	.text._ZN12ArduboyTones10tonesInRAMEPj+0x34
+		R_AVM_FAR24	.text._ZN12ArduboyTones10tonesInRAMEPj+0x32
 <L1>:
  e3 00 00 00           callf	_ZN12ArduboyTones10tonesInRAMEPj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12ArduboyTones10tonesInRAMEPj
-		R_AVM_FAR24	.text._ZN12ArduboyTones10tonesInRAMEPj+0x34
+		R_AVM_FAR24	.text._ZN12ArduboyTones10tonesInRAMEPj+0x32
 <L2>:
  c0 04                 ldi8	r4, 0x4
  e3 00 00 00           callf	_ZN12ArduboyTones10tonesInRAMEPj

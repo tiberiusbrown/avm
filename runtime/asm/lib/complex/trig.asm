@@ -7,11 +7,11 @@ SYMBOL TABLE:
 00000000 l    d  .text.ccosf	00000000 .text.ccosf
 00000000 l    d  .text.ctanf	00000000 .text.ctanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.csinf	0000007d csinf
+00000000 g     F .text.csinf	0000007b csinf
 00000000         *UND*	00000000 csinhf
-00000000 g     F .text.ccosf	0000004a ccosf
+00000000 g     F .text.ccosf	00000048 ccosf
 00000000         *UND*	00000000 ccoshf
-00000000 g     F .text.ctanf	0000004c ctanf
+00000000 g     F .text.ctanf	0000004a ctanf
 00000000         *UND*	00000000 ctanhf
 
 Disassembly of section .text.csinf:
@@ -22,7 +22,7 @@ Disassembly of section .text.csinf:
  b1                    push16	r1
  b0                    push16	r0
  d6 e6                 adjsp	-0x1a
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 6a 0a              ld32	q0, [r5]
  c9 04                 addi.s8	r5, 0x4
  f0 6a 4a              ld32	q1, [r5]
@@ -49,7 +49,7 @@ Disassembly of section .text.csinf:
  f9 10                 and	r0, r4
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  ff 06                 fneg	q2
  f4 a0                 tst8	r0
@@ -97,8 +97,8 @@ Disassembly of section .text.ccosf:
  ff 07                 fneg	q3
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f0 14 10              leasp	r4, 0x10
  f0 15 00              leasp	r5, 0x0
  e3 00 00 00           callf	ccosf
@@ -138,8 +138,8 @@ Disassembly of section .text.ctanf:
  ff 07                 fneg	q3
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f0 14 10              leasp	r4, 0x10
  f0 15 00              leasp	r5, 0x0
  e3 00 00 00           callf	ctanf

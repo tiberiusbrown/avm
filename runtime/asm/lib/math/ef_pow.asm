@@ -4,10 +4,10 @@ math_ef_pow.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_pow.c
 00000000 l    d  .text.powf	00000000 .text.powf
-00000000 l     F .text.avm_pow_boundary	00000966 avm_pow_boundary
+00000000 l     F .text.avm_pow_boundary	0000092e avm_pow_boundary
 00000000 l    d  .text.avm_pow_boundary	00000000 .text.avm_pow_boundary
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.powf	000006b4 powf
+00000000 g     F .text.powf	00000681 powf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.powf:
@@ -24,8 +24,8 @@ Disassembly of section .text.powf:
  f4 5b                 stsp16	[sp+0x6], r7
  f9 c0                 and	r6, r0
  f9 e4                 and	r7, r1
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 62                 mov32	q0, q2
  ff 08                 fabs	q0
  f2 42                 sub	r2, r2
@@ -34,7 +34,7 @@ Disassembly of section .text.powf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x96
+		R_AVM_FAR24	.text.powf+0x90
 <L0>:
  03                    mov	r4, r7
  f0 07 7f 7f           ldi16	r3, 0x7f7f
@@ -43,13 +43,13 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x582
+		R_AVM_FAR24	.text.powf+0x55b
 <L1>:
  31                    cmp	r4, r5
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x582
+		R_AVM_FAR24	.text.powf+0x55b
 <L2>:
  f4 60                 stsp16	[sp+0x8], r4
  f4 69                 stsp16	[sp+0xa], r5
@@ -63,7 +63,7 @@ Disassembly of section .text.powf:
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0xc8
+		R_AVM_FAR24	.text.powf+0xbf
 <L3>:
  f2 42                 sub	r2, r2
  f0 07 80 bf           ldi16	r3, 0xbf80
@@ -71,7 +71,7 @@ Disassembly of section .text.powf:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x120
+		R_AVM_FAR24	.text.powf+0x114
 <L4>:
  f2 42                 sub	r2, r2
  f0 07 00 3f           ldi16	r3, 0x3f00
@@ -79,35 +79,35 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x102
+		R_AVM_FAR24	.text.powf+0xf9
 <L5>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 69 8c              cmp32	q2, q3
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x1a5
+		R_AVM_FAR24	.text.powf+0x18f
 <L6>:
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 16                 fsqrt
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  f0 02 01              ldi8	r2, 0x1
  f0 07 80 7f           ldi16	r3, 0x7f80
  f0 69 04              cmp32	q0, q1
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x646
+		R_AVM_FAR24	.text.powf+0x619
 <L7>:
  f2 30                 sub	r0, r0
  f0 01 40              ldi8	r1, 0x40
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  f9 34                 and	r1, r5
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -115,23 +115,23 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x646
+		R_AVM_FAR24	.text.powf+0x619
 <L8>:
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  ff 00                 fadd
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  f2 42                 sub	r2, r2
  f0 07 00 40           ldi16	r3, 0x4000
  f0 69 c4              cmp32	q3, q1
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x161
+		R_AVM_FAR24	.text.powf+0x150
 <L9>:
  f2 42                 sub	r2, r2
  f0 07 80 3f           ldi16	r3, 0x3f80
@@ -139,7 +139,7 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x102
+		R_AVM_FAR24	.text.powf+0xf9
 <L10>:
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
@@ -150,52 +150,52 @@ Disassembly of section .text.powf:
  d2 04                 brult8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x19b
+		R_AVM_FAR24	.text.powf+0x185
 <L11>:
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64e
+		R_AVM_FAR24	.text.powf+0x61f
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff ff           ldi16	r3, 0xffff
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 69 48              cmp32	q1, q2
  d9 04                 brsge8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x1bf
+		R_AVM_FAR24	.text.powf+0x1a9
 <L12>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  09                    mov	r6, r5
  fa 9f                 lsr16i	r6, 0xf
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1a7
+		R_AVM_FAR24	.text.powf+0x191
  f1 15                 mov	r2, r5
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  f0 69 08              cmp32	q0, q2
  d1 04                 brne8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x659
+		R_AVM_FAR24	.text.powf+0x628
 <L13>:
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
  ff 03                 fdiv
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  c6 ff ff              ldi16	r6, 0xffff
  c7 7f 7f              ldi16	r7, 0x7f7f
  f0 69 c0              cmp32	q3, q0
  d8 04                 bruge8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x64e
+		R_AVM_FAR24	.text.powf+0x61f
 <L14>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  09                    mov	r6, r5
  f9 c8                 and	r6, r2
  c7 80 80              ldi16	r7, 0x8080
@@ -205,30 +205,30 @@ Disassembly of section .text.powf:
  d2 04                 brult8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x19b
+		R_AVM_FAR24	.text.powf+0x185
 <L15>:
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64e
+		R_AVM_FAR24	.text.powf+0x61f
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff ff           ldi16	r3, 0xffff
  f7 64                 add32	q1, q0
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 02                 fmul
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  c6 fe ff              ldi16	r6, 0xfffe
  c7 7f 7f              ldi16	r7, 0x7f7f
  f0 69 c4              cmp32	q3, q1
  d8 04                 bruge8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x64e
+		R_AVM_FAR24	.text.powf+0x61f
 <L16>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  09                    mov	r6, r5
  c7 80 7f              ldi16	r7, 0x7f80
  8b                    and	r6, r7
@@ -239,14 +239,14 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x64e
+		R_AVM_FAR24	.text.powf+0x61f
 <L17>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64e
+		R_AVM_FAR24	.text.powf+0x61f
  c2 01                 ldi8	r6, 0x1
  f0 3e 10              stsp16	[sp+0x10], r6
  f0 06 ff ff           ldi16	r2, 0xffff
@@ -257,7 +257,7 @@ Disassembly of section .text.powf:
  d2 04                 brult8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x236
+		R_AVM_FAR24	.text.powf+0x21d
 <L18>:
  c2 01                 ldi8	r6, 0x1
  f4 62                 stsp16	[sp+0x8], r6
@@ -270,7 +270,7 @@ Disassembly of section .text.powf:
  d1 04                 brne8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x1f1
+		R_AVM_FAR24	.text.powf+0x1db
 <L19>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -278,7 +278,7 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x20f
+		R_AVM_FAR24	.text.powf+0x1f8
 <L20>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
@@ -286,7 +286,7 @@ Disassembly of section .text.powf:
  d3 04                 brslt8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x66f
+		R_AVM_FAR24	.text.powf+0x63e
 <L21>:
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
@@ -298,17 +298,17 @@ Disassembly of section .text.powf:
  f2 68                 mov32	q2, q0
  ff 06                 fneg	q2
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 60                 cmov.ne	r4, r0
  fb 69                 cmov.ne	r5, r1
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
- f4 a4                 tst8	r4
+		R_AVM_FAR24	.text.powf+0x61d
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x679
+		R_AVM_FAR24	.text.powf+0x648
 <L22>:
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
@@ -316,25 +316,25 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x28e
+		R_AVM_FAR24	.text.powf+0x274
 <L23>:
  c4 80 bf              ldi16	r4, 0xbf80
  c5 80 3f              ldi16	r5, 0x3f80
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 65                 cmov.ne	r4, r5
  04                    mov	r5, r4
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  f2 42                 sub	r2, r2
  f0 07 80 3f           ldi16	r3, 0x3f80
  f0 69 c4              cmp32	q3, q1
  d8 04                 bruge8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x2e3
+		R_AVM_FAR24	.text.powf+0x2c9
 <L24>:
  f4 20                 ldsp16	r4, [sp+0x8]
  fa 77                 lsr16i	r4, 0x7
@@ -343,7 +343,7 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x314
+		R_AVM_FAR24	.text.powf+0x2f8
 <L25>:
  0c                    mov	r7, r4
  c0 01                 ldi8	r4, 0x1
@@ -352,7 +352,7 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x56b
+		R_AVM_FAR24	.text.powf+0x546
 <L26>:
  27                    sub	r5, r7
  f0 02 7f              ldi8	r2, 0x7f
@@ -369,11 +369,11 @@ Disassembly of section .text.powf:
  fa 09                 shl16v	r6, r5
  f4 9e                 not16	r6
  8b                    and	r6, r7
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d0 04                 breq8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x56b
+		R_AVM_FAR24	.text.powf+0x546
 <L27>:
  f4 20                 ldsp16	r4, [sp+0x8]
  fa 1c                 lsr16v	r7, r4
@@ -381,7 +381,7 @@ Disassembly of section .text.powf:
  f9 7c                 and	r3, r7
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x56a
+		R_AVM_FAR24	.text.powf+0x545
  a0                    xor	r4, r4
  c5 90 c0              ldi16	r5, 0xc090
  f7 68                 add32	q2, q0
@@ -391,7 +391,7 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x2eb
+		R_AVM_FAR24	.text.powf+0x2d1
 <L28>:
  aa                    xor	r6, r6
  c7 80 bf              ldi16	r7, 0xbf80
@@ -414,19 +414,19 @@ Disassembly of section .text.powf:
  c7 b8 3f              ldi16	r7, 0x3fb8
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x400
+		R_AVM_FAR24	.text.powf+0x3dd
  c0 01                 ldi8	r4, 0x1
  f4 60                 stsp16	[sp+0x8], r4
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1c4
+		R_AVM_FAR24	.text.powf+0x1ae
  c6 ff ff              ldi16	r6, 0xffff
  c3 7f                 ldi8	r7, 0x7f
  f0 69 c0              cmp32	q3, q0
  d8 04                 bruge8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x335
+		R_AVM_FAR24	.text.powf+0x319
 <L29>:
  aa                    xor	r6, r6
  c7 00 4c              ldi16	r7, 0x4c00
@@ -434,13 +434,13 @@ Disassembly of section .text.powf:
  ff 02                 fmul
  c6 ff ff              ldi16	r6, 0xffff
  c3 7f                 ldi8	r7, 0x7f
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  c4 68 ff              ldi16	r4, 0xff68
  f0 3c 10              stsp16	[sp+0x10], r4
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x341
+		R_AVM_FAR24	.text.powf+0x325
  c1 96                 ldi8	r5, 0x96
  24                    sub	r5, r4
  f4 61                 stsp16	[sp+0x8], r5
@@ -456,19 +456,19 @@ Disassembly of section .text.powf:
  d1 04                 brne8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x563
+		R_AVM_FAR24	.text.powf+0x53e
 <L30>:
  c0 01                 ldi8	r4, 0x1
  f2 4b                 sub	r3, r3
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x56b
+		R_AVM_FAR24	.text.powf+0x546
  c4 81 ff              ldi16	r4, 0xff81
  f0 3c 10              stsp16	[sp+0x10], r4
  f0 38 00              stsp16	[sp+0x0], r0
  f0 39 02              stsp16	[sp+0x2], r1
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  88                    and	r6, r4
  8d                    and	r7, r5
  c4 20 fb              ldi16	r4, 0xfb20
@@ -491,7 +491,7 @@ Disassembly of section .text.powf:
  ff 00                 fadd
  f0 3c 18              stsp16	[sp+0x18], r4
  f0 3d 1a              stsp16	[sp+0x1a], r5
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  09                    mov	r6, r5
  fa 97                 lsr16i	r6, 0x7
  f0 34 10              ldsp16	r4, [sp+0x10]
@@ -501,8 +501,8 @@ Disassembly of section .text.powf:
  fa 77                 lsr16i	r4, 0x7
  12                    add	r4, r6
  ff 0c                 s16tof
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  c0 01                 ldi8	r4, 0x1
  c5 00 41              ldi16	r5, 0x4100
  f4 32                 ldsp16	r6, [sp+0xc]
@@ -511,7 +511,7 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x3c7
+		R_AVM_FAR24	.text.powf+0x3a6
 <L31>:
  f0 32 18              ldsp16	r2, [sp+0x18]
  f0 33 1a              ldsp16	r3, [sp+0x1a]
@@ -519,7 +519,7 @@ Disassembly of section .text.powf:
  ff 15 08 23 54 19 be 0a 5e 71 3e 47 48 7e be 78 e0 92 3e 74 74 b8 be 9c 3c f6 3e 8e aa 38 bf 3a aa b8 3f      fpoly	8, -0.149735019, 0.235710293, -0.248322591, 0.286868811, -0.360263467, 0.480931163, -0.721352458, 1.4426949
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x3ee
+		R_AVM_FAR24	.text.powf+0x3cd
  f0 32 18              ldsp16	r2, [sp+0x18]
  f0 33 1a              ldsp16	r3, [sp+0x1a]
  f2 69                 mov32	q2, q1
@@ -528,8 +528,8 @@ Disassembly of section .text.powf:
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
  ff 02                 fmul
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 00                 fadd
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -538,8 +538,8 @@ Disassembly of section .text.powf:
  ff 02                 fmul
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 07 ff 7f           ldi16	r3, 0x7fff
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f9 50                 and	r2, r4
  f9 74                 and	r3, r5
  c4 00 04              ldi16	r4, 0x400
@@ -551,7 +551,7 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x4a6
+		R_AVM_FAR24	.text.powf+0x481
 <L32>:
  c4 00 02              ldi16	r4, 0x200
  c5 ea bc              ldi16	r5, 0xbcea
@@ -562,7 +562,7 @@ Disassembly of section .text.powf:
  d2 04                 brult8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x4a6
+		R_AVM_FAR24	.text.powf+0x481
 <L33>:
  f0 30 00              ldsp16	r0, [sp+0x0]
  f0 31 02              ldsp16	r1, [sp+0x2]
@@ -572,14 +572,14 @@ Disassembly of section .text.powf:
  d3 04                 brslt8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x68c
+		R_AVM_FAR24	.text.powf+0x659
 <L34>:
  c5 16 c3              ldi16	r5, 0xc316
  31                    cmp	r4, r5
  d2 04                 brult8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x69c
+		R_AVM_FAR24	.text.powf+0x669
 <L35>:
  c4 00 80              ldi16	r4, 0x8000
  f9 84                 and	r4, r1
@@ -605,7 +605,7 @@ Disassembly of section .text.powf:
  d9 04                 brsge8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x505
+		R_AVM_FAR24	.text.powf+0x4e0
 <L36>:
  fa 67                 lsl16i	r7, 0x7
  f1 0f                 mov	r1, r7
@@ -613,7 +613,7 @@ Disassembly of section .text.powf:
  f7 62                 add32	q0, q2
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1ff
+		R_AVM_FAR24	.text.powf+0x1e9
  d6 f8                 adjsp	-0x8
  f4 30                 ldsp16	r4, [sp+0xc]
  f4 39                 ldsp16	r5, [sp+0xe]
@@ -636,7 +636,7 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x539
+		R_AVM_FAR24	.text.powf+0x514
 <L37>:
  c6 3b aa              ldi16	r6, 0xaa3b
  c7 38 b3              ldi16	r7, 0xb338
@@ -656,11 +656,11 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x1ff
+		R_AVM_FAR24	.text.powf+0x1e9
 <L38>:
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x52f
+		R_AVM_FAR24	.text.powf+0x50a
  fa 67                 lsl16i	r7, 0x7
  c6 00 32              ldi16	r6, 0x3200
  1b                    add	r6, r7
@@ -682,14 +682,14 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x1ff
+		R_AVM_FAR24	.text.powf+0x1e9
 <L39>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1ff
+		R_AVM_FAR24	.text.powf+0x1e9
  aa                    xor	r6, r6
  c7 16 c3              ldi16	r7, 0xc316
  ff 14                 fcmp
@@ -697,7 +697,7 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x57a
+		R_AVM_FAR24	.text.powf+0x555
 <L40>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
@@ -713,7 +713,7 @@ Disassembly of section .text.powf:
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1ff
+		R_AVM_FAR24	.text.powf+0x1e9
  fa 19                 lsr16v	r6, r5
  f0 03 01              ldi8	r3, 0x1
  f9 78                 and	r3, r6
@@ -725,12 +725,12 @@ Disassembly of section .text.powf:
  f4 62                 stsp16	[sp+0x8], r6
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1c4
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+		R_AVM_FAR24	.text.powf+0x1ae
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x43c
+		R_AVM_FAR24	.text.powf+0x417
  f2 42                 sub	r2, r2
  f0 07 80 7f           ldi16	r3, 0x7f80
  f0 69 4c              cmp32	q1, q3
@@ -740,7 +740,7 @@ Disassembly of section .text.powf:
  d8 04                 bruge8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x604
+		R_AVM_FAR24	.text.powf+0x5db
 <L41>:
  f0 02 01              ldi8	r2, 0x1
  f0 07 80 7f           ldi16	r3, 0x7f80
@@ -748,7 +748,7 @@ Disassembly of section .text.powf:
  d2 04                 brult8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x604
+		R_AVM_FAR24	.text.powf+0x5db
 <L42>:
  f2 42                 sub	r2, r2
  f0 07 80 7f           ldi16	r3, 0x7f80
@@ -757,7 +757,7 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x42
+		R_AVM_FAR24	.text.powf+0x40
 <L43>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
@@ -767,7 +767,7 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x5d8
+		R_AVM_FAR24	.text.powf+0x5b1
 <L44>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
@@ -775,17 +775,17 @@ Disassembly of section .text.powf:
  d3 04                 brslt8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x6aa
+		R_AVM_FAR24	.text.powf+0x677
 <L45>:
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f0 69 08              cmp32	q0, q2
  d1 04                 brne8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x64e
+		R_AVM_FAR24	.text.powf+0x61f
 <L46>:
  03                    mov	r4, r7
  fa 7f                 lsr16i	r4, 0xf
@@ -797,24 +797,24 @@ Disassembly of section .text.powf:
  d1 04                 brne8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x669
+		R_AVM_FAR24	.text.powf+0x638
 <L47>:
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  f2 30                 sub	r0, r0
  f0 05 80 3f           ldi16	r1, 0x3f80
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 69 80              cmp32	q2, q0
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  d0 04                 breq8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x63c
+		R_AVM_FAR24	.text.powf+0x611
 <L48>:
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 32 0c              ldsp16	r2, [sp+0xc]
@@ -830,20 +830,20 @@ Disassembly of section .text.powf:
  d0 04                 breq8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	powf
-		R_AVM_FAR24	.text.powf+0x646
+		R_AVM_FAR24	.text.powf+0x619
 <L49>:
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 00                 fadd
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  a0                    xor	r4, r4
  c5 80 3f              ldi16	r5, 0x3f80
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  d6 24                 adjsp	0x24
  b8                    pop16	r0
  b9                    pop16	r1
@@ -858,29 +858,29 @@ Disassembly of section .text.powf:
  ff 03                 fdiv
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1f1
+		R_AVM_FAR24	.text.powf+0x1db
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  c6 c0 7f              ldi16	r6, 0x7fc0
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  99                    or	r6, r5
  06                    mov	r5, r6
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x64a
+		R_AVM_FAR24	.text.powf+0x61d
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -888,7 +888,7 @@ Disassembly of section .text.powf:
  f0 05 80 7f           ldi16	r1, 0x7f80
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1ff
+		R_AVM_FAR24	.text.powf+0x1e9
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -896,13 +896,13 @@ Disassembly of section .text.powf:
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x1ff
+		R_AVM_FAR24	.text.powf+0x1e9
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	powf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.powf+0x5e9
+		R_AVM_FAR24	.text.powf+0x5c0
 
 Disassembly of section .text.avm_pow_boundary:
 
@@ -930,7 +930,7 @@ Disassembly of section .text.avm_pow_boundary:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_pow_boundary
-		R_AVM_FAR24	.text.avm_pow_boundary+0x119
+		R_AVM_FAR24	.text.avm_pow_boundary+0x113
 <L0>:
  f2 42                 sub	r2, r2
  f2 4b                 sub	r3, r3
@@ -938,7 +938,7 @@ Disassembly of section .text.avm_pow_boundary:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_pow_boundary
-		R_AVM_FAR24	.text.avm_pow_boundary+0x119
+		R_AVM_FAR24	.text.avm_pow_boundary+0x113
 <L1>:
  f1 21                 mov	r4, r1
  fa 77                 lsr16i	r4, 0x7
@@ -974,8 +974,8 @@ Disassembly of section .text.avm_pow_boundary:
  f2 68                 mov32	q2, q0
  f2 6b                 mov32	q3, q1
  ff 01                 fsub
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 68                 mov32	q2, q0
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
@@ -1005,16 +1005,16 @@ Disassembly of section .text.avm_pow_boundary:
  f4 1b                 ldsp16	r7, [sp+0x6]
  ff 00                 fadd
  f2 62                 mov32	q0, q2
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 36 10              ldsp16	r6, [sp+0x10]
  f0 37 12              ldsp16	r7, [sp+0x12]
  ff 02                 fmul
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
  f2 62                 mov32	q0, q2
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 36 28              ldsp16	r6, [sp+0x28]
  f0 37 2a              ldsp16	r7, [sp+0x2a]
  ff 02                 fmul
@@ -1039,14 +1039,14 @@ Disassembly of section .text.avm_pow_boundary:
  f0 37 16              ldsp16	r7, [sp+0x16]
  e2 00 00 00           jmpf	avm_pow_boundary
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_pow_boundary+0x951
+		R_AVM_FAR24	.text.avm_pow_boundary+0x919
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 7f              ldi8	r3, 0x7f
  f0 69 40              cmp32	q1, q0
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_pow_boundary
-		R_AVM_FAR24	.text.avm_pow_boundary+0x148
+		R_AVM_FAR24	.text.avm_pow_boundary+0x142
 <L2>:
  f2 30                 sub	r0, r0
  f0 05 00 4c           ldi16	r1, 0x4c00
@@ -1063,7 +1063,7 @@ Disassembly of section .text.avm_pow_boundary:
  f2 69                 mov32	q2, q1
  e2 00 00 00           jmpf	avm_pow_boundary
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_pow_boundary+0x153
+		R_AVM_FAR24	.text.avm_pow_boundary+0x14d
  c6 81 ff              ldi16	r6, 0xff81
  f0 3e 10              stsp16	[sp+0x10], r6
  f1 29                 mov	r6, r1
@@ -1085,8 +1085,8 @@ Disassembly of section .text.avm_pow_boundary:
  f9 12                 xor	r0, r4
  f9 36                 xor	r1, r5
  c5 80 bf              ldi16	r5, 0xbf80
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 68                 mov32	q2, q0
  aa                    xor	r6, r6
  c7 80 3f              ldi16	r7, 0x3f80
@@ -1112,8 +1112,8 @@ Disassembly of section .text.avm_pow_boundary:
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
  f2 68                 mov32	q2, q0
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 00                 fadd
  f0 3c 20              stsp16	[sp+0x20], r4
  f0 3d 22              stsp16	[sp+0x22], r5
@@ -1145,8 +1145,8 @@ Disassembly of section .text.avm_pow_boundary:
  f0 39 26              stsp16	[sp+0x26], r1
  f0 34 20              ldsp16	r4, [sp+0x20]
  f0 35 22              ldsp16	r5, [sp+0x22]
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  ff 03                 fdiv
  f2 62                 mov32	q0, q2
  f0 38 10              stsp16	[sp+0x10], r0
@@ -1171,8 +1171,8 @@ Disassembly of section .text.avm_pow_boundary:
  f0 37 16              ldsp16	r7, [sp+0x16]
  ff 01                 fsub
  f2 66                 mov32	q1, q2
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 36 24              ldsp16	r6, [sp+0x24]
  f0 37 26              ldsp16	r7, [sp+0x26]
  ff 01                 fsub
@@ -1197,8 +1197,8 @@ Disassembly of section .text.avm_pow_boundary:
  f2 66                 mov32	q1, q2
  f4 30                 ldsp16	r4, [sp+0xc]
  f4 39                 ldsp16	r5, [sp+0xe]
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 01                 fsub
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -1219,8 +1219,8 @@ Disassembly of section .text.avm_pow_boundary:
  f2 6a                 mov32	q3, q0
  ff 02                 fmul
  f2 62                 mov32	q0, q2
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  aa                    xor	r6, r6
  af                    xor	r7, r7
  ff 02                 fmul
@@ -1282,8 +1282,8 @@ Disassembly of section .text.avm_pow_boundary:
  f2 66                 mov32	q1, q2
  f4 30                 ldsp16	r4, [sp+0xc]
  f4 39                 ldsp16	r5, [sp+0xe]
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 03                 fdiv
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
@@ -1311,8 +1311,8 @@ Disassembly of section .text.avm_pow_boundary:
  f0 3f 1a              stsp16	[sp+0x1a], r7
  c4 cd cc              ldi16	r4, 0xcccd
  c5 4c be              ldi16	r5, 0xbe4c
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f0 34 24              ldsp16	r4, [sp+0x24]
  f0 35 26              ldsp16	r5, [sp+0x26]
  ff 00                 fadd
@@ -1326,8 +1326,8 @@ Disassembly of section .text.avm_pow_boundary:
  ff 00                 fadd
  f0 3c 20              stsp16	[sp+0x20], r4
  f0 3d 22              stsp16	[sp+0x22], r5
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 00                 fadd
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -1363,8 +1363,8 @@ Disassembly of section .text.avm_pow_boundary:
  f0 3a 1c              stsp16	[sp+0x1c], r2
  f0 3b 1e              stsp16	[sp+0x1e], r3
  ff 01                 fsub
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  ff 02                 fmul
@@ -1446,8 +1446,8 @@ Disassembly of section .text.avm_pow_boundary:
  f0 3d 36              stsp16	[sp+0x36], r5
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 02                 fmul
  f0 36 2c              ldsp16	r6, [sp+0x2c]
  f0 37 2e              ldsp16	r7, [sp+0x2e]
@@ -1495,8 +1495,8 @@ Disassembly of section .text.avm_pow_boundary:
  ff 00                 fadd
  f0 3c 1c              stsp16	[sp+0x1c], r4
  f0 3d 1e              stsp16	[sp+0x1e], r5
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f2 6b                 mov32	q3, q1
  ff 02                 fmul
  f0 36 1c              ldsp16	r6, [sp+0x1c]
@@ -1524,8 +1524,8 @@ Disassembly of section .text.avm_pow_boundary:
  f0 37 22              ldsp16	r7, [sp+0x22]
  ff 00                 fadd
  f2 62                 mov32	q0, q2
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 36 30              ldsp16	r6, [sp+0x30]
  f0 37 32              ldsp16	r7, [sp+0x32]
  ff 02                 fmul
@@ -1534,8 +1534,8 @@ Disassembly of section .text.avm_pow_boundary:
  f4 19                 ldsp16	r5, [sp+0x6]
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
  ff 01                 fsub
@@ -1621,8 +1621,8 @@ Disassembly of section .text.avm_pow_boundary:
  c5 ff ff              ldi16	r5, 0xffff
  f9 10                 and	r0, r4
  f9 34                 and	r1, r5
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 36 14              ldsp16	r6, [sp+0x14]
  f0 37 16              ldsp16	r7, [sp+0x16]
  ff 02                 fmul
@@ -1651,8 +1651,8 @@ Disassembly of section .text.avm_pow_boundary:
  ff 00                 fadd
  f0 3c 18              stsp16	[sp+0x18], r4
  f0 3d 1a              stsp16	[sp+0x1a], r5
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f2 6b                 mov32	q3, q1
  ff 01                 fsub
  f2 66                 mov32	q1, q2
@@ -1690,8 +1690,8 @@ Disassembly of section .text.avm_pow_boundary:
  ff 00                 fadd
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 02                 fmul
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -1713,13 +1713,13 @@ Disassembly of section .text.avm_pow_boundary:
  f2 68                 mov32	q2, q0
  f2 6b                 mov32	q3, q1
  ff 00                 fadd
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 6a                 mov32	q3, q0
  ff 01                 fsub
  f2 62                 mov32	q0, q2
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f2 6a                 mov32	q3, q0
  ff 01                 fsub
  08                    mov	r6, r4
@@ -1756,8 +1756,8 @@ Disassembly of section .text.avm_pow_boundary:
  0d                    mov	r7, r5
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  ff 00                 fadd
  f2 62                 mov32	q0, q2
  f2 64                 mov32	q1, q0
@@ -1812,8 +1812,8 @@ Disassembly of section .text.avm_pow_boundary:
  f4 70                 stsp16	[sp+0xc], r4
  f4 79                 stsp16	[sp+0xe], r5
  f2 68                 mov32	q2, q0
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 01                 fsub
  f2 62                 mov32	q0, q2
  f2 69                 mov32	q2, q1
@@ -1849,12 +1849,12 @@ Disassembly of section .text.avm_pow_boundary:
  f4 69                 stsp16	[sp+0xa], r5
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  ff 01                 fsub
  f2 66                 mov32	q1, q2
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  ff 01                 fsub
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
@@ -1886,8 +1886,8 @@ Disassembly of section .text.avm_pow_boundary:
  f0 05 ff ff           ldi16	r1, 0xffff
  f9 40                 and	r2, r0
  f9 64                 and	r3, r1
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f4 32                 ldsp16	r6, [sp+0xc]
  f4 3b                 ldsp16	r7, [sp+0xe]
  ff 00                 fadd
@@ -1948,8 +1948,8 @@ Disassembly of section .text.avm_pow_boundary:
  ff 02                 fmul
  f4 50                 stsp16	[sp+0x4], r4
  f4 59                 stsp16	[sp+0x6], r5
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f2 6b                 mov32	q3, q1
  ff 01                 fsub
  f2 66                 mov32	q1, q2

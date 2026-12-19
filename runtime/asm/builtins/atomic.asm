@@ -23,17 +23,17 @@ SYMBOL TABLE:
 00000000 g     F .text.__atomic_load	00000017 __atomic_load
 00000000 g     F .text.__atomic_store	00000017 __atomic_store
 00000000 g     F .text.__atomic_exchange	00000030 __atomic_exchange
-00000000 g     F .text.__atomic_compare_exchange	0000005e __atomic_compare_exchange
+00000000 g     F .text.__atomic_compare_exchange	0000005c __atomic_compare_exchange
 00000000 g     F .text.__atomic_load_8	00000044 __atomic_load_8
-00000000 g     F .text.__atomic_store_8	00000060 __atomic_store_8
-00000000 g     F .text.__atomic_exchange_8	000000b3 __atomic_exchange_8
-00000000 g     F .text.__atomic_compare_exchange_8	00000103 __atomic_compare_exchange_8
-00000000 g     F .text.__atomic_fetch_add_8	000000ec __atomic_fetch_add_8
-00000000 g     F .text.__atomic_fetch_sub_8	000000e9 __atomic_fetch_sub_8
+00000000 g     F .text.__atomic_store_8	0000005c __atomic_store_8
+00000000 g     F .text.__atomic_exchange_8	000000af __atomic_exchange_8
+00000000 g     F .text.__atomic_compare_exchange_8	000000ff __atomic_compare_exchange_8
+00000000 g     F .text.__atomic_fetch_add_8	000000e4 __atomic_fetch_add_8
+00000000 g     F .text.__atomic_fetch_sub_8	000000e1 __atomic_fetch_sub_8
 00000000 g     F .text.__atomic_fetch_and_8	000000c8 __atomic_fetch_and_8
 00000000 g     F .text.__atomic_fetch_or_8	000000c8 __atomic_fetch_or_8
 00000000 g     F .text.__atomic_fetch_xor_8	000000c8 __atomic_fetch_xor_8
-00000000 g     F .text.__atomic_fetch_nand_8	000000e8 __atomic_fetch_nand_8
+00000000 g     F .text.__atomic_fetch_nand_8	000000e2 __atomic_fetch_nand_8
 
 Disassembly of section .text.__atomic_is_lock_free:
 
@@ -135,9 +135,9 @@ Disassembly of section .text.__atomic_compare_exchange:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange
-		R_AVM_FAR24	.text.__atomic_compare_exchange+0x42
+		R_AVM_FAR24	.text.__atomic_compare_exchange+0x40
 <L0>:
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f1 05                 mov	r0, r5
  f1 0e                 mov	r1, r6
  f1 14                 mov	r2, r4
@@ -147,7 +147,7 @@ Disassembly of section .text.__atomic_compare_exchange:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange
-		R_AVM_FAR24	.text.__atomic_compare_exchange+0x48
+		R_AVM_FAR24	.text.__atomic_compare_exchange+0x46
 <L1>:
  f4 a9                 inc16	r1
  f4 a8                 inc16	r0
@@ -156,9 +156,9 @@ Disassembly of section .text.__atomic_compare_exchange:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange
-		R_AVM_FAR24	.text.__atomic_compare_exchange+0x16
+		R_AVM_FAR24	.text.__atomic_compare_exchange+0x15
 <L2>:
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  f7 1e                 ld8u	r6, [r7+]
  f6 0e                 st8	[r5+], r6
  f4 b4                 dec16	r4
@@ -166,12 +166,12 @@ Disassembly of section .text.__atomic_compare_exchange:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange
-		R_AVM_FAR24	.text.__atomic_compare_exchange+0x34
+		R_AVM_FAR24	.text.__atomic_compare_exchange+0x32
 <L3>:
  c0 01                 ldi8	r4, 0x1
  e2 00 00 00           jmpf	__atomic_compare_exchange
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__atomic_compare_exchange+0x57
+		R_AVM_FAR24	.text.__atomic_compare_exchange+0x55
  f7 0f                 ld8u	r7, [r5+]
  f6 17                 st8	[r6+], r7
  f4 b4                 dec16	r4
@@ -179,7 +179,7 @@ Disassembly of section .text.__atomic_compare_exchange:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange
-		R_AVM_FAR24	.text.__atomic_compare_exchange+0x48
+		R_AVM_FAR24	.text.__atomic_compare_exchange+0x46
 <L4>:
  a0                    xor	r4, r4
  d6 02                 adjsp	0x2
@@ -242,17 +242,17 @@ Disassembly of section .text.__atomic_store_8:
  f1 5a                 stsp8	[sp+0xa], r6
  f0 36 15              ldsp16	r6, [sp+0x15]
  f0 37 17              ldsp16	r7, [sp+0x17]
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f1 4e                 stsp8	[sp+0x7], r6
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  fa 98                 lsr16i	r6, 0x8
  f1 4a                 stsp8	[sp+0x6], r6
  01                    mov	r4, r5
  f1 54                 stsp8	[sp+0x9], r4
  fa 78                 lsr16i	r4, 0x8
  f1 50                 stsp8	[sp+0x8], r4
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  01                    mov	r4, r5
  f1 44                 stsp8	[sp+0x5], r4
  fa 78                 lsr16i	r4, 0x8
@@ -312,7 +312,7 @@ Disassembly of section .text.__atomic_exchange_8:
  ed 40 20              ld8u	r2, [r0+0]
  f0 2a 15              stsp8	[sp+0x15], r2
  ed 80 21              ld8u	r4, [r0+1]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 2c 12              stsp8	[sp+0x12], r4
  ed 80 22              ld8u	r4, [r0+2]
  f4 68                 stsp16	[sp+0xa], r4
@@ -344,18 +344,18 @@ Disassembly of section .text.__atomic_exchange_8:
  ee 80 26              st8	[r0+6], r4
  f3 48                 ldsp8u	r4, [sp+0x2]
  ee 80 27              st8	[r0+7], r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  fa 38                 lsl16i	r4, 0x8
  f9 89                 or	r4, r2
  fa 68                 lsl16i	r7, 0x8
  f9 ed                 or	r7, r3
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  fa 48                 lsl16i	r5, 0x8
  f4 2b                 ldsp16	r7, [sp+0xa]
  97                    or	r5, r7
  fa 58                 lsl16i	r6, 0x8
  f9 c5                 or	r6, r1
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  ab                    xor	r6, r7
  ae                    xor	r7, r6
  ab                    xor	r6, r7
@@ -382,17 +382,17 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  f1 5a                 stsp8	[sp+0xa], r6
  f0 36 17              ldsp16	r6, [sp+0x17]
  f0 37 19              ldsp16	r7, [sp+0x19]
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f1 4e                 stsp8	[sp+0x7], r6
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  fa 98                 lsr16i	r6, 0x8
  f1 4a                 stsp8	[sp+0x6], r6
  01                    mov	r4, r5
  f1 54                 stsp8	[sp+0x9], r4
  fa 78                 lsr16i	r4, 0x8
  f1 50                 stsp8	[sp+0x8], r4
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  01                    mov	r4, r5
  f1 44                 stsp8	[sp+0x5], r4
  fa 78                 lsr16i	r4, 0x8
@@ -403,7 +403,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L0>:
  ed 80 21              ld8u	r4, [r0+1]
  ed a2 21              ld8u	r5, [r1+1]
@@ -411,7 +411,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L1>:
  ed 80 22              ld8u	r4, [r0+2]
  ed a2 22              ld8u	r5, [r1+2]
@@ -419,7 +419,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L2>:
  ed 80 23              ld8u	r4, [r0+3]
  ed a2 23              ld8u	r5, [r1+3]
@@ -427,7 +427,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L3>:
  ed 80 24              ld8u	r4, [r0+4]
  ed a2 24              ld8u	r5, [r1+4]
@@ -435,7 +435,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L4>:
  ed 80 25              ld8u	r4, [r0+5]
  ed a2 25              ld8u	r5, [r1+5]
@@ -443,7 +443,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L5>:
  ed 80 26              ld8u	r4, [r0+6]
  ed a2 26              ld8u	r5, [r1+6]
@@ -451,7 +451,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L6>:
  ed 80 27              ld8u	r4, [r0+7]
  ed a2 27              ld8u	r5, [r1+7]
@@ -459,7 +459,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xcd
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xc9
 <L7>:
  f3 6c                 ldsp8u	r4, [sp+0xb]
  ee 80 20              st8	[r0+0], r4
@@ -480,7 +480,7 @@ Disassembly of section .text.__atomic_compare_exchange_8:
  c0 01                 ldi8	r4, 0x1
  e2 00 00 00           jmpf	__atomic_compare_exchange_8
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xfe
+		R_AVM_FAR24	.text.__atomic_compare_exchange_8+0xfa
  ed 80 20              ld8u	r4, [r0+0]
  ee 82 20              st8	[r1+0], r4
  ed 80 21              ld8u	r4, [r0+1]
@@ -514,8 +514,8 @@ Disassembly of section .text.__atomic_fetch_add_8:
  f1 14                 mov	r2, r4
  f0 34 31              ldsp16	r4, [sp+0x31]
  f0 35 33              ldsp16	r5, [sp+0x33]
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f0 34 2d              ldsp16	r4, [sp+0x2d]
  f0 35 2f              ldsp16	r5, [sp+0x2f]
  ed c4 20              ld8u	r6, [r2+0]
@@ -556,16 +556,16 @@ Disassembly of section .text.__atomic_fetch_add_8:
  af                    xor	r7, r7
  f0 3e 19              stsp16	[sp+0x19], r6
  f0 3f 1b              stsp16	[sp+0x1b], r7
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f0 30 0c              ldsp16	r0, [sp+0xc]
  f0 31 0e              ldsp16	r1, [sp+0xe]
  f7 6c                 add32	q3, q0
  f0 30 19              ldsp16	r0, [sp+0x19]
  f0 31 1b              ldsp16	r1, [sp+0x1b]
  f7 6c                 add32	q3, q0
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f0 36 10              ldsp16	r6, [sp+0x10]
  f0 2e 12              stsp8	[sp+0x12], r6
  f1 5c                 stsp8	[sp+0xb], r4
@@ -576,8 +576,8 @@ Disassembly of section .text.__atomic_fetch_add_8:
  f1 54                 stsp8	[sp+0x9], r4
  fa 78                 lsr16i	r4, 0x8
  f1 50                 stsp8	[sp+0x8], r4
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f1 4e                 stsp8	[sp+0x7], r6
  02                    mov	r4, r6
  fa 78                 lsr16i	r4, 0x8
@@ -623,8 +623,8 @@ Disassembly of section .text.__atomic_fetch_sub_8:
  f1 04                 mov	r0, r4
  f0 34 2f              ldsp16	r4, [sp+0x2f]
  f0 35 31              ldsp16	r5, [sp+0x31]
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f0 34 2b              ldsp16	r4, [sp+0x2b]
  f0 35 2d              ldsp16	r5, [sp+0x2d]
  f4 70                 stsp16	[sp+0xc], r4
@@ -666,14 +666,14 @@ Disassembly of section .text.__atomic_fetch_sub_8:
  a5                    xor	r5, r5
  f0 3c 10              stsp16	[sp+0x10], r4
  f0 3d 12              stsp16	[sp+0x12], r5
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f7 7e                 sub32	q3, q2
  f0 34 10              ldsp16	r4, [sp+0x10]
  f0 35 12              ldsp16	r5, [sp+0x12]
  f7 7e                 sub32	q3, q2
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f0 34 14              ldsp16	r4, [sp+0x14]
  f0 2c 1a              stsp8	[sp+0x1a], r4
  f2 6b                 mov32	q3, q1
@@ -688,8 +688,8 @@ Disassembly of section .text.__atomic_fetch_sub_8:
  f1 57                 stsp8	[sp+0x9], r7
  fa 78                 lsr16i	r4, 0x8
  f1 50                 stsp8	[sp+0x8], r4
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f1 4e                 stsp8	[sp+0x7], r6
  02                    mov	r4, r6
  fa 78                 lsr16i	r4, 0x8
@@ -1034,14 +1034,14 @@ Disassembly of section .text.__atomic_fetch_nand_8:
  f0 2f 1b              stsp8	[sp+0x1b], r7
  fa 68                 lsl16i	r7, 0x8
  9e                    or	r7, r6
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  ed c4 22              ld8u	r6, [r2+2]
  f0 2e 1a              stsp8	[sp+0x1a], r6
  ed e4 23              ld8u	r7, [r2+3]
  f0 2f 19              stsp8	[sp+0x19], r7
  fa 68                 lsl16i	r7, 0x8
  9e                    or	r7, r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  ed e4 24              ld8u	r7, [r2+4]
  f0 2f 18              stsp8	[sp+0x18], r7
  ed c4 25              ld8u	r6, [r2+5]
@@ -1056,8 +1056,8 @@ Disassembly of section .text.__atomic_fetch_nand_8:
  f9 e1                 or	r7, r0
  f0 3e 12              stsp16	[sp+0x12], r6
  f0 3f 14              stsp16	[sp+0x14], r7
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  82                    and	r4, r6
  87                    and	r5, r7
  c6 ff ff              ldi16	r6, 0xffff
@@ -1112,8 +1112,8 @@ Disassembly of section .text.__atomic_fetch_nand_8:
  ee 84 26              st8	[r2+6], r4
  f3 60                 ldsp8u	r4, [sp+0x8]
  ee 84 27              st8	[r2+7], r4
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 36 12              ldsp16	r6, [sp+0x12]
  f0 37 14              ldsp16	r7, [sp+0x14]
  d6 1e                 adjsp	0x1e

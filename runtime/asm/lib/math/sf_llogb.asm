@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_llogb.c
 00000000 l    d  .text.llogbf	00000000 .text.llogbf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.llogbf	00000088 llogbf
+00000000 g     F .text.llogbf	00000087 llogbf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.llogbf:
@@ -27,26 +27,26 @@ Disassembly of section .text.llogbf:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llogbf
-		R_AVM_FAR24	.text.llogbf+0x56
+		R_AVM_FAR24	.text.llogbf+0x55
 <L0>:
  09                    mov	r6, r5
  0e                    mov	r7, r6
  fa a7                 lsr16i	r7, 0x7
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llogbf
-		R_AVM_FAR24	.text.llogbf+0x31
+		R_AVM_FAR24	.text.llogbf+0x30
 <L1>:
  cb 81                 addi.s8	r7, -0x7f
  e2 00 00 00           jmpf	llogbf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.llogbf+0x4d
+		R_AVM_FAR24	.text.llogbf+0x4c
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llogbf
-		R_AVM_FAR24	.text.llogbf+0x45
+		R_AVM_FAR24	.text.llogbf+0x44
 <L2>:
  02                    mov	r4, r6
  ff 0d                 u16tof
@@ -54,7 +54,7 @@ Disassembly of section .text.llogbf:
  c7 fc fe              ldi16	r7, 0xfefc
  e2 00 00 00           jmpf	llogbf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.llogbf+0x4c
+		R_AVM_FAR24	.text.llogbf+0x4b
  ff 0d                 u16tof
  fa 87                 lsr16i	r5, 0x7
  c7 ec fe              ldi16	r7, 0xfeec
@@ -77,7 +77,7 @@ Disassembly of section .text.llogbf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	llogbf
-		R_AVM_FAR24	.text.llogbf+0x80
+		R_AVM_FAR24	.text.llogbf+0x7f
 <L3>:
  f2 42                 sub	r2, r2
  f0 07 80 7f           ldi16	r3, 0x7f80
@@ -90,9 +90,9 @@ Disassembly of section .text.llogbf:
  fb 29                 cmov.eq	r5, r1
  e2 00 00 00           jmpf	llogbf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.llogbf+0x51
+		R_AVM_FAR24	.text.llogbf+0x50
  a0                    xor	r4, r4
  c5 00 80              ldi16	r5, 0x8000
  e2 00 00 00           jmpf	llogbf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.llogbf+0x51
+		R_AVM_FAR24	.text.llogbf+0x50

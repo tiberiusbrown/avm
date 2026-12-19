@@ -37,15 +37,15 @@ namespace {
 std::string family(std::string const& name) {
     static const std::pair<char const*, char const*> groups[] = {
         {"MOV", "MOV MOV_RR MOV32_F2 LDI8 LDI16 COLDLDI8 COLDLDI16"},
-        {"LOAD", "LD8U LD16 LD32 F5LD8U F5LD16 F7LD8U_POST F7LD16_POST GPLD8U_POST GPLD16_POST DPLD8U DPLD16 LDM8U LDM16 LDM8U_PAGED LDM16_PAGED LDSP8U LDSP8S LDSP16 LDSP8U_COMPACT LDSP16_COMPACT LDP8U LDP8S LDP16 LDP24 LDP32 LDP8U_POST LDP16_POST LDP24_POST LDP32_POST"},
-        {"STORE", "ST8 ST16 ST32 F3ST8 F5ST16 F6ST8_POST F7ST16_POST GPST8_POST GPST16_POST DPST8 DPST16 STM8 STM16 STM8_PAGED STM16_PAGED STSP8 STSP16 STSP8_COMPACT STSP16_COMPACT"},
+        {"LOAD", "LD8U LD16 LD32 F5LD8U F5LD16 F7LD8U_POST F7LD16_POST GPLD8U_POST GPLD16_POST DPLD8U DPLD16 LDM8U LDM16 LDM8U_PAGED LDM16_PAGED LDSP8U LDSP8S LDSP16 LDSP8U_COMPACT LDSP16_COMPACT LDSP16_SHORT LDP8U LDP8S LDP16 LDP24 LDP32 LDP8U_POST LDP16_POST LDP24_POST LDP32_POST"},
+        {"STORE", "ST8 ST16 ST32 F3ST8 F5ST16 F6ST8_POST F7ST16_POST GPST8_POST GPST16_POST DPST8 DPST16 STM8 STM16 STM8_PAGED STM16_PAGED STSP8 STSP16 STSP8_COMPACT STSP16_COMPACT STSP16_SHORT"},
         {"ADD", "ADD ADD_RR ADD32 ADDIS8 COLDADDIS8 INC16 LEASP"},
         {"SUB", "SUB SUB_RR SUB32 DEC16 NEG16"},
-        {"CMP", "CMP CMP_RR CMP32 CMPIS8 COLDCMPIS8 TST8 TST16"},
+        {"CMP", "CMP CMP_RR CMP32 CMPIS8 COLDCMPIS8 TST8 TST8_SHORT TST16"},
         {"AND", "AND AND_RR"}, {"OR", "OR OR_RR"}, {"XOR", "XOR XOR_RR"},
         {"NOT", "NOT16"},
         {"SHIFT", "ASR16_1 ASR16I ASR16V ASR32_1 LSL16_1 LSL16I LSR16_1 LSR16I LSR16V LSR32_1 SHL16V"},
-        {"EXTEND", "SEXT8 ZEXT8"}, {"SWAP", "SWAP8 BSWAP16"},
+        {"EXTEND", "SEXT8 ZEXT8 ZEXT8_SHORT"}, {"SWAP", "SWAP8 BSWAP16"},
         {"MUL", "MUL8 MUL16 MULS8W MULSU8W MULU8W"},
         {"DIV", "SDIV16 UDIV16"}, {"REM", "SREM16 UREM16"},
         {"BRANCH", "BREQ8 BREQ16 BRNE8 BRNE16 BRSGE8 BRSGE16 BRSLT8 BRSLT16 BRUGE8 BRUGE16 BRULT8 BRULT16 JMP8 JMP16 JMPF JMPP"},
@@ -329,7 +329,7 @@ void report(std::ostream& out, std::vector<Profile> const& profiles, Profile con
     for(auto const& row : encodings)
         if(!catalogue.count(row.label)) throw std::runtime_error("Executed form absent from decoder catalogue: " + row.label);
     out << "AVM instruction mix profiling report\n"
-        << "Optimization: " << optimization << "; benchmarks: " << profiles.size() << "; AVM ABI v2\n"
+        << "Optimization: " << optimization << "; benchmarks: " << profiles.size() << "; AVM ABI v4\n"
         << (identity.empty() ? std::string() : identity + "\n")
         << "Metric: elapsed emulated AVR cycles between consecutive AVM primary-dispatch\n"
         << "boundaries, including dispatch and operand-dependent work. Interrupts suppressed.\n"

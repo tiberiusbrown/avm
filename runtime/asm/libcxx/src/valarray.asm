@@ -14,12 +14,12 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000  w    F .text._ZNSt3__18valarrayIjEC2Ej	0000003c std::__1::valarray<unsigned int>::valarray(unsigned int)
 00000000         *UND*	00000000 operator new(unsigned int)
-00000000  w    F .text._ZSt28__throw_bad_array_new_lengthB11n240000ie23v	00000025 std::__throw_bad_array_new_length[abi:n240000ie23]()
+00000000  w    F .text._ZSt28__throw_bad_array_new_lengthB11n240000ie23v	00000024 std::__throw_bad_array_new_length[abi:n240000ie23]()
 00000000  w    F .text._ZNSt3__18valarrayIjED2Ev	00000032 std::__1::valarray<unsigned int>::~valarray()
 00000000         *UND*	00000000 operator delete(void*, unsigned int)
 00000000  w    F .text._ZNSt3__18valarrayIjE6resizeEjj	0000006c std::__1::valarray<unsigned int>::resize(unsigned int, unsigned int)
 00000000 g     F .text._ZNSt3__16gslice6__initEj	0000009f std::__1::gslice::__init(unsigned int)
-00000000 g     F .text._ZNSt3__16gslice18__avm_init_indicesEj	00000081 std::__1::gslice::__avm_init_indices(unsigned int)
+00000000 g     F .text._ZNSt3__16gslice18__avm_init_indicesEj	0000007e std::__1::gslice::__avm_init_indices(unsigned int)
 00000000         *UND*	00000000 __cxa_allocate_exception
 00000000         *UND*	00000000 std::bad_array_new_length::bad_array_new_length()
 00000000         *UND*	00000000 std::bad_array_new_length::~bad_array_new_length()
@@ -319,7 +319,7 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16gslice18__avm_init_indicesEj
-		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x7a
+		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x77
 <L0>:
  29                    sub	r6, r5
  f4 96                 asr16.1	r6
@@ -328,12 +328,12 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
  ed 38 24              ld16	r1, [r4+4]
  6c                    ld16	r7, [r4]
  ed 98 22              ld16	r4, [r4+2]
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  23                    sub	r4, r7
  f4 94                 asr16.1	r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f4 73                 stsp16	[sp+0xc], r7
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  33                    cmp	r4, r7
  f4 21                 ldsp16	r5, [sp+0x8]
  f0 33 00              ldsp16	r3, [sp+0x0]
@@ -341,7 +341,7 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16gslice18__avm_init_indicesEj
-		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x64
+		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x61
 <L1>:
  f4 b3                 dec16	r3
  f1 23                 mov	r4, r3
@@ -364,7 +364,7 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16gslice18__avm_init_indicesEj
-		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x40
+		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x3d
 <L2>:
  f0 32 0a              ldsp16	r2, [sp+0xa]
  f1 22                 mov	r4, r2
@@ -378,7 +378,7 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16gslice18__avm_init_indicesEj
-		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x2f
+		R_AVM_FAR24	.text._ZNSt3__16gslice18__avm_init_indicesEj+0x2d
 <L3>:
  d6 0e                 adjsp	0xe
  b8                    pop16	r0
@@ -404,7 +404,7 @@ Disassembly of section .text._ZSt28__throw_bad_array_new_lengthB11n240000ie23v:
 		R_AVM_PROG_LO16	std::bad_array_new_length::~bad_array_new_length()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::bad_array_new_length::~bad_array_new_length()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::bad_array_new_length

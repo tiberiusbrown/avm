@@ -4,7 +4,7 @@ math_sf_narrow.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_narrow.c
 00000000 l    d  .text.fadd	00000000 .text.fadd
-00000000 l     F .text.unlikely.avm_narrow_report	0000008f avm_narrow_report
+00000000 l     F .text.unlikely.avm_narrow_report	0000008c avm_narrow_report
 00000000 l    d  .text.faddl	00000000 .text.faddl
 00000000 l    d  .text.daddl	00000000 .text.daddl
 00000000 l    d  .text.fsub	00000000 .text.fsub
@@ -24,18 +24,18 @@ SYMBOL TABLE:
 00000000 l    d  .text.dsqrtl	00000000 .text.dsqrtl
 00000000 l    d  .text.unlikely.avm_narrow_report	00000000 .text.unlikely.avm_narrow_report
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.fadd	00000033 fadd
-00000000 g     F .text.faddl	00000033 faddl
-00000000 g     F .text.daddl	00000033 daddl
-00000000 g     F .text.fsub	00000033 fsub
-00000000 g     F .text.fsubl	00000033 fsubl
-00000000 g     F .text.dsubl	00000033 dsubl
-00000000 g     F .text.fmul	00000033 fmul
-00000000 g     F .text.fmull	00000033 fmull
-00000000 g     F .text.dmull	00000033 dmull
-00000000 g     F .text.fdiv	00000033 fdiv
-00000000 g     F .text.fdivl	00000033 fdivl
-00000000 g     F .text.ddivl	00000033 ddivl
+00000000 g     F .text.fadd	00000031 fadd
+00000000 g     F .text.faddl	00000031 faddl
+00000000 g     F .text.daddl	00000031 daddl
+00000000 g     F .text.fsub	00000031 fsub
+00000000 g     F .text.fsubl	00000031 fsubl
+00000000 g     F .text.dsubl	00000031 dsubl
+00000000 g     F .text.fmul	00000031 fmul
+00000000 g     F .text.fmull	00000031 fmull
+00000000 g     F .text.dmull	00000031 dmull
+00000000 g     F .text.fdiv	00000031 fdiv
+00000000 g     F .text.fdivl	00000031 fdivl
+00000000 g     F .text.ddivl	00000031 ddivl
 00000000 g     F .text.ffma	00000019 ffma
 00000000         *UND*	00000000 fmaf
 00000000 g     F .text.ffmal	00000019 ffmal
@@ -70,8 +70,8 @@ Disassembly of section .text.fadd:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	fadd
@@ -107,8 +107,8 @@ Disassembly of section .text.faddl:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	faddl
@@ -144,8 +144,8 @@ Disassembly of section .text.daddl:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	daddl
@@ -181,8 +181,8 @@ Disassembly of section .text.fsub:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	fsub
@@ -218,8 +218,8 @@ Disassembly of section .text.fsubl:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	fsubl
@@ -255,8 +255,8 @@ Disassembly of section .text.dsubl:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	dsubl
@@ -292,8 +292,8 @@ Disassembly of section .text.fmul:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	fmul
@@ -329,8 +329,8 @@ Disassembly of section .text.fmull:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	fmull
@@ -366,8 +366,8 @@ Disassembly of section .text.dmull:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	dmull
@@ -403,8 +403,8 @@ Disassembly of section .text.fdiv:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	fdiv
@@ -440,8 +440,8 @@ Disassembly of section .text.fdivl:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	fdivl
@@ -477,8 +477,8 @@ Disassembly of section .text.ddivl:
  bb                    pop16	r3
  ef                    ret
  d6 fc                 adjsp	-0x4
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 66                 mov32	q1, q2
  f2 6a                 mov32	q3, q0
  e3 00 00 00           callf	ddivl
@@ -590,7 +590,7 @@ Disassembly of section .text.unlikely.avm_narrow_report:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x59
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x58
 <L0>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 7f 7f              ldi16	r5, 0x7f7f
@@ -598,34 +598,34 @@ Disassembly of section .text.unlikely.avm_narrow_report:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x86
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x83
 <L1>:
  c4 ff 7f              ldi16	r4, 0x7fff
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  83                    and	r4, r7
  c5 7f 7f              ldi16	r5, 0x7f7f
  34                    cmp	r5, r4
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x86
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x83
 <L2>:
  c2 22                 ldi8	r6, 0x22
  e2 00 00 00           jmpf	avm_narrow_report
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x82
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x7f
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  f0 69 8c              cmp32	q2, q3
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x86
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x83
 <L3>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff 7f              ldi16	r5, 0x7fff
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  88                    and	r6, r4
  8d                    and	r7, r5
  c0 01                 ldi8	r4, 0x1
@@ -634,7 +634,7 @@ Disassembly of section .text.unlikely.avm_narrow_report:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_narrow_report
-		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x86
+		R_AVM_FAR24	.text.unlikely.avm_narrow_report+0x83
 <L4>:
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6

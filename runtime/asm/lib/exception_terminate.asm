@@ -14,9 +14,9 @@ SYMBOL TABLE:
 00000000 l     O .data..L_MergedGlobals	00000001 (anonymous namespace)::terminating
 00000001 l     O .data..L_MergedGlobals	00000003 (anonymous namespace)::installed_handler
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text._ZSt13get_terminatev	0000001d std::get_terminate()
+00000000 g     F .text._ZSt13get_terminatev	0000001c std::get_terminate()
 00000000         *UND*	00000000 abort
-00000000 g     F .text._ZSt13set_terminatePFvvE	00000024 std::set_terminate(void (*)())
+00000000 g     F .text._ZSt13set_terminatePFvvE	00000023 std::set_terminate(void (*)())
 00000000 g     F .text._ZSt9terminatev	00000031 std::terminate()
 00000000  w    F .text.__clang_call_terminate	00000008 .hidden __clang_call_terminate
 00000000         *UND*	00000000 __cxa_begin_catch
@@ -41,7 +41,7 @@ Disassembly of section .text._ZSt13get_terminatev:
  f0 69 8c              cmp32	q2, q3
  fb 20                 cmov.eq	r4, r0
  fb 29                 cmov.eq	r5, r1
- f1 75                 zext8	r5
+ 95                    zext8	r5
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -75,7 +75,7 @@ Disassembly of section .text._ZSt13set_terminatePFvvE:
  f0 69 8c              cmp32	q2, q3
  fb 20                 cmov.eq	r4, r0
  fb 29                 cmov.eq	r5, r1
- f1 75                 zext8	r5
+ 95                    zext8	r5
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret

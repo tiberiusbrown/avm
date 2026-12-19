@@ -787,7 +787,7 @@
 #define AVM_HEADER_MAGIC1       0x56
 #define AVM_HEADER_MAGIC2       0x4D
 #define AVM_HEADER_MAGIC3       0x01
-#define AVM_RUNTIME_VERSION          0x06
+#define AVM_RUNTIME_VERSION          0x07
 
 ; Fatal trap context at physical SRAM 0x0200 (see runtime/include/avm/trap.h).
 #define AVM_TRAP_CONTEXT_ADDR        0x0200
@@ -1411,6 +1411,42 @@ fx_startup_wake_delay:
     assert_primary_slot_width \label
 .endm
 
+.macro emit_primary_ldsp16 label, dstl, dsth, offset
+\label:
+    ldd  \dstl, Y+\offset
+    ldd  \dsth, Y+(\offset+1)
+    nop
+    rjmp cluster_tail_18
+    assert_primary_slot_width \label
+.endm
+
+.macro emit_primary_stsp16 label, srcl, srch, offset
+\label:
+    std  Y+\offset, \srcl
+    std  Y+(\offset+1), \srch
+    nop
+    rjmp cluster_tail_18
+    assert_primary_slot_width \label
+.endm
+
+.macro emit_primary_tst8 label, reg
+\label:
+    cp   \reg, ZERO
+    in   PRIMARY_OPCODE, SREG
+    nop
+    rjmp flags_commit_18_delay_1
+    assert_primary_slot_width \label
+.endm
+
+.macro emit_primary_zext8 label, reghi
+\label:
+    clr  \reghi
+    rjmp cluster_tail_17_delay_1
+    nop
+    nop
+    assert_primary_slot_width \label
+.endm
+
 ; Capture native SREG in PRIMARY_OPCODE and commit it to architectural
 ; VM_FLAGS through a dedicated 18-cycle dispatch landing.
 .macro emit_primary_cmp label, lhsl, lhsh, rhsl, rhsh
@@ -1569,43 +1605,43 @@ emit_primary_binary primary_1F, add, adc, VM_R7L, VM_R7H, VM_R7L, VM_R7H
 ; 0x20-0x2F: SUB rD,rS (rD,rS in r4-r7)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-emit_primary_binary primary_20, sub, sbc, VM_R4L, VM_R4H, VM_R4L, VM_R4H
+emit_primary_ldsp16 primary_20, VM_R4L, VM_R4H, 0
 emit_primary_binary primary_21, sub, sbc, VM_R4L, VM_R4H, VM_R5L, VM_R5H
 emit_primary_binary primary_22, sub, sbc, VM_R4L, VM_R4H, VM_R6L, VM_R6H
 emit_primary_binary primary_23, sub, sbc, VM_R4L, VM_R4H, VM_R7L, VM_R7H
 emit_primary_binary primary_24, sub, sbc, VM_R5L, VM_R5H, VM_R4L, VM_R4H
-emit_primary_binary primary_25, sub, sbc, VM_R5L, VM_R5H, VM_R5L, VM_R5H
+emit_primary_ldsp16 primary_25, VM_R5L, VM_R5H, 0
 emit_primary_binary primary_26, sub, sbc, VM_R5L, VM_R5H, VM_R6L, VM_R6H
 emit_primary_binary primary_27, sub, sbc, VM_R5L, VM_R5H, VM_R7L, VM_R7H
 emit_primary_binary primary_28, sub, sbc, VM_R6L, VM_R6H, VM_R4L, VM_R4H
 emit_primary_binary primary_29, sub, sbc, VM_R6L, VM_R6H, VM_R5L, VM_R5H
-emit_primary_binary primary_2A, sub, sbc, VM_R6L, VM_R6H, VM_R6L, VM_R6H
+emit_primary_ldsp16 primary_2A, VM_R6L, VM_R6H, 0
 emit_primary_binary primary_2B, sub, sbc, VM_R6L, VM_R6H, VM_R7L, VM_R7H
 emit_primary_binary primary_2C, sub, sbc, VM_R7L, VM_R7H, VM_R4L, VM_R4H
 emit_primary_binary primary_2D, sub, sbc, VM_R7L, VM_R7H, VM_R5L, VM_R5H
 emit_primary_binary primary_2E, sub, sbc, VM_R7L, VM_R7H, VM_R6L, VM_R6H
-emit_primary_binary primary_2F, sub, sbc, VM_R7L, VM_R7H, VM_R7L, VM_R7H
+emit_primary_ldsp16 primary_2F, VM_R7L, VM_R7H, 0
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 0x30-0x3F: CMP rL,rR (rL,rR in r4-r7)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-emit_primary_cmp primary_30, VM_R4L, VM_R4H, VM_R4L, VM_R4H
+emit_primary_ldsp16 primary_30, VM_R4L, VM_R4H, 2
 emit_primary_cmp primary_31, VM_R4L, VM_R4H, VM_R5L, VM_R5H
 emit_primary_cmp primary_32, VM_R4L, VM_R4H, VM_R6L, VM_R6H
 emit_primary_cmp primary_33, VM_R4L, VM_R4H, VM_R7L, VM_R7H
 emit_primary_cmp primary_34, VM_R5L, VM_R5H, VM_R4L, VM_R4H
-emit_primary_cmp primary_35, VM_R5L, VM_R5H, VM_R5L, VM_R5H
+emit_primary_ldsp16 primary_35, VM_R5L, VM_R5H, 2
 emit_primary_cmp primary_36, VM_R5L, VM_R5H, VM_R6L, VM_R6H
 emit_primary_cmp primary_37, VM_R5L, VM_R5H, VM_R7L, VM_R7H
 emit_primary_cmp primary_38, VM_R6L, VM_R6H, VM_R4L, VM_R4H
 emit_primary_cmp primary_39, VM_R6L, VM_R6H, VM_R5L, VM_R5H
-emit_primary_cmp primary_3A, VM_R6L, VM_R6H, VM_R6L, VM_R6H
+emit_primary_ldsp16 primary_3A, VM_R6L, VM_R6H, 2
 emit_primary_cmp primary_3B, VM_R6L, VM_R6H, VM_R7L, VM_R7H
 emit_primary_cmp primary_3C, VM_R7L, VM_R7H, VM_R4L, VM_R4H
 emit_primary_cmp primary_3D, VM_R7L, VM_R7H, VM_R5L, VM_R5H
 emit_primary_cmp primary_3E, VM_R7L, VM_R7H, VM_R6L, VM_R6H
-emit_primary_cmp primary_3F, VM_R7L, VM_R7H, VM_R7L, VM_R7H
+emit_primary_ldsp16 primary_3F, VM_R7L, VM_R7H, 2
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 0x40-0x4F: LD8U rD,[rA] (rD,rA in r4-r7)
@@ -1632,22 +1668,22 @@ emit_primary_ld8u primary_4F, VM_R7, 22, primary_ld8u_r7_cont
 ; 0x50-0x5F: ST8 [rA],rS (rA,rS in r4-r7)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-emit_primary_st8 primary_50, VM_R4, VM_R4L
+emit_primary_stsp16 primary_50, VM_R4L, VM_R4H, 0
 emit_primary_st8 primary_51, VM_R4, VM_R5L
 emit_primary_st8 primary_52, VM_R4, VM_R6L
 emit_primary_st8 primary_53, VM_R4, VM_R7L
 emit_primary_st8 primary_54, VM_R5, VM_R4L
-emit_primary_st8 primary_55, VM_R5, VM_R5L
+emit_primary_stsp16 primary_55, VM_R5L, VM_R5H, 0
 emit_primary_st8 primary_56, VM_R5, VM_R6L
 emit_primary_st8 primary_57, VM_R5, VM_R7L
 emit_primary_st8 primary_58, VM_R6, VM_R4L
 emit_primary_st8 primary_59, VM_R6, VM_R5L
-emit_primary_st8 primary_5A, VM_R6, VM_R6L
+emit_primary_stsp16 primary_5A, VM_R6L, VM_R6H, 0
 emit_primary_st8 primary_5B, VM_R6, VM_R7L
 emit_primary_st8 primary_5C, VM_R7, VM_R4L
 emit_primary_st8 primary_5D, VM_R7, VM_R5L
 emit_primary_st8 primary_5E, VM_R7, VM_R6L
-emit_primary_st8 primary_5F, VM_R7, VM_R7L
+emit_primary_stsp16 primary_5F, VM_R7L, VM_R7H, 0
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 0x60-0x6F: LD16 rD,[rA] (rD,rA in r4-r7)
@@ -1674,64 +1710,64 @@ emit_primary_ld16 primary_6F, VM_R7, 22, primary_ld16_r7_cont
 ; 0x70-0x7F: ST16 [rA],rS (rA,rS in r4-r7)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-emit_primary_st16 primary_70, VM_R4, VM_R4L, VM_R4H
+emit_primary_stsp16 primary_70, VM_R4L, VM_R4H, 2
 emit_primary_st16 primary_71, VM_R4, VM_R5L, VM_R5H
 emit_primary_st16 primary_72, VM_R4, VM_R6L, VM_R6H
 emit_primary_st16 primary_73, VM_R4, VM_R7L, VM_R7H
 emit_primary_st16 primary_74, VM_R5, VM_R4L, VM_R4H
-emit_primary_st16 primary_75, VM_R5, VM_R5L, VM_R5H
+emit_primary_stsp16 primary_75, VM_R5L, VM_R5H, 2
 emit_primary_st16 primary_76, VM_R5, VM_R6L, VM_R6H
 emit_primary_st16 primary_77, VM_R5, VM_R7L, VM_R7H
 emit_primary_st16 primary_78, VM_R6, VM_R4L, VM_R4H
 emit_primary_st16 primary_79, VM_R6, VM_R5L, VM_R5H
-emit_primary_st16 primary_7A, VM_R6, VM_R6L, VM_R6H
+emit_primary_stsp16 primary_7A, VM_R6L, VM_R6H, 2
 emit_primary_st16 primary_7B, VM_R6, VM_R7L, VM_R7H
 emit_primary_st16 primary_7C, VM_R7, VM_R4L, VM_R4H
 emit_primary_st16 primary_7D, VM_R7, VM_R5L, VM_R5H
 emit_primary_st16 primary_7E, VM_R7, VM_R6L, VM_R6H
-emit_primary_st16 primary_7F, VM_R7, VM_R7L, VM_R7H
+emit_primary_stsp16 primary_7F, VM_R7L, VM_R7H, 2
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 0x80-0x8F: AND rD,rS (rD,rS in r4-r7)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-emit_primary_binary primary_80, and, and, VM_R4L, VM_R4H, VM_R4L, VM_R4H
+emit_primary_tst8 primary_80, VM_R4L
 emit_primary_binary primary_81, and, and, VM_R4L, VM_R4H, VM_R5L, VM_R5H
 emit_primary_binary primary_82, and, and, VM_R4L, VM_R4H, VM_R6L, VM_R6H
 emit_primary_binary primary_83, and, and, VM_R4L, VM_R4H, VM_R7L, VM_R7H
 emit_primary_binary primary_84, and, and, VM_R5L, VM_R5H, VM_R4L, VM_R4H
-emit_primary_binary primary_85, and, and, VM_R5L, VM_R5H, VM_R5L, VM_R5H
+emit_primary_tst8 primary_85, VM_R5L
 emit_primary_binary primary_86, and, and, VM_R5L, VM_R5H, VM_R6L, VM_R6H
 emit_primary_binary primary_87, and, and, VM_R5L, VM_R5H, VM_R7L, VM_R7H
 emit_primary_binary primary_88, and, and, VM_R6L, VM_R6H, VM_R4L, VM_R4H
 emit_primary_binary primary_89, and, and, VM_R6L, VM_R6H, VM_R5L, VM_R5H
-emit_primary_binary primary_8A, and, and, VM_R6L, VM_R6H, VM_R6L, VM_R6H
+emit_primary_tst8 primary_8A, VM_R6L
 emit_primary_binary primary_8B, and, and, VM_R6L, VM_R6H, VM_R7L, VM_R7H
 emit_primary_binary primary_8C, and, and, VM_R7L, VM_R7H, VM_R4L, VM_R4H
 emit_primary_binary primary_8D, and, and, VM_R7L, VM_R7H, VM_R5L, VM_R5H
 emit_primary_binary primary_8E, and, and, VM_R7L, VM_R7H, VM_R6L, VM_R6H
-emit_primary_binary primary_8F, and, and, VM_R7L, VM_R7H, VM_R7L, VM_R7H
+emit_primary_tst8 primary_8F, VM_R7L
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 0x90-0x9F: OR rD,rS (rD,rS in r4-r7)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-emit_primary_binary primary_90, or, or, VM_R4L, VM_R4H, VM_R4L, VM_R4H
+emit_primary_zext8 primary_90, VM_R4H
 emit_primary_binary primary_91, or, or, VM_R4L, VM_R4H, VM_R5L, VM_R5H
 emit_primary_binary primary_92, or, or, VM_R4L, VM_R4H, VM_R6L, VM_R6H
 emit_primary_binary primary_93, or, or, VM_R4L, VM_R4H, VM_R7L, VM_R7H
 emit_primary_binary primary_94, or, or, VM_R5L, VM_R5H, VM_R4L, VM_R4H
-emit_primary_binary primary_95, or, or, VM_R5L, VM_R5H, VM_R5L, VM_R5H
+emit_primary_zext8 primary_95, VM_R5H
 emit_primary_binary primary_96, or, or, VM_R5L, VM_R5H, VM_R6L, VM_R6H
 emit_primary_binary primary_97, or, or, VM_R5L, VM_R5H, VM_R7L, VM_R7H
 emit_primary_binary primary_98, or, or, VM_R6L, VM_R6H, VM_R4L, VM_R4H
 emit_primary_binary primary_99, or, or, VM_R6L, VM_R6H, VM_R5L, VM_R5H
-emit_primary_binary primary_9A, or, or, VM_R6L, VM_R6H, VM_R6L, VM_R6H
+emit_primary_zext8 primary_9A, VM_R6H
 emit_primary_binary primary_9B, or, or, VM_R6L, VM_R6H, VM_R7L, VM_R7H
 emit_primary_binary primary_9C, or, or, VM_R7L, VM_R7H, VM_R4L, VM_R4H
 emit_primary_binary primary_9D, or, or, VM_R7L, VM_R7H, VM_R5L, VM_R5H
 emit_primary_binary primary_9E, or, or, VM_R7L, VM_R7H, VM_R6L, VM_R6H
-emit_primary_binary primary_9F, or, or, VM_R7L, VM_R7H, VM_R7L, VM_R7H
+emit_primary_zext8 primary_9F, VM_R7H
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 0xA0-0xAF: XOR rD,rS (rD,rS in r4-r7)

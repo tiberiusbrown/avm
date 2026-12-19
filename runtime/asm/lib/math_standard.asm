@@ -260,9 +260,9 @@ SYMBOL TABLE:
 00000000 g     F .text.frexp	00000004 frexp
 00000000         *UND*	00000000 frexpf
 00000000 g     F .text.frexpl	00000004 frexpl
-00000000 g     F .text.modf	00000017 modf
+00000000 g     F .text.modf	00000015 modf
 00000000         *UND*	00000000 modff
-00000000 g     F .text.modfl	00000017 modfl
+00000000 g     F .text.modfl	00000015 modfl
 00000000 g     F .text.nextafter	00000004 nextafter
 00000000         *UND*	00000000 nextafterf
 00000000 g     F .text.nextafterl	00000004 nextafterl
@@ -347,9 +347,9 @@ SYMBOL TABLE:
 00000000 g     F .text.nextdown	00000004 nextdown
 00000000         *UND*	00000000 nextdownf
 00000000 g     F .text.nextdownl	00000004 nextdownl
-00000000 g     F .text.canonicalize	00000021 canonicalize
+00000000 g     F .text.canonicalize	0000001f canonicalize
 00000000         *UND*	00000000 canonicalizef
-00000000 g     F .text.canonicalizel	00000021 canonicalizel
+00000000 g     F .text.canonicalizel	0000001f canonicalizel
 00000000 g     F .text.fmaximum	00000004 fmaximum
 00000000         *UND*	00000000 fmaximumf
 00000000 g     F .text.fmaximuml	00000004 fmaximuml
@@ -911,8 +911,8 @@ Disassembly of section .text.modf:
  e3 00 00 00           callf	modf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	modff
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f0 6b c0              st32	[r0], q3
  d6 04                 adjsp	0x4
  b8                    pop16	r0
@@ -928,8 +928,8 @@ Disassembly of section .text.modfl:
  e3 00 00 00           callf	modfl
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	modff
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f0 6b c0              st32	[r0], q3
  d6 04                 adjsp	0x4
  b8                    pop16	r0
@@ -1355,8 +1355,8 @@ Disassembly of section .text.canonicalize:
  e3 00 00 00           callf	canonicalize
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	canonicalizef
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f0 6b c0              st32	[r0], q3
  d6 08                 adjsp	0x8
  b8                    pop16	r0
@@ -1376,8 +1376,8 @@ Disassembly of section .text.canonicalizel:
  e3 00 00 00           callf	canonicalizel
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	canonicalizef
- f4 02                 ldsp16	r6, [sp+0x0]
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 2a                    ldsp16	r6, [sp+0x0]
+ 3f                    ldsp16	r7, [sp+0x2]
  f0 6b c0              st32	[r0], q3
  d6 08                 adjsp	0x8
  b8                    pop16	r0

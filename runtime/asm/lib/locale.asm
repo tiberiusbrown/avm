@@ -12,7 +12,7 @@ SYMBOL TABLE:
 00000000 l     O .data.c_decimal_point	00000002 c_decimal_point
 00000000 l    d  .data.c_decimal_point	00000000 .data.c_decimal_point
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.setlocale	00000033 setlocale
+00000000 g     F .text.setlocale	00000031 setlocale
 00000000 g     F .text.localeconv	00000004 localeconv
 
 Disassembly of section .text.setlocale:
@@ -33,14 +33,14 @@ Disassembly of section .text.setlocale:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	setlocale
-		R_AVM_FAR24	.text.setlocale+0x32
+		R_AVM_FAR24	.text.setlocale+0x30
 <L1>:
  4d                    ld8u	r7, [r5]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	setlocale
-		R_AVM_FAR24	.text.setlocale+0x32
+		R_AVM_FAR24	.text.setlocale+0x30
 <L2>:
  cf 43                 cmpi.s8	r7, 0x43
  d0 04                 breq8	0x4 <L3>
@@ -49,7 +49,7 @@ Disassembly of section .text.setlocale:
 		R_AVM_FAR24	.text.setlocale+0x9
 <L3>:
  ed aa 21              ld8u	r5, [r5+1]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	setlocale

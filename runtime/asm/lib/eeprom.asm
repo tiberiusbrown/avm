@@ -6,8 +6,8 @@ SYMBOL TABLE:
 00000000 l    d  .text.eeprom_read_byte	00000000 .text.eeprom_read_byte
 00000000 l    d  .text.eeprom_update_byte	00000000 .text.eeprom_update_byte
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.eeprom_read_byte	00000020 eeprom_read_byte
-00000000 g     F .text.eeprom_update_byte	00000031 eeprom_update_byte
+00000000 g     F .text.eeprom_read_byte	0000001f eeprom_read_byte
+00000000 g     F .text.eeprom_update_byte	00000030 eeprom_update_byte
 
 Disassembly of section .text.eeprom_read_byte:
 
@@ -16,7 +16,7 @@ Disassembly of section .text.eeprom_read_byte:
  c2 02                 ldi8	r6, 0x2
  4d                    ld8u	r7, [r5]
  8e                    and	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	eeprom_read_byte
@@ -43,7 +43,7 @@ Disassembly of section .text.eeprom_update_byte:
  c3 02                 ldi8	r7, 0x2
  ed c0 20              ld8u	r6, [r0+0]
  8b                    and	r6, r7
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	eeprom_update_byte
@@ -64,7 +64,7 @@ Disassembly of section .text.eeprom_update_byte:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	eeprom_update_byte
-		R_AVM_FAR24	.text.eeprom_update_byte+0x2f
+		R_AVM_FAR24	.text.eeprom_update_byte+0x2e
 <L1>:
  51                    st8	[r4], r5
  d7 3f                 sys	eeprom_program

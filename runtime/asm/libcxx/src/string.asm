@@ -128,7 +128,7 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZNKSt3__121__basic_string_commonILb1EE20__throw_out_of_rangeEv	00000000 .text._ZNKSt3__121__basic_string_commonILb1EE20__throw_out_of_rangeEv
 00000000 l    d  .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc	00000000 .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc
 00000000 l    d  .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000000 .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-00000000 l     F .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_	000001c9 long std::__1::(anonymous namespace)::as_integer_helper<long, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, long (*)(char const*, char**, int)>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int, long (*)(char const*, char**, int))
+00000000 l     F .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_	000001c0 long std::__1::(anonymous namespace)::as_integer_helper<long, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, long (*)(char const*, char**, int)>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int, long (*)(char const*, char**, int))
 00000000 l    d  .text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000000 .text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 00000000 l    d  .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000000 .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 00000000 l    d  .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000000 .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -137,7 +137,7 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000000 .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 00000000 l    d  .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000000 .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 00000000 l    d  .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000000 .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-00000000 l     F .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_	000001c9 long std::__1::(anonymous namespace)::as_integer_helper<long, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>, long (*)(wchar_t const*, wchar_t**, int)>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int, long (*)(wchar_t const*, wchar_t**, int))
+00000000 l     F .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_	000001c0 long std::__1::(anonymous namespace)::as_integer_helper<long, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>, long (*)(wchar_t const*, wchar_t**, int)>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int, long (*)(wchar_t const*, wchar_t**, int))
 00000000 l    d  .text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000000 .text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 00000000 l    d  .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000000 .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 00000000 l    d  .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000000 .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -176,134 +176,134 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm	00000000 .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 00000000 l    d  .flash.str1.1	00000000 .flash.str1.1
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj	0000008b std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__init(char const*, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj	00000087 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__init(char const*, unsigned int, unsigned int)
 00000000         *UND*	00000000 operator new(unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_length_errorB11n240000ie23Ev	00000007 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__throw_length_error[abi:n240000ie23]()
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj	0000008b std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__init(wchar_t const*, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj	00000087 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__init(wchar_t const*, unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE20__throw_length_errorB11n240000ie23Ev	00000007 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__throw_length_error[abi:n240000ie23]()
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcj	00000062 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__init(char const*, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEjc	00000072 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__init(unsigned int, char)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_	0000009c std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int, std::__1::allocator<char> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_	00000096 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int, std::__1::allocator<char> const&)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_out_of_rangeB11n240000ie23Ev	00000007 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__throw_out_of_range[abi:n240000ie23]()
-00000000  w    F .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc	00000038 .hidden std::__1::__throw_out_of_range[abi:n240000ie23](char const*)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev	00000019 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
+00000000  w    F .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc	00000037 .hidden std::__1::__throw_out_of_range[abi:n240000ie23](char const*)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev	00000018 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
 00000000         *UND*	00000000 operator delete(void*, unsigned int)
 00000000  w    F .text.__clang_call_terminate	00000008 .hidden __clang_call_terminate
 00000000         *UND*	00000000 __cxa_begin_catch
 00000000         *UND*	00000000 std::terminate()
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc	00000021 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::operator=(char)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc	000000e0 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(unsigned int, char)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj	000000e4 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__grow_by_without_replace[abi:n240000ie23](unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc	00000020 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::operator=(char)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc	000000db std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(unsigned int, char)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj	000000e0 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__grow_by_without_replace[abi:n240000ie23](unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignERKS5_jj	00000037 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj	000000e4 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_external(char const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj	000000dd std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_external(char const*, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKcj	00000004 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(char const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc	0000012b std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(unsigned int, char)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc	0000009b std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(char const*)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc	00000123 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(unsigned int, char)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc	00000096 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(char const*)
 00000000         *UND*	00000000 strlen
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc	0000010a std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__grow_by_and_replace(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, char const*)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj	00000091 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(char const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj	000000d4 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc	000000da std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::push_back(char)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc	00000102 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__grow_by_and_replace(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, char const*)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj	0000008e std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(char const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj	000000c9 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc	000000d3 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::push_back(char)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKc	0000001c std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned int, char const*)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj	000000e6 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned int, char const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc	0000016e std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned int, unsigned int, char)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj	000000da std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned int, char const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc	00000166 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned int, unsigned int, char)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjRKS5_jj	0000003d std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc	00000164 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(std::__1::__wrap_iter<char const*>, char)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKc	00000028 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, char const*)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj	0000017c std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, char const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc	000000f7 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, unsigned int, char)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjRKS5_jj	0000004f std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc	00000159 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(std::__1::__wrap_iter<char const*>, char)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKc	00000027 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, char const*)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj	00000174 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, char const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc	000000f2 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, unsigned int, char)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjRKS5_jj	0000004d std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6resizeEjc	0000003d std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::resize(unsigned int, char)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj	000000a6 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::reserve(unsigned int)
-00000000  w    F .text._ZNSt3__120__throw_length_errorB11n240000ie23EPKc	00000038 .hidden std::__1::__throw_length_error[abi:n240000ie23](char const*)
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4copyEPcjj	0000003b std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::copy(char*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj	000000a0 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::reserve(unsigned int)
+00000000  w    F .text._ZNSt3__120__throw_length_errorB11n240000ie23EPKc	00000037 .hidden std::__1::__throw_length_error[abi:n240000ie23](char const*)
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4copyEPcjj	00000039 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::copy(char*, unsigned int, unsigned int) const
 00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEcj	0000003e std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find(char, unsigned int) const
 00000000         *UND*	00000000 memchr
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj	000000a7 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find(char const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj	000000a1 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find(char const*, unsigned int, unsigned int) const
 00000000         *UND*	00000000 memcmp
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj	0000004f std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::rfind(char, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj	0000004e std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::rfind(char, unsigned int) const
 00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEPKcjj	000000e3 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::rfind(char const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj	0000007b std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_first_of(char const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj	00000073 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_last_of(char const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj	00000065 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_first_not_of(char const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj	00000069 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_last_not_of(char const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj	00000025 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::at(unsigned int)
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj	00000025 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::at(unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEPKc	00000057 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(char const*) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj	00000079 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_first_of(char const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj	00000071 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_last_of(char const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj	00000061 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_first_not_of(char const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj	00000068 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_last_not_of(char const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj	00000023 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::at(unsigned int)
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj	00000023 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::at(unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEPKc	00000056 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(char const*) const
 00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKcj	00000058 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned int, unsigned int, char const*, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc	0000006c std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned int, unsigned int, char const*) const
-00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj	000000a8 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned int, unsigned int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int) const
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_	00000023 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc	00000068 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned int, unsigned int, char const*) const
+00000000  w    F .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj	000000a6 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned int, unsigned int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int) const
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_	00000022 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__init_copy_ctor_externalEPKcj	00000051 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__init_copy_ctor_external(char const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_RKS4_	00000023 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::allocator<char> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc	00000077 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(char const*)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_RKS4_	00000022 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::allocator<char> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc	00000075 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(char const*)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcj	00000021 void std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_c_str<false>(char const*, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb1EEEvPKcj	00000015 void std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_c_str<true>(char const*, unsigned int)
-00000000  w    F .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j	000000a0 void std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_c_str<false>(char const*, unsigned int)::'lambda'(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, char const*, unsigned int)::operator()(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, char const*, unsigned int)
+00000000  w    F .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j	0000009d void std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_c_str<false>(char const*, unsigned int)::'lambda'(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, char const*, unsigned int)::operator()(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, char const*, unsigned int)
 00000000  w    F .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb1EEEvPKcjENUlRS5_S8_jE_clES9_S8_j	00000038 void std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_c_str<true>(char const*, unsigned int)::'lambda'(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, char const*, unsigned int)::operator()(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, char const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_	00000065 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::operator=(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj	000000d9 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__grow_by(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_	00000063 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::operator=(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj	000000d3 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__grow_by(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5eraseEjj	0000004d std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::erase(unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE26__erase_external_with_moveEjj	00000050 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__erase_external_with_move(unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwj	00000062 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__init(wchar_t const*, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEjw	00000072 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__init(unsigned int, wchar_t)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_	0000009c std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int, std::__1::allocator<wchar_t> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_	00000096 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int, std::__1::allocator<wchar_t> const&)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE20__throw_out_of_rangeB11n240000ie23Ev	00000007 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__throw_out_of_range[abi:n240000ie23]()
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev	00000019 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::~basic_string()
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw	00000021 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::operator=(wchar_t)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw	000000e0 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::assign(unsigned int, wchar_t)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj	000000e4 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__grow_by_without_replace[abi:n240000ie23](unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev	00000018 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::~basic_string()
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw	00000020 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::operator=(wchar_t)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw	000000db std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::assign(unsigned int, wchar_t)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj	000000e0 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__grow_by_without_replace[abi:n240000ie23](unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignERKS5_jj	00000037 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::assign(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj	000000e4 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_external(wchar_t const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj	000000dd std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_external(wchar_t const*, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKwj	00000004 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::assign(wchar_t const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw	0000012b std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(unsigned int, wchar_t)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw	0000009b std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(wchar_t const*)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw	00000123 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(unsigned int, wchar_t)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw	00000096 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(wchar_t const*)
 00000000         *UND*	00000000 wcslen
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw	0000010a std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__grow_by_and_replace(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, wchar_t const*)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj	00000091 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(wchar_t const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj	000000d4 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw	000000da std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::push_back(wchar_t)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw	00000102 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__grow_by_and_replace(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, wchar_t const*)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj	0000008e std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(wchar_t const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj	000000c9 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::append(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw	000000d3 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::push_back(wchar_t)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKw	0000001c std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(unsigned int, wchar_t const*)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj	000000e6 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(unsigned int, wchar_t const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw	0000016e std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(unsigned int, unsigned int, wchar_t)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj	000000da std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(unsigned int, wchar_t const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw	00000166 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(unsigned int, unsigned int, wchar_t)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjRKS5_jj	0000003d std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(unsigned int, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw	00000164 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(std::__1::__wrap_iter<wchar_t const*>, wchar_t)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKw	00000028 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, wchar_t const*)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj	0000017c std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, wchar_t const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw	000000f7 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, unsigned int, wchar_t)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjRKS5_jj	0000004f std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw	00000159 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::insert(std::__1::__wrap_iter<wchar_t const*>, wchar_t)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKw	00000027 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, wchar_t const*)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj	00000174 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, wchar_t const*, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw	000000f2 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, unsigned int, wchar_t)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjRKS5_jj	0000004d std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6resizeEjw	0000003d std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::resize(unsigned int, wchar_t)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj	000000a6 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::reserve(unsigned int)
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4copyEPwjj	0000003b std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::copy(wchar_t*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj	000000a0 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::reserve(unsigned int)
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4copyEPwjj	00000039 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::copy(wchar_t*, unsigned int, unsigned int) const
 00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEwj	0000003e std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find(wchar_t, unsigned int) const
 00000000         *UND*	00000000 wmemchr
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj	000000a5 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find(wchar_t const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj	0000009f std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find(wchar_t const*, unsigned int, unsigned int) const
 00000000         *UND*	00000000 wmemcmp
 00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5rfindEwj	0000004d std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::rfind(wchar_t, unsigned int) const
 00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5rfindEPKwjj	000000e3 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::rfind(wchar_t const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj	0000007b std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_first_of(wchar_t const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj	00000071 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_last_of(wchar_t const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj	00000063 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_first_not_of(wchar_t const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj	00000067 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_last_not_of(wchar_t const*, unsigned int, unsigned int) const
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj	00000025 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::at(unsigned int)
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj	00000025 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::at(unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw	00000062 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::compare(wchar_t const*) const
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj	00000079 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_first_of(wchar_t const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj	0000006f std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_last_of(wchar_t const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj	0000005f std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_first_not_of(wchar_t const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj	00000066 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::find_last_not_of(wchar_t const*, unsigned int, unsigned int) const
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj	00000023 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::at(unsigned int)
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj	00000023 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::at(unsigned int) const
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw	00000060 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::compare(wchar_t const*) const
 00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKwj	00000064 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::compare(unsigned int, unsigned int, wchar_t const*, unsigned int) const
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw	00000078 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::compare(unsigned int, unsigned int, wchar_t const*) const
-00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj	000000a3 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::compare(unsigned int, unsigned int, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int) const
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_	00000023 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&)
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw	00000074 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::compare(unsigned int, unsigned int, wchar_t const*) const
+00000000  w    F .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj	000000a0 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::compare(unsigned int, unsigned int, std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int) const
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_	00000022 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__init_copy_ctor_externalEPKwj	00000051 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__init_copy_ctor_external(wchar_t const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_RKS4_	00000023 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, std::__1::allocator<wchar_t> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw	00000077 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::assign(wchar_t const*)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_RKS4_	00000022 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, std::__1::allocator<wchar_t> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw	00000075 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::assign(wchar_t const*)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwj	00000021 void std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_c_str<false>(wchar_t const*, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb1EEEvPKwj	00000015 void std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_c_str<true>(wchar_t const*, unsigned int)
-00000000  w    F .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j	000000a0 void std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_c_str<false>(wchar_t const*, unsigned int)::'lambda'(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>&, wchar_t const*, unsigned int)::operator()(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>&, wchar_t const*, unsigned int)
+00000000  w    F .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j	0000009d void std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_c_str<false>(wchar_t const*, unsigned int)::'lambda'(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>&, wchar_t const*, unsigned int)::operator()(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>&, wchar_t const*, unsigned int)
 00000000  w    F .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb1EEEvPKwjENUlRS5_S8_jE_clES9_S8_j	00000038 void std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_c_str<true>(wchar_t const*, unsigned int)::'lambda'(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>&, wchar_t const*, unsigned int)::operator()(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>&, wchar_t const*, unsigned int)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_	00000065 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::operator=(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj	000000d9 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__grow_by(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_	00000063 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::operator=(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj	000000d3 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__grow_by(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE5eraseEjj	0000004d std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::erase(unsigned int, unsigned int)
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE26__erase_external_with_moveEjj	00000050 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__erase_external_with_move(unsigned int, unsigned int)
-00000000  w    F .text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_	000000ae std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> std::__1::operator+<char, std::__1::char_traits<char>, std::__1::allocator<char>>(char const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000  w    F .text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_	000000a8 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> std::__1::operator+<char, std::__1::char_traits<char>, std::__1::allocator<char>>(char const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
 00000000 g     F .text._ZNKSt3__121__basic_string_commonILb1EE20__throw_length_errorEv	00000007 std::__1::__basic_string_common<true>::__throw_length_error() const
 00000000         *UND*	00000000 __cxa_allocate_exception
 00000000  w    F .text._ZNSt12length_errorC2B11n240000ie23EPKc	00000014 std::length_error::length_error[abi:n240000ie23](char const*)
@@ -316,64 +316,64 @@ SYMBOL TABLE:
 00000000  w    F .text._ZNSt12out_of_rangeC2B11n240000ie23EPKc	00000014 std::out_of_range::out_of_range[abi:n240000ie23](char const*)
 00000000         *UND*	00000000 std::out_of_range::~out_of_range()
 00000000  w    O .rodata._ZTISt12out_of_range	00000009 typeinfo for std::out_of_range
-00000000 g     F .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000166 std::__1::stoi(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev	00000019 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
-00000000 g     F .text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	0000009d std::__1::stol(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
-00000000 g     F .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000233 std::__1::stoul(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000162 std::__1::stoi(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev	00000018 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
+00000000 g     F .text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	0000009c std::__1::stol(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	0000022a std::__1::stoul(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
 00000000         *UND*	00000000 __avm_errno
 00000000         *UND*	00000000 strtoul
-00000000  w    F .text._ZNSt3__124__throw_invalid_argumentB11n240000ie23EPKc	00000038 .hidden std::__1::__throw_invalid_argument[abi:n240000ie23](char const*)
-00000000 g     F .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	0000023d std::__1::stoll(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
+00000000  w    F .text._ZNSt3__124__throw_invalid_argumentB11n240000ie23EPKc	00000037 .hidden std::__1::__throw_invalid_argument[abi:n240000ie23](char const*)
+00000000 g     F .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000232 std::__1::stoll(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
 00000000         *UND*	00000000 strtoll
-00000000 g     F .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	0000023d std::__1::stoull(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji	00000232 std::__1::stoull(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*, int)
 00000000         *UND*	00000000 strtoull
-00000000 g     F .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000229 std::__1::stof(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*)
+00000000 g     F .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000220 std::__1::stof(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*)
 00000000         *UND*	00000000 strtof
-00000000 g     F .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000229 std::__1::stod(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*)
+00000000 g     F .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000220 std::__1::stod(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*)
 00000000         *UND*	00000000 strtod
-00000000 g     F .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000229 std::__1::stold(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*)
+00000000 g     F .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj	00000220 std::__1::stold(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int*)
 00000000         *UND*	00000000 strtold
-00000000 g     F .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000166 std::__1::stoi(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
-00000000 g     F .text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	0000009d std::__1::stol(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
-00000000 g     F .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000233 std::__1::stoul(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000162 std::__1::stoi(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	0000009c std::__1::stol(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	0000022a std::__1::stoul(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
 00000000         *UND*	00000000 wcstoul
-00000000 g     F .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	0000023d std::__1::stoll(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000232 std::__1::stoll(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
 00000000         *UND*	00000000 wcstoll
-00000000 g     F .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	0000023d std::__1::stoull(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
+00000000 g     F .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji	00000232 std::__1::stoull(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*, int)
 00000000         *UND*	00000000 wcstoull
-00000000 g     F .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj	00000229 std::__1::stof(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*)
+00000000 g     F .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj	00000220 std::__1::stof(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*)
 00000000         *UND*	00000000 wcstof
-00000000 g     F .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj	00000229 std::__1::stod(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*)
+00000000 g     F .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj	00000220 std::__1::stod(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*)
 00000000         *UND*	00000000 wcstod
-00000000 g     F .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj	00000229 std::__1::stold(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*)
+00000000 g     F .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj	00000220 std::__1::stold(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int*)
 00000000         *UND*	00000000 wcstold
-00000000 g     F .text._ZNSt3__19to_stringEi	000000f2 std::__1::to_string(int)
+00000000 g     F .text._ZNSt3__19to_stringEi	000000f0 std::__1::to_string(int)
 00000000  w    O .flash._ZNSt3__16__itoa10__pow10_32E	00000028 std::__1::__itoa::__pow10_32
-00000000  w    F .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm	000002fc .hidden std::__1::__itoa::__base_10_u32[abi:n240000ie23](char*, unsigned long)
-00000000 g     F .text._ZNSt3__19to_stringEl	000000f9 std::__1::to_string(long)
-00000000 g     F .text._ZNSt3__19to_stringEx	00000286 std::__1::to_string(long long)
+00000000  w    F .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm	000002f5 .hidden std::__1::__itoa::__base_10_u32[abi:n240000ie23](char*, unsigned long)
+00000000 g     F .text._ZNSt3__19to_stringEl	000000f6 std::__1::to_string(long)
+00000000 g     F .text._ZNSt3__19to_stringEx	00000275 std::__1::to_string(long long)
 00000000  w    O .flash._ZNSt3__16__itoa10__pow10_64E	000000a0 std::__1::__itoa::__pow10_64
 00000000         *UND*	00000000 __avm_udivmoddi4
 00000000         *UND*	00000000 __avm_udivmodsi4
 00000000  w    O .flash._ZNSt3__16__itoa16__digits_base_10E	000000c8 std::__1::__itoa::__digits_base_10
 00000000 g     F .text._ZNSt3__19to_stringEj	0000006f std::__1::to_string(unsigned int)
 00000000 g     F .text._ZNSt3__19to_stringEm	0000006d std::__1::to_string(unsigned long)
-00000000 g     F .text._ZNSt3__19to_stringEy	00000181 std::__1::to_string(unsigned long long)
-00000000 g     F .text._ZNSt3__110to_wstringEi	0000010a std::__1::to_wstring(int)
-00000000 g     F .text._ZNSt3__110to_wstringEl	0000010b std::__1::to_wstring(long)
-00000000 g     F .text._ZNSt3__110to_wstringEx	00000295 std::__1::to_wstring(long long)
+00000000 g     F .text._ZNSt3__19to_stringEy	00000179 std::__1::to_string(unsigned long long)
+00000000 g     F .text._ZNSt3__110to_wstringEi	00000108 std::__1::to_wstring(int)
+00000000 g     F .text._ZNSt3__110to_wstringEl	00000106 std::__1::to_wstring(long)
+00000000 g     F .text._ZNSt3__110to_wstringEx	00000288 std::__1::to_wstring(long long)
 00000000 g     F .text._ZNSt3__110to_wstringEj	00000089 std::__1::to_wstring(unsigned int)
 00000000 g     F .text._ZNSt3__110to_wstringEm	00000087 std::__1::to_wstring(unsigned long)
-00000000 g     F .text._ZNSt3__110to_wstringEy	0000019b std::__1::to_wstring(unsigned long long)
-00000000 g     F .text._ZNSt3__19to_stringEf	0000013a std::__1::to_string(float)
+00000000 g     F .text._ZNSt3__110to_wstringEy	00000193 std::__1::to_wstring(unsigned long long)
+00000000 g     F .text._ZNSt3__19to_stringEf	00000133 std::__1::to_string(float)
 00000000         *UND*	00000000 snprintf
-00000000 g     F .text._ZNSt3__19to_stringEd	0000013a std::__1::to_string(double)
-00000000 g     F .text._ZNSt3__19to_stringEe	0000013a std::__1::to_string(long double)
-00000000 g     F .text._ZNSt3__110to_wstringEf	00000148 std::__1::to_wstring(float)
+00000000 g     F .text._ZNSt3__19to_stringEd	00000133 std::__1::to_string(double)
+00000000 g     F .text._ZNSt3__19to_stringEe	00000133 std::__1::to_string(long double)
+00000000 g     F .text._ZNSt3__110to_wstringEf	00000141 std::__1::to_wstring(float)
 00000000         *UND*	00000000 swprintf
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev	00000019 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::~basic_string()
-00000000 g     F .text._ZNSt3__110to_wstringEd	00000148 std::__1::to_wstring(double)
-00000000 g     F .text._ZNSt3__110to_wstringEe	00000148 std::__1::to_wstring(long double)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev	00000018 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::~basic_string()
+00000000 g     F .text._ZNSt3__110to_wstringEd	00000141 std::__1::to_wstring(double)
+00000000 g     F .text._ZNSt3__110to_wstringEe	00000141 std::__1::to_wstring(long double)
 00000000         *UND*	00000000 std::logic_error::logic_error(char const*)
 00000000         *UND*	00000000 vtable for std::length_error
 00000000         *UND*	00000000 vtable for std::out_of_range
@@ -396,12 +396,12 @@ SYMBOL TABLE:
 00000000  w    O .rodata._ZTSSt11logic_error	00000010 typeinfo name for std::logic_error
 00000000  w    O .rodata._ZTSSt12out_of_range	00000011 typeinfo name for std::out_of_range
 00000000  w    O .rodata._ZTSSt16invalid_argument	00000015 typeinfo name for std::invalid_argument
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_	0000009c std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int, std::__1::allocator<char> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_	00000023 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_RKS4_	00000023 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::allocator<char> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_	0000009c std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int, std::__1::allocator<wchar_t> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_	00000023 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&)
-00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_RKS4_	00000023 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, std::__1::allocator<wchar_t> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_	00000096 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int, std::__1::allocator<char> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_	00000022 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_RKS4_	00000022 std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::allocator<char> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_	00000096 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, unsigned int, unsigned int, std::__1::allocator<wchar_t> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_	00000022 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&)
+00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_RKS4_	00000022 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::basic_string(std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>> const&, std::__1::allocator<wchar_t> const&)
 
 Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj:
 
@@ -418,28 +418,28 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x87
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x83
 <L0>:
  cf 05                 cmpi.s8	r7, 0x5
  c0 01                 ldi8	r4, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x2f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x2e
 <L1>:
  1f                    add	r7, r7
  f1 11                 mov	r2, r1
  f0 6d e5              st8	[r2+], r7
  8c                    and	r7, r4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x6e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x6a
 <L2>:
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x67
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x63
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 7c                 and	r3, r7
  f0 0b 02              addi.s8	r3, 0x2
@@ -447,7 +447,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f0 0f 06              cmpi.s8	r3, 0x6
  fb 1c                 cmov.eq	r3, r4
  f1 23                 mov	r4, r3
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f1 15                 mov	r2, r5
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj
 		R_AVM_RELAX	*ABS*
@@ -455,23 +455,23 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 26                 mov	r5, r2
  f1 14                 mov	r2, r4
  c0 01                 ldi8	r4, 0x1
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  ee d2 22              st16	[r1+2], r6
  f9 71                 or	r3, r4
  ee 52 24              st16	[r1+4], r2
  ee 72 20              st16	[r1+0], r3
  f1 2f                 mov	r7, r3
  8c                    and	r7, r4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x6e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x6a
 <L3>:
  ee 12 22              st16	[r1+2], r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x74
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6__initEPKcjj+0x70
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  ee 82 20              st8	[r1+0], r4
@@ -506,28 +506,28 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x87
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x83
 <L0>:
  cf 05                 cmpi.s8	r7, 0x5
  c0 01                 ldi8	r4, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x2f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x2e
 <L1>:
  1f                    add	r7, r7
  f1 11                 mov	r2, r1
  f0 6d e5              st8	[r2+], r7
  8c                    and	r7, r4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x6e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x6a
 <L2>:
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x67
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x63
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 7c                 and	r3, r7
  f0 0b 02              addi.s8	r3, 0x2
@@ -535,7 +535,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f0 0f 06              cmpi.s8	r3, 0x6
  fb 1c                 cmov.eq	r3, r4
  f1 23                 mov	r4, r3
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f1 15                 mov	r2, r5
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj
 		R_AVM_RELAX	*ABS*
@@ -543,23 +543,23 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 26                 mov	r5, r2
  f1 14                 mov	r2, r4
  c0 01                 ldi8	r4, 0x1
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  ee d2 22              st16	[r1+2], r6
  f9 71                 or	r3, r4
  ee 52 24              st16	[r1+4], r2
  ee 72 20              st16	[r1+0], r3
  f1 2f                 mov	r7, r3
  8c                    and	r7, r4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x6e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x6a
 <L3>:
  ee 12 22              st16	[r1+2], r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x74
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6__initEPKwjj+0x70
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  ee 82 20              st8	[r1+0], r4
@@ -731,13 +731,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  8d                    and	r7, r5
  ed b6 22              ld16	r5, [r3+2]
  f4 8c                 lsr16.1	r4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 65                 cmov.ne	r4, r5
  32                    cmp	r4, r6
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x8e
 <L0>:
  22                    sub	r4, r6
  f5 20                 cmp	r4, r0
@@ -748,20 +748,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x98
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x92
 <L1>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x49
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x48
 <L2>:
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f0 6d 83              st8	[r1+], r4
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x76
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_+0x71
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 40                 and	r2, r0
  f0 0a 02              addi.s8	r2, 0x2
@@ -769,13 +769,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f0 0e 06              cmpi.s8	r2, 0x6
  fb 14                 cmov.eq	r2, r4
  f1 22                 mov	r4, r2
- f4 4a                 stsp16	[sp+0x2], r6
- f4 43                 stsp16	[sp+0x0], r7
+ 7a                    stsp16	[sp+0x2], r6
+ 5f                    stsp16	[sp+0x0], r7
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_jjRKS4_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
- f4 03                 ldsp16	r7, [sp+0x0]
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 2f                    ldsp16	r7, [sp+0x0]
+ 3a                    ldsp16	r6, [sp+0x2]
  ee 12 22              st16	[r1+2], r0
  c1 01                 ldi8	r5, 0x1
  f9 55                 or	r2, r5
@@ -783,7 +783,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  ee 92 24              st16	[r1+4], r4
  f1 0c                 mov	r1, r4
  f4 ab                 inc16	r3
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  f4 10                 ldsp16	r4, [sp+0x4]
  fb 5c                 cmov.ne	r3, r4
  f1 27                 mov	r5, r3
@@ -824,11 +824,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c2 01                 ldi8	r6, 0x1
  89                    and	r6, r5
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev+0x18
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev+0x17
 <L0>:
  68                    ld16	r6, [r4]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -856,17 +856,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c2 01                 ldi8	r6, 0x1
  8e                    and	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc+0x16
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc+0x15
 <L0>:
  ee d8 22              st16	[r4+2], r6
  ed d8 24              ld16	r6, [r4+4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc+0x1b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc+0x1a
  c3 02                 ldi8	r7, 0x2
  08                    mov	r6, r4
  f6 17                 st8	[r6+], r7
@@ -901,7 +901,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0x90
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0x8c
 <L0>:
  f1 03                 mov	r0, r3
  f2 4e                 sub	r3, r6
@@ -911,16 +911,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xdc
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xd7
 <L1>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 fc 7f              ldi16	r4, 0x7ffc
  32                    cmp	r4, r6
  f0 07 fe ff           ldi16	r3, 0xfffe
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0x59
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0x58
 <L2>:
  1a                    add	r6, r6
  f1 20                 mov	r4, r0
@@ -936,15 +936,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
  f1 14                 mov	r2, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  44                    ld8u	r5, [r4]
  c3 01                 ldi8	r7, 0x1
  87                    and	r5, r7
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0x7f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0x7b
 <L3>:
  68                    ld16	r6, [r4]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -954,7 +954,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
  c3 01                 ldi8	r7, 0x1
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  ee 58 24              st16	[r4+4], r2
  a5                    xor	r5, r5
  ee b8 22              st16	[r4+2], r5
@@ -963,20 +963,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 18                 mov	r3, r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xa8
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xa3
  f1 24                 mov	r5, r0
  c3 01                 ldi8	r7, 0x1
  87                    and	r5, r7
  f1 14                 mov	r2, r4
  f4 aa                 inc16	r2
  ed d8 24              ld16	r6, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 56                 cmov.ne	r2, r6
  f6 2b                 tst16	r3
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xba
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xb5
 <L4>:
  f1 26                 mov	r5, r2
  f1 2b                 mov	r6, r3
@@ -986,7 +986,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xac
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xa7
 <L5>:
  f5 30                 ld8u	r0, [r4]
  f9 1c                 and	r0, r7
@@ -994,12 +994,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xcb
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xc6
 <L6>:
  ee 78 22              st16	[r4+2], r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xcf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEjc+0xca
  f1 27                 mov	r5, r3
  15                    add	r5, r5
  51                    st8	[r4], r5
@@ -1039,7 +1039,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xe0
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xdc
 <L0>:
  f0 38 02              stsp16	[sp+0x2], r0
  ed 26 20              ld8u	r1, [r3+0]
@@ -1080,15 +1080,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 0b                 mov	r1, r3
  f4 a9                 inc16	r1
  ed b6 24              ld16	r5, [r3+4]
- f4 a7                 tst8	r7
- f4 41                 stsp16	[sp+0x0], r5
+ 8f                    tst8	r7
+ 55                    stsp16	[sp+0x0], r5
  fb 4d                 cmov.ne	r1, r5
  f4 18                 ldsp16	r4, [sp+0x6]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0x88
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0x86
 <L2>:
  f1 20                 mov	r4, r0
  f1 25                 mov	r5, r1
@@ -1103,7 +1103,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xad
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xab
 <L3>:
  f1 28                 mov	r6, r0
  29                    sub	r6, r5
@@ -1117,16 +1117,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  11                    add	r4, r5
  f1 25                 mov	r5, r1
  d7 12                 sys	memmove
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xc2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xbe
 <L4>:
  ed d6 20              ld16	r6, [r3+0]
  c5 fe ff              ldi16	r5, 0xfffe
  86                    and	r5, r6
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -1211,7 +1211,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x11e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x116
 <L0>:
  ed 60 20              ld8u	r3, [r0+0]
  c3 01                 ldi8	r7, 0x1
@@ -1240,7 +1240,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xdf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xd9
 <L1>:
  c7 fc ff              ldi16	r7, 0xfffc
  f2 5e                 sub	r7, r2
@@ -1249,7 +1249,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x127
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x11f
 <L2>:
  f4 51                 stsp16	[sp+0x4], r5
  f4 5a                 stsp16	[sp+0x6], r6
@@ -1274,7 +1274,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  cd 06                 cmpi.s8	r5, 0x6
  fb 2c                 cmov.eq	r5, r4
  01                    mov	r4, r5
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
@@ -1286,23 +1286,23 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xb1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xad
 <L4>:
  07                    mov	r5, r7
  f9 a4                 and	r5, r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f4 31                 ldsp16	r5, [sp+0xc]
  fb 6e                 cmov.ne	r5, r6
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 2b                 mov	r6, r3
  d7 12                 sys	memmove
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f9 e4                 and	r7, r1
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xca
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xc5
 <L5>:
  ed 90 20              ld16	r4, [r0+0]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -1314,19 +1314,19 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f0 30 08              ldsp16	r0, [sp+0x8]
  ee 50 24              st16	[r0+4], r2
  ee 70 22              st16	[r0+2], r3
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f9 85                 or	r4, r1
  ee 90 20              st16	[r0+0], r4
  f4 1a                 ldsp16	r6, [sp+0x6]
  f4 11                 ldsp16	r5, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xe7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xe1
  ed 50 24              ld16	r2, [r0+4]
  f4 20                 ldsp16	r4, [sp+0x8]
  f0 01 01              ldi8	r1, 0x1
  f9 84                 and	r4, r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f4 33                 ldsp16	r7, [sp+0xc]
  fb 7a                 cmov.ne	r7, r2
  f2 1f                 add	r3, r7
@@ -1336,21 +1336,21 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xf1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0xea
 <L6>:
  ed a0 20              ld8u	r5, [r0+0]
  f9 a4                 and	r5, r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x114
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x10c
 <L7>:
  f4 2a                 ldsp16	r6, [sp+0xa]
  ee d0 22              st16	[r0+2], r6
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x11b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEjc+0x113
  f4 2a                 ldsp16	r6, [sp+0xa]
  06                    mov	r5, r6
  15                    add	r5, r5
@@ -1393,7 +1393,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  81                    and	r4, r5
  f4 b6                 dec16	r6
  c1 04                 ldi8	r5, 0x4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 6e                 cmov.ne	r5, r6
  ed d0 22              ld16	r6, [r0+2]
  f4 8f                 lsr16.1	r7
@@ -1404,14 +1404,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x55
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x52
 <L0>:
  d6 f8                 adjsp	-0x8
  f0 39 06              stsp16	[sp+0x6], r1
  a0                    xor	r4, r4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f0 3a 04              stsp16	[sp+0x4], r2
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f2 17                 add	r2, r7
  f2 45                 sub	r2, r5
  f1 20                 mov	r4, r0
@@ -1422,17 +1422,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x8f
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x8f
 <L1>:
  f1 18                 mov	r3, r0
  f4 ab                 inc16	r3
  ed b0 24              ld16	r5, [r0+4]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5d                 cmov.ne	r3, r5
  f1 23                 mov	r4, r3
  13                    add	r4, r7
@@ -1443,16 +1443,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  ed 80 20              ld8u	r4, [r0+0]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x88
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x83
 <L2>:
  ee 50 22              st16	[r0+2], r2
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x8e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc+0x89
  f1 22                 mov	r4, r2
  10                    add	r4, r4
  ee 80 20              st8	[r0+0], r4
@@ -1495,14 +1495,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x50
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x4e
 <L0>:
  d6 f8                 adjsp	-0x8
  f4 59                 stsp16	[sp+0x6], r5
  a5                    xor	r5, r5
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 52                 stsp16	[sp+0x4], r6
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  1b                    add	r6, r7
  f2 58                 sub	r6, r0
  f1 21                 mov	r4, r1
@@ -1513,12 +1513,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x8a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x87
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x8a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x87
 <L1>:
  f1 11                 mov	r2, r1
  f4 aa                 inc16	r2
@@ -1532,16 +1532,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  1e                    add	r7, r6
  ed a2 20              ld8u	r5, [r1+0]
  f9 ac                 and	r5, r3
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x7f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x7c
 <L2>:
  ee f2 22              st16	[r1+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x84
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcj+0x81
  07                    mov	r5, r7
  15                    add	r5, r5
  ee a2 20              st8	[r1+0], r5
@@ -1564,14 +1564,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f1 0c                 mov	r1, r4
  c4 fc ff              ldi16	r4, 0xfffc
  21                    sub	r4, r5
  f0 37 23              ldsp16	r7, [sp+0x23]
  f4 63                 stsp16	[sp+0x8], r7
  f0 37 21              ldsp16	r7, [sp+0x21]
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f0 37 1f              ldsp16	r7, [sp+0x1f]
  f4 6b                 stsp16	[sp+0xa], r7
  f0 37 1d              ldsp16	r7, [sp+0x1d]
@@ -1580,7 +1580,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0x106
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0xfe
 <L0>:
  ed 02 20              ld8u	r0, [r1+0]
  c0 01                 ldi8	r4, 0x1
@@ -1598,7 +1598,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0x5c
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0x5a
 <L1>:
  19                    add	r6, r5
  10                    add	r4, r4
@@ -1621,7 +1621,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f4 a8                 inc16	r0
  ed b2 24              ld16	r5, [r1+4]
  f4 5a                 stsp16	[sp+0x6], r6
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  f4 71                 stsp16	[sp+0xc], r5
  fb 45                 cmov.ne	r0, r5
  f4 13                 ldsp16	r7, [sp+0x4]
@@ -1629,13 +1629,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0x88
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0x85
 <L2>:
  f1 24                 mov	r5, r0
  0b                    mov	r6, r7
  d7 12                 sys	memmove
  f0 39 10              stsp16	[sp+0x10], r1
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
  f0 3a 0e              stsp16	[sp+0xe], r2
  f1 0a                 mov	r1, r2
@@ -1644,7 +1644,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0xa5
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0xa1
 <L3>:
  f1 21                 mov	r4, r1
  f4 21                 ldsp16	r5, [sp+0x8]
@@ -1652,7 +1652,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 2a                 mov	r6, r2
  1b                    add	r6, r7
  03                    mov	r4, r7
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  f1 17                 mov	r2, r7
  f2 46                 sub	r2, r6
  3e                    cmp	r7, r6
@@ -1660,18 +1660,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0xc8
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0xc2
 <L4>:
  f2 07                 add	r0, r7
  f4 2a                 ldsp16	r6, [sp+0xa]
  f2 06                 add	r0, r6
  f1 21                 mov	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  11                    add	r4, r5
  f1 24                 mov	r5, r0
  f1 2a                 mov	r6, r2
  d7 12                 sys	memmove
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  13                    add	r4, r7
  f2 22                 add	r4, r2
  f1 14                 mov	r2, r4
@@ -1681,12 +1681,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  aa                    xor	r6, r6
  56                    st8	[r5], r6
  f4 19                 ldsp16	r5, [sp+0x6]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f0 30 10              ldsp16	r0, [sp+0x10]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0xf2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEjjjjjjPKc+0xea
 <L5>:
  ed 90 20              ld16	r4, [r0+0]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -1720,7 +1720,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 fc                 adjsp	-0x4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f5 37                 ld8u	r3, [r5]
  c0 01                 ldi8	r4, 0x1
  f1 03                 mov	r0, r3
@@ -1729,18 +1729,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f4 8b                 lsr16.1	r3
  f4 a0                 tst8	r0
  fb 59                 cmov.ne	r3, r1
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f5 1e                 cmp	r3, r6
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xd0
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xc5
 <L0>:
  ed 3a 24              ld16	r1, [r5+4]
  f4 ad                 inc16	r5
  f4 a0                 tst8	r0
  fb 69                 cmov.ne	r5, r1
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 40                 ld16	r0, [r4]
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 40                 and	r2, r0
@@ -1751,12 +1751,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 29                 mov	r6, r1
  f4 b2                 dec16	r2
  f0 01 04              ldi8	r1, 0x4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 4a                 cmov.ne	r1, r2
  ed 98 22              ld16	r4, [r4+2]
  f4 88                 lsr16.1	r0
  fb 44                 cmov.ne	r0, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  14                    add	r5, r4
  f2 4c                 sub	r3, r4
  f5 1f                 cmp	r3, r7
@@ -1767,12 +1767,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0x85
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0x7f
 <L1>:
  d6 f8                 adjsp	-0x8
  f4 59                 stsp16	[sp+0x6], r5
  a0                    xor	r4, r4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f4 53                 stsp16	[sp+0x4], r7
  f0 38 00              stsp16	[sp+0x0], r0
  f2 2c                 add	r7, r0
@@ -1787,18 +1787,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xc7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xbd
  f6 2f                 tst16	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xc7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xbd
 <L2>:
  f0 32 02              ldsp16	r2, [sp+0x2]
  f1 0a                 mov	r1, r2
  f4 a9                 inc16	r1
  ed 94 24              ld16	r4, [r2+4]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 4c                 cmov.ne	r1, r4
  f1 21                 mov	r4, r1
  f2 20                 add	r4, r0
@@ -1808,25 +1808,25 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  ed 84 20              ld8u	r4, [r2+0]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xb2
 <L3>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  ee 18 22              st16	[r4+2], r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xc1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendERKS5_jj+0xb7
  f1 24                 mov	r5, r0
  15                    add	r5, r5
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  51                    st8	[r4], r5
  f2 08                 add	r1, r0
  a0                    xor	r4, r4
  ee 82 20              st8	[r1+0], r4
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -1851,11 +1851,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  c2 01                 ldi8	r6, 0x1
  f1 20                 mov	r4, r0
  82                    and	r4, r6
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0x45
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0x43
 <L0>:
  ed 92 20              ld16	r4, [r1+0]
  f0 06 fe ff           ldi16	r2, 0xfffe
@@ -1868,9 +1868,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xaf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xa8
 <L1>:
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f9 88                 and	r4, r2
  f4 b4                 dec16	r4
  c6 fc 7f              ldi16	r6, 0x7ffc
@@ -1878,18 +1878,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0x56
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0x53
 <L2>:
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0x6a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0x67
  f0 0c 08              cmpi.s8	r0, 0x8
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xbf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xb8
 <L3>:
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  c3 05                 ldi8	r7, 0x5
  c0 04                 ldi8	r4, 0x4
  f1 04                 mov	r0, r4
@@ -1913,9 +1913,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 29                 mov	r6, r1
  f4 ae                 inc16	r6
  ed 92 24              ld16	r4, [r1+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  06                    mov	r5, r6
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  fb 6c                 cmov.ne	r5, r4
  f1 23                 mov	r4, r3
  f1 28                 mov	r6, r0
@@ -1923,12 +1923,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xa1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0x9b
 <L4>:
  ed d2 20              ld16	r6, [r1+0]
  c5 fe ff              ldi16	r5, 0xfffe
  86                    and	r5, r6
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -1936,10 +1936,10 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  ee 72 24              st16	[r1+4], r3
  f9 5d                 or	r2, r7
  ee 52 20              st16	[r1+0], r2
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xb4
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xad
  ed 72 24              ld16	r3, [r1+4]
  f1 06                 mov	r0, r6
  f1 20                 mov	r4, r0
@@ -1947,7 +1947,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  ee 92 22              st16	[r1+2], r4
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xca
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc+0xc3
  f1 20                 mov	r4, r0
  c8 02                 addi.s8	r4, 0x2
  f0 6d 83              st8	[r1+], r4
@@ -1998,28 +1998,28 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 fc                 adjsp	-0x4
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f5 32                 ld8u	r2, [r4]
  f0 00 01              ldi8	r0, 0x1
  f1 2e                 mov	r7, r2
  f9 e0                 and	r7, r0
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  ed 38 22              ld16	r1, [r4+2]
  f4 8a                 lsr16.1	r2
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 51                 cmov.ne	r2, r1
  f5 15                 cmp	r2, r5
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xe2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xd6
 <L0>:
  f5 43                 ld16	r3, [r4]
  f0 04 fe ff           ldi16	r0, 0xfffe
  f9 0c                 and	r0, r3
  f4 b0                 dec16	r0
  f0 01 04              ldi8	r1, 0x4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 48                 cmov.ne	r1, r0
  f1 2d                 mov	r7, r1
  f2 5e                 sub	r7, r2
@@ -2028,13 +2028,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0x66
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0x60
 <L1>:
  d6 f8                 adjsp	-0x8
  f4 5a                 stsp16	[sp+0x6], r6
  aa                    xor	r6, r6
- f4 4a                 stsp16	[sp+0x2], r6
- f4 41                 stsp16	[sp+0x0], r5
+ 7a                    stsp16	[sp+0x2], r6
+ 55                    stsp16	[sp+0x0], r5
  f0 38 04              stsp16	[sp+0x4], r0
  f2 02                 add	r0, r2
  f2 31                 sub	r0, r1
@@ -2048,12 +2048,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xd9
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xce
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xd9
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xce
 <L2>:
  c3 01                 ldi8	r7, 0x1
  f9 7c                 and	r3, r7
@@ -2069,7 +2069,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xae
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xa7
 <L3>:
  f1 2e                 mov	r7, r2
  2d                    sub	r7, r5
@@ -2084,7 +2084,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f2 26                 add	r5, r2
  f5 05                 cmp	r0, r5
  07                    mov	r5, r7
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  fc 2e                 cmov.ult	r5, r6
  f5 03                 cmp	r0, r3
  0b                    mov	r6, r7
@@ -2096,28 +2096,28 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 28                 mov	r6, r0
  d7 12                 sys	memmove
  f2 10                 add	r2, r0
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  44                    ld8u	r5, [r4]
  c2 01                 ldi8	r6, 0x1
  86                    and	r5, r6
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xce
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xc4
 <L4>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  ee 58 22              st16	[r4+2], r2
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xd4
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjPKcj+0xc9
  f1 26                 mov	r5, r2
  15                    add	r5, r5
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  51                    st8	[r4], r5
  f2 0a                 add	r1, r2
  ee e2 20              st8	[r1+0], r7
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -2153,13 +2153,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x166
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x15e
 <L0>:
  f6 29                 tst16	r1
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x15e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x156
 <L1>:
  63                    ld16	r4, [r7]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -2181,7 +2181,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x100
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0xf9
 <L2>:
  f4 52                 stsp16	[sp+0x4], r6
  f0 07 fc ff           ldi16	r3, 0xfffc
@@ -2191,12 +2191,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x16a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x162
 <L3>:
  f0 03 01              ldi8	r3, 0x1
  f4 18                 ldsp16	r4, [sp+0x6]
  f9 8c                 and	r4, r3
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  c2 04                 ldi8	r6, 0x4
  fb 77                 cmov.ne	r6, r7
  c4 fc 7f              ldi16	r4, 0x7ffc
@@ -2204,7 +2204,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x8c
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x8b
 <L4>:
  1a                    add	r6, r6
  f4 28                 ldsp16	r4, [sp+0xa]
@@ -2229,15 +2229,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 1e                 mov	r3, r6
  f4 ab                 inc16	r3
  ed bc 24              ld16	r5, [r6+4]
- f4 48                 stsp16	[sp+0x2], r4
- f4 a4                 tst8	r4
- f4 41                 stsp16	[sp+0x0], r5
+ 70                    stsp16	[sp+0x2], r4
+ 80                    tst8	r4
+ 55                    stsp16	[sp+0x0], r5
  fb 5d                 cmov.ne	r3, r5
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0xb7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0xb3
 <L5>:
  03                    mov	r4, r7
  f1 27                 mov	r5, r3
@@ -2249,7 +2249,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0xd1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0xcd
 <L6>:
  f2 5a                 sub	r6, r2
  f2 1a                 add	r3, r2
@@ -2258,18 +2258,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f2 21                 add	r4, r1
  f1 27                 mov	r5, r3
  d7 12                 sys	memmove
- f4 08                 ldsp16	r4, [sp+0x2]
- f4 a4                 tst8	r4
+ 30                    ldsp16	r4, [sp+0x2]
+ 80                    tst8	r4
  f4 33                 ldsp16	r7, [sp+0xc]
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0xea
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0xe3
 <L7>:
  63                    ld16	r4, [r7]
  c5 fe ff              ldi16	r5, 0xfffe
  84                    and	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -2284,7 +2284,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  7e                    st16	[r7], r6
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x137
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x130
  c0 01                 ldi8	r4, 0x1
  f0 33 06              ldsp16	r3, [sp+0x6]
  f9 70                 and	r3, r4
@@ -2298,13 +2298,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x124
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x11d
 <L8>:
  f0 03 01              ldi8	r3, 0x1
  f4 29                 ldsp16	r5, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x137
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x130
  f2 5a                 sub	r6, r2
  f4 58                 stsp16	[sp+0x6], r4
  04                    mov	r5, r4
@@ -2322,20 +2322,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x139
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x132
 <L9>:
  4b                    ld8u	r6, [r7]
  f9 cc                 and	r6, r3
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x158
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x150
 <L10>:
  ee be 22              st16	[r7+2], r5
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x15b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEjjc+0x153
  09                    mov	r6, r5
  1a                    add	r6, r6
  5e                    st8	[r7], r6
@@ -2407,7 +2407,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 05                 mov	r0, r5
  f5 33                 ld8u	r3, [r4]
  c1 01                 ldi8	r5, 0x1
@@ -2415,7 +2415,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  8d                    and	r7, r5
  f4 8b                 lsr16.1	r3
  ed b8 22              ld16	r5, [r4+2]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 5d                 cmov.ne	r3, r5
  64                    ld16	r5, [r4]
  f0 05 fe ff           ldi16	r1, 0xfffe
@@ -2427,7 +2427,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f4 58                 stsp16	[sp+0x6], r4
  ed 98 24              ld16	r4, [r4+4]
  f0 02 04              ldi8	r2, 0x4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  f1 2e                 mov	r7, r2
  fb 7e                 cmov.ne	r7, r6
  f1 11                 mov	r2, r1
@@ -2439,17 +2439,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f5 2f                 cmp	r7, r3
  f1 2f                 mov	r7, r3
  f4 af                 inc16	r7
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f0 38 08              stsp16	[sp+0x8], r0
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xfc
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xf5
 <L0>:
  f0 39 04              stsp16	[sp+0x4], r1
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  c3 04                 ldi8	r7, 0x4
  fb 7e                 cmov.ne	r7, r6
  c5 fc 7f              ldi16	r5, 0x7ffc
@@ -2458,10 +2458,10 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x7d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x77
 <L1>:
  1f                    add	r7, r7
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  3d                    cmp	r7, r5
  fc 3d                 cmov.ult	r7, r5
  83                    and	r4, r7
@@ -2489,7 +2489,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xad
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xa7
 <L2>:
  f1 22                 mov	r4, r2
  f1 25                 mov	r5, r1
@@ -2500,7 +2500,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xc9
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xc3
 <L3>:
  f2 4e                 sub	r3, r6
  f2 0e                 add	r1, r6
@@ -2518,7 +2518,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xe6
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0xe0
 <L4>:
  ed d0 20              ld16	r6, [r0+0]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -2534,14 +2534,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f4 28                 ldsp16	r4, [sp+0xa]
  93                    or	r4, r7
  ee 90 20              st16	[r0+0], r4
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  ee f0 22              st16	[r0+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x12f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x127
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f1 11                 mov	r2, r1
  f4 10                 ldsp16	r4, [sp+0x4]
  fb 54                 cmov.ne	r2, r4
@@ -2550,13 +2550,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x11b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x113
 <L5>:
  f0 30 06              ldsp16	r0, [sp+0x6]
  f0 03 01              ldi8	r3, 0x1
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x12f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x127
  f2 4e                 sub	r3, r6
  f1 26                 mov	r5, r2
  16                    add	r5, r6
@@ -2569,27 +2569,27 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f0 03 01              ldi8	r3, 0x1
  f1 22                 mov	r4, r2
  12                    add	r4, r6
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  51                    st8	[r4], r5
  f2 17                 add	r2, r7
  a0                    xor	r4, r4
  ee 84 20              st8	[r2+0], r4
  ed 80 20              ld8u	r4, [r0+0]
  f9 8c                 and	r4, r3
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x14f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x145
 <L6>:
  ee f0 22              st16	[r0+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x153
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertENS_11__wrap_iterIPKcEEc+0x149
  1f                    add	r7, r7
  ee e0 20              st8	[r0+0], r7
  ed b0 24              ld16	r5, [r0+4]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f2 29                 add	r6, r1
  02                    mov	r4, r6
@@ -2617,7 +2617,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  d6 fe                 adjsp	-0x2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 23                 mov	r4, r3
  f1 26                 mov	r5, r2
  f1 29                 mov	r6, r1
@@ -2658,7 +2658,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x178
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x170
 <L0>:
  64                    ld16	r5, [r4]
  c6 fe ff              ldi16	r6, 0xfffe
@@ -2700,32 +2700,32 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x16f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x167
  c2 01                 ldi8	r6, 0x1
  86                    and	r5, r6
  f4 22                 ldsp16	r6, [sp+0x8]
  f1 16                 mov	r2, r6
  f4 aa                 inc16	r2
  ed dc 24              ld16	r6, [r6+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 56                 cmov.ne	r2, r6
  f5 08                 cmp	r1, r0
  f1 19                 mov	r3, r1
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x96
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x95
 <L2>:
  f1 03                 mov	r0, r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x13d
- f4 0a                 ldsp16	r6, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x136
+ 3a                    ldsp16	r6, [sp+0x2]
  38                    cmp	r6, r4
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x13d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x136
 <L3>:
  f2 50                 sub	r4, r0
  f1 2a                 mov	r6, r2
@@ -2733,17 +2733,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  19                    add	r6, r5
  f5 18                 cmp	r3, r0
  f1 0c                 mov	r1, r4
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0xdb
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0xd6
 <L4>:
  02                    mov	r4, r6
  f4 11                 ldsp16	r5, [sp+0x4]
  f1 2b                 mov	r6, r3
  d7 12                 sys	memmove
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  08                    mov	r6, r4
  f2 28                 add	r6, r0
  f2 23                 add	r4, r3
@@ -2756,15 +2756,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  40                    ld8u	r4, [r4]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x163
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x15b
 <L5>:
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x15a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x152
  f0 39 00              stsp16	[sp+0x0], r1
  f1 2a                 mov	r6, r2
  1b                    add	r6, r7
@@ -2773,9 +2773,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x129
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x123
 <L6>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  09                    mov	r6, r5
  f4 ae                 inc16	r6
  f0 31 04              ldsp16	r1, [sp+0x4]
@@ -2783,7 +2783,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x129
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x123
 <L7>:
  09                    mov	r6, r5
  f2 28                 add	r6, r0
@@ -2793,7 +2793,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x122
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x11c
 <L8>:
  01                    mov	r4, r5
  06                    mov	r5, r6
@@ -2809,7 +2809,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 0b                 mov	r1, r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x12d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x127
  f1 2b                 mov	r6, r3
  f2 58                 sub	r6, r0
  12                    add	r4, r6
@@ -2822,7 +2822,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  04                    mov	r5, r4
  f2 24                 add	r5, r0
  f2 21                 add	r4, r1
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  d7 12                 sys	memmove
  f1 19                 mov	r3, r1
  f4 12                 ldsp16	r6, [sp+0x4]
@@ -2837,17 +2837,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  40                    ld8u	r4, [r4]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x163
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x15b
 <L9>:
  f4 20                 ldsp16	r4, [sp+0x8]
  ee 78 22              st16	[r4+2], r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x169
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjPKcj+0x161
  f1 27                 mov	r5, r3
  15                    add	r5, r5
  f4 20                 ldsp16	r4, [sp+0x8]
@@ -2875,7 +2875,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 f8                 adjsp	-0x8
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f4 52                 stsp16	[sp+0x4], r6
  f1 15                 mov	r2, r5
  4c                    ld8u	r7, [r4]
@@ -2892,7 +2892,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xf3
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xee
 <L0>:
  60                    ld16	r4, [r4]
  c6 fe ff              ldi16	r6, 0xfffe
@@ -2907,15 +2907,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f5 08                 cmp	r1, r0
  fc 01                 cmov.ult	r0, r1
  f1 28                 mov	r6, r0
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  2b                    sub	r6, r7
  19                    add	r6, r5
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  3b                    cmp	r6, r7
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0x79
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0x76
 <L1>:
  d6 fa                 adjsp	-0x6
  f0 3a 00              stsp16	[sp+0x0], r2
@@ -2938,27 +2938,27 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  ed b8 24              ld16	r5, [r4+4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xb7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xb3
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
  f4 1a                 ldsp16	r6, [sp+0x6]
  06                    mov	r5, r6
  f4 ad                 inc16	r5
  ed dc 24              ld16	r6, [r6+4]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 6e                 cmov.ne	r5, r6
  f4 10                 ldsp16	r4, [sp+0x4]
  f5 21                 cmp	r4, r1
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xac
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xa8
 <L2>:
  f5 2c                 cmp	r7, r0
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xac
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xa8
 <L3>:
  01                    mov	r4, r5
  f2 22                 add	r4, r2
@@ -2976,7 +2976,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xc7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xc3
 <L4>:
  f2 15                 add	r2, r5
  0b                    mov	r6, r7
@@ -2986,7 +2986,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xba
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xb6
 <L5>:
  f2 5c                 sub	r7, r0
  f2 2d                 add	r7, r1
@@ -2994,17 +2994,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  40                    ld8u	r4, [r4]
  c2 01                 ldi8	r6, 0x1
  82                    and	r4, r6
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xe2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xdd
 <L6>:
  f4 18                 ldsp16	r4, [sp+0x6]
  ee f8 22              st16	[r4+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xe7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjjc+0xe2
  0b                    mov	r6, r7
  1a                    add	r6, r6
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -3032,7 +3032,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f5 3c                 ld8u	r0, [r7]
  f0 02 01              ldi8	r2, 0x1
  f9 40                 and	r2, r0
@@ -3046,7 +3046,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjRKS5_jj+0x4b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjRKS5_jj+0x49
 <L0>:
  ed de 24              ld16	r6, [r7+4]
  f4 af                 inc16	r7
@@ -3058,7 +3058,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d6 fe                 adjsp	-0x2
  f0 3b 00              stsp16	[sp+0x0], r3
  f2 2d                 add	r7, r1
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEjjRKS5_jj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned int, unsigned int, char const*, unsigned int)
@@ -3135,7 +3135,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj+0xa2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj+0x9c
 <L0>:
  ed a2 20              ld8u	r5, [r1+0]
  c0 01                 ldi8	r4, 0x1
@@ -3147,13 +3147,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f9 c8                 and	r6, r2
  f4 b6                 dec16	r6
  c3 04                 ldi8	r7, 0x4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 7e                 cmov.ne	r7, r6
  f5 2c                 cmp	r7, r0
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj+0x9b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj+0x95
 <L1>:
  04                    mov	r5, r4
  f4 8d                 lsr16.1	r5
@@ -3162,7 +3162,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f9 74                 and	r3, r5
  82                    and	r4, r6
  ed b2 22              ld16	r5, [r1+2]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5d                 cmov.ne	r3, r5
  f9 08                 and	r0, r2
  f0 08 02              addi.s8	r0, 0x2
@@ -3181,11 +3181,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f4 ad                 inc16	r5
  ed 92 24              ld16	r4, [r1+4]
  f4 a2                 tst8	r2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  fb 6c                 cmov.ne	r5, r4
  f1 2b                 mov	r6, r3
  f4 ae                 inc16	r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  03                    mov	r4, r7
  d7 12                 sys	memmove
  c0 01                 ldi8	r4, 0x1
@@ -3194,16 +3194,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj+0x90
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj+0x8b
 <L2>:
  ed b2 20              ld16	r5, [r1+0]
  c4 fe ff              ldi16	r4, 0xfffe
  84                    and	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  ee 92 24              st16	[r1+4], r4
  ee 72 22              st16	[r1+2], r3
  ee 12 20              st16	[r1+0], r0
@@ -3241,17 +3241,17 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  89                    and	r6, r5
  ed 58 22              ld16	r2, [r4+2]
  f4 8d                 lsr16.1	r5
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 6a                 cmov.ne	r5, r2
  37                    cmp	r5, r7
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4copyEPcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4copyEPcjj+0x37
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4copyEPcjj+0x35
 <L0>:
  ed 58 24              ld16	r2, [r4+4]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 62                 cmov.ne	r4, r2
  27                    sub	r5, r7
  f5 25                 cmp	r5, r1
@@ -3324,14 +3324,14 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d6 fc                 adjsp	-0x4
  f1 07                 mov	r0, r7
  f1 1e                 mov	r3, r6
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  48                    ld8u	r6, [r4]
  c1 01                 ldi8	r5, 0x1
  86                    and	r5, r6
  f1 0c                 mov	r1, r4
  f4 a9                 inc16	r1
  ed f8 24              ld16	r7, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 4f                 cmov.ne	r1, r7
  ed 98 22              ld16	r4, [r4+2]
  f4 8e                 lsr16.1	r6
@@ -3340,17 +3340,17 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x32
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x30
 <L0>:
  f0 06 ff ff           ldi16	r2, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x9e
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x98
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x9c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x96
 <L1>:
  f1 11                 mov	r2, r1
  f2 16                 add	r2, r6
@@ -3360,10 +3360,10 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x8d
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x88
 <L2>:
  f2 19                 add	r3, r1
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  40                    ld8u	r4, [r4]
  f6 44                 sext8	r4
  f1 13                 mov	r2, r3
@@ -3380,9 +3380,9 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x8a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x85
 <L3>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  f1 28                 mov	r6, r0
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
 		R_AVM_RELAX	*ABS*
@@ -3391,26 +3391,26 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x8d
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x88
 <L4>:
  f4 aa                 inc16	r2
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f2 5a                 sub	r6, r2
  f5 28                 cmp	r6, r0
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x56
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x53
 <L5>:
  f0 32 00              ldsp16	r2, [sp+0x0]
  c4 ff ff              ldi16	r4, 0xffff
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f5 15                 cmp	r2, r5
  f2 41                 sub	r2, r1
  fb 14                 cmov.eq	r2, r4
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x9e
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcjj+0x98
  f1 13                 mov	r2, r3
  f1 22                 mov	r4, r2
  d6 04                 adjsp	0x4
@@ -3444,31 +3444,31 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x44
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x43
 <L0>:
  38                    cmp	r6, r4
  f4 ae                 inc16	r6
  fc 26                 cmov.ult	r4, r6
  13                    add	r4, r7
- f1 75                 zext8	r5
+ 95                    zext8	r5
  f4 b4                 dec16	r4
  48                    ld8u	r6, [r4]
  39                    cmp	r6, r5
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x4a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x49
 <L1>:
  33                    cmp	r4, r7
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x33
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x32
 <L2>:
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x4b
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcj+0x4a
  23                    sub	r4, r7
  b8                    pop16	r0
  b9                    pop16	r1
@@ -3646,18 +3646,18 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x72
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x70
 <L0>:
  39                    cmp	r6, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x72
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x70
 <L1>:
  14                    add	r5, r4
  18                    add	r6, r4
  f0 3b 02              stsp16	[sp+0x2], r3
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f5 38                 ld8u	r0, [r6]
  f1 17                 mov	r2, r7
  ed 26 20              ld8u	r1, [r3+0]
@@ -3665,7 +3665,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x67
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x65
 <L2>:
  f4 ab                 inc16	r3
  f4 b2                 dec16	r2
@@ -3673,21 +3673,21 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x3c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x3b
 <L3>:
  f4 ae                 inc16	r6
  39                    cmp	r6, r5
  f0 33 02              ldsp16	r3, [sp+0x2]
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x38
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x37
 <L4>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x69
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE13find_first_ofEPKcjj+0x67
  f1 06                 mov	r0, r6
  c6 ff ff              ldi16	r6, 0xffff
  f5 05                 cmp	r0, r5
@@ -3717,18 +3717,18 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  f1 1c                 mov	r3, r4
  f4 ab                 inc16	r3
  ed f8 24              ld16	r7, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 5f                 cmov.ne	r3, r7
  c7 ff ff              ldi16	r7, 0xffff
  f6 29                 tst16	r1
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x64
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x62
 <L0>:
  f4 88                 lsr16.1	r0
  ed 98 22              ld16	r4, [r4+2]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 44                 cmov.ne	r0, r4
  f5 28                 cmp	r6, r0
  f4 ae                 inc16	r6
@@ -3737,7 +3737,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x64
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x62
 <L1>:
  f2 03                 add	r0, r3
  f4 b0                 dec16	r0
@@ -3752,22 +3752,22 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x6a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x68
 <L2>:
  f5 03                 cmp	r0, r3
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x3d
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x3b
 <L3>:
  f0 04 ff ff           ldi16	r0, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x6c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x6a
  f1 07                 mov	r0, r7
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x6c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcjj+0x6a
  f2 33                 sub	r0, r3
  f1 20                 mov	r4, r0
  b8                    pop16	r0
@@ -3785,7 +3785,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  b1                    push16	r1
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f1 06                 mov	r0, r6
  f1 15                 mov	r2, r5
  f1 1c                 mov	r3, r4
@@ -3794,24 +3794,24 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  f9 c4                 and	r6, r1
  ed b6 22              ld16	r5, [r3+2]
  f4 89                 lsr16.1	r1
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 4d                 cmov.ne	r1, r5
  c4 ff ff              ldi16	r4, 0xffff
  f5 01                 cmp	r0, r1
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x5e
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x5a
 <L0>:
  ed b6 24              ld16	r5, [r3+4]
  f4 ab                 inc16	r3
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 5d                 cmov.ne	r3, r5
  f2 18                 add	r3, r0
  ed a6 20              ld8u	r5, [r3+0]
  f6 45                 sext8	r5
  f1 22                 mov	r4, r2
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	memchr
@@ -3819,7 +3819,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x5c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x58
 <L1>:
  f4 ab                 inc16	r3
  f4 a8                 inc16	r0
@@ -3827,12 +3827,12 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x34
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x31
 <L2>:
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x5e
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17find_first_not_ofEPKcjj+0x5a
  f1 20                 mov	r4, r0
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -3857,7 +3857,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  f1 1c                 mov	r3, r4
  f4 ab                 inc16	r3
  ed f8 24              ld16	r7, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 5f                 cmov.ne	r3, r7
  ed 98 22              ld16	r4, [r4+2]
  f4 88                 lsr16.1	r0
@@ -3870,7 +3870,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x5a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x59
 <L0>:
  f2 03                 add	r0, r3
  f4 b0                 dec16	r0
@@ -3885,22 +3885,22 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x60
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x5f
 <L1>:
  f5 03                 cmp	r0, r3
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x33
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x32
 <L2>:
  f0 04 ff ff           ldi16	r0, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x62
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x61
  f1 04                 mov	r0, r4
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x62
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE16find_last_not_ofEPKcjj+0x61
  f2 33                 sub	r0, r3
  f1 20                 mov	r4, r0
  b8                    pop16	r0
@@ -3919,17 +3919,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  8b                    and	r6, r7
  ed 18 22              ld16	r0, [r4+2]
  f4 8f                 lsr16.1	r7
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 78                 cmov.ne	r7, r0
  37                    cmp	r5, r7
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj+0x21
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj+0x1f
 <L0>:
  ed f8 24              ld16	r7, [r4+4]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 67                 cmov.ne	r4, r7
  11                    add	r4, r5
  b8                    pop16	r0
@@ -3948,17 +3948,17 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  8b                    and	r6, r7
  ed 18 22              ld16	r0, [r4+2]
  f4 8f                 lsr16.1	r7
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 78                 cmov.ne	r7, r0
  37                    cmp	r5, r7
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj+0x21
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE2atEj+0x1f
 <L0>:
  ed f8 24              ld16	r7, [r4+4]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 67                 cmov.ne	r4, r7
  11                    add	r4, r5
  b8                    pop16	r0
@@ -3986,7 +3986,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEPKc
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEPKc+0x4f
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEPKc+0x4e
 <L0>:
  ed 64 20              ld8u	r3, [r2+0]
  c1 01                 ldi8	r5, 0x1
@@ -3994,7 +3994,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  f1 22                 mov	r4, r2
  f4 ac                 inc16	r4
  ed d4 24              ld16	r6, [r2+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 66                 cmov.ne	r4, r6
  ed b4 22              ld16	r5, [r2+2]
  f4 8b                 lsr16.1	r3
@@ -4097,7 +4097,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  f1 06                 mov	r0, r6
  f1 1d                 mov	r3, r5
  f1 0c                 mov	r1, r4
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  03                    mov	r4, r7
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc
 		R_AVM_RELAX	*ABS*
@@ -4108,23 +4108,23 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  89                    and	r6, r5
  ed f2 22              ld16	r7, [r1+2]
  f4 8d                 lsr16.1	r5
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 6f                 cmov.ne	r5, r7
  f0 0e ff              cmpi.s8	r2, -0x1
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc+0x68
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc+0x64
 <L0>:
  f5 27                 cmp	r5, r3
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc+0x68
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc+0x64
 <L1>:
  ed f2 24              ld16	r7, [r1+4]
  f4 a9                 inc16	r1
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 4f                 cmov.ne	r1, r7
  f2 0b                 add	r1, r3
  f2 57                 sub	r5, r3
@@ -4134,7 +4134,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  f1 28                 mov	r6, r0
  fc 32                 cmov.ult	r6, r2
  f1 21                 mov	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjPKc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	memcmp
@@ -4164,7 +4164,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  b1                    push16	r1
  b0                    push16	r0
  d6 fa                 adjsp	-0x6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 51                 stsp16	[sp+0x4], r5
  4b                    ld8u	r6, [r7]
  c1 01                 ldi8	r5, 0x1
@@ -4186,13 +4186,13 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  fb 59                 cmov.ne	r3, r1
  f0 32 13              ldsp16	r2, [sp+0x13]
  f0 35 11              ldsp16	r5, [sp+0x11]
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 11                 ldsp16	r5, [sp+0x4]
  f5 1d                 cmp	r3, r5
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0xa1
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x9f
 <L0>:
  f4 11                 ldsp16	r5, [sp+0x4]
  f2 4d                 sub	r3, r5
@@ -4205,7 +4205,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0xa1
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x9f
 <L1>:
  ed 78 24              ld16	r3, [r4+4]
  f4 ac                 inc16	r4
@@ -4229,18 +4229,18 @@ Disassembly of section .text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x9a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x98
 <L2>:
  f5 02                 cmp	r0, r2
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x92
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x90
 <L3>:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x9a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEjjRKS5_jj+0x98
  c4 ff ff              ldi16	r4, 0xffff
  c1 01                 ldi8	r5, 0x1
  fc 2c                 cmov.ult	r5, r4
@@ -4264,11 +4264,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c3 01                 ldi8	r7, 0x1
  8e                    and	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_+0x16
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_+0x15
 <L0>:
  ed da 22              ld16	r6, [r5+2]
  ed ba 24              ld16	r5, [r5+4]
@@ -4338,11 +4338,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c3 01                 ldi8	r7, 0x1
  8e                    and	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_RKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_RKS4_+0x16
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_RKS4_+0x15
 <L0>:
  ed da 22              ld16	r6, [r5+2]
  ed ba 24              ld16	r5, [r5+4]
@@ -4373,37 +4373,37 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x2d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x2c
 <L0>:
  ed 80 20              ld8u	r4, [r0+0]
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x50
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x4e
 <L1>:
  ee f0 22              st16	[r0+2], r7
  ed 50 24              ld16	r2, [r0+4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x57
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x55
  cf fd                 cmpi.s8	r7, -0x3
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x73
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x71
 <L2>:
  ed 80 20              ld8u	r4, [r0+0]
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
  f1 20                 mov	r4, r0
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x66
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x64
 <L3>:
  f1 25                 mov	r5, r1
  0b                    mov	r6, r7
@@ -4412,7 +4412,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 		R_AVM_FAR24	void std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__assign_c_str<false>(char const*, unsigned int)
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x6d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x6b
  03                    mov	r4, r7
  10                    add	r4, r4
  f1 10                 mov	r2, r0
@@ -4426,7 +4426,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  5c                    st8	[r7], r4
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x6d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc+0x6b
  f1 25                 mov	r5, r1
  0b                    mov	r6, r7
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc
@@ -4508,13 +4508,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  88                    and	r6, r4
  f4 b7                 dec16	r7
  c1 04                 ldi8	r5, 0x4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 6f                 cmov.ne	r5, r7
  f5 24                 cmp	r5, r0
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xa5
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xa0
 <L0>:
  f0 3b 02              stsp16	[sp+0x2], r3
  f1 28                 mov	r6, r0
@@ -4525,7 +4525,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xe0
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xd9
 <L1>:
  f0 3a 04              stsp16	[sp+0x4], r2
  c4 fc 7f              ldi16	r4, 0x7ffc
@@ -4533,7 +4533,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0x5a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0x59
 <L2>:
  15                    add	r5, r5
  f5 24                 cmp	r5, r0
@@ -4550,9 +4550,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 1c                 mov	r3, r4
  f0 32 04              ldsp16	r2, [sp+0x4]
  ed b4 24              ld16	r5, [r2+4]
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  ed e4 20              ld8u	r7, [r2+0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  f1 28                 mov	r6, r0
  d7 0f                 sys	memcpy
  f1 27                 mov	r5, r3
@@ -4561,16 +4561,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  56                    st8	[r5], r6
  c1 01                 ldi8	r5, 0x1
  8d                    and	r7, r5
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0x8f
 <L3>:
  ed 94 20              ld16	r4, [r2+0]
  c5 fe ff              ldi16	r5, 0xfffe
  84                    and	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -4582,11 +4582,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  ee 34 20              st16	[r2+0], r1
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xd7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xd0
  f1 2e                 mov	r7, r2
  f4 af                 inc16	r7
  ed b4 24              ld16	r5, [r2+4]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 7d                 cmov.ne	r7, r5
  f1 0c                 mov	r1, r4
  03                    mov	r4, r7
@@ -4595,16 +4595,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d7 12                 sys	memmove
  ed a4 20              ld8u	r5, [r2+0]
  f9 a4                 and	r5, r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xcd
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xc6
 <L4>:
  ee 14 22              st16	[r2+2], r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xd3
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE17__assign_externalEPKcj+0xcc
  f1 24                 mov	r5, r0
  15                    add	r5, r5
  ee a4 20              st8	[r2+0], r5
@@ -4632,18 +4632,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x62
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x60
 <L0>:
  4c                    ld8u	r7, [r4]
  c2 01                 ldi8	r6, 0x1
  f1 06                 mov	r0, r6
  8e                    and	r7, r6
  49                    ld8u	r6, [r5]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x3a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x39
 <L1>:
  f9 18                 and	r0, r6
  f1 0d                 mov	r1, r5
@@ -4662,13 +4662,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x62
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x60
  f9 c0                 and	r6, r0
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x56
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x54
 <L2>:
  ed da 22              ld16	r6, [r5+2]
  ed ba 24              ld16	r5, [r5+4]
@@ -4679,7 +4679,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x62
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_+0x60
  ed da 24              ld16	r6, [r5+4]
  ee d8 24              st16	[r4+4], r6
  f0 6a ca              ld32	q3, [r5]
@@ -4702,7 +4702,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  c4 fc ff              ldi16	r4, 0xfffc
  21                    sub	r4, r5
  f0 37 19              ldsp16	r7, [sp+0x19]
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f0 37 17              ldsp16	r7, [sp+0x17]
  f4 53                 stsp16	[sp+0x4], r7
  f0 37 15              ldsp16	r7, [sp+0x15]
@@ -4711,7 +4711,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0xd5
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0xcf
 <L0>:
  ed 06 20              ld8u	r0, [r3+0]
  c0 01                 ldi8	r4, 0x1
@@ -4729,7 +4729,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0x57
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0x56
 <L1>:
  19                    add	r6, r5
  10                    add	r4, r4
@@ -4751,15 +4751,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f1 03                 mov	r0, r3
  f4 a8                 inc16	r0
  ed 96 24              ld16	r4, [r3+4]
- f4 a7                 tst8	r7
- f4 40                 stsp16	[sp+0x0], r4
+ 8f                    tst8	r7
+ 50                    stsp16	[sp+0x0], r4
  fb 44                 cmov.ne	r0, r4
  f4 20                 ldsp16	r4, [sp+0x8]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0x85
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0x82
 <L2>:
  f1 21                 mov	r4, r1
  f1 24                 mov	r5, r0
@@ -4775,7 +4775,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0xa7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0xa3
 <L3>:
  29                    sub	r6, r5
  f2 04                 add	r0, r4
@@ -4783,20 +4783,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
  f4 21                 ldsp16	r5, [sp+0x8]
  14                    add	r5, r4
  01                    mov	r4, r5
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  11                    add	r4, r5
  f1 24                 mov	r5, r0
  d7 12                 sys	memmove
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0xbc
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj+0xb6
 <L4>:
  ed d6 20              ld16	r6, [r3+0]
  c5 fe ff              ldi16	r5, 0xfffe
  86                    and	r5, r6
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9__grow_byEjjjjjj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -5081,13 +5081,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  8d                    and	r7, r5
  ed b6 22              ld16	r5, [r3+2]
  f4 8c                 lsr16.1	r4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 65                 cmov.ne	r4, r5
  32                    cmp	r4, r6
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x8e
 <L0>:
  22                    sub	r4, r6
  f5 20                 cmp	r4, r0
@@ -5098,20 +5098,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x98
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x92
 <L1>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x49
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x48
 <L2>:
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f0 6d 83              st8	[r1+], r4
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x76
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_+0x71
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 40                 and	r2, r0
  f0 0a 02              addi.s8	r2, 0x2
@@ -5119,13 +5119,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f0 0e 06              cmpi.s8	r2, 0x6
  fb 14                 cmov.eq	r2, r4
  f1 22                 mov	r4, r2
- f4 4a                 stsp16	[sp+0x2], r6
- f4 43                 stsp16	[sp+0x0], r7
+ 7a                    stsp16	[sp+0x2], r6
+ 5f                    stsp16	[sp+0x0], r7
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_jjRKS4_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
- f4 03                 ldsp16	r7, [sp+0x0]
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 2f                    ldsp16	r7, [sp+0x0]
+ 3a                    ldsp16	r6, [sp+0x2]
  ee 12 22              st16	[r1+2], r0
  c1 01                 ldi8	r5, 0x1
  f9 55                 or	r2, r5
@@ -5133,7 +5133,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  ee 92 24              st16	[r1+4], r4
  f1 0c                 mov	r1, r4
  f4 ab                 inc16	r3
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  f4 10                 ldsp16	r4, [sp+0x4]
  fb 5c                 cmov.ne	r3, r4
  f1 27                 mov	r5, r3
@@ -5174,11 +5174,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c2 01                 ldi8	r6, 0x1
  89                    and	r6, r5
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev+0x18
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev+0x17
 <L0>:
  68                    ld16	r6, [r4]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -5196,17 +5196,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c2 01                 ldi8	r6, 0x1
  8e                    and	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw+0x16
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw+0x15
 <L0>:
  ee d8 22              st16	[r4+2], r6
  ed d8 24              ld16	r6, [r4+4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw+0x1b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSEw+0x1a
  c3 02                 ldi8	r7, 0x2
  08                    mov	r6, r4
  f6 17                 st8	[r6+], r7
@@ -5241,7 +5241,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0x90
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0x8c
 <L0>:
  f1 03                 mov	r0, r3
  f2 4e                 sub	r3, r6
@@ -5251,16 +5251,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xdc
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xd7
 <L1>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 fc 7f              ldi16	r4, 0x7ffc
  32                    cmp	r4, r6
  f0 07 fe ff           ldi16	r3, 0xfffe
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0x59
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0x58
 <L2>:
  1a                    add	r6, r6
  f1 20                 mov	r4, r0
@@ -5276,15 +5276,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
  f1 14                 mov	r2, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  44                    ld8u	r5, [r4]
  c3 01                 ldi8	r7, 0x1
  87                    and	r5, r7
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0x7f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0x7b
 <L3>:
  68                    ld16	r6, [r4]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -5294,7 +5294,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
  c3 01                 ldi8	r7, 0x1
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  ee 58 24              st16	[r4+4], r2
  a5                    xor	r5, r5
  ee b8 22              st16	[r4+2], r5
@@ -5303,20 +5303,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 18                 mov	r3, r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xa8
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xa3
  f1 24                 mov	r5, r0
  c3 01                 ldi8	r7, 0x1
  87                    and	r5, r7
  f1 14                 mov	r2, r4
  f4 aa                 inc16	r2
  ed d8 24              ld16	r6, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 56                 cmov.ne	r2, r6
  f6 2b                 tst16	r3
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xba
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xb5
 <L4>:
  f1 26                 mov	r5, r2
  f1 2b                 mov	r6, r3
@@ -5326,7 +5326,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xac
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xa7
 <L5>:
  f5 30                 ld8u	r0, [r4]
  f9 1c                 and	r0, r7
@@ -5334,12 +5334,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xcb
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xc6
 <L6>:
  ee 78 22              st16	[r4+2], r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xcf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEjw+0xca
  f1 27                 mov	r5, r3
  15                    add	r5, r5
  51                    st8	[r4], r5
@@ -5379,7 +5379,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xe0
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xdc
 <L0>:
  f0 38 02              stsp16	[sp+0x2], r0
  ed 26 20              ld8u	r1, [r3+0]
@@ -5420,15 +5420,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 0b                 mov	r1, r3
  f4 a9                 inc16	r1
  ed b6 24              ld16	r5, [r3+4]
- f4 a7                 tst8	r7
- f4 41                 stsp16	[sp+0x0], r5
+ 8f                    tst8	r7
+ 55                    stsp16	[sp+0x0], r5
  fb 4d                 cmov.ne	r1, r5
  f4 18                 ldsp16	r4, [sp+0x6]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0x88
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0x86
 <L2>:
  f1 20                 mov	r4, r0
  f1 25                 mov	r5, r1
@@ -5443,7 +5443,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xad
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xab
 <L3>:
  f1 28                 mov	r6, r0
  29                    sub	r6, r5
@@ -5457,16 +5457,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  11                    add	r4, r5
  f1 25                 mov	r5, r1
  d7 12                 sys	memmove
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xc2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj+0xbe
 <L4>:
  ed d6 20              ld16	r6, [r3+0]
  c5 fe ff              ldi16	r5, 0xfffe
  86                    and	r5, r6
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__grow_by_without_replaceB11n240000ie23Ejjjjjj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -5551,7 +5551,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x11e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x116
 <L0>:
  ed 60 20              ld8u	r3, [r0+0]
  c3 01                 ldi8	r7, 0x1
@@ -5580,7 +5580,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xdf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xd9
 <L1>:
  c7 fc ff              ldi16	r7, 0xfffc
  f2 5e                 sub	r7, r2
@@ -5589,7 +5589,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x127
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x11f
 <L2>:
  f4 51                 stsp16	[sp+0x4], r5
  f4 5a                 stsp16	[sp+0x6], r6
@@ -5614,7 +5614,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  cd 06                 cmpi.s8	r5, 0x6
  fb 2c                 cmov.eq	r5, r4
  01                    mov	r4, r5
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
@@ -5626,23 +5626,23 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xb1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xad
 <L4>:
  07                    mov	r5, r7
  f9 a4                 and	r5, r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f4 31                 ldsp16	r5, [sp+0xc]
  fb 6e                 cmov.ne	r5, r6
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 2b                 mov	r6, r3
  d7 12                 sys	memmove
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f9 e4                 and	r7, r1
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xca
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xc5
 <L5>:
  ed 90 20              ld16	r4, [r0+0]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -5654,19 +5654,19 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f0 30 08              ldsp16	r0, [sp+0x8]
  ee 50 24              st16	[r0+4], r2
  ee 70 22              st16	[r0+2], r3
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f9 85                 or	r4, r1
  ee 90 20              st16	[r0+0], r4
  f4 1a                 ldsp16	r6, [sp+0x6]
  f4 11                 ldsp16	r5, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xe7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xe1
  ed 50 24              ld16	r2, [r0+4]
  f4 20                 ldsp16	r4, [sp+0x8]
  f0 01 01              ldi8	r1, 0x1
  f9 84                 and	r4, r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f4 33                 ldsp16	r7, [sp+0xc]
  fb 7a                 cmov.ne	r7, r2
  f2 1f                 add	r3, r7
@@ -5676,21 +5676,21 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xf1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0xea
 <L6>:
  ed a0 20              ld8u	r5, [r0+0]
  f9 a4                 and	r5, r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x114
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x10c
 <L7>:
  f4 2a                 ldsp16	r6, [sp+0xa]
  ee d0 22              st16	[r0+2], r6
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x11b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEjw+0x113
  f4 2a                 ldsp16	r6, [sp+0xa]
  06                    mov	r5, r6
  15                    add	r5, r5
@@ -5733,7 +5733,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  81                    and	r4, r5
  f4 b6                 dec16	r6
  c1 04                 ldi8	r5, 0x4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 6e                 cmov.ne	r5, r6
  ed d0 22              ld16	r6, [r0+2]
  f4 8f                 lsr16.1	r7
@@ -5744,14 +5744,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x55
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x52
 <L0>:
  d6 f8                 adjsp	-0x8
  f0 39 06              stsp16	[sp+0x6], r1
  a0                    xor	r4, r4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f0 3a 04              stsp16	[sp+0x4], r2
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f2 17                 add	r2, r7
  f2 45                 sub	r2, r5
  f1 20                 mov	r4, r0
@@ -5762,17 +5762,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x8f
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x8f
 <L1>:
  f1 18                 mov	r3, r0
  f4 ab                 inc16	r3
  ed b0 24              ld16	r5, [r0+4]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5d                 cmov.ne	r3, r5
  f1 23                 mov	r4, r3
  13                    add	r4, r7
@@ -5783,16 +5783,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  ed 80 20              ld8u	r4, [r0+0]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x88
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x83
 <L2>:
  ee 50 22              st16	[r0+2], r2
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x8e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKw+0x89
  f1 22                 mov	r4, r2
  10                    add	r4, r4
  ee 80 20              st8	[r0+0], r4
@@ -5835,14 +5835,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x50
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x4e
 <L0>:
  d6 f8                 adjsp	-0x8
  f4 59                 stsp16	[sp+0x6], r5
  a5                    xor	r5, r5
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 52                 stsp16	[sp+0x4], r6
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  1b                    add	r6, r7
  f2 58                 sub	r6, r0
  f1 21                 mov	r4, r1
@@ -5853,12 +5853,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x8a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x87
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x8a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x87
 <L1>:
  f1 11                 mov	r2, r1
  f4 aa                 inc16	r2
@@ -5872,16 +5872,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  1e                    add	r7, r6
  ed a2 20              ld8u	r5, [r1+0]
  f9 ac                 and	r5, r3
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x7f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x7c
 <L2>:
  ee f2 22              st16	[r1+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x84
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendEPKwj+0x81
  07                    mov	r5, r7
  15                    add	r5, r5
  ee a2 20              st8	[r1+0], r5
@@ -5904,14 +5904,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f1 0c                 mov	r1, r4
  c4 fc ff              ldi16	r4, 0xfffc
  21                    sub	r4, r5
  f0 37 23              ldsp16	r7, [sp+0x23]
  f4 63                 stsp16	[sp+0x8], r7
  f0 37 21              ldsp16	r7, [sp+0x21]
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f0 37 1f              ldsp16	r7, [sp+0x1f]
  f4 6b                 stsp16	[sp+0xa], r7
  f0 37 1d              ldsp16	r7, [sp+0x1d]
@@ -5920,7 +5920,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0x106
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0xfe
 <L0>:
  ed 02 20              ld8u	r0, [r1+0]
  c0 01                 ldi8	r4, 0x1
@@ -5938,7 +5938,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0x5c
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0x5a
 <L1>:
  19                    add	r6, r5
  10                    add	r4, r4
@@ -5961,7 +5961,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f4 a8                 inc16	r0
  ed b2 24              ld16	r5, [r1+4]
  f4 5a                 stsp16	[sp+0x6], r6
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  f4 71                 stsp16	[sp+0xc], r5
  fb 45                 cmov.ne	r0, r5
  f4 13                 ldsp16	r7, [sp+0x4]
@@ -5969,13 +5969,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0x88
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0x85
 <L2>:
  f1 24                 mov	r5, r0
  0b                    mov	r6, r7
  d7 12                 sys	memmove
  f0 39 10              stsp16	[sp+0x10], r1
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
  f0 3a 0e              stsp16	[sp+0xe], r2
  f1 0a                 mov	r1, r2
@@ -5984,7 +5984,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0xa5
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0xa1
 <L3>:
  f1 21                 mov	r4, r1
  f4 21                 ldsp16	r5, [sp+0x8]
@@ -5992,7 +5992,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 2a                 mov	r6, r2
  1b                    add	r6, r7
  03                    mov	r4, r7
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  f1 17                 mov	r2, r7
  f2 46                 sub	r2, r6
  3e                    cmp	r7, r6
@@ -6000,18 +6000,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0xc8
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0xc2
 <L4>:
  f2 07                 add	r0, r7
  f4 2a                 ldsp16	r6, [sp+0xa]
  f2 06                 add	r0, r6
  f1 21                 mov	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  11                    add	r4, r5
  f1 24                 mov	r5, r0
  f1 2a                 mov	r6, r2
  d7 12                 sys	memmove
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  13                    add	r4, r7
  f2 22                 add	r4, r2
  f1 14                 mov	r2, r4
@@ -6021,12 +6021,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  aa                    xor	r6, r6
  56                    st8	[r5], r6
  f4 19                 ldsp16	r5, [sp+0x6]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f0 30 10              ldsp16	r0, [sp+0x10]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0xf2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEjjjjjjPKw+0xea
 <L5>:
  ed 90 20              ld16	r4, [r0+0]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -6060,7 +6060,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 fc                 adjsp	-0x4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f5 37                 ld8u	r3, [r5]
  c0 01                 ldi8	r4, 0x1
  f1 03                 mov	r0, r3
@@ -6069,18 +6069,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f4 8b                 lsr16.1	r3
  f4 a0                 tst8	r0
  fb 59                 cmov.ne	r3, r1
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f5 1e                 cmp	r3, r6
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xd0
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xc5
 <L0>:
  ed 3a 24              ld16	r1, [r5+4]
  f4 ad                 inc16	r5
  f4 a0                 tst8	r0
  fb 69                 cmov.ne	r5, r1
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 40                 ld16	r0, [r4]
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 40                 and	r2, r0
@@ -6091,12 +6091,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 29                 mov	r6, r1
  f4 b2                 dec16	r2
  f0 01 04              ldi8	r1, 0x4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 4a                 cmov.ne	r1, r2
  ed 98 22              ld16	r4, [r4+2]
  f4 88                 lsr16.1	r0
  fb 44                 cmov.ne	r0, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  14                    add	r5, r4
  f2 4c                 sub	r3, r4
  f5 1f                 cmp	r3, r7
@@ -6107,12 +6107,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0x85
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0x7f
 <L1>:
  d6 f8                 adjsp	-0x8
  f4 59                 stsp16	[sp+0x6], r5
  a0                    xor	r4, r4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f4 53                 stsp16	[sp+0x4], r7
  f0 38 00              stsp16	[sp+0x0], r0
  f2 2c                 add	r7, r0
@@ -6127,18 +6127,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xc7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xbd
  f6 2f                 tst16	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xc7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xbd
 <L2>:
  f0 32 02              ldsp16	r2, [sp+0x2]
  f1 0a                 mov	r1, r2
  f4 a9                 inc16	r1
  ed 94 24              ld16	r4, [r2+4]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 4c                 cmov.ne	r1, r4
  f1 21                 mov	r4, r1
  f2 20                 add	r4, r0
@@ -6148,25 +6148,25 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  ed 84 20              ld8u	r4, [r2+0]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xb2
 <L3>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  ee 18 22              st16	[r4+2], r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xc1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6appendERKS5_jj+0xb7
  f1 24                 mov	r5, r0
  15                    add	r5, r5
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  51                    st8	[r4], r5
  f2 08                 add	r1, r0
  a0                    xor	r4, r4
  ee 82 20              st8	[r1+0], r4
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -6191,11 +6191,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  c2 01                 ldi8	r6, 0x1
  f1 20                 mov	r4, r0
  82                    and	r4, r6
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0x45
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0x43
 <L0>:
  ed 92 20              ld16	r4, [r1+0]
  f0 06 fe ff           ldi16	r2, 0xfffe
@@ -6208,9 +6208,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xaf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xa8
 <L1>:
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f9 88                 and	r4, r2
  f4 b4                 dec16	r4
  c6 fc 7f              ldi16	r6, 0x7ffc
@@ -6218,18 +6218,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0x56
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0x53
 <L2>:
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0x6a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0x67
  f0 0c 08              cmpi.s8	r0, 0x8
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xbf
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xb8
 <L3>:
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  c3 05                 ldi8	r7, 0x5
  c0 04                 ldi8	r4, 0x4
  f1 04                 mov	r0, r4
@@ -6253,9 +6253,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 29                 mov	r6, r1
  f4 ae                 inc16	r6
  ed 92 24              ld16	r4, [r1+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  06                    mov	r5, r6
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  fb 6c                 cmov.ne	r5, r4
  f1 23                 mov	r4, r3
  f1 28                 mov	r6, r0
@@ -6263,12 +6263,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xa1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0x9b
 <L4>:
  ed d2 20              ld16	r6, [r1+0]
  c5 fe ff              ldi16	r5, 0xfffe
  86                    and	r5, r6
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -6276,10 +6276,10 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  ee 72 24              st16	[r1+4], r3
  f9 5d                 or	r2, r7
  ee 52 20              st16	[r1+0], r2
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xb4
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xad
  ed 72 24              ld16	r3, [r1+4]
  f1 06                 mov	r0, r6
  f1 20                 mov	r4, r0
@@ -6287,7 +6287,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  ee 92 22              st16	[r1+2], r4
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xca
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9push_backEw+0xc3
  f1 20                 mov	r4, r0
  c8 02                 addi.s8	r4, 0x2
  f0 6d 83              st8	[r1+], r4
@@ -6338,28 +6338,28 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 fc                 adjsp	-0x4
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f5 32                 ld8u	r2, [r4]
  f0 00 01              ldi8	r0, 0x1
  f1 2e                 mov	r7, r2
  f9 e0                 and	r7, r0
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  ed 38 22              ld16	r1, [r4+2]
  f4 8a                 lsr16.1	r2
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 51                 cmov.ne	r2, r1
  f5 15                 cmp	r2, r5
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xe2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xd6
 <L0>:
  f5 43                 ld16	r3, [r4]
  f0 04 fe ff           ldi16	r0, 0xfffe
  f9 0c                 and	r0, r3
  f4 b0                 dec16	r0
  f0 01 04              ldi8	r1, 0x4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 48                 cmov.ne	r1, r0
  f1 2d                 mov	r7, r1
  f2 5e                 sub	r7, r2
@@ -6368,13 +6368,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0x66
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0x60
 <L1>:
  d6 f8                 adjsp	-0x8
  f4 5a                 stsp16	[sp+0x6], r6
  aa                    xor	r6, r6
- f4 4a                 stsp16	[sp+0x2], r6
- f4 41                 stsp16	[sp+0x0], r5
+ 7a                    stsp16	[sp+0x2], r6
+ 55                    stsp16	[sp+0x0], r5
  f0 38 04              stsp16	[sp+0x4], r0
  f2 02                 add	r0, r2
  f2 31                 sub	r0, r1
@@ -6388,12 +6388,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xd9
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xce
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xd9
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xce
 <L2>:
  c3 01                 ldi8	r7, 0x1
  f9 7c                 and	r3, r7
@@ -6409,7 +6409,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xae
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xa7
 <L3>:
  f1 2e                 mov	r7, r2
  2d                    sub	r7, r5
@@ -6424,7 +6424,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f2 26                 add	r5, r2
  f5 05                 cmp	r0, r5
  07                    mov	r5, r7
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  fc 2e                 cmov.ult	r5, r6
  f5 03                 cmp	r0, r3
  0b                    mov	r6, r7
@@ -6436,28 +6436,28 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 28                 mov	r6, r0
  d7 12                 sys	memmove
  f2 10                 add	r2, r0
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  44                    ld8u	r5, [r4]
  c2 01                 ldi8	r6, 0x1
  86                    and	r5, r6
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xce
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xc4
 <L4>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  ee 58 22              st16	[r4+2], r2
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xd4
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjPKwj+0xc9
  f1 26                 mov	r5, r2
  15                    add	r5, r5
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  51                    st8	[r4], r5
  f2 0a                 add	r1, r2
  ee e2 20              st8	[r1+0], r7
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -6493,13 +6493,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x166
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x15e
 <L0>:
  f6 29                 tst16	r1
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x15e
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x156
 <L1>:
  63                    ld16	r4, [r7]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -6521,7 +6521,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x100
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0xf9
 <L2>:
  f4 52                 stsp16	[sp+0x4], r6
  f0 07 fc ff           ldi16	r3, 0xfffc
@@ -6531,12 +6531,12 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x16a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x162
 <L3>:
  f0 03 01              ldi8	r3, 0x1
  f4 18                 ldsp16	r4, [sp+0x6]
  f9 8c                 and	r4, r3
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  c2 04                 ldi8	r6, 0x4
  fb 77                 cmov.ne	r6, r7
  c4 fc 7f              ldi16	r4, 0x7ffc
@@ -6544,7 +6544,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x8c
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x8b
 <L4>:
  1a                    add	r6, r6
  f4 28                 ldsp16	r4, [sp+0xa]
@@ -6569,15 +6569,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 1e                 mov	r3, r6
  f4 ab                 inc16	r3
  ed bc 24              ld16	r5, [r6+4]
- f4 48                 stsp16	[sp+0x2], r4
- f4 a4                 tst8	r4
- f4 41                 stsp16	[sp+0x0], r5
+ 70                    stsp16	[sp+0x2], r4
+ 80                    tst8	r4
+ 55                    stsp16	[sp+0x0], r5
  fb 5d                 cmov.ne	r3, r5
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0xb7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0xb3
 <L5>:
  03                    mov	r4, r7
  f1 27                 mov	r5, r3
@@ -6589,7 +6589,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0xd1
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0xcd
 <L6>:
  f2 5a                 sub	r6, r2
  f2 1a                 add	r3, r2
@@ -6598,18 +6598,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f2 21                 add	r4, r1
  f1 27                 mov	r5, r3
  d7 12                 sys	memmove
- f4 08                 ldsp16	r4, [sp+0x2]
- f4 a4                 tst8	r4
+ 30                    ldsp16	r4, [sp+0x2]
+ 80                    tst8	r4
  f4 33                 ldsp16	r7, [sp+0xc]
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0xea
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0xe3
 <L7>:
  63                    ld16	r4, [r7]
  c5 fe ff              ldi16	r5, 0xfffe
  84                    and	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -6624,7 +6624,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  7e                    st16	[r7], r6
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x137
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x130
  c0 01                 ldi8	r4, 0x1
  f0 33 06              ldsp16	r3, [sp+0x6]
  f9 70                 and	r3, r4
@@ -6638,13 +6638,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x124
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x11d
 <L8>:
  f0 03 01              ldi8	r3, 0x1
  f4 29                 ldsp16	r5, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x137
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x130
  f2 5a                 sub	r6, r2
  f4 58                 stsp16	[sp+0x6], r4
  04                    mov	r5, r4
@@ -6662,20 +6662,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x139
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x132
 <L9>:
  4b                    ld8u	r6, [r7]
  f9 cc                 and	r6, r3
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x158
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x150
 <L10>:
  ee be 22              st16	[r7+2], r5
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x15b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertEjjw+0x153
  09                    mov	r6, r5
  1a                    add	r6, r6
  5e                    st8	[r7], r6
@@ -6747,7 +6747,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 05                 mov	r0, r5
  f5 33                 ld8u	r3, [r4]
  c1 01                 ldi8	r5, 0x1
@@ -6755,7 +6755,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  8d                    and	r7, r5
  f4 8b                 lsr16.1	r3
  ed b8 22              ld16	r5, [r4+2]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  fb 5d                 cmov.ne	r3, r5
  64                    ld16	r5, [r4]
  f0 05 fe ff           ldi16	r1, 0xfffe
@@ -6767,7 +6767,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f4 58                 stsp16	[sp+0x6], r4
  ed 98 24              ld16	r4, [r4+4]
  f0 02 04              ldi8	r2, 0x4
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  f1 2e                 mov	r7, r2
  fb 7e                 cmov.ne	r7, r6
  f1 11                 mov	r2, r1
@@ -6779,17 +6779,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f5 2f                 cmp	r7, r3
  f1 2f                 mov	r7, r3
  f4 af                 inc16	r7
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f0 38 08              stsp16	[sp+0x8], r0
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xfc
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xf5
 <L0>:
  f0 39 04              stsp16	[sp+0x4], r1
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  c3 04                 ldi8	r7, 0x4
  fb 7e                 cmov.ne	r7, r6
  c5 fc 7f              ldi16	r5, 0x7ffc
@@ -6798,10 +6798,10 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x7d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x77
 <L1>:
  1f                    add	r7, r7
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  3d                    cmp	r7, r5
  fc 3d                 cmov.ult	r7, r5
  83                    and	r4, r7
@@ -6829,7 +6829,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xad
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xa7
 <L2>:
  f1 22                 mov	r4, r2
  f1 25                 mov	r5, r1
@@ -6840,7 +6840,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xc9
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xc3
 <L3>:
  f2 4e                 sub	r3, r6
  f2 0e                 add	r1, r6
@@ -6858,7 +6858,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xe6
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0xe0
 <L4>:
  ed d0 20              ld16	r6, [r0+0]
  c5 fe ff              ldi16	r5, 0xfffe
@@ -6874,14 +6874,14 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f4 28                 ldsp16	r4, [sp+0xa]
  93                    or	r4, r7
  ee 90 20              st16	[r0+0], r4
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  ee f0 22              st16	[r0+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x12f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x127
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f1 11                 mov	r2, r1
  f4 10                 ldsp16	r4, [sp+0x4]
  fb 54                 cmov.ne	r2, r4
@@ -6890,13 +6890,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x11b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x113
 <L5>:
  f0 30 06              ldsp16	r0, [sp+0x6]
  f0 03 01              ldi8	r3, 0x1
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x12f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x127
  f2 4e                 sub	r3, r6
  f1 26                 mov	r5, r2
  16                    add	r5, r6
@@ -6909,27 +6909,27 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f0 03 01              ldi8	r3, 0x1
  f1 22                 mov	r4, r2
  12                    add	r4, r6
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  51                    st8	[r4], r5
  f2 17                 add	r2, r7
  a0                    xor	r4, r4
  ee 84 20              st8	[r2+0], r4
  ed 80 20              ld8u	r4, [r0+0]
  f9 8c                 and	r4, r3
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x14f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x145
 <L6>:
  ee f0 22              st16	[r0+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x153
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6insertENS_11__wrap_iterIPKwEEw+0x149
  1f                    add	r7, r7
  ee e0 20              st8	[r0+0], r7
  ed b0 24              ld16	r5, [r0+4]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f2 29                 add	r6, r1
  02                    mov	r4, r6
@@ -6957,7 +6957,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	wcslen
  d6 fe                 adjsp	-0x2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 23                 mov	r4, r3
  f1 26                 mov	r5, r2
  f1 29                 mov	r6, r1
@@ -6998,7 +6998,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x178
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x170
 <L0>:
  64                    ld16	r5, [r4]
  c6 fe ff              ldi16	r6, 0xfffe
@@ -7040,32 +7040,32 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d6 08                 adjsp	0x8
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x16f
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x167
  c2 01                 ldi8	r6, 0x1
  86                    and	r5, r6
  f4 22                 ldsp16	r6, [sp+0x8]
  f1 16                 mov	r2, r6
  f4 aa                 inc16	r2
  ed dc 24              ld16	r6, [r6+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 56                 cmov.ne	r2, r6
  f5 08                 cmp	r1, r0
  f1 19                 mov	r3, r1
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x96
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x95
 <L2>:
  f1 03                 mov	r0, r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x13d
- f4 0a                 ldsp16	r6, [sp+0x2]
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x136
+ 3a                    ldsp16	r6, [sp+0x2]
  38                    cmp	r6, r4
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x13d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x136
 <L3>:
  f2 50                 sub	r4, r0
  f1 2a                 mov	r6, r2
@@ -7073,17 +7073,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  19                    add	r6, r5
  f5 18                 cmp	r3, r0
  f1 0c                 mov	r1, r4
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0xdb
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0xd6
 <L4>:
  02                    mov	r4, r6
  f4 11                 ldsp16	r5, [sp+0x4]
  f1 2b                 mov	r6, r3
  d7 12                 sys	memmove
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  08                    mov	r6, r4
  f2 28                 add	r6, r0
  f2 23                 add	r4, r3
@@ -7096,15 +7096,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  40                    ld8u	r4, [r4]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x163
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x15b
 <L5>:
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x15a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x152
  f0 39 00              stsp16	[sp+0x0], r1
  f1 2a                 mov	r6, r2
  1b                    add	r6, r7
@@ -7113,9 +7113,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x129
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x123
 <L6>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  09                    mov	r6, r5
  f4 ae                 inc16	r6
  f0 31 04              ldsp16	r1, [sp+0x4]
@@ -7123,7 +7123,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x129
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x123
 <L7>:
  09                    mov	r6, r5
  f2 28                 add	r6, r0
@@ -7133,7 +7133,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x122
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x11c
 <L8>:
  01                    mov	r4, r5
  06                    mov	r5, r6
@@ -7149,7 +7149,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 0b                 mov	r1, r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x12d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x127
  f1 2b                 mov	r6, r3
  f2 58                 sub	r6, r0
  12                    add	r4, r6
@@ -7162,7 +7162,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  04                    mov	r5, r4
  f2 24                 add	r5, r0
  f2 21                 add	r4, r1
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  d7 12                 sys	memmove
  f1 19                 mov	r3, r1
  f4 12                 ldsp16	r6, [sp+0x4]
@@ -7177,17 +7177,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  40                    ld8u	r4, [r4]
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x163
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x15b
 <L9>:
  f4 20                 ldsp16	r4, [sp+0x8]
  ee 78 22              st16	[r4+2], r3
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x169
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjPKwj+0x161
  f1 27                 mov	r5, r3
  15                    add	r5, r5
  f4 20                 ldsp16	r4, [sp+0x8]
@@ -7215,7 +7215,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 f8                 adjsp	-0x8
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f4 52                 stsp16	[sp+0x4], r6
  f1 15                 mov	r2, r5
  4c                    ld8u	r7, [r4]
@@ -7232,7 +7232,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xf3
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xee
 <L0>:
  60                    ld16	r4, [r4]
  c6 fe ff              ldi16	r6, 0xfffe
@@ -7247,15 +7247,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f5 08                 cmp	r1, r0
  fc 01                 cmov.ult	r0, r1
  f1 28                 mov	r6, r0
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  2b                    sub	r6, r7
  19                    add	r6, r5
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  3b                    cmp	r6, r7
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0x79
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0x76
 <L1>:
  d6 fa                 adjsp	-0x6
  f0 3a 00              stsp16	[sp+0x0], r2
@@ -7278,27 +7278,27 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  ed b8 24              ld16	r5, [r4+4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xb7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xb3
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
  f4 1a                 ldsp16	r6, [sp+0x6]
  06                    mov	r5, r6
  f4 ad                 inc16	r5
  ed dc 24              ld16	r6, [r6+4]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 6e                 cmov.ne	r5, r6
  f4 10                 ldsp16	r4, [sp+0x4]
  f5 21                 cmp	r4, r1
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xac
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xa8
 <L2>:
  f5 2c                 cmp	r7, r0
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xac
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xa8
 <L3>:
  01                    mov	r4, r5
  f2 22                 add	r4, r2
@@ -7316,7 +7316,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xc7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xc3
 <L4>:
  f2 15                 add	r2, r5
  0b                    mov	r6, r7
@@ -7326,7 +7326,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xba
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xb6
 <L5>:
  f2 5c                 sub	r7, r0
  f2 2d                 add	r7, r1
@@ -7334,17 +7334,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  40                    ld8u	r4, [r4]
  c2 01                 ldi8	r6, 0x1
  82                    and	r4, r6
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xe2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xdd
 <L6>:
  f4 18                 ldsp16	r4, [sp+0x6]
  ee f8 22              st16	[r4+2], r7
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xe7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjjw+0xe2
  0b                    mov	r6, r7
  1a                    add	r6, r6
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -7372,7 +7372,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  b1                    push16	r1
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f5 3c                 ld8u	r0, [r7]
  f0 02 01              ldi8	r2, 0x1
  f9 40                 and	r2, r0
@@ -7386,7 +7386,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjRKS5_jj+0x4b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjRKS5_jj+0x49
 <L0>:
  ed de 24              ld16	r6, [r7+4]
  f4 af                 inc16	r7
@@ -7398,7 +7398,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d6 fe                 adjsp	-0x2
  f0 3b 00              stsp16	[sp+0x0], r3
  f2 2d                 add	r7, r1
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7replaceEjjRKS5_jj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::replace(unsigned int, unsigned int, wchar_t const*, unsigned int)
@@ -7475,7 +7475,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj+0xa2
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj+0x9c
 <L0>:
  ed a2 20              ld8u	r5, [r1+0]
  c0 01                 ldi8	r4, 0x1
@@ -7487,13 +7487,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f9 c8                 and	r6, r2
  f4 b6                 dec16	r6
  c3 04                 ldi8	r7, 0x4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 7e                 cmov.ne	r7, r6
  f5 2c                 cmp	r7, r0
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj+0x9b
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj+0x95
 <L1>:
  04                    mov	r5, r4
  f4 8d                 lsr16.1	r5
@@ -7502,7 +7502,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f9 74                 and	r3, r5
  82                    and	r4, r6
  ed b2 22              ld16	r5, [r1+2]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5d                 cmov.ne	r3, r5
  f9 08                 and	r0, r2
  f0 08 02              addi.s8	r0, 0x2
@@ -7521,11 +7521,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f4 ad                 inc16	r5
  ed 92 24              ld16	r4, [r1+4]
  f4 a2                 tst8	r2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  fb 6c                 cmov.ne	r5, r4
  f1 2b                 mov	r6, r3
  f4 ae                 inc16	r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  03                    mov	r4, r7
  d7 12                 sys	memmove
  c0 01                 ldi8	r4, 0x1
@@ -7534,16 +7534,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj+0x90
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj+0x8b
 <L2>:
  ed b2 20              ld16	r5, [r1+0]
  c4 fe ff              ldi16	r4, 0xfffe
  84                    and	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7reserveEj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  ee 92 24              st16	[r1+4], r4
  ee 72 22              st16	[r1+2], r3
  ee 12 20              st16	[r1+0], r0
@@ -7581,17 +7581,17 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  89                    and	r6, r5
  ed 58 22              ld16	r2, [r4+2]
  f4 8d                 lsr16.1	r5
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 6a                 cmov.ne	r5, r2
  37                    cmp	r5, r7
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4copyEPwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4copyEPwjj+0x37
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4copyEPwjj+0x35
 <L0>:
  ed 58 24              ld16	r2, [r4+4]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 62                 cmov.ne	r4, r2
  27                    sub	r5, r7
  f5 25                 cmp	r5, r1
@@ -7664,14 +7664,14 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d6 fc                 adjsp	-0x4
  f1 07                 mov	r0, r7
  f1 0e                 mov	r1, r6
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  48                    ld8u	r6, [r4]
  c1 01                 ldi8	r5, 0x1
  86                    and	r5, r6
  f1 1c                 mov	r3, r4
  f4 ab                 inc16	r3
  ed f8 24              ld16	r7, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 5f                 cmov.ne	r3, r7
  ed 98 22              ld16	r4, [r4+2]
  f4 8e                 lsr16.1	r6
@@ -7680,17 +7680,17 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x32
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x30
 <L0>:
  f0 06 ff ff           ldi16	r2, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x9c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x96
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x9a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x94
 <L1>:
  f1 13                 mov	r2, r3
  f2 16                 add	r2, r6
@@ -7700,10 +7700,10 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x8b
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x86
 <L2>:
  f2 0b                 add	r1, r3
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  40                    ld8u	r4, [r4]
  f1 11                 mov	r2, r1
  f1 0c                 mov	r1, r4
@@ -7719,9 +7719,9 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x88
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x83
 <L3>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  f1 28                 mov	r6, r0
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
 		R_AVM_RELAX	*ABS*
@@ -7730,26 +7730,26 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x8b
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x86
 <L4>:
  f4 aa                 inc16	r2
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f2 5a                 sub	r6, r2
  f5 28                 cmp	r6, r0
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x54
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x51
 <L5>:
  f0 32 00              ldsp16	r2, [sp+0x0]
  c4 ff ff              ldi16	r4, 0xffff
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f5 15                 cmp	r2, r5
  f2 43                 sub	r2, r3
  fb 14                 cmov.eq	r2, r4
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x9c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE4findEPKwjj+0x96
  f1 11                 mov	r2, r1
  f1 22                 mov	r4, r2
  d6 04                 adjsp	0x4
@@ -7984,18 +7984,18 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x72
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x70
 <L0>:
  39                    cmp	r6, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x72
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x70
 <L1>:
  14                    add	r5, r4
  18                    add	r6, r4
  f0 3b 02              stsp16	[sp+0x2], r3
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f5 38                 ld8u	r0, [r6]
  f1 17                 mov	r2, r7
  ed 26 20              ld8u	r1, [r3+0]
@@ -8003,7 +8003,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x67
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x65
 <L2>:
  f4 ab                 inc16	r3
  f4 b2                 dec16	r2
@@ -8011,21 +8011,21 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x3c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x3b
 <L3>:
  f4 ae                 inc16	r6
  39                    cmp	r6, r5
  f0 33 02              ldsp16	r3, [sp+0x2]
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x38
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x37
 <L4>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x69
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE13find_first_ofEPKwjj+0x67
  f1 06                 mov	r0, r6
  c6 ff ff              ldi16	r6, 0xffff
  f5 05                 cmp	r0, r5
@@ -8055,18 +8055,18 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  f1 1c                 mov	r3, r4
  f4 ab                 inc16	r3
  ed f8 24              ld16	r7, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 5f                 cmov.ne	r3, r7
  c7 ff ff              ldi16	r7, 0xffff
  f6 29                 tst16	r1
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x62
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x60
 <L0>:
  f4 88                 lsr16.1	r0
  ed 98 22              ld16	r4, [r4+2]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 44                 cmov.ne	r0, r4
  f5 28                 cmp	r6, r0
  f4 ae                 inc16	r6
@@ -8075,7 +8075,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x62
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x60
 <L1>:
  f2 03                 add	r0, r3
  f4 b0                 dec16	r0
@@ -8089,22 +8089,22 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x68
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x66
 <L2>:
  f5 03                 cmp	r0, r3
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x3d
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x3b
 <L3>:
  f0 04 ff ff           ldi16	r0, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x6a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x68
  f1 07                 mov	r0, r7
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x6a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE12find_last_ofEPKwjj+0x68
  f2 33                 sub	r0, r3
  f1 20                 mov	r4, r0
  b8                    pop16	r0
@@ -8122,7 +8122,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  b1                    push16	r1
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  f1 06                 mov	r0, r6
  f1 15                 mov	r2, r5
  f1 1c                 mov	r3, r4
@@ -8131,23 +8131,23 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  f9 c4                 and	r6, r1
  ed b6 22              ld16	r5, [r3+2]
  f4 89                 lsr16.1	r1
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 4d                 cmov.ne	r1, r5
  c4 ff ff              ldi16	r4, 0xffff
  f5 01                 cmp	r0, r1
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x5c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x58
 <L0>:
  ed b6 24              ld16	r5, [r3+4]
  f4 ab                 inc16	r3
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 5d                 cmov.ne	r3, r5
  f2 18                 add	r3, r0
  ed a6 20              ld8u	r5, [r3+0]
  f1 22                 mov	r4, r2
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	wmemchr
@@ -8155,7 +8155,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x5a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x56
 <L1>:
  f4 ab                 inc16	r3
  f4 a8                 inc16	r0
@@ -8163,12 +8163,12 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x34
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x31
 <L2>:
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x5c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17find_first_not_ofEPKwjj+0x58
  f1 20                 mov	r4, r0
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -8193,7 +8193,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  f1 1c                 mov	r3, r4
  f4 ab                 inc16	r3
  ed f8 24              ld16	r7, [r4+4]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 5f                 cmov.ne	r3, r7
  ed 98 22              ld16	r4, [r4+2]
  f4 88                 lsr16.1	r0
@@ -8206,7 +8206,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x58
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x57
 <L0>:
  f2 03                 add	r0, r3
  f4 b0                 dec16	r0
@@ -8220,22 +8220,22 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x5e
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x5d
 <L1>:
  f5 03                 cmp	r0, r3
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x33
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x32
 <L2>:
  f0 04 ff ff           ldi16	r0, 0xffff
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x60
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x5f
  f1 04                 mov	r0, r4
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x60
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE16find_last_not_ofEPKwjj+0x5f
  f2 33                 sub	r0, r3
  f1 20                 mov	r4, r0
  b8                    pop16	r0
@@ -8254,17 +8254,17 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  8b                    and	r6, r7
  ed 18 22              ld16	r0, [r4+2]
  f4 8f                 lsr16.1	r7
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 78                 cmov.ne	r7, r0
  37                    cmp	r5, r7
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj+0x21
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj+0x1f
 <L0>:
  ed f8 24              ld16	r7, [r4+4]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 67                 cmov.ne	r4, r7
  11                    add	r4, r5
  b8                    pop16	r0
@@ -8283,17 +8283,17 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  8b                    and	r6, r7
  ed 18 22              ld16	r0, [r4+2]
  f4 8f                 lsr16.1	r7
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 78                 cmov.ne	r7, r0
  37                    cmp	r5, r7
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj+0x21
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE2atEj+0x1f
 <L0>:
  ed f8 24              ld16	r7, [r4+4]
  f4 ac                 inc16	r4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 67                 cmov.ne	r4, r7
  11                    add	r4, r5
  b8                    pop16	r0
@@ -8322,13 +8322,13 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  f9 a8                 and	r5, r2
  ed d8 22              ld16	r6, [r4+2]
  f4 8a                 lsr16.1	r2
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 56                 cmov.ne	r2, r6
  f0 0c ff              cmpi.s8	r0, -0x1
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw+0x5a
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw+0x58
 <L0>:
  f5 02                 cmp	r0, r2
  f1 2a                 mov	r6, r2
@@ -8337,11 +8337,11 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw+0x4d
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw+0x4b
 <L1>:
  ed f8 24              ld16	r7, [r4+4]
  f4 ac                 inc16	r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 67                 cmov.ne	r4, r7
  f1 25                 mov	r5, r1
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw
@@ -8351,7 +8351,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw+0x56
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEPKw+0x54
 <L2>:
  f5 10                 cmp	r2, r0
  f8 15                 cset.ult	r5
@@ -8451,7 +8451,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  f1 06                 mov	r0, r6
  f1 1d                 mov	r3, r5
  f1 14                 mov	r2, r4
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  03                    mov	r4, r7
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw
 		R_AVM_RELAX	*ABS*
@@ -8462,19 +8462,19 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  86                    and	r5, r6
  ed f4 22              ld16	r7, [r2+2]
  f4 8e                 lsr16.1	r6
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 77                 cmov.ne	r6, r7
  f0 0d ff              cmpi.s8	r1, -0x1
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x74
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x70
 <L0>:
  f5 2b                 cmp	r6, r3
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x74
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x70
 <L1>:
  f2 5b                 sub	r6, r3
  f5 28                 cmp	r6, r0
@@ -8486,15 +8486,15 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x64
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x60
 <L2>:
  ed f4 24              ld16	r7, [r2+4]
  f4 aa                 inc16	r2
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 57                 cmov.ne	r2, r7
  f2 13                 add	r2, r3
  f1 22                 mov	r4, r2
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  e3 00 00 00           callf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	wmemcmp
@@ -8502,7 +8502,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x6d
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjPKw+0x69
 <L3>:
  f5 01                 cmp	r0, r1
  f8 15                 cset.ult	r5
@@ -8528,7 +8528,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  b1                    push16	r1
  b0                    push16	r0
  d6 fc                 adjsp	-0x4
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  4b                    ld8u	r6, [r7]
  f0 03 01              ldi8	r3, 0x1
  f1 06                 mov	r0, r6
@@ -8549,18 +8549,18 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  fb 51                 cmov.ne	r2, r1
  f0 33 11              ldsp16	r3, [sp+0x11]
  f0 31 0f              ldsp16	r1, [sp+0xf]
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f5 15                 cmp	r2, r5
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x9c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x99
 <L0>:
  ed b8 24              ld16	r5, [r4+4]
  f4 ac                 inc16	r4
  f4 a0                 tst8	r0
  fb 65                 cmov.ne	r4, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f2 45                 sub	r2, r5
  f0 30 02              ldsp16	r0, [sp+0x2]
  f5 10                 cmp	r2, r0
@@ -8569,7 +8569,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x9c
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x99
 <L1>:
  f2 59                 sub	r6, r1
  f5 2b                 cmp	r6, r3
@@ -8581,7 +8581,7 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x80
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x7d
 <L2>:
  11                    add	r4, r5
  f2 0f                 add	r1, r7
@@ -8593,18 +8593,18 @@ Disassembly of section .text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x95
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x92
 <L3>:
  f5 03                 cmp	r0, r3
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x8d
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x8a
 <L4>:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	_ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x95
+		R_AVM_FAR24	.text._ZNKSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE7compareEjjRKS5_jj+0x92
  c4 ff ff              ldi16	r4, 0xffff
  c1 01                 ldi8	r5, 0x1
  fc 2c                 cmov.ult	r5, r4
@@ -8628,11 +8628,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c3 01                 ldi8	r7, 0x1
  8e                    and	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_+0x16
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_+0x15
 <L0>:
  ed da 22              ld16	r6, [r5+2]
  ed ba 24              ld16	r5, [r5+4]
@@ -8702,11 +8702,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_ALIGN	*ABS*+0x81
  c3 01                 ldi8	r7, 0x1
  8e                    and	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_RKS4_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_RKS4_+0x16
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEC2ERKS5_RKS4_+0x15
 <L0>:
  ed da 22              ld16	r6, [r5+2]
  ed ba 24              ld16	r5, [r5+4]
@@ -8737,37 +8737,37 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x2d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x2c
 <L0>:
  ed 80 20              ld8u	r4, [r0+0]
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x50
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x4e
 <L1>:
  ee f0 22              st16	[r0+2], r7
  ed 50 24              ld16	r2, [r0+4]
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x57
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x55
  cf fd                 cmpi.s8	r7, -0x3
  d2 04                 brult8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x73
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x71
 <L2>:
  ed 80 20              ld8u	r4, [r0+0]
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
  f1 20                 mov	r4, r0
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x66
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x64
 <L3>:
  f1 25                 mov	r5, r1
  0b                    mov	r6, r7
@@ -8776,7 +8776,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
 		R_AVM_FAR24	void std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::__assign_c_str<false>(wchar_t const*, unsigned int)
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x6d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x6b
  03                    mov	r4, r7
  10                    add	r4, r4
  f1 10                 mov	r2, r0
@@ -8790,7 +8790,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  5c                    st8	[r7], r4
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x6d
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw+0x6b
  f1 25                 mov	r5, r1
  0b                    mov	r6, r7
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE6assignEPKw
@@ -8872,13 +8872,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  88                    and	r6, r4
  f4 b7                 dec16	r7
  c1 04                 ldi8	r5, 0x4
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 6f                 cmov.ne	r5, r7
  f5 24                 cmp	r5, r0
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xa5
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xa0
 <L0>:
  f0 3b 02              stsp16	[sp+0x2], r3
  f1 28                 mov	r6, r0
@@ -8889,7 +8889,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xe0
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xd9
 <L1>:
  f0 3a 04              stsp16	[sp+0x4], r2
  c4 fc 7f              ldi16	r4, 0x7ffc
@@ -8897,7 +8897,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0x5a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0x59
 <L2>:
  15                    add	r5, r5
  f5 24                 cmp	r5, r0
@@ -8914,9 +8914,9 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 1c                 mov	r3, r4
  f0 32 04              ldsp16	r2, [sp+0x4]
  ed b4 24              ld16	r5, [r2+4]
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  ed e4 20              ld8u	r7, [r2+0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  f1 28                 mov	r6, r0
  d7 0f                 sys	memcpy
  f1 27                 mov	r5, r3
@@ -8925,16 +8925,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  56                    st8	[r5], r6
  c1 01                 ldi8	r5, 0x1
  8d                    and	r7, r5
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0x94
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0x8f
 <L3>:
  ed 94 20              ld16	r4, [r2+0]
  c5 fe ff              ldi16	r5, 0xfffe
  84                    and	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -8946,11 +8946,11 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  ee 34 20              st16	[r2+0], r1
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xd7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xd0
  f1 2e                 mov	r7, r2
  f4 af                 inc16	r7
  ed b4 24              ld16	r5, [r2+4]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  fb 7d                 cmov.ne	r7, r5
  f1 0c                 mov	r1, r4
  03                    mov	r4, r7
@@ -8959,16 +8959,16 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d7 12                 sys	memmove
  ed a4 20              ld8u	r5, [r2+0]
  f9 a4                 and	r5, r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xcd
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xc6
 <L4>:
  ee 14 22              st16	[r2+2], r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xd3
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE17__assign_externalEPKwj+0xcc
  f1 24                 mov	r5, r0
  15                    add	r5, r5
  ee a4 20              st8	[r2+0], r5
@@ -8996,18 +8996,18 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x62
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x60
 <L0>:
  4c                    ld8u	r7, [r4]
  c2 01                 ldi8	r6, 0x1
  f1 06                 mov	r0, r6
  8e                    and	r7, r6
  49                    ld8u	r6, [r5]
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x3a
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x39
 <L1>:
  f9 18                 and	r0, r6
  f1 0d                 mov	r1, r5
@@ -9026,13 +9026,13 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x62
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x60
  f9 c0                 and	r6, r0
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x56
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x54
 <L2>:
  ed da 22              ld16	r6, [r5+2]
  ed ba 24              ld16	r5, [r5+4]
@@ -9043,7 +9043,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x62
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEaSERKS5_+0x60
  ed da 24              ld16	r6, [r5+4]
  ee d8 24              st16	[r4+4], r6
  f0 6a ca              ld32	q3, [r5]
@@ -9066,7 +9066,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  c4 fc ff              ldi16	r4, 0xfffc
  21                    sub	r4, r5
  f0 37 19              ldsp16	r7, [sp+0x19]
- f4 4b                 stsp16	[sp+0x2], r7
+ 7f                    stsp16	[sp+0x2], r7
  f0 37 17              ldsp16	r7, [sp+0x17]
  f4 53                 stsp16	[sp+0x4], r7
  f0 37 15              ldsp16	r7, [sp+0x15]
@@ -9075,7 +9075,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0xd5
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0xcf
 <L0>:
  ed 06 20              ld8u	r0, [r3+0]
  c0 01                 ldi8	r4, 0x1
@@ -9093,7 +9093,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0x57
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0x56
 <L1>:
  19                    add	r6, r5
  10                    add	r4, r4
@@ -9115,15 +9115,15 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f1 03                 mov	r0, r3
  f4 a8                 inc16	r0
  ed 96 24              ld16	r4, [r3+4]
- f4 a7                 tst8	r7
- f4 40                 stsp16	[sp+0x0], r4
+ 8f                    tst8	r7
+ 50                    stsp16	[sp+0x0], r4
  fb 44                 cmov.ne	r0, r4
  f4 20                 ldsp16	r4, [sp+0x8]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0x85
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0x82
 <L2>:
  f1 21                 mov	r4, r1
  f1 24                 mov	r5, r0
@@ -9139,7 +9139,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0xa7
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0xa3
 <L3>:
  29                    sub	r6, r5
  f2 04                 add	r0, r4
@@ -9147,20 +9147,20 @@ Disassembly of section .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9al
  f4 21                 ldsp16	r5, [sp+0x8]
  14                    add	r5, r4
  01                    mov	r4, r5
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  11                    add	r4, r5
  f1 24                 mov	r5, r0
  d7 12                 sys	memmove
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj
-		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0xbc
+		R_AVM_FAR24	.text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj+0xb6
 <L4>:
  ed d6 20              ld16	r6, [r3+0]
  c5 fe ff              ldi16	r5, 0xfffe
  86                    and	r5, r6
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEjjjjjj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator delete(void*, unsigned int)
@@ -9315,7 +9315,7 @@ Disassembly of section .text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEE
  87                    and	r5, r7
  ed 92 22              ld16	r4, [r1+2]
  f4 88                 lsr16.1	r0
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 44                 cmov.ne	r0, r4
  ed 92 24              ld16	r4, [r1+4]
  f1 18                 mov	r3, r0
@@ -9324,21 +9324,21 @@ Disassembly of section .text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEE
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_
-		R_AVM_FAR24	.text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_+0xaa
+		R_AVM_FAR24	.text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_+0xa4
 <L0>:
  f4 58                 stsp16	[sp+0x6], r4
  f0 0f 05              cmpi.s8	r3, 0x5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_
-		R_AVM_FAR24	.text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_+0x4a
+		R_AVM_FAR24	.text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_+0x49
 <L1>:
  f4 83                 lsl16.1	r3
  ee 64 20              st8	[r2+0], r3
  ed 94 24              ld16	r4, [r2+4]
  e2 00 00 00           jmpf	_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_+0x7e
+		R_AVM_FAR24	.text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_+0x79
  f0 3a 04              stsp16	[sp+0x4], r2
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
@@ -9347,23 +9347,23 @@ Disassembly of section .text._ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEE
  f0 0e 06              cmpi.s8	r2, 0x6
  fb 14                 cmov.eq	r2, r4
  f1 22                 mov	r4, r2
- f4 4a                 stsp16	[sp+0x2], r6
- f4 41                 stsp16	[sp+0x0], r5
+ 7a                    stsp16	[sp+0x2], r6
+ 55                    stsp16	[sp+0x0], r5
  e3 00 00 00           callf	_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
  c3 01                 ldi8	r7, 0x1
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  ee 7a 22              st16	[r5+2], r3
  f9 5d                 or	r2, r7
  ee 9a 24              st16	[r5+4], r4
  f5 56                 st16	[r5], r2
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f1 1a                 mov	r3, r2
  f0 32 04              ldsp16	r2, [sp+0x4]
  f4 a9                 inc16	r1
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f4 19                 ldsp16	r5, [sp+0x6]
  fb 4d                 cmov.ne	r1, r5
  f9 7c                 and	r3, r7
@@ -9423,7 +9423,7 @@ Disassembly of section .text._ZNSt3__120__throw_length_errorB11n240000ie23EPKc:
 		R_AVM_PROG_LO16	std::length_error::~length_error()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::length_error::~length_error()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::length_error
@@ -9474,7 +9474,7 @@ Disassembly of section .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc:
 		R_AVM_PROG_LO16	std::out_of_range::~out_of_range()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::out_of_range::~out_of_range()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::out_of_range
@@ -9600,20 +9600,20 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_trait
  f4 a2                 tst8	r2
  fb 5c                 cmov.ne	r3, r4
  f4 20                 ldsp16	r4, [sp+0x8]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x65
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f2 03                 add	r0, r3
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xd4
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xd2
 <L3>:
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -9622,14 +9622,14 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_trait
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xe8
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xe6
 <L4>:
  f4 38                 ldsp16	r4, [sp+0xe]
  f4 80                 lsl16.1	r0
  f0 28 0a              stsp8	[sp+0xa], r0
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x10c
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x10a
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -9648,7 +9648,7 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_trait
  f1 01                 mov	r0, r1
  f0 16 05              leasp	r6, 0x5
  f4 a2                 tst8	r2
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -9673,7 +9673,7 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_trait
  f3 68                 ldsp8u	r4, [sp+0xa]
  f9 84                 and	r4, r1
  f4 3a                 ldsp16	r6, [sp+0xe]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 56                 cmov.ne	r2, r6
  f1 22                 mov	r4, r2
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -9686,7 +9686,7 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_trait
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x159
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x155
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -9718,7 +9718,7 @@ Disassembly of section .text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_trait
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x8a
+		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x89
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  d2 04                 brult8	0x4 <L1>
@@ -9731,7 +9731,7 @@ Disassembly of section .text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_trait
  f0 17 03              leasp	r7, 0x3
  e2 00 00 00           jmpf	_ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5d
+		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5c
  f0 39 00              stsp16	[sp+0x0], r1
  f1 08                 mov	r1, r0
  f0 04 fe ff           ldi16	r0, 0xfffe
@@ -9750,7 +9750,7 @@ Disassembly of section .text._ZNSt3__14stolERKNS_12basic_stringIcNS_11char_trait
  f9 a1                 or	r5, r0
  f1 01                 mov	r0, r1
  f0 31 00              ldsp16	r1, [sp+0x0]
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 5b                 stsp16	[sp+0x6], r7
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x12
@@ -9801,7 +9801,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x17
@@ -9813,21 +9813,21 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xc5
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xc0
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x34
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x33
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5b
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5a
  f0 3a 0a              stsp16	[sp+0xa], r2
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
@@ -9853,12 +9853,12 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
  f2 1f                 add	r3, r7
  aa                    xor	r6, r6
  ee c6 20              st8	[r3+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -9879,21 +9879,21 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xc9
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xc4
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x10b
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x105
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xb5
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xb0
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -9927,27 +9927,27 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x136
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x12f
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x14f
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x148
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x174
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x16d
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -9964,13 +9964,13 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x13a
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x133
 <L7>:
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -9979,14 +9979,14 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1b3
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1ab
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1d8
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1d0
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -10030,7 +10030,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10079,7 +10079,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10092,7 +10092,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_trai
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x226
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x21d
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10112,7 +10112,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x1d
@@ -10124,21 +10124,21 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xcf
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xca
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x34
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x33
 <L1>:
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
  f0 17 07              leasp	r7, 0x7
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5b
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5a
  f0 3a 04              stsp16	[sp+0x4], r2
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
@@ -10164,12 +10164,12 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  f2 1f                 add	r3, r7
  aa                    xor	r6, r6
  ee c6 20              st8	[r3+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -10190,24 +10190,24 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xd3
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xce
 <L2>:
  f2 62                 mov32	q0, q2
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  31                    cmp	r4, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x115
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x10f
 <L3>:
  f2 67                 mov32	q1, q3
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xbd
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xb8
 <L4>:
  f4 12                 ldsp16	r6, [sp+0x4]
  22                    sub	r4, r6
@@ -10236,7 +10236,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x65
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10250,20 +10250,20 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x140
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x139
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x159
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x152
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x17e
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x177
  f0 1a 06              ldsp8u	r2, [sp+0x6]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -10273,7 +10273,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x55
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10286,7 +10286,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x144
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x13d
 <L7>:
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -10295,14 +10295,14 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1bd
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1b4
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1e2
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1d9
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -10321,7 +10321,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -10346,7 +10346,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10370,7 +10370,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -10395,7 +10395,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10408,7 +10408,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_trai
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x230
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x225
  f1 04                 mov	r0, r4
  f0 14 06              leasp	r4, 0x6
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10428,7 +10428,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x23
@@ -10440,21 +10440,21 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xcf
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xca
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x34
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x33
 <L1>:
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
  f0 17 07              leasp	r7, 0x7
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5b
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x5a
  f0 3a 04              stsp16	[sp+0x4], r2
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
@@ -10480,12 +10480,12 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  f2 1f                 add	r3, r7
  aa                    xor	r6, r6
  ee c6 20              st8	[r3+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -10506,24 +10506,24 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xd3
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xce
 <L2>:
  f2 62                 mov32	q0, q2
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  31                    cmp	r4, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x115
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x10f
 <L3>:
  f2 67                 mov32	q1, q3
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xbd
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0xb8
 <L4>:
  f4 12                 ldsp16	r6, [sp+0x4]
  22                    sub	r4, r6
@@ -10552,7 +10552,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x65
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10566,20 +10566,20 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x140
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x139
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x159
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x152
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x17e
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x177
  f0 1a 06              ldsp8u	r2, [sp+0x6]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -10589,7 +10589,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x55
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10602,7 +10602,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x144
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x13d
 <L7>:
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -10611,14 +10611,14 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1bd
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1b4
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1e2
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x1d9
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -10637,7 +10637,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -10662,7 +10662,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10686,7 +10686,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -10711,7 +10711,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10724,7 +10724,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_tra
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x230
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji+0x225
  f1 04                 mov	r0, r4
  f0 14 06              leasp	r4, 0x6
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPji
@@ -10743,7 +10743,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x2a
@@ -10755,21 +10755,21 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xb6
 <L0>:
  f0 0e 05              cmpi.s8	r2, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x32
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x31
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x53
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x52
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 68                 and	r3, r2
  f0 0b 02              addi.s8	r3, 0x2
@@ -10793,12 +10793,12 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
  f2 17                 add	r2, r7
  aa                    xor	r6, r6
  ee c4 20              st8	[r2+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -10818,21 +10818,21 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xbf
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xba
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x101
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xfb
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xab
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xa6
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -10866,27 +10866,27 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x12c
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x125
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x145
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x13e
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x16a
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x163
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -10903,13 +10903,13 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x130
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x129
 <L7>:
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
@@ -10918,14 +10918,14 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1a9
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1a1
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1ce
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1c6
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -10969,7 +10969,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11018,7 +11018,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11031,7 +11031,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_trait
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x21c
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x213
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11050,7 +11050,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x2f
@@ -11062,21 +11062,21 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xb6
 <L0>:
  f0 0e 05              cmpi.s8	r2, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x32
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x31
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x53
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x52
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 68                 and	r3, r2
  f0 0b 02              addi.s8	r3, 0x2
@@ -11100,12 +11100,12 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
  f2 17                 add	r2, r7
  aa                    xor	r6, r6
  ee c4 20              st8	[r2+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -11125,21 +11125,21 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xbf
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xba
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x101
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xfb
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xab
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xa6
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -11173,27 +11173,27 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x12c
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x125
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x145
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x13e
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x16a
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x163
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -11210,13 +11210,13 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x130
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x129
 <L7>:
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
@@ -11225,14 +11225,14 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1a9
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1a1
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1ce
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1c6
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -11276,7 +11276,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11325,7 +11325,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11338,7 +11338,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_trait
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x21c
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x213
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11357,7 +11357,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x34
@@ -11369,21 +11369,21 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xb6
 <L0>:
  f0 0e 05              cmpi.s8	r2, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x32
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x31
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x53
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x52
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 68                 and	r3, r2
  f0 0b 02              addi.s8	r3, 0x2
@@ -11407,12 +11407,12 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
  f2 17                 add	r2, r7
  aa                    xor	r6, r6
  ee c4 20              st8	[r2+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -11432,21 +11432,21 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xbf
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xba
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x101
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xfb
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xab
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0xa6
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -11480,27 +11480,27 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x12c
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x125
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x145
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x13e
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x16a
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x163
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -11517,13 +11517,13 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x130
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x129
 <L7>:
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
@@ -11532,14 +11532,14 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1a9
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1a1
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1ce
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x1c6
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -11583,7 +11583,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11632,7 +11632,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11645,7 +11645,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_trai
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x21c
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj+0x213
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPj
@@ -11761,20 +11761,20 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_trait
  f4 a2                 tst8	r2
  fb 5c                 cmov.ne	r3, r4
  f4 20                 ldsp16	r4, [sp+0x8]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x65
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f2 03                 add	r0, r3
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xd4
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xd2
 <L3>:
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -11783,14 +11783,14 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_trait
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xe8
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xe6
 <L4>:
  f4 38                 ldsp16	r4, [sp+0xe]
  f4 80                 lsl16.1	r0
  f0 28 0a              stsp8	[sp+0xa], r0
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x10c
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x10a
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -11809,7 +11809,7 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_trait
  f1 01                 mov	r0, r1
  f0 16 05              leasp	r6, 0x5
  f4 a2                 tst8	r2
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -11834,7 +11834,7 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_trait
  f3 68                 ldsp8u	r4, [sp+0xa]
  f9 84                 and	r4, r1
  f4 3a                 ldsp16	r6, [sp+0xe]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 56                 cmov.ne	r2, r6
  f1 22                 mov	r4, r2
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -11847,7 +11847,7 @@ Disassembly of section .text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_trait
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x159
+		R_AVM_FAR24	.text._ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x155
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__14stoiERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -11879,7 +11879,7 @@ Disassembly of section .text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_trait
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x8a
+		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x89
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  d2 04                 brult8	0x4 <L1>
@@ -11892,7 +11892,7 @@ Disassembly of section .text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_trait
  f0 17 03              leasp	r7, 0x3
  e2 00 00 00           jmpf	_ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5d
+		R_AVM_FAR24	.text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5c
  f0 39 00              stsp16	[sp+0x0], r1
  f1 08                 mov	r1, r0
  f0 04 fe ff           ldi16	r0, 0xfffe
@@ -11911,7 +11911,7 @@ Disassembly of section .text._ZNSt3__14stolERKNS_12basic_stringIwNS_11char_trait
  f9 a1                 or	r5, r0
  f1 01                 mov	r0, r1
  f0 31 00              ldsp16	r1, [sp+0x0]
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f4 5b                 stsp16	[sp+0x6], r7
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x12
@@ -11962,7 +11962,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x17
@@ -11974,21 +11974,21 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xc5
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xc0
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x34
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x33
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5b
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5a
  f0 3a 0a              stsp16	[sp+0xa], r2
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
@@ -12014,12 +12014,12 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
  f2 1f                 add	r3, r7
  aa                    xor	r6, r6
  ee c6 20              st8	[r3+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -12040,21 +12040,21 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xc9
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xc4
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x10b
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x105
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xb5
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xb0
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -12088,27 +12088,27 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x136
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x12f
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x14f
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x148
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x174
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x16d
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -12125,13 +12125,13 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x13a
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x133
 <L7>:
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -12140,14 +12140,14 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1b3
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1ab
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1d8
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1d0
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -12191,7 +12191,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12240,7 +12240,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12253,7 +12253,7 @@ Disassembly of section .text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_trai
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x226
+		R_AVM_FAR24	.text._ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x21d
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__15stoulERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12273,7 +12273,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x1d
@@ -12285,21 +12285,21 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xcf
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xca
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x34
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x33
 <L1>:
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
  f0 17 07              leasp	r7, 0x7
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5b
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5a
  f0 3a 04              stsp16	[sp+0x4], r2
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
@@ -12325,12 +12325,12 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  f2 1f                 add	r3, r7
  aa                    xor	r6, r6
  ee c6 20              st8	[r3+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -12351,24 +12351,24 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xd3
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xce
 <L2>:
  f2 62                 mov32	q0, q2
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  31                    cmp	r4, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x115
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x10f
 <L3>:
  f2 67                 mov32	q1, q3
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xbd
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xb8
 <L4>:
  f4 12                 ldsp16	r6, [sp+0x4]
  22                    sub	r4, r6
@@ -12397,7 +12397,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x65
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12411,20 +12411,20 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x140
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x139
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x159
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x152
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x17e
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x177
  f0 1a 06              ldsp8u	r2, [sp+0x6]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -12434,7 +12434,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x55
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12447,7 +12447,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x144
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x13d
 <L7>:
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -12456,14 +12456,14 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1bd
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1b4
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1e2
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1d9
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -12482,7 +12482,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -12507,7 +12507,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12531,7 +12531,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -12556,7 +12556,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12569,7 +12569,7 @@ Disassembly of section .text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_trai
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x230
+		R_AVM_FAR24	.text._ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x225
  f1 04                 mov	r0, r4
  f0 14 06              leasp	r4, 0x6
  e3 00 00 00           callf	_ZNSt3__15stollERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12589,7 +12589,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x23
@@ -12601,21 +12601,21 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xcf
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xca
 <L0>:
  f0 0f 05              cmpi.s8	r3, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x34
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x33
 <L1>:
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
  f0 17 07              leasp	r7, 0x7
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5b
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x5a
  f0 3a 04              stsp16	[sp+0x4], r2
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
@@ -12641,12 +12641,12 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  f2 1f                 add	r3, r7
  aa                    xor	r6, r6
  ee c6 20              st8	[r3+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -12667,24 +12667,24 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xd3
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xce
 <L2>:
  f2 62                 mov32	q0, q2
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  31                    cmp	r4, r5
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x115
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x10f
 <L3>:
  f2 67                 mov32	q1, q3
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xbd
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0xb8
 <L4>:
  f4 12                 ldsp16	r6, [sp+0x4]
  22                    sub	r4, r6
@@ -12713,7 +12713,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x65
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12727,20 +12727,20 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x140
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x139
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x159
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x152
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x17e
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x177
  f0 1a 06              ldsp8u	r2, [sp+0x6]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -12750,7 +12750,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  f4 a3                 tst8	r3
  fb 54                 cmov.ne	r2, r4
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x55
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12763,7 +12763,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x144
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x13d
 <L7>:
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
@@ -12772,14 +12772,14 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1bd
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1b4
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1e2
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x1d9
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -12798,7 +12798,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -12823,7 +12823,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12847,7 +12847,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  f1 01                 mov	r0, r1
  f0 16 07              leasp	r6, 0x7
  f4 a3                 tst8	r3
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fb 75                 cmov.ne	r6, r5
  f0 01 01              ldi8	r1, 0x1
  f9 04                 and	r0, r1
@@ -12872,7 +12872,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12885,7 +12885,7 @@ Disassembly of section .text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_tra
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x230
+		R_AVM_FAR24	.text._ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji+0x225
  f1 04                 mov	r0, r4
  f0 14 06              leasp	r4, 0x6
  e3 00 00 00           callf	_ZNSt3__16stoullERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPji
@@ -12904,7 +12904,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x2a
@@ -12916,21 +12916,21 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xb6
 <L0>:
  f0 0e 05              cmpi.s8	r2, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x32
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x31
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x53
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x52
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 68                 and	r3, r2
  f0 0b 02              addi.s8	r3, 0x2
@@ -12954,12 +12954,12 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
  f2 17                 add	r2, r7
  aa                    xor	r6, r6
  ee c4 20              st8	[r2+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -12979,21 +12979,21 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xbf
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xba
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x101
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xfb
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xab
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xa6
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -13027,27 +13027,27 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x12c
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x125
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x145
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x13e
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x16a
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x163
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -13064,13 +13064,13 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x130
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x129
 <L7>:
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
@@ -13079,14 +13079,14 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1a9
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1a1
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1ce
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1c6
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -13130,7 +13130,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13179,7 +13179,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13192,7 +13192,7 @@ Disassembly of section .text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_trait
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x21c
+		R_AVM_FAR24	.text._ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x213
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__14stofERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13211,7 +13211,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x2f
@@ -13223,21 +13223,21 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xb6
 <L0>:
  f0 0e 05              cmpi.s8	r2, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x32
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x31
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x53
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x52
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 68                 and	r3, r2
  f0 0b 02              addi.s8	r3, 0x2
@@ -13261,12 +13261,12 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
  f2 17                 add	r2, r7
  aa                    xor	r6, r6
  ee c4 20              st8	[r2+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -13286,21 +13286,21 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xbf
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xba
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x101
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xfb
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xab
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xa6
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -13334,27 +13334,27 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x12c
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x125
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x145
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x13e
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x16a
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x163
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -13371,13 +13371,13 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x130
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x129
 <L7>:
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
@@ -13386,14 +13386,14 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1a9
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1a1
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1ce
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1c6
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -13437,7 +13437,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13486,7 +13486,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13499,7 +13499,7 @@ Disassembly of section .text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_trait
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x21c
+		R_AVM_FAR24	.text._ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x213
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__14stodERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13518,7 +13518,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
  b1                    push16	r1
  b0                    push16	r0
  d6 ee                 adjsp	-0x12
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 0c                 mov	r1, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x34
@@ -13530,21 +13530,21 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xbb
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xb6
 <L0>:
  f0 0e 05              cmpi.s8	r2, 0x5
  f0 00 01              ldi8	r0, 0x1
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x32
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x31
 <L1>:
  10                    add	r4, r4
  f1 40                 stsp8	[sp+0x4], r4
  f0 17 05              leasp	r7, 0x5
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x53
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x52
  f0 07 fe ff           ldi16	r3, 0xfffe
  f9 68                 and	r3, r2
  f0 0b 02              addi.s8	r3, 0x2
@@ -13568,12 +13568,12 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
  f2 17                 add	r2, r7
  aa                    xor	r6, r6
  ee c4 20              st8	[r2+0], r6
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  ed 82 20              ld8u	r4, [r1+0]
  f9 80                 and	r4, r0
  ed b2 24              ld16	r5, [r1+4]
  f4 a9                 inc16	r1
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -13593,21 +13593,21 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xbf
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xba
 <L2>:
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f5 21                 cmp	r4, r1
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x101
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xfb
 <L3>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xab
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0xa6
 <L4>:
  f2 51                 sub	r4, r1
  74                    st16	[r5], r4
@@ -13641,27 +13641,27 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  c4 fc ff              ldi16	r4, 0xfffc
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x12c
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x125
 <L5>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x145
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x13e
 <L6>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x16a
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x163
  f0 1a 04              ldsp8u	r2, [sp+0x4]
  f1 1a                 mov	r3, r2
  c0 01                 ldi8	r4, 0x1
@@ -13678,13 +13678,13 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	strlen
  f1 04                 mov	r0, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 02                 add	r0, r2
  f0 0c fd              cmpi.s8	r0, -0x3
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x130
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x129
 <L7>:
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
@@ -13693,14 +13693,14 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
  d2 04                 brult8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1a9
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1a1
 <L8>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f4 80                 lsl16.1	r0
  f0 28 0c              stsp8	[sp+0xc], r0
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1ce
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x1c6
  f0 05 fe ff           ldi16	r1, 0xfffe
  f9 20                 and	r1, r0
  f0 09 02              addi.s8	r1, 0x2
@@ -13744,7 +13744,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13793,7 +13793,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
  f3 70                 ldsp8u	r4, [sp+0xc]
  f9 84                 and	r4, r1
  f0 36 10              ldsp16	r6, [sp+0x10]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 5e                 cmov.ne	r3, r6
  f1 23                 mov	r4, r3
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13806,7 +13806,7 @@ Disassembly of section .text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_trai
 		R_AVM_FAR24	std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
  e2 00 00 00           jmpf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x21c
+		R_AVM_FAR24	.text._ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj+0x213
  f1 04                 mov	r0, r4
  f0 14 04              leasp	r4, 0x4
  e3 00 00 00           callf	_ZNSt3__15stoldERKNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPj
@@ -13843,7 +13843,7 @@ Disassembly of section .text._ZNSt3__19to_stringEi:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEi
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0x8b
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0x89
 <L1>:
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEi
 		R_AVM_RELAX	*ABS*
@@ -13862,7 +13862,7 @@ Disassembly of section .text._ZNSt3__19to_stringEi:
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEi
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0x8b
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0x89
 <L2>:
  03                    mov	r4, r7
  ff 0d                 u16tof
@@ -13884,7 +13884,7 @@ Disassembly of section .text._ZNSt3__19to_stringEi:
  c5 d1 04              ldi16	r5, 0x4d1
  fe 25                 mul16	r4, r5
  fa 7c                 lsr16i	r4, 0xc
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__pow10_32
  10                    add	r4, r4
@@ -13893,14 +13893,14 @@ Disassembly of section .text._ZNSt3__19to_stringEi:
  f0 6a 88              ld32	q2, [r4]
  f0 69 c8              cmp32	q3, q2
  f8 14                 cset.ult	r4
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  24                    sub	r5, r4
  f4 ad                 inc16	r5
  f5 1d                 cmp	r3, r5
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEi
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0x93
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0x91
 <L3>:
  f1 22                 mov	r4, r2
  e3 00 00 00           callf	_ZNSt3__19to_stringEi
@@ -13913,13 +13913,13 @@ Disassembly of section .text._ZNSt3__19to_stringEi:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEi
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0xee
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0xec
 <L4>:
  f0 0d 05              cmpi.s8	r1, 0x5
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEi
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0xb5
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0xb3
 <L5>:
  f1 25                 mov	r5, r1
  15                    add	r5, r5
@@ -13927,7 +13927,7 @@ Disassembly of section .text._ZNSt3__19to_stringEi:
  f6 1d                 st8	[r7+], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0xd9
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEi+0xd7
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 44                 and	r2, r1
  f0 0a 02              addi.s8	r2, 0x2
@@ -13970,7 +13970,7 @@ Disassembly of section .text._ZNSt3__19to_stringEl:
  b1                    push16	r1
  b0                    push16	r0
  d6 f1                 adjsp	-0xf
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f0 10 04              leasp	r0, 0x4
  f0 11 0f              leasp	r1, 0xf
  c4 ff ff              ldi16	r4, 0xffff
@@ -13979,7 +13979,7 @@ Disassembly of section .text._ZNSt3__19to_stringEl:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x32
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x31
 <L0>:
  f2 67                 mov32	q1, q3
  f1 20                 mov	r4, r0
@@ -13989,11 +13989,11 @@ Disassembly of section .text._ZNSt3__19to_stringEl:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x8c
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x89
 <L1>:
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x4c
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x4b
  c0 2d                 ldi8	r4, 0x2d
  f1 40                 stsp8	[sp+0x4], r4
  f2 42                 sub	r2, r2
@@ -14006,9 +14006,9 @@ Disassembly of section .text._ZNSt3__19to_stringEl:
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x8c
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x89
 <L2>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 23                 mov	r4, r3
  ff 0d                 u16tof
  fa 87                 lsr16i	r5, 0x7
@@ -14039,11 +14039,11 @@ Disassembly of section .text._ZNSt3__19to_stringEl:
  21                    sub	r4, r5
  f4 ac                 inc16	r4
  f5 04                 cmp	r0, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x94
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0x91
 <L3>:
  f2 6b                 mov32	q3, q1
  e3 00 00 00           callf	_ZNSt3__19to_stringEl
@@ -14056,13 +14056,13 @@ Disassembly of section .text._ZNSt3__19to_stringEl:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0xf5
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0xf2
 <L4>:
  f0 0d 05              cmpi.s8	r1, 0x5
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0xb9
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0xb6
 <L5>:
  f1 25                 mov	r5, r1
  15                    add	r5, r5
@@ -14071,7 +14071,7 @@ Disassembly of section .text._ZNSt3__19to_stringEl:
  f6 1d                 st8	[r7+], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEl
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0xe0
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEl+0xdd
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 44                 and	r2, r1
  f0 0a 02              addi.s8	r2, 0x2
@@ -14119,7 +14119,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f0 34 49              ldsp16	r4, [sp+0x49]
  f0 35 4b              ldsp16	r5, [sp+0x4b]
  f0 16 26              leasp	r6, 0x26
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f0 16 3a              leasp	r6, 0x3a
  f4 52                 stsp16	[sp+0x4], r6
  f0 30 4d              ldsp16	r0, [sp+0x4d]
@@ -14132,15 +14132,15 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x3b
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x39
 <L0>:
  f4 58                 stsp16	[sp+0x6], r4
  f4 61                 stsp16	[sp+0x8], r5
  f2 64                 mov32	q1, q0
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x5b
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x59
  f2 67                 mov32	q1, q3
  c2 2d                 ldi8	r6, 0x2d
  f0 2e 26              stsp8	[sp+0x26], r6
@@ -14161,9 +14161,9 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x10b
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x103
 <L1>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 23                 mov	r4, r3
  f4 69                 stsp16	[sp+0xa], r5
  ff 0d                 u16tof
@@ -14171,7 +14171,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f0 00 8e              ldi8	r0, 0x8e
  f1 20                 mov	r4, r0
  21                    sub	r4, r5
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f1 22                 mov	r4, r2
  ff 0d                 u16tof
  fa 87                 lsr16i	r5, 0x7
@@ -14179,9 +14179,9 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f1 21                 mov	r4, r1
  21                    sub	r4, r5
  f6 2b                 tst16	r3
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  fb 2c                 cmov.eq	r5, r4
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f0 3a 3a              stsp16	[sp+0x3a], r2
  f0 3b 3c              stsp16	[sp+0x3c], r3
  f0 32 06              ldsp16	r2, [sp+0x6]
@@ -14199,7 +14199,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  fb 01                 cmov.eq	r0, r1
  c0 20                 ldi8	r4, 0x20
  f9 81                 or	r4, r0
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  f1 05                 mov	r0, r5
  f0 32 3a              ldsp16	r2, [sp+0x3a]
  f0 33 3c              ldsp16	r3, [sp+0x3c]
@@ -14238,17 +14238,17 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f4 ac                 inc16	r4
  f4 29                 ldsp16	r5, [sp+0xa]
  34                    cmp	r5, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x221
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x210
 <L2>:
  f0 69 4c              cmp32	q1, q3
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x130
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x128
 <L3>:
  f4 1a                 ldsp16	r6, [sp+0x6]
  f4 23                 ldsp16	r7, [sp+0x8]
@@ -14262,12 +14262,12 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x282
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x271
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x22f
- f4 40                 stsp16	[sp+0x0], r4
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x21e
+ 50                    stsp16	[sp+0x0], r4
  c6 00 e4              ldi16	r6, 0xe400
  c7 0b 54              ldi16	r7, 0x540b
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -14279,11 +14279,11 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f0 69 40              cmp32	q1, q0
  f8 17                 cset.ult	r7
  fb 3e                 cmov.eq	r7, r6
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x18e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x181
 <L5>:
  d6 f6                 adjsp	-0xa
  f0 16 28              leasp	r6, 0x28
@@ -14292,8 +14292,8 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f0 39 06              stsp16	[sp+0x6], r1
  c6 00 e4              ldi16	r6, 0xe400
  c7 0b 54              ldi16	r7, 0x540b
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f2 6b                 mov32	q3, q1
  e3 00 00 00           callf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
@@ -14301,7 +14301,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d6 0a                 adjsp	0xa
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::__1::__itoa::__base_10_u32[abi:n240000ie23](char*, unsigned long)
@@ -14312,7 +14312,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f0 37 20              ldsp16	r7, [sp+0x20]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x193
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x186
  f0 31 00              ldsp16	r1, [sp+0x0]
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -14325,8 +14325,8 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f4 59                 stsp16	[sp+0x6], r5
  c4 00 e1              ldi16	r4, 0xe100
  c5 f5 05              ldi16	r5, 0x5f5
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  02                    mov	r4, r6
  07                    mov	r5, r7
  f2 6b                 mov32	q3, q1
@@ -14337,7 +14337,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f2 66                 mov32	q1, q2
  d6 fe                 adjsp	-0x2
  f0 14 10              leasp	r4, 0x10
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c6 40 42              ldi16	r6, 0x4240
  c3 0f                 ldi8	r7, 0xf
  f0 34 18              ldsp16	r4, [sp+0x18]
@@ -14348,7 +14348,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d6 02                 adjsp	0x2
  d6 fe                 adjsp	-0x2
  f0 15 14              leasp	r5, 0x14
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 82                 lsl16.1	r2
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -14394,13 +14394,13 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x282
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x271
 <L6>:
  f0 0d 05              cmpi.s8	r1, 0x5
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x246
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x235
 <L7>:
  f1 25                 mov	r5, r1
  15                    add	r5, r5
@@ -14409,7 +14409,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f6 1d                 st8	[r7+], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x26d
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x25c
  f0 04 fe ff           ldi16	r0, 0xfffe
  f9 04                 and	r0, r1
  f0 08 02              addi.s8	r0, 0x2
@@ -14614,11 +14614,11 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEy
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x17d
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x175
 <L1>:
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEy
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x130
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x128
  f0 38 18              stsp16	[sp+0x18], r0
  c4 00 e4              ldi16	r4, 0xe400
  c5 0b 54              ldi16	r5, 0x540b
@@ -14630,11 +14630,11 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  f8 15                 cset.ult	r5
  fb 2c                 cmov.eq	r5, r4
  f0 11 1a              leasp	r1, 0x1a
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEy
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x98
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x95
 <L2>:
  d6 f6                 adjsp	-0xa
  f0 14 1a              leasp	r4, 0x1a
@@ -14645,8 +14645,8 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  f4 59                 stsp16	[sp+0x6], r5
  c4 00 e4              ldi16	r4, 0xe400
  c5 0b 54              ldi16	r5, 0x540b
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__19to_stringEy
 		R_AVM_RELAX	*ABS*
@@ -14672,8 +14672,8 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  f4 59                 stsp16	[sp+0x6], r5
  c4 00 e1              ldi16	r4, 0xe100
  c5 f5 05              ldi16	r5, 0x5f5
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__19to_stringEy
 		R_AVM_RELAX	*ABS*
@@ -14682,7 +14682,7 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  f2 66                 mov32	q1, q2
  d6 fe                 adjsp	-0x2
  f0 14 02              leasp	r4, 0x2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c6 40 42              ldi16	r6, 0x4240
  c3 0f                 ldi8	r7, 0xf
  f4 28                 ldsp16	r4, [sp+0xa]
@@ -14693,7 +14693,7 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  d6 02                 adjsp	0x2
  d6 fe                 adjsp	-0x2
  f0 15 06              leasp	r5, 0x6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 82                 lsl16.1	r2
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -14706,7 +14706,7 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  ee 92 22              st16	[r1+2], r4
  c6 10 27              ldi16	r6, 0x2710
  af                    xor	r7, r7
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  e3 00 00 00           callf	_ZNSt3__19to_stringEy
 		R_AVM_RELAX	*ABS*
@@ -14740,13 +14740,13 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEy
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x17d
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x175
 <L3>:
  f0 0d 05              cmpi.s8	r1, 0x5
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEy
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x144
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x13c
 <L4>:
  f1 25                 mov	r5, r1
  15                    add	r5, r5
@@ -14754,7 +14754,7 @@ Disassembly of section .text._ZNSt3__19to_stringEy:
  f6 1d                 st8	[r7+], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEy
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x168
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEy+0x160
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 44                 and	r2, r1
  f0 0a 02              addi.s8	r2, 0x2
@@ -14815,7 +14815,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x8b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x89
 <L1>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
 		R_AVM_RELAX	*ABS*
@@ -14834,7 +14834,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x8b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x89
 <L2>:
  03                    mov	r4, r7
  ff 0d                 u16tof
@@ -14856,7 +14856,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  c5 d1 04              ldi16	r5, 0x4d1
  fe 25                 mul16	r4, r5
  fa 7c                 lsr16i	r4, 0xc
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__pow10_32
  10                    add	r4, r4
@@ -14865,14 +14865,14 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  f0 6a 88              ld32	q2, [r4]
  f0 69 c8              cmp32	q3, q2
  f8 14                 cset.ult	r4
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  24                    sub	r5, r4
  f4 ad                 inc16	r5
  f5 1d                 cmp	r3, r5
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x93
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x91
 <L3>:
  f1 22                 mov	r4, r2
  e3 00 00 00           callf	_ZNSt3__110to_wstringEi
@@ -14886,13 +14886,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x106
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0x104
 <L4>:
  f0 0f 05              cmpi.s8	r3, 0x5
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xc1
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xbf
 <L5>:
  f4 83                 lsl16.1	r3
  f1 20                 mov	r4, r0
@@ -14902,11 +14902,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xfb
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xf9
 <L6>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xef
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xed
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
  f0 0a 02              addi.s8	r2, 0x2
@@ -14927,7 +14927,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xfb
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xf9
 <L7>:
  f7 0e                 ld8u	r6, [r5+]
  f6 06                 st8	[r4+], r6
@@ -14935,7 +14935,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEi:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEi
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xef
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEi+0xed
 <L8>:
  a5                    xor	r5, r5
  51                    st8	[r4], r5
@@ -14958,7 +14958,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  b1                    push16	r1
  b0                    push16	r0
  d6 f1                 adjsp	-0xf
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f0 10 04              leasp	r0, 0x4
  f0 11 0f              leasp	r1, 0xf
  c4 ff ff              ldi16	r4, 0xffff
@@ -14967,7 +14967,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x32
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x31
 <L0>:
  f2 67                 mov32	q1, q3
  f1 20                 mov	r4, r0
@@ -14977,11 +14977,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x8c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x89
 <L1>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x4c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x4b
  c0 2d                 ldi8	r4, 0x2d
  f1 40                 stsp8	[sp+0x4], r4
  f2 42                 sub	r2, r2
@@ -14994,9 +14994,9 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x8c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x89
 <L2>:
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 23                 mov	r4, r3
  ff 0d                 u16tof
  fa 87                 lsr16i	r5, 0x7
@@ -15027,11 +15027,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  21                    sub	r4, r5
  f4 ac                 inc16	r4
  f5 04                 cmp	r0, r4
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x94
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x91
 <L3>:
  f2 6b                 mov32	q3, q1
  e3 00 00 00           callf	_ZNSt3__110to_wstringEl
@@ -15045,16 +15045,16 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x107
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0x102
 <L4>:
  f0 0c 05              cmpi.s8	r0, 0x5
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xc3
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xbf
 <L5>:
  f4 80                 lsl16.1	r0
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  03                    mov	r4, r7
  f6 00                 st8	[r4+], r0
  f0 15 04              leasp	r5, 0x4
@@ -15062,11 +15062,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xfd
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xf8
 <L6>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xf1
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xec
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 40                 and	r2, r0
  f0 0a 02              addi.s8	r2, 0x2
@@ -15077,7 +15077,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  e3 00 00 00           callf	_ZNSt3__110to_wstringEl
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	operator new(unsigned int)
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  ee 1e 22              st16	[r7+2], r0
  c1 01                 ldi8	r5, 0x1
  f9 a9                 or	r5, r2
@@ -15088,7 +15088,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xfd
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xf8
 <L7>:
  f7 0e                 ld8u	r6, [r5+]
  f6 06                 st8	[r4+], r6
@@ -15096,7 +15096,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEl:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEl
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xf1
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEl+0xec
 <L8>:
  a5                    xor	r5, r5
  51                    st8	[r4], r5
@@ -15123,9 +15123,9 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f0 30 47              ldsp16	r0, [sp+0x47]
  f0 31 49              ldsp16	r1, [sp+0x49]
  f0 14 24              leasp	r4, 0x24
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 14 38              leasp	r4, 0x38
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f0 36 4b              ldsp16	r6, [sp+0x4b]
  f0 37 4d              ldsp16	r7, [sp+0x4d]
  f0 06 ff ff           ldi16	r2, 0xffff
@@ -15136,15 +15136,15 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x3f
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x3c
 <L0>:
  f0 38 08              stsp16	[sp+0x8], r0
  f0 39 0a              stsp16	[sp+0xa], r1
  f2 67                 mov32	q1, q3
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x5f
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x5c
  f2 66                 mov32	q1, q2
  c0 2d                 ldi8	r4, 0x2d
  f0 2c 24              stsp8	[sp+0x24], r4
@@ -15159,19 +15159,19 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f2 66                 mov32	q1, q2
  f7 77                 sub32	q1, q3
  f0 16 25              leasp	r6, 0x25
- f4 0b                 ldsp16	r7, [sp+0x2]
+ 3f                    ldsp16	r7, [sp+0x2]
  2e                    sub	r7, r6
  cf 14                 cmpi.s8	r7, 0x14
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x100
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0xfa
 <L1>:
  f1 23                 mov	r4, r3
  ff 0d                 u16tof
  fa 87                 lsr16i	r5, 0x7
  f0 00 8e              ldi8	r0, 0x8e
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 28                 mov	r6, r0
  29                    sub	r6, r5
  f1 22                 mov	r4, r2
@@ -15231,7 +15231,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f0 31 02              ldsp16	r1, [sp+0x2]
  f8 15                 cset.ult	r5
  fb 2e                 cmov.eq	r5, r6
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  21                    sub	r4, r5
  f4 ac                 inc16	r4
  f4 19                 ldsp16	r5, [sp+0x6]
@@ -15241,13 +15241,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x21e
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x211
 <L2>:
  f0 69 48              cmp32	q1, q2
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x128
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x122
 <L3>:
  02                    mov	r4, r6
  f4 22                 ldsp16	r6, [sp+0x8]
@@ -15263,12 +15263,12 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x291
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x284
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x22e
- f4 42                 stsp16	[sp+0x0], r6
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x221
+ 5a                    stsp16	[sp+0x0], r6
  f0 04 00 e4           ldi16	r0, 0xe400
  f0 05 0b 54           ldi16	r1, 0x540b
  f4 20                 ldsp16	r4, [sp+0x8]
@@ -15281,11 +15281,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f0 69 c4              cmp32	q3, q1
  f8 15                 cset.ult	r5
  fb 2c                 cmov.eq	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x18a
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x181
 <L5>:
  d6 f6                 adjsp	-0xa
  f0 14 26              leasp	r4, 0x26
@@ -15302,7 +15302,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d6 0a                 adjsp	0xa
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  e3 00 00 00           callf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::__1::__itoa::__base_10_u32[abi:n240000ie23](char*, unsigned long)
@@ -15313,7 +15313,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f0 33 1e              ldsp16	r3, [sp+0x1e]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x193
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x18a
  f0 31 00              ldsp16	r1, [sp+0x0]
  f0 32 08              ldsp16	r2, [sp+0x8]
  f0 33 0a              ldsp16	r3, [sp+0xa]
@@ -15326,8 +15326,8 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f4 59                 stsp16	[sp+0x6], r5
  c4 00 e1              ldi16	r4, 0xe100
  c5 f5 05              ldi16	r5, 0x5f5
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
@@ -15336,7 +15336,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f2 66                 mov32	q1, q2
  d6 fe                 adjsp	-0x2
  f0 14 0e              leasp	r4, 0xe
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c6 40 42              ldi16	r6, 0x4240
  c3 0f                 ldi8	r7, 0xf
  f0 34 16              ldsp16	r4, [sp+0x16]
@@ -15347,7 +15347,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d6 02                 adjsp	0x2
  d6 fe                 adjsp	-0x2
  f0 15 12              leasp	r5, 0x12
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 82                 lsl16.1	r2
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -15394,13 +15394,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x291
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x284
 <L6>:
  f0 0e 05              cmpi.s8	r2, 0x5
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x24d
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x240
 <L7>:
  f4 82                 lsl16.1	r2
  f4 13                 ldsp16	r7, [sp+0x4]
@@ -15411,11 +15411,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x287
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x27a
 <L8>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x27b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x26e
  f0 04 fe ff           ldi16	r0, 0xfffe
  f9 08                 and	r0, r2
  f0 08 02              addi.s8	r0, 0x2
@@ -15437,7 +15437,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x287
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x27a
 <L9>:
  f7 0e                 ld8u	r6, [r5+]
  f6 06                 st8	[r4+], r6
@@ -15445,7 +15445,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x27b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x26e
 <L10>:
  a5                    xor	r5, r5
  51                    st8	[r4], r5
@@ -15666,11 +15666,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x197
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x18f
 <L1>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x134
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x12c
  f0 38 18              stsp16	[sp+0x18], r0
  c4 00 e4              ldi16	r4, 0xe400
  c5 0b 54              ldi16	r5, 0x540b
@@ -15682,11 +15682,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  f8 15                 cset.ult	r5
  fb 2c                 cmov.eq	r5, r4
  f0 11 1a              leasp	r1, 0x1a
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x9a
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x97
 <L2>:
  d6 f6                 adjsp	-0xa
  f0 14 1a              leasp	r4, 0x1a
@@ -15697,8 +15697,8 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  f4 59                 stsp16	[sp+0x6], r5
  c4 00 e4              ldi16	r4, 0xe400
  c5 0b 54              ldi16	r5, 0x540b
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__110to_wstringEy
 		R_AVM_RELAX	*ABS*
@@ -15724,8 +15724,8 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  f4 59                 stsp16	[sp+0x6], r5
  c4 00 e1              ldi16	r4, 0xe100
  c5 f5 05              ldi16	r5, 0x5f5
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__110to_wstringEy
 		R_AVM_RELAX	*ABS*
@@ -15734,7 +15734,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  f2 66                 mov32	q1, q2
  d6 fe                 adjsp	-0x2
  f0 14 02              leasp	r4, 0x2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  c6 40 42              ldi16	r6, 0x4240
  c3 0f                 ldi8	r7, 0xf
  f4 28                 ldsp16	r4, [sp+0xa]
@@ -15745,7 +15745,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  d6 02                 adjsp	0x2
  d6 fe                 adjsp	-0x2
  f0 15 06              leasp	r5, 0x6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 82                 lsl16.1	r2
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -15758,7 +15758,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  ee 92 22              st16	[r1+2], r4
  c6 10 27              ldi16	r6, 0x2710
  af                    xor	r7, r7
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f4 11                 ldsp16	r5, [sp+0x4]
  e3 00 00 00           callf	_ZNSt3__110to_wstringEy
 		R_AVM_RELAX	*ABS*
@@ -15793,13 +15793,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x197
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x18f
 <L3>:
  f0 0f 05              cmpi.s8	r3, 0x5
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x152
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x14a
 <L4>:
  f4 83                 lsl16.1	r3
  f1 20                 mov	r4, r0
@@ -15809,11 +15809,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x18c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x184
 <L5>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x180
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x178
  f0 06 fe ff           ldi16	r2, 0xfffe
  f9 4c                 and	r2, r3
  f0 0a 02              addi.s8	r2, 0x2
@@ -15834,7 +15834,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x18c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x184
 <L6>:
  f7 0e                 ld8u	r6, [r5+]
  f6 06                 st8	[r4+], r6
@@ -15842,7 +15842,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEy:
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEy
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x180
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEy+0x178
 <L7>:
  a5                    xor	r5, r5
  51                    st8	[r4], r5
@@ -15865,7 +15865,7 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  f1 04                 mov	r0, r4
  a0                    xor	r4, r4
@@ -15887,14 +15887,14 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  f1 04                 mov	r0, r4
  f4 88                 lsr16.1	r0
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 46                 cmov.ne	r0, r6
  f0 16 07              leasp	r6, 0x7
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x3a
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x4d
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x4b
  f1 24                 mov	r5, r0
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15906,7 +15906,7 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  f1 2a                 mov	r6, r2
  f9 84                 and	r4, r1
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 16                 mov	r2, r6
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
@@ -15918,8 +15918,8 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  f0 3b 04              stsp16	[sp+0x4], r3
  f1 24                 mov	r5, r0
  f4 ad                 inc16	r5
- f4 49                 stsp16	[sp+0x2], r5
- f4 40                 stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
  e3 00 00 00           callf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	snprintf
@@ -15929,18 +15929,18 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x8a
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x85
 <L0>:
  f5 05                 cmp	r0, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xc3
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xbc
 <L1>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x8e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x89
  f4 80                 lsl16.1	r0
  f9 05                 or	r0, r1
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -15948,25 +15948,25 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  f9 a4                 and	r5, r1
  f4 8c                 lsr16.1	r4
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 66                 cmov.ne	r4, r6
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x3e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x3c
 <L2>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xb4
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xad
 <L3>:
  f0 38 08              stsp16	[sp+0x8], r0
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xbb
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xb4
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15976,7 +15976,7 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  51                    st8	[r4], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x49
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x47
  f3 58                 ldsp8u	r4, [sp+0x6]
  f9 30                 and	r1, r4
  f4 8c                 lsr16.1	r4
@@ -15987,7 +15987,7 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xe6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xdf
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15998,19 +15998,19 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  f0 30 00              ldsp16	r0, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x104
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xfd
  f4 a1                 tst8	r1
  f0 30 00              ldsp16	r0, [sp+0x0]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xfa
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xf3
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xfe
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xf7
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16057,7 +16057,7 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  f1 04                 mov	r0, r4
  a0                    xor	r4, r4
@@ -16079,14 +16079,14 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  f1 04                 mov	r0, r4
  f4 88                 lsr16.1	r0
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 46                 cmov.ne	r0, r6
  f0 16 07              leasp	r6, 0x7
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x3a
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x4d
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x4b
  f1 24                 mov	r5, r0
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16098,7 +16098,7 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  f1 2a                 mov	r6, r2
  f9 84                 and	r4, r1
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 16                 mov	r2, r6
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
@@ -16110,8 +16110,8 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  f0 3b 04              stsp16	[sp+0x4], r3
  f1 24                 mov	r5, r0
  f4 ad                 inc16	r5
- f4 49                 stsp16	[sp+0x2], r5
- f4 40                 stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
  e3 00 00 00           callf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	snprintf
@@ -16121,18 +16121,18 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x8a
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x85
 <L0>:
  f5 05                 cmp	r0, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xc3
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xbc
 <L1>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x8e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x89
  f4 80                 lsl16.1	r0
  f9 05                 or	r0, r1
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -16140,25 +16140,25 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  f9 a4                 and	r5, r1
  f4 8c                 lsr16.1	r4
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 66                 cmov.ne	r4, r6
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x3e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x3c
 <L2>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xb4
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xad
 <L3>:
  f0 38 08              stsp16	[sp+0x8], r0
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xbb
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xb4
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16168,7 +16168,7 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  51                    st8	[r4], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x49
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x47
  f3 58                 ldsp8u	r4, [sp+0x6]
  f9 30                 and	r1, r4
  f4 8c                 lsr16.1	r4
@@ -16179,7 +16179,7 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xe6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xdf
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16190,19 +16190,19 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  f0 30 00              ldsp16	r0, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x104
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xfd
  f4 a1                 tst8	r1
  f0 30 00              ldsp16	r0, [sp+0x0]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xfa
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xf3
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xfe
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xf7
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16249,7 +16249,7 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  f1 04                 mov	r0, r4
  a0                    xor	r4, r4
@@ -16271,14 +16271,14 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  f1 04                 mov	r0, r4
  f4 88                 lsr16.1	r0
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 46                 cmov.ne	r0, r6
  f0 16 07              leasp	r6, 0x7
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x3d
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x4d
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x4b
  f1 24                 mov	r5, r0
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16290,7 +16290,7 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  f1 2a                 mov	r6, r2
  f9 84                 and	r4, r1
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 16                 mov	r2, r6
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
@@ -16302,8 +16302,8 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  f0 3b 04              stsp16	[sp+0x4], r3
  f1 24                 mov	r5, r0
  f4 ad                 inc16	r5
- f4 49                 stsp16	[sp+0x2], r5
- f4 40                 stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
  e3 00 00 00           callf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	snprintf
@@ -16313,18 +16313,18 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x8a
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x85
 <L0>:
  f5 05                 cmp	r0, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xc3
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xbc
 <L1>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x8e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x89
  f4 80                 lsl16.1	r0
  f9 05                 or	r0, r1
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -16332,25 +16332,25 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  f9 a4                 and	r5, r1
  f4 8c                 lsr16.1	r4
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 66                 cmov.ne	r4, r6
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x3e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x3c
 <L2>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xb4
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xad
 <L3>:
  f0 38 08              stsp16	[sp+0x8], r0
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xbb
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xb4
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16360,7 +16360,7 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  51                    st8	[r4], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x49
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x47
  f3 58                 ldsp8u	r4, [sp+0x6]
  f9 30                 and	r1, r4
  f4 8c                 lsr16.1	r4
@@ -16371,7 +16371,7 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xe6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xdf
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16382,19 +16382,19 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  f0 30 00              ldsp16	r0, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x104
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xfd
  f4 a1                 tst8	r1
  f0 30 00              ldsp16	r0, [sp+0x0]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xfa
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xf3
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xfe
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xf7
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16441,7 +16441,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  f1 0c                 mov	r1, r4
  c0 16                 ldi8	r4, 0x16
@@ -16471,14 +16471,14 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  f1 0c                 mov	r1, r4
  f4 89                 lsr16.1	r1
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 4e                 cmov.ne	r1, r6
  f0 16 07              leasp	r6, 0x7
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x3a
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x5b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x59
  f1 25                 mov	r5, r1
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16490,7 +16490,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  f1 2a                 mov	r6, r2
  f9 80                 and	r4, r0
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 16                 mov	r2, r6
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
@@ -16502,8 +16502,8 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  f0 3b 04              stsp16	[sp+0x4], r3
  f1 25                 mov	r5, r1
  f4 ad                 inc16	r5
- f4 49                 stsp16	[sp+0x2], r5
- f4 40                 stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
  e3 00 00 00           callf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	swprintf
@@ -16513,18 +16513,18 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x98
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x93
 <L0>:
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xd1
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xca
 <L1>:
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x9c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x97
  f4 81                 lsl16.1	r1
  f9 21                 or	r1, r0
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -16532,25 +16532,25 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  f9 a0                 and	r5, r0
  f4 8c                 lsr16.1	r4
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 66                 cmov.ne	r4, r6
  f5 21                 cmp	r4, r1
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x4c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x4a
 <L2>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xc2
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xbb
 <L3>:
  f0 39 08              stsp16	[sp+0x8], r1
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xc9
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xc2
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16560,7 +16560,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  51                    st8	[r4], r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x57
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x55
  f3 58                 ldsp8u	r4, [sp+0x6]
  f9 10                 and	r0, r4
  f4 8c                 lsr16.1	r4
@@ -16571,7 +16571,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xf4
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xed
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16582,19 +16582,19 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  f0 30 00              ldsp16	r0, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x112
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x10b
  f4 a0                 tst8	r0
  f0 30 00              ldsp16	r0, [sp+0x0]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x108
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x101
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x10c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x105
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16641,7 +16641,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  f1 0c                 mov	r1, r4
  c0 16                 ldi8	r4, 0x16
@@ -16671,14 +16671,14 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  f1 0c                 mov	r1, r4
  f4 89                 lsr16.1	r1
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 4e                 cmov.ne	r1, r6
  f0 16 07              leasp	r6, 0x7
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x3a
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x5b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x59
  f1 25                 mov	r5, r1
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16690,7 +16690,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  f1 2a                 mov	r6, r2
  f9 80                 and	r4, r0
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 16                 mov	r2, r6
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
@@ -16702,8 +16702,8 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  f0 3b 04              stsp16	[sp+0x4], r3
  f1 25                 mov	r5, r1
  f4 ad                 inc16	r5
- f4 49                 stsp16	[sp+0x2], r5
- f4 40                 stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
  e3 00 00 00           callf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	swprintf
@@ -16713,18 +16713,18 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x98
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x93
 <L0>:
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xd1
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xca
 <L1>:
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x9c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x97
  f4 81                 lsl16.1	r1
  f9 21                 or	r1, r0
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -16732,25 +16732,25 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  f9 a0                 and	r5, r0
  f4 8c                 lsr16.1	r4
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 66                 cmov.ne	r4, r6
  f5 21                 cmp	r4, r1
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x4c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x4a
 <L2>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xc2
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xbb
 <L3>:
  f0 39 08              stsp16	[sp+0x8], r1
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xc9
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xc2
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16760,7 +16760,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  51                    st8	[r4], r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x57
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x55
  f3 58                 ldsp8u	r4, [sp+0x6]
  f9 10                 and	r0, r4
  f4 8c                 lsr16.1	r4
@@ -16771,7 +16771,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xf4
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xed
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16782,19 +16782,19 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  f0 30 00              ldsp16	r0, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x112
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x10b
  f4 a0                 tst8	r0
  f0 30 00              ldsp16	r0, [sp+0x0]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x108
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x101
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x10c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x105
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16841,7 +16841,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  b1                    push16	r1
  b0                    push16	r0
  d6 f4                 adjsp	-0xc
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  f1 0c                 mov	r1, r4
  c0 16                 ldi8	r4, 0x16
@@ -16871,14 +16871,14 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  f1 0c                 mov	r1, r4
  f4 89                 lsr16.1	r1
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 4e                 cmov.ne	r1, r6
  f0 16 07              leasp	r6, 0x7
  f0 07 00 00           ldi16	r3, 0x0
 		R_AVM_DATA16	.flash.str1.1+0x3d
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x5b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x59
  f1 25                 mov	r5, r1
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16890,7 +16890,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  f1 2a                 mov	r6, r2
  f9 80                 and	r4, r0
  f4 29                 ldsp16	r5, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 16                 mov	r2, r6
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
@@ -16902,8 +16902,8 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  f0 3b 04              stsp16	[sp+0x4], r3
  f1 25                 mov	r5, r1
  f4 ad                 inc16	r5
- f4 49                 stsp16	[sp+0x2], r5
- f4 40                 stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
  e3 00 00 00           callf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	swprintf
@@ -16913,18 +16913,18 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x98
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x93
 <L0>:
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xd1
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xca
 <L1>:
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x9c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x97
  f4 81                 lsl16.1	r1
  f9 21                 or	r1, r0
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -16932,25 +16932,25 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  f9 a0                 and	r5, r0
  f4 8c                 lsr16.1	r4
  f4 22                 ldsp16	r6, [sp+0x8]
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  fb 66                 cmov.ne	r4, r6
  f5 21                 cmp	r4, r1
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x4c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x4a
 <L2>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xc2
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xbb
 <L3>:
  f0 39 08              stsp16	[sp+0x8], r1
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xc9
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xc2
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -16960,7 +16960,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  51                    st8	[r4], r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x57
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x55
  f3 58                 ldsp8u	r4, [sp+0x6]
  f9 10                 and	r0, r4
  f4 8c                 lsr16.1	r4
@@ -16971,7 +16971,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xf4
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xed
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -16982,19 +16982,19 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  f0 30 00              ldsp16	r0, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x112
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x10b
  f4 a0                 tst8	r0
  f0 30 00              ldsp16	r0, [sp+0x0]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x108
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x101
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x10c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x105
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -17043,7 +17043,7 @@ Disassembly of section .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 04                 mov	r0, r4
  ed b0 20              ld16	r5, [r0+0]
  c4 fe ff              ldi16	r4, 0xfffe
@@ -17060,19 +17060,19 @@ Disassembly of section .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  f9 ac                 and	r5, r3
  f4 b5                 dec16	r5
  f0 01 04              ldi8	r1, 0x4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  c4 fc 7f              ldi16	r4, 0x7ffc
  f5 21                 cmp	r4, r1
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x43
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x41
 <L0>:
  f0 05 fc ff           ldi16	r1, 0xfffc
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x5e
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x5c
  f4 81                 lsl16.1	r1
  f5 0a                 cmp	r1, r2
  fc 0a                 cmov.ult	r1, r2
@@ -17080,14 +17080,14 @@ Disassembly of section .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x5e
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x5c
 <L1>:
  f4 81                 lsl16.1	r1
  ee 20 20              st8	[r0+0], r1
  ed 90 24              ld16	r4, [r0+4]
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x81
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x7f
  f9 64                 and	r3, r1
  f0 0b 02              addi.s8	r3, 0x2
  c0 08                 ldi8	r4, 0x8
@@ -17099,7 +17099,7 @@ Disassembly of section .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
 		R_AVM_FAR24	operator new(unsigned int)
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x74
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE14__assign_c_strILb0EEEvPKcjENUlRS5_S8_jE_clES9_S8_j+0x72
  ee 90 24              st16	[r0+4], r4
  ee 30 22              st16	[r0+2], r1
  c1 01                 ldi8	r5, 0x1
@@ -17108,7 +17108,7 @@ Disassembly of section .text._ZZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9a
  ee 50 22              st16	[r0+2], r2
  f1 2a                 mov	r6, r2
  f4 ae                 inc16	r6
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d7 12                 sys	memmove
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -17170,7 +17170,7 @@ Disassembly of section .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
  f1 16                 mov	r2, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f1 04                 mov	r0, r4
  ed b0 20              ld16	r5, [r0+0]
  c4 fe ff              ldi16	r4, 0xfffe
@@ -17187,19 +17187,19 @@ Disassembly of section .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  f9 ac                 and	r5, r3
  f4 b5                 dec16	r5
  f0 01 04              ldi8	r1, 0x4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  c4 fc 7f              ldi16	r4, 0x7ffc
  f5 21                 cmp	r4, r1
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x43
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x41
 <L0>:
  f0 05 fc ff           ldi16	r1, 0xfffc
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x5e
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x5c
  f4 81                 lsl16.1	r1
  f5 0a                 cmp	r1, r2
  fc 0a                 cmov.ult	r1, r2
@@ -17207,14 +17207,14 @@ Disassembly of section .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x5e
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x5c
 <L1>:
  f4 81                 lsl16.1	r1
  ee 20 20              st8	[r0+0], r1
  ed 90 24              ld16	r4, [r0+4]
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x81
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x7f
  f9 64                 and	r3, r1
  f0 0b 02              addi.s8	r3, 0x2
  c0 08                 ldi8	r4, 0x8
@@ -17226,7 +17226,7 @@ Disassembly of section .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
 		R_AVM_FAR24	operator new(unsigned int)
  e2 00 00 00           jmpf	_ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x74
+		R_AVM_FAR24	.text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE14__assign_c_strILb0EEEvPKwjENUlRS5_S8_jE_clES9_S8_j+0x72
  ee 90 24              st16	[r0+4], r4
  ee 30 22              st16	[r0+2], r1
  c1 01                 ldi8	r5, 0x1
@@ -17235,7 +17235,7 @@ Disassembly of section .text._ZZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9a
  ee 50 22              st16	[r0+2], r2
  f1 2a                 mov	r6, r2
  f4 ae                 inc16	r6
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  d7 12                 sys	memmove
  d6 02                 adjsp	0x2
  b8                    pop16	r0
@@ -17333,7 +17333,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d6 ea                 adjsp	-0x16
  f1 0e                 mov	r1, r6
  f1 15                 mov	r2, r5
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 4b                 sub	r3, r3
  f0 3b 02              stsp16	[sp+0x2], r3
  ed 84 20              ld8u	r4, [r2+0]
@@ -17341,7 +17341,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  81                    and	r4, r5
  ed b4 24              ld16	r5, [r2+4]
  f4 aa                 inc16	r2
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 55                 cmov.ne	r2, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -17361,20 +17361,20 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x60
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x5d
 <L0>:
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  f5 2a                 cmp	r6, r2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0xa3
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x9f
 <L1>:
  f6 29                 tst16	r1
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x59
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x56
 <L2>:
  f2 5a                 sub	r6, r2
  ee d2 20              st16	[r1+0], r6
@@ -17384,7 +17384,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  ba                    pop16	r2
  bb                    pop16	r3
  ef                    ret
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f5 35                 ld8u	r1, [r5]
  f1 01                 mov	r0, r1
  c0 01                 ldi8	r4, 0x1
@@ -17407,21 +17407,21 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0xd2
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0xcd
 <L3>:
  f0 0e 05              cmpi.s8	r2, 0x5
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0xeb
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0xe6
 <L4>:
  f4 28                 ldsp16	r4, [sp+0xa]
  f4 82                 lsl16.1	r2
  f0 2a 06              stsp8	[sp+0x6], r2
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x10d
- f4 01                 ldsp16	r5, [sp+0x0]
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x108
+ 25                    ldsp16	r5, [sp+0x0]
  f5 35                 ld8u	r1, [r5]
  f1 01                 mov	r0, r1
  c0 01                 ldi8	r4, 0x1
@@ -17444,7 +17444,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0xd6
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0xd1
 <L5>:
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
@@ -17453,14 +17453,14 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x14d
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x146
 <L6>:
  f0 34 12              ldsp16	r4, [sp+0x12]
  f4 82                 lsl16.1	r2
  f0 2a 0e              stsp8	[sp+0xe], r2
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x170
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x169
  c4 fe ff              ldi16	r4, 0xfffe
  f9 88                 and	r4, r2
  c8 02                 addi.s8	r4, 0x2
@@ -17477,7 +17477,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  f9 55                 or	r2, r5
  f0 3a 06              stsp16	[sp+0x6], r2
  f4 68                 stsp16	[sp+0xa], r4
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f4 ae                 inc16	r6
  f4 a0                 tst8	r0
  f4 11                 ldsp16	r5, [sp+0x4]
@@ -17505,7 +17505,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
  f4 2a                 ldsp16	r6, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 46                 cmov.ne	r0, r6
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
@@ -17527,7 +17527,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  f9 55                 or	r2, r5
  f0 3a 0e              stsp16	[sp+0xe], r2
  f0 3c 12              stsp16	[sp+0x12], r4
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f4 ae                 inc16	r6
  f4 a0                 tst8	r0
  f4 11                 ldsp16	r5, [sp+0x4]
@@ -17555,7 +17555,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
  f0 36 12              ldsp16	r6, [sp+0x12]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 46                 cmov.ne	r0, r6
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
@@ -17565,7 +17565,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  f0 14 0e              leasp	r4, 0xe
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x1bf
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_+0x1b6
  f1 04                 mov	r0, r4
  f0 14 06              leasp	r4, 0x6
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPFlPKcPPciEEET_RKS7_RKT0_PjiT1_
@@ -17596,7 +17596,7 @@ Disassembly of section .text._ZNSt3__124__throw_invalid_argumentB11n240000ie23EP
 		R_AVM_PROG_LO16	std::invalid_argument::~invalid_argument()
  c1 00                 ldi8	r5, 0x0
 		R_AVM_PROG_HI8	std::invalid_argument::~invalid_argument()
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f1 39                 stsp8	[sp+0x2], r5
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	typeinfo for std::invalid_argument
@@ -17645,7 +17645,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d6 ea                 adjsp	-0x16
  f1 0e                 mov	r1, r6
  f1 15                 mov	r2, r5
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f2 4b                 sub	r3, r3
  f0 3b 02              stsp16	[sp+0x2], r3
  ed 84 20              ld8u	r4, [r2+0]
@@ -17653,7 +17653,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  81                    and	r4, r5
  ed b4 24              ld16	r5, [r2+4]
  f4 aa                 inc16	r2
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 55                 cmov.ne	r2, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	__avm_errno
@@ -17673,20 +17673,20 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x60
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x5d
 <L0>:
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  f5 2a                 cmp	r6, r2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0xa3
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x9f
 <L1>:
  f6 29                 tst16	r1
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x59
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x56
 <L2>:
  f2 5a                 sub	r6, r2
  ee d2 20              st16	[r1+0], r6
@@ -17696,7 +17696,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  ba                    pop16	r2
  bb                    pop16	r3
  ef                    ret
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f5 35                 ld8u	r1, [r5]
  f1 01                 mov	r0, r1
  c0 01                 ldi8	r4, 0x1
@@ -17719,21 +17719,21 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0xd2
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0xcd
 <L3>:
  f0 0e 05              cmpi.s8	r2, 0x5
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0xeb
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0xe6
 <L4>:
  f4 28                 ldsp16	r4, [sp+0xa]
  f4 82                 lsl16.1	r2
  f0 2a 06              stsp8	[sp+0x6], r2
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x10d
- f4 01                 ldsp16	r5, [sp+0x0]
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x108
+ 25                    ldsp16	r5, [sp+0x0]
  f5 35                 ld8u	r1, [r5]
  f1 01                 mov	r0, r1
  c0 01                 ldi8	r4, 0x1
@@ -17756,7 +17756,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0xd6
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0xd1
 <L5>:
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
@@ -17765,14 +17765,14 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x14d
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x146
 <L6>:
  f0 34 12              ldsp16	r4, [sp+0x12]
  f4 82                 lsl16.1	r2
  f0 2a 0e              stsp8	[sp+0xe], r2
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x170
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x169
  c4 fe ff              ldi16	r4, 0xfffe
  f9 88                 and	r4, r2
  c8 02                 addi.s8	r4, 0x2
@@ -17789,7 +17789,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  f9 55                 or	r2, r5
  f0 3a 06              stsp16	[sp+0x6], r2
  f4 68                 stsp16	[sp+0xa], r4
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f4 ae                 inc16	r6
  f4 a0                 tst8	r0
  f4 11                 ldsp16	r5, [sp+0x4]
@@ -17817,7 +17817,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
  f4 2a                 ldsp16	r6, [sp+0xa]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 46                 cmov.ne	r0, r6
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
@@ -17839,7 +17839,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  f9 55                 or	r2, r5
  f0 3a 0e              stsp16	[sp+0xe], r2
  f0 3c 12              stsp16	[sp+0x12], r4
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f4 ae                 inc16	r6
  f4 a0                 tst8	r0
  f4 11                 ldsp16	r5, [sp+0x4]
@@ -17867,7 +17867,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  c1 01                 ldi8	r5, 0x1
  81                    and	r4, r5
  f0 36 12              ldsp16	r6, [sp+0x12]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 46                 cmov.ne	r0, r6
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
@@ -17877,7 +17877,7 @@ Disassembly of section .text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12ba
  f0 14 0e              leasp	r4, 0xe
  e2 00 00 00           jmpf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x1bf
+		R_AVM_FAR24	.text._ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_+0x1b6
  f1 04                 mov	r0, r4
  f0 14 06              leasp	r4, 0x6
  e3 00 00 00           callf	_ZNSt3__112_GLOBAL__N_117as_integer_helperIlNS_12basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEEEPFlPKwPPwiEEET_RKNS2_IcNS3_IcEENS5_IcEEEERKT0_PjiT1_
@@ -17912,7 +17912,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0xc9
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0xc8
 <L1>:
  c0 63                 ldi8	r4, 0x63
  a5                    xor	r5, r5
@@ -17920,7 +17920,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x1a2
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x19e
 <L2>:
  c0 09                 ldi8	r4, 0x9
  a5                    xor	r5, r5
@@ -17928,7 +17928,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2c7
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2c0
 <L3>:
  c0 30                 ldi8	r4, 0x30
  f9 89                 or	r4, r2
@@ -17936,7 +17936,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 01                 ldi8	r4, 0x1
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  f0 39 00              stsp16	[sp+0x0], r1
  c4 ff e0              ldi16	r4, 0xe0ff
  c5 f5 05              ldi16	r5, 0x5f5
@@ -17944,7 +17944,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x112
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x111
 <L4>:
  c6 40 42              ldi16	r6, 0x4240
  c3 0f                 ldi8	r7, 0xf
@@ -17961,7 +17961,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x1ce
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x1ca
 <L5>:
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
@@ -17969,7 +17969,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
 		R_AVM_FAR24	__avm_umodsi3
  d6 fe                 adjsp	-0x2
  f0 16 0c              leasp	r6, 0xc
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f0 08 30              addi.s8	r0, 0x30
  f0 31 02              ldsp16	r1, [sp+0x2]
  ee 02 20              st8	[r1+0], r0
@@ -18004,7 +18004,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 07                 ldi8	r4, 0x7
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  c6 10 27              ldi16	r6, 0x2710
  af                    xor	r7, r7
  f2 69                 mov32	q2, q1
@@ -18017,7 +18017,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x221
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x21c
 <L6>:
  c1 30                 ldi8	r5, 0x30
  94                    or	r5, r4
@@ -18048,7 +18048,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 05                 ldi8	r4, 0x5
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  c6 00 e1              ldi16	r6, 0xe100
  c7 f5 05              ldi16	r7, 0x5f5
  f2 69                 mov32	q2, q1
@@ -18064,7 +18064,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x256
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x251
 <L7>:
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
@@ -18072,7 +18072,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
 		R_AVM_FAR24	__avm_umodsi3
  d6 fe                 adjsp	-0x2
  f0 16 04              leasp	r6, 0x4
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f0 01 30              ldi8	r1, 0x30
  f9 21                 or	r1, r0
  c6 40 42              ldi16	r6, 0x4240
@@ -18083,8 +18083,8 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d6 02                 adjsp	0x2
  d6 fe                 adjsp	-0x2
  f0 15 14              leasp	r5, 0x14
- f4 41                 stsp16	[sp+0x0], r5
- f4 09                 ldsp16	r5, [sp+0x2]
+ 55                    stsp16	[sp+0x0], r5
+ 35                    ldsp16	r5, [sp+0x2]
  f3 05                 st8	[r5], r1
  f1 0d                 mov	r1, r5
  10                    add	r4, r4
@@ -18124,7 +18124,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 09                 ldi8	r4, 0x9
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  c1 64                 ldi8	r5, 0x64
  f1 22                 mov	r4, r2
  ec 25                 udiv16	r4, r5
@@ -18134,7 +18134,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2d8
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2d1
 <L8>:
  ec 55                 urem16	r2, r5
  c1 30                 ldi8	r5, 0x30
@@ -18149,14 +18149,14 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 03                 ldi8	r4, 0x3
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_umodsi3
  d6 fe                 adjsp	-0x2
  f0 16 10              leasp	r6, 0x10
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f4 80                 lsl16.1	r0
  f0 05 00 00           ldi16	r1, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -18194,7 +18194,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 08                 ldi8	r4, 0x8
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  10                    add	r4, r4
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -18225,14 +18225,14 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 06                 ldi8	r4, 0x6
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_umodsi3
  d6 fe                 adjsp	-0x2
  f0 16 08              leasp	r6, 0x8
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  c6 40 42              ldi16	r6, 0x4240
  c3 0f                 ldi8	r7, 0xf
  e3 00 00 00           callf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
@@ -18241,7 +18241,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  d6 02                 adjsp	0x2
  d6 fe                 adjsp	-0x2
  f0 15 18              leasp	r5, 0x18
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f4 80                 lsl16.1	r0
  f0 05 00 00           ldi16	r1, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -18285,7 +18285,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 0a                 ldi8	r4, 0xa
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  f4 82                 lsl16.1	r2
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	std::__1::__itoa::__digits_base_10
@@ -18295,7 +18295,7 @@ Disassembly of section .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm:
  c0 02                 ldi8	r4, 0x2
  e2 00 00 00           jmpf	_ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2f1
+		R_AVM_FAR24	.text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm+0x2ea
  c5 9c ff              ldi16	r5, 0xff9c
  08                    mov	r6, r4
  fe 35                 mul16	r6, r5

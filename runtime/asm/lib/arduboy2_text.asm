@@ -28,29 +28,29 @@ SYMBOL TABLE:
 00000000 g     O .data._ZN8Arduboy28cursor_xE	00000002 Arduboy2::cursor_x
 00000000 g     F .text._ZN8Arduboy25clearEv	0000000e Arduboy2::clear()
 00000000         *UND*	00000000 Arduboy2Base::clear()
-00000000 g     F .text._ZN8Arduboy213bootLogoExtraEv	00000052 Arduboy2::bootLogoExtra()
+00000000 g     F .text._ZN8Arduboy213bootLogoExtraEv	00000050 Arduboy2::bootLogoExtra()
 00000000         *UND*	00000000 Arduboy2Base::readShowUnitNameFlag()
 00000000         *UND*	00000000 Arduboy2Base::readUnitName(char*)
 00000000 g     O .data._ZN8Arduboy28text_rawE	00000001 Arduboy2::text_raw
-00000000 g     F .text._ZN8Arduboy25printEPKc	00000106 Arduboy2::print(char const*)
+00000000 g     F .text._ZN8Arduboy25printEPKc	000000fd Arduboy2::print(char const*)
 00000000         *UND*	00000000 Arduboy2Core::delayShort(unsigned int)
 00000000 g     O .data._ZN8Arduboy29text_sizeE	00000001 Arduboy2::text_size
 00000000 g     O .data._ZN8Arduboy29text_wrapE	00000001 Arduboy2::text_wrap
 00000000 g     O .data._ZN8Arduboy210text_colorE	00000001 Arduboy2::text_color
 00000000 g     O .data._ZN8Arduboy215text_backgroundE	00000001 Arduboy2::text_background
-00000000 g     F .text._ZN8Arduboy28drawCharEiihhhh	00000310 Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
+00000000 g     F .text._ZN8Arduboy28drawCharEiihhhh	000002fb Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
 00000000         *UND*	00000000 _avm_font_5x7_storage
 00000000         *UND*	00000000 arduboy2_raw_font
 00000000         *UND*	00000000 Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)
 00000000         *UND*	00000000 arduboy2_ascii_font_2x
 00000000         *UND*	00000000 arduboy2_raw_font_2x
-00000000 g     F .text._ZN8Arduboy25writeEh	000000c1 Arduboy2::write(unsigned char)
-00000000 g     F .text._ZN8Arduboy25writeEPKhj	000000fa Arduboy2::write(unsigned char const*, unsigned int)
-00000000 g     F .text._ZN8Arduboy25printEPU3AS1Kc	00000167 Arduboy2::print(char const AS1*)
-00000000 g     F .text._ZN8Arduboy25printEli	0000004e Arduboy2::print(long, int)
-00000000 g     F .text._ZN8Arduboy25printEmi	000001c1 Arduboy2::print(unsigned long, int)
+00000000 g     F .text._ZN8Arduboy25writeEh	000000ba Arduboy2::write(unsigned char)
+00000000 g     F .text._ZN8Arduboy25writeEPKhj	000000f2 Arduboy2::write(unsigned char const*, unsigned int)
+00000000 g     F .text._ZN8Arduboy25printEPU3AS1Kc	0000015a Arduboy2::print(char const AS1*)
+00000000 g     F .text._ZN8Arduboy25printEli	0000004b Arduboy2::print(long, int)
+00000000 g     F .text._ZN8Arduboy25printEmi	000001b8 Arduboy2::print(unsigned long, int)
 00000000         *UND*	00000000 __avm_udivmodsi4
-00000000 g     F .text._ZN8Arduboy25printEdi	00000048 Arduboy2::print(double, int)
+00000000 g     F .text._ZN8Arduboy25printEdi	00000046 Arduboy2::print(double, int)
 
 Disassembly of section .text._ZN8Arduboy25beginEv:
 
@@ -93,21 +93,21 @@ Disassembly of section .text._ZN8Arduboy213bootLogoExtraEv:
  c1 01                 ldi8	r5, 0x1
  f1 05                 mov	r0, r5
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy213bootLogoExtraEv
-		R_AVM_FAR24	.text._ZN8Arduboy213bootLogoExtraEv+0x4d
+		R_AVM_FAR24	.text._ZN8Arduboy213bootLogoExtraEv+0x4b
 <L0>:
  f0 14 00              leasp	r4, 0x0
  e3 00 00 00           callf	_ZN8Arduboy213bootLogoExtraEv
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	Arduboy2Base::readUnitName(char*)
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy213bootLogoExtraEv
-		R_AVM_FAR24	.text._ZN8Arduboy213bootLogoExtraEv+0x4d
+		R_AVM_FAR24	.text._ZN8Arduboy213bootLogoExtraEv+0x4b
 <L1>:
  c0 38                 ldi8	r4, 0x38
  f0 5c 00 00           stm16	[0x0], r4
@@ -147,11 +147,11 @@ Disassembly of section .text._ZN8Arduboy25printEPKc:
  d6 fe                 adjsp	-0x2
  f1 05                 mov	r0, r5
  ed c0 20              ld8u	r6, [r0+0]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xfb
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xf2
 <L0>:
  f2 42                 sub	r2, r2
  f0 44 00 00           ldm8u	r4, [0x0]
@@ -164,11 +164,11 @@ Disassembly of section .text._ZN8Arduboy25printEPKc:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x67
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x64
 <L1>:
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x5b
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x59
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
  10                    add	r4, r4
@@ -184,11 +184,11 @@ Disassembly of section .text._ZN8Arduboy25printEPKc:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  f4 a9                 inc16	r1
  ed c0 20              ld8u	r6, [r0+0]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xfd
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xf4
 <L2>:
  04                    mov	r5, r4
  f4 a8                 inc16	r0
@@ -197,44 +197,44 @@ Disassembly of section .text._ZN8Arduboy25printEPKc:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x67
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x64
 <L3>:
  01                    mov	r4, r5
  83                    and	r4, r7
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 22                 mov	r4, r2
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x41
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x40
 <L4>:
  ce 0a                 cmpi.s8	r6, 0xa
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x78
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x74
 <L5>:
  87                    and	r5, r7
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x2c
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x2b
 <L6>:
  f0 52 00 00           ldm16	r2, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_wrap
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xb7
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xb0
 <L7>:
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
  c5 fb ff              ldi16	r5, 0xfffb
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f3 34                 mulsu8.w	r5, r4
  c3 80                 ldi8	r7, 0x80
  1d                    add	r7, r5
@@ -244,9 +244,9 @@ Disassembly of section .text._ZN8Arduboy25printEPKc:
  d3 04                 brslt8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xc5
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xbd
 <L8>:
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  15                    add	r5, r5
  15                    add	r5, r5
  15                    add	r5, r5
@@ -258,22 +258,22 @@ Disassembly of section .text._ZN8Arduboy25printEPKc:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xc7
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xbf
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f0 55 00 00           ldm16	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xc7
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0xbf
  f1 27                 mov	r5, r3
  f0 47 00 00           ldm8u	r7, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_color
  f0 43 00 00           ldm8u	r3, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_background
  d6 fe                 adjsp	-0x2
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  f1 34                 stsp8	[sp+0x1], r4
  f0 2b 00              stsp8	[sp+0x0], r3
  f1 22                 mov	r4, r2
@@ -295,7 +295,7 @@ Disassembly of section .text._ZN8Arduboy25printEPKc:
  f2 42                 sub	r2, r2
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPKc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x41
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPKc+0x40
  f2 39                 sub	r1, r1
  f1 21                 mov	r4, r1
  d6 02                 adjsp	0x2
@@ -323,28 +323,28 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L0>:
  c0 7f                 ldi8	r4, 0x7f
  f5 23                 cmp	r4, r3
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L1>:
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L2>:
  02                    mov	r4, r6
  c8 81                 addi.s8	r4, -0x7f
- f1 74                 zext8	r4
+ 90                    zext8	r4
  06                    mov	r5, r6
  ca e0                 addi.s8	r6, -0x20
  f0 00 a1              ldi8	r0, 0xa1
- f4 43                 stsp16	[sp+0x0], r7
+ 5f                    stsp16	[sp+0x0], r7
  c3 1f                 ldi8	r7, 0x1f
  f5 20                 cmp	r4, r0
  fc 37                 cmov.ult	r6, r7
@@ -365,7 +365,7 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  fb 6f                 cmov.ne	r5, r7
  f4 78                 stsp16	[sp+0xe], r4
  f0 3d 10              stsp16	[sp+0x10], r5
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  f1 21                 mov	r4, r1
  f4 1a                 ldsp16	r6, [sp+0x6]
  92                    or	r4, r6
@@ -373,33 +373,33 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0xc1
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0xbc
 <L3>:
  cc 02                 cmpi.s8	r4, 0x2
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0xc1
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0xbc
 <L4>:
  f0 0f fb              cmpi.s8	r3, -0x5
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L5>:
  f4 28                 ldsp16	r4, [sp+0xa]
  cc f9                 cmpi.s8	r4, -0x7
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L6>:
  f4 18                 ldsp16	r4, [sp+0x6]
  f5 0c                 cmp	r1, r4
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0xa3
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x9f
 <L7>:
  d6 ff                 adjsp	-0x1
  f0 29 00              stsp8	[sp+0x0], r1
@@ -412,13 +412,13 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
 		R_AVM_FAR24	Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)
  d6 01                 adjsp	0x1
  f4 22                 ldsp16	r6, [sp+0x8]
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f4 18                 ldsp16	r4, [sp+0x6]
  cc 01                 cmpi.s8	r4, 0x1
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1b0
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1a5
 <L8>:
  f1 23                 mov	r4, r3
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -427,31 +427,31 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d7 20                 sys	draw_sprite_self_masked
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
  cf 02                 cmpi.s8	r7, 0x2
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x133
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x12b
 <L9>:
  cc 02                 cmpi.s8	r4, 0x2
  d2 04                 brult8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x133
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x12b
 <L10>:
  f0 0f f5              cmpi.s8	r3, -0xb
  d9 04                 brsge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L11>:
  f4 28                 ldsp16	r4, [sp+0xa]
  cc f1                 cmpi.s8	r4, -0xf
  d9 04                 brsge8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L12>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	arduboy2_ascii_font_2x
@@ -464,14 +464,14 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  f4 a0                 tst8	r0
  fb 66                 cmov.ne	r4, r6
  fb 6f                 cmov.ne	r5, r7
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f4 18                 ldsp16	r4, [sp+0x6]
  f5 0c                 cmp	r1, r4
  d1 04                 brne8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x115
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x10e
 <L13>:
  d6 ff                 adjsp	-0x1
  f0 29 00              stsp8	[sp+0x0], r1
@@ -484,13 +484,13 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
 		R_AVM_FAR24	Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)
  d6 01                 adjsp	0x1
  f4 22                 ldsp16	r6, [sp+0x8]
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f4 18                 ldsp16	r4, [sp+0x6]
  cc 01                 cmpi.s8	r4, 0x1
  d0 04                 breq8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2fd
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2e8
 <L14>:
  f1 23                 mov	r4, r3
  f4 29                 ldsp16	r5, [sp+0xa]
@@ -499,14 +499,14 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d7 20                 sys	draw_sprite_self_masked
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
  c5 fa ff              ldi16	r5, 0xfffa
  f3 37                 mulsu8.w	r5, r7
  f5 27                 cmp	r5, r3
  d3 04                 brslt8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L15>:
  07                    mov	r5, r7
  15                    add	r5, r5
@@ -517,11 +517,11 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  29                    sub	r6, r5
  f4 2b                 ldsp16	r7, [sp+0xa]
  3b                    cmp	r6, r7
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  d3 04                 brslt8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L16>:
  f4 1a                 ldsp16	r6, [sp+0x6]
  f5 0e                 cmp	r1, r6
@@ -531,13 +531,13 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d1 04                 brne8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1be
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1b3
 <L17>:
  cc 02                 cmpi.s8	r4, 0x2
  d2 04                 brult8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1be
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1b3
 <L18>:
  d6 ff                 adjsp	-0x1
  f0 29 00              stsp8	[sp+0x0], r1
@@ -558,12 +558,12 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  01                    mov	r4, r5
  fd 63                 cmov.sge	r4, r3
  28                    sub	r6, r4
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f0 0c 01              cmpi.s8	r0, 0x1
  f4 55                 stsp16	[sp+0x5], r5
  fd 68                 cmov.sge	r5, r0
  2d                    sub	r7, r5
- f1 77                 zext8	r7
+ 9f                    zext8	r7
  e3 00 00 00           callf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)
@@ -575,14 +575,14 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1ce
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1c3
  f1 23                 mov	r4, r3
  f4 29                 ldsp16	r5, [sp+0xa]
  f0 32 0e              ldsp16	r2, [sp+0xe]
  f0 33 10              ldsp16	r3, [sp+0x10]
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x307
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f2
  c2 05                 ldi8	r6, 0x5
  c0 06                 ldi8	r4, 0x6
  f4 19                 ldsp16	r5, [sp+0x6]
@@ -603,7 +603,7 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  f1 22                 mov	r4, r2
  23                    sub	r4, r7
  f0 3c 12              stsp16	[sp+0x12], r4
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f1 26                 mov	r5, r2
  f0 3b 1a              stsp16	[sp+0x1a], r3
  f0 3e 14              stsp16	[sp+0x14], r6
@@ -614,11 +614,11 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d9 04                 brsge8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L19>:
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x229
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x21c
  f4 39                 ldsp16	r5, [sp+0xe]
  f4 ad                 inc16	r5
  f1 15                 mov	r2, r5
@@ -626,11 +626,11 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  f0 36 14              ldsp16	r6, [sp+0x14]
  f5 16                 cmp	r2, r6
  f0 33 1a              ldsp16	r3, [sp+0x1a]
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  d2 04                 brult8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L20>:
  fe 17                 mul16	r2, r7
  f2 13                 add	r2, r3
@@ -639,7 +639,7 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d9 04                 brsge8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x309
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2f4
 <L21>:
  f4 79                 stsp16	[sp+0xe], r5
  f0 3a 08              stsp16	[sp+0x8], r2
@@ -648,15 +648,15 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d3 04                 brslt8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x203
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1f7
 <L22>:
  01                    mov	r4, r5
- f1 74                 zext8	r4
+ 90                    zext8	r4
  cc 05                 cmpi.s8	r4, 0x5
  d2 04                 brult8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x258
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x24a
 <L23>:
  01                    mov	r4, r5
  c2 ff                 ldi8	r6, 0xff
@@ -668,24 +668,24 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  f0 60 8c              ldp8u	r4, [q3]
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x259
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x24b
  a0                    xor	r4, r4
  f0 00 08              ldi8	r0, 0x8
  f4 2a                 ldsp16	r6, [sp+0xa]
  c5 ff ff              ldi16	r5, 0xffff
  f4 13                 ldsp16	r7, [sp+0x4]
  a7                    xor	r5, r7
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f8 07                 cset.eq	r7
  8d                    and	r7, r5
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x203
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1f7
 <L24>:
  f1 16                 mov	r2, r6
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  f2 15                 add	r2, r5
  c1 fe                 ldi8	r5, 0xfe
  f1 0c                 mov	r1, r4
@@ -697,18 +697,18 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d1 04                 brne8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2ab
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x298
 <L25>:
  f1 2d                 mov	r7, r1
  ac                    xor	r7, r4
  f9 ec                 and	r7, r3
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d0 04                 breq8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2ab
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x298
 <L26>:
- f4 03                 ldsp16	r7, [sp+0x0]
+ 2f                    ldsp16	r7, [sp+0x0]
  f2 17                 add	r2, r7
  f9 34                 and	r1, r5
  f4 89                 lsr16.1	r1
@@ -717,16 +717,16 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d0 04                 breq8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x28c
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x27b
 <L27>:
  f4 11                 ldsp16	r5, [sp+0x4]
  94                    or	r5, r4
  f9 ac                 and	r5, r3
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2e4
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2cf
 <L28>:
  f0 0e 40              cmpi.s8	r2, 0x40
  c3 40                 ldi8	r7, 0x40
@@ -738,10 +738,10 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d3 04                 brslt8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2e4
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x2cf
 <L29>:
  f9 8c                 and	r4, r3
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f4 30                 ldsp16	r4, [sp+0xc]
  f4 1a                 ldsp16	r6, [sp+0x6]
  fb 66                 cmov.ne	r4, r6
@@ -758,7 +758,7 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d1 04                 brne8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x203
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1f7
 <L30>:
  f0 0e 40              cmpi.s8	r2, 0x40
  f1 2a                 mov	r6, r2
@@ -766,11 +766,11 @@ Disassembly of section .text._ZN8Arduboy28drawCharEiihhhh:
  d9 04                 brsge8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x25e
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x250
 <L31>:
  e2 00 00 00           jmpf	_ZN8Arduboy28drawCharEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x203
+		R_AVM_FAR24	.text._ZN8Arduboy28drawCharEiihhhh+0x1f7
  f1 23                 mov	r4, r3
  f4 29                 ldsp16	r5, [sp+0xa]
  f0 32 00              ldsp16	r2, [sp+0x0]
@@ -796,25 +796,25 @@ Disassembly of section .text._ZN8Arduboy25writeEh:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x18
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x17
 <L0>:
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0xba
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0xb3
 <L1>:
  cd 0a                 cmpi.s8	r5, 0xa
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x41
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x3f
 <L2>:
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x41
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x3f
 <L3>:
  a0                    xor	r4, r4
  f0 5c 00 00           stm16	[0x0], r4
@@ -831,22 +831,22 @@ Disassembly of section .text._ZN8Arduboy25writeEh:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0xba
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0xb3
  f1 0d                 mov	r1, r5
  f0 54 00 00           ldm16	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_wrap
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x80
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x7b
 <L4>:
  f0 46 00 00           ldm8u	r6, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
  c5 fb ff              ldi16	r5, 0xfffb
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f3 36                 mulsu8.w	r5, r6
  c3 80                 ldi8	r7, 0x80
  1d                    add	r7, r5
@@ -856,9 +856,9 @@ Disassembly of section .text._ZN8Arduboy25writeEh:
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x8e
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x88
 <L5>:
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  15                    add	r5, r5
  15                    add	r5, r5
  15                    add	r5, r5
@@ -870,22 +870,22 @@ Disassembly of section .text._ZN8Arduboy25writeEh:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x90
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x8a
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f0 55 00 00           ldm16	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x90
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEh+0x8a
  f1 24                 mov	r5, r0
  f0 47 00 00           ldm8u	r7, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_color
  f0 40 00 00           ldm8u	r0, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_background
  d6 fe                 adjsp	-0x2
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  f1 36                 stsp8	[sp+0x1], r6
  f0 28 00              stsp8	[sp+0x0], r0
  f1 29                 mov	r6, r1
@@ -918,12 +918,12 @@ Disassembly of section .text._ZN8Arduboy25writeEPKhj:
  b0                    push16	r0
  d6 fc                 adjsp	-0x4
  f1 0d                 mov	r1, r5
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xf1
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xea
 <L0>:
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_raw
@@ -931,7 +931,7 @@ Disassembly of section .text._ZN8Arduboy25writeEPKhj:
  f0 33 00              ldsp16	r3, [sp+0x0]
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x3e
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x3d
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
  10                    add	r4, r4
@@ -950,7 +950,7 @@ Disassembly of section .text._ZN8Arduboy25writeEPKhj:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xf1
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xea
 <L1>:
  04                    mov	r5, r4
  f0 6c c3              ld8u	r6, [r1+]
@@ -959,43 +959,43 @@ Disassembly of section .text._ZN8Arduboy25writeEPKhj:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x57
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x55
 <L2>:
  83                    and	r4, r7
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f1 20                 mov	r4, r0
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x34
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x33
 <L3>:
  ce 0a                 cmpi.s8	r6, 0xa
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x68
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x65
 <L4>:
  87                    and	r5, r7
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x1f
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x1e
 <L5>:
  f0 52 00 00           ldm16	r2, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_wrap
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xa8
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xa2
 <L6>:
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
  c5 fb ff              ldi16	r5, 0xfffb
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f3 34                 mulsu8.w	r5, r4
  f0 00 80              ldi8	r0, 0x80
  f2 05                 add	r0, r5
@@ -1005,9 +1005,9 @@ Disassembly of section .text._ZN8Arduboy25writeEPKhj:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xb6
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xaf
 <L7>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  15                    add	r5, r5
  15                    add	r5, r5
  15                    add	r5, r5
@@ -1019,15 +1019,15 @@ Disassembly of section .text._ZN8Arduboy25writeEPKhj:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xb7
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xb0
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f0 55 00 00           ldm16	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xb7
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0xb0
  07                    mov	r5, r7
  f0 47 00 00           ldm8u	r7, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_color
@@ -1059,9 +1059,9 @@ Disassembly of section .text._ZN8Arduboy25writeEPKhj:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25writeEPKhj
-		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x3e
+		R_AVM_FAR24	.text._ZN8Arduboy25writeEPKhj+0x3d
 <L8>:
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -1121,37 +1121,37 @@ Disassembly of section .text._ZN8Arduboy25printEPU3AS1Kc:
 		R_AVM_FAR24	Arduboy2::write(unsigned char const*, unsigned int)
  f2 01                 add	r0, r1
  ed 80 20              ld8u	r4, [r0+0]
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x15b
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x14e
 <L2>:
  f1 21                 mov	r4, r1
  a5                    xor	r5, r5
  f7 66                 add32	q1, q2
  f0 60 c4              ldp8u	r6, [q1]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x15b
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x14e
 <L3>:
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_raw
  f0 31 04              ldsp16	r1, [sp+0x4]
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x89
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x86
  a0                    xor	r4, r4
  f0 31 04              ldsp16	r1, [sp+0x4]
  f4 a9                 inc16	r1
  f0 60 c4              ldp8u	r6, [q1]
- f4 a6                 tst8	r6
+ 8a                    tst8	r6
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x15e
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x151
 <L4>:
  f0 39 04              stsp16	[sp+0x4], r1
  f2 61                 mov32	q0, q1
@@ -1163,28 +1163,28 @@ Disassembly of section .text._ZN8Arduboy25printEPU3AS1Kc:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0xa9
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0xa5
 <L5>:
  0c                    mov	r7, r4
  8d                    and	r7, r5
- f4 a7                 tst8	r7
+ 8f                    tst8	r7
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x78
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x76
 <L6>:
  ce 0a                 cmpi.s8	r6, 0xa
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0xd3
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0xce
 <L7>:
  81                    and	r4, r5
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0xd3
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0xce
 <L8>:
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
@@ -1201,57 +1201,57 @@ Disassembly of section .text._ZN8Arduboy25printEPU3AS1Kc:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x79
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x77
  f0 54 00 00           ldm16	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_wrap
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  f0 31 04              ldsp16	r1, [sp+0x4]
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x119
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x10e
 <L9>:
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
  c5 fb ff              ldi16	r5, 0xfffb
- f4 48                 stsp16	[sp+0x2], r4
+ 70                    stsp16	[sp+0x2], r4
  f3 34                 mulsu8.w	r5, r4
  c3 80                 ldi8	r7, 0x80
  1d                    add	r7, r5
  f0 50 00 00           ldm16	r0, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
- f4 00                 ldsp16	r4, [sp+0x0]
+ 20                    ldsp16	r4, [sp+0x0]
  3c                    cmp	r7, r4
  d3 04                 brslt8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x127
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x11b
 <L10>:
- f4 09                 ldsp16	r5, [sp+0x2]
+ 35                    ldsp16	r5, [sp+0x2]
  15                    add	r5, r5
  15                    add	r5, r5
  15                    add	r5, r5
  f2 24                 add	r5, r0
  a0                    xor	r4, r4
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  f0 5d 00 00           stm16	[0x0], r5
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x129
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x11d
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
- f4 49                 stsp16	[sp+0x2], r5
+ 75                    stsp16	[sp+0x2], r5
  f0 55 00 00           ldm16	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x129
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x11d
  f1 24                 mov	r5, r0
  f0 47 00 00           ldm8u	r7, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_color
@@ -1261,7 +1261,7 @@ Disassembly of section .text._ZN8Arduboy25printEPU3AS1Kc:
  f4 10                 ldsp16	r4, [sp+0x4]
  f1 34                 stsp8	[sp+0x1], r4
  f0 28 00              stsp8	[sp+0x0], r0
- f4 08                 ldsp16	r4, [sp+0x2]
+ 30                    ldsp16	r4, [sp+0x2]
  e3 00 00 00           callf	_ZN8Arduboy25printEPU3AS1Kc
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	Arduboy2::drawChar(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
@@ -1279,7 +1279,7 @@ Disassembly of section .text._ZN8Arduboy25printEPU3AS1Kc:
 		R_AVM_RELAX_DATA16	Arduboy2::text_raw
  e2 00 00 00           jmpf	_ZN8Arduboy25printEPU3AS1Kc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x7c
+		R_AVM_FAR24	.text._ZN8Arduboy25printEPU3AS1Kc+0x7a
  f0 31 04              ldsp16	r1, [sp+0x4]
  f1 21                 mov	r4, r1
  d6 16                 adjsp	0x16
@@ -1301,10 +1301,10 @@ Disassembly of section .text._ZN8Arduboy25printEli:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEli
-		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x3a
+		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x38
 <L0>:
- f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
+ 5a                    stsp16	[sp+0x0], r6
+ 7f                    stsp16	[sp+0x2], r7
  f0 12 00              leasp	r2, 0x0
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.0
@@ -1318,7 +1318,7 @@ Disassembly of section .text._ZN8Arduboy25printEli:
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEli
-		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x48
+		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x45
 <L1>:
  f0 15 04              leasp	r5, 0x4
  f1 06                 mov	r0, r6
@@ -1328,16 +1328,16 @@ Disassembly of section .text._ZN8Arduboy25printEli:
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZN8Arduboy25printEli
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x49
+		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x46
  d6 fe                 adjsp	-0x2
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  e3 00 00 00           callf	_ZN8Arduboy25printEli
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	Arduboy2::print(unsigned long, int)
  d6 02                 adjsp	0x2
  e2 00 00 00           jmpf	_ZN8Arduboy25printEli
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x49
+		R_AVM_FAR24	.text._ZN8Arduboy25printEli+0x46
  a0                    xor	r4, r4
  d6 10                 adjsp	0x10
  b8                    pop16	r0
@@ -1370,19 +1370,19 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x82
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x80
 <L1>:
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x108
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x100
 <L2>:
  cc 08                 cmpi.s8	r4, 0x8
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x99
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x97
 <L3>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.2
@@ -1390,7 +1390,7 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.2
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x116
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x10e
  c0 01                 ldi8	r4, 0x1
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_raw
@@ -1400,25 +1400,25 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x58
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x57
 <L4>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x13f
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x137
 <L5>:
  f0 0e 0a              cmpi.s8	r2, 0xa
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x146
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x13e
 <L6>:
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x146
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x13e
 <L7>:
  a5                    xor	r5, r5
  f0 5d 00 00           stm16	[0x0], r5
@@ -1435,17 +1435,17 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x13f
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x137
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x111
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x109
 <L8>:
  cc 10                 cmpi.s8	r4, 0x10
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x99
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x97
 <L9>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.4
@@ -1453,19 +1453,19 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.4
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x116
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x10e
  f0 03 21              ldi8	r3, 0x21
  a5                    xor	r5, r5
- f4 40                 stsp16	[sp+0x0], r4
- f4 49                 stsp16	[sp+0x2], r5
+ 50                    stsp16	[sp+0x0], r4
+ 75                    stsp16	[sp+0x2], r5
  f0 3b 0c              stsp16	[sp+0xc], r3
  d6 fe                 adjsp	-0x2
  f0 14 0a              leasp	r4, 0xa
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  f0 38 10              stsp16	[sp+0x10], r0
  f0 39 12              stsp16	[sp+0x12], r1
  f2 68                 mov32	q2, q0
- f4 0a                 ldsp16	r6, [sp+0x2]
+ 3a                    ldsp16	r6, [sp+0x2]
  f4 13                 ldsp16	r7, [sp+0x4]
  e3 00 00 00           callf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
@@ -1488,8 +1488,8 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  f0 16 16              leasp	r6, 0x16
  f2 2b                 add	r6, r3
  f3 0a                 st8	[r6], r2
- f4 00                 ldsp16	r4, [sp+0x0]
- f4 09                 ldsp16	r5, [sp+0x2]
+ 20                    ldsp16	r4, [sp+0x0]
+ 35                    ldsp16	r5, [sp+0x2]
  f0 30 0e              ldsp16	r0, [sp+0xe]
  f0 31 10              ldsp16	r1, [sp+0x10]
  f0 69 08              cmp32	q0, q2
@@ -1498,7 +1498,7 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  d2 04                 brult8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0xa1
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x9d
 <L10>:
  f0 00 22              ldi8	r0, 0x22
  f4 30                 ldsp16	r4, [sp+0xc]
@@ -1507,14 +1507,14 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  f1 28                 mov	r6, r0
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x134
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x12c
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.1
  c3 00                 ldi8	r7, 0x0
 		R_AVM_PROG_HI8	.rodata..L.avm.flashstr.1
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x116
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x10e
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.3
  c3 00                 ldi8	r7, 0x0
@@ -1530,7 +1530,7 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  d9 04                 brsge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x13e
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x136
 <L11>:
  f0 15 16              leasp	r5, 0x16
  f1 06                 mov	r0, r6
@@ -1540,7 +1540,7 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x13f
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x137
  a0                    xor	r4, r4
  d6 37                 adjsp	0x37
  b8                    pop16	r0
@@ -1553,11 +1553,11 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_x
  f0 45 00 00           ldm8u	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_wrap
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x184
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x17b
 <L12>:
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
@@ -1571,7 +1571,7 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  d3 04                 brslt8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x190
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x187
 <L13>:
  04                    mov	r5, r4
  15                    add	r5, r5
@@ -1585,14 +1585,14 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x192
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x189
  f0 44 00 00           ldm8u	r4, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_size
  f0 55 00 00           ldm16	r5, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::cursor_y
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x192
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x189
  f1 25                 mov	r5, r1
  f0 47 00 00           ldm8u	r7, [0x0]
 		R_AVM_RELAX_DATA16	Arduboy2::text_color
@@ -1619,7 +1619,7 @@ Disassembly of section .text._ZN8Arduboy25printEmi:
  f1 20                 mov	r4, r0
  e2 00 00 00           jmpf	_ZN8Arduboy25printEmi
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x13f
+		R_AVM_FAR24	.text._ZN8Arduboy25printEmi+0x137
 
 Disassembly of section .text._ZN8Arduboy25printEdi:
 
@@ -1630,7 +1630,7 @@ Disassembly of section .text._ZN8Arduboy25printEdi:
  b0                    push16	r0
  d6 c7                 adjsp	-0x39
  f0 35 42              ldsp16	r5, [sp+0x42]
- f4 4a                 stsp16	[sp+0x2], r6
+ 7a                    stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
  f2 39                 sub	r1, r1
  cd 01                 cmpi.s8	r5, 0x1
@@ -1639,7 +1639,7 @@ Disassembly of section .text._ZN8Arduboy25printEdi:
  c1 09                 ldi8	r5, 0x9
  ce 09                 cmpi.s8	r6, 0x9
  fd 2e                 cmov.slt	r5, r6
- f4 41                 stsp16	[sp+0x0], r5
+ 55                    stsp16	[sp+0x0], r5
  f0 12 00              leasp	r2, 0x0
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	.rodata..L.avm.flashstr.5
@@ -1653,7 +1653,7 @@ Disassembly of section .text._ZN8Arduboy25printEdi:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy25printEdi
-		R_AVM_FAR24	.text._ZN8Arduboy25printEdi+0x40
+		R_AVM_FAR24	.text._ZN8Arduboy25printEdi+0x3e
 <L0>:
  f0 15 06              leasp	r5, 0x6
  f1 28                 mov	r6, r0

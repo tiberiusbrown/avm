@@ -7,29 +7,29 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Workload | Native AVR cycles | AVM cycles | AVM / AVR |
 | --- | ---: | ---: | ---: |
 | Particle simulation and pixel plotting | 1899 | 47784 | 25.16x |
-| Fixed-point platform movement | 3498 | 85479 | 24.44x |
-| Input release and held-state checks | 105 | 2355 | 22.43x |
-| Headerless bitmap icons | 21939 | 415561 | 18.94x |
-| External-mask actors | 24305 | 427900 | 17.61x |
-| Enemy pursuit and hitbox checks | 13601 | 228559 | 16.80x |
-| Input press and action dispatch | 179 | 2307 | 12.89x |
-| Triangle outlines | 41456 | 504202 | 12.16x |
-| Axis-aligned and diagonal lines | 25489 | 216049 | 8.48x |
-| Floating-point platform movement | 20186 | 124907 | 6.19x |
-| Filled triangles | 122414 | 527536 | 4.31x |
-| Lines, circles and health bars | 57371 | 139167 | 2.43x |
-| Rounded rectangle outlines | 32989 | 79136 | 2.40x |
-| Rectangle outlines | 21049 | 34575 | 1.64x |
-| Score HUD and integer formatting | 133500 | 190748 | 1.43x |
-| Wrapped dialog text | 262101 | 349952 | 1.34x |
-| Fullscreen white fill | 2829 | 3636 | 1.29x |
-| Circle outlines | 26074 | 33493 | 1.28x |
+| Fixed-point platform movement | 3498 | 82581 | 23.61x |
+| Input release and held-state checks | 105 | 2247 | 21.40x |
+| Headerless bitmap icons | 21939 | 400117 | 18.24x |
+| External-mask actors | 24305 | 418108 | 17.20x |
+| Enemy pursuit and hitbox checks | 13601 | 221449 | 16.28x |
+| Input press and action dispatch | 179 | 2181 | 12.18x |
+| Triangle outlines | 41456 | 485626 | 11.71x |
+| Axis-aligned and diagonal lines | 25489 | 209281 | 8.21x |
+| Floating-point platform movement | 20186 | 120263 | 5.96x |
+| Filled triangles | 122414 | 514000 | 4.20x |
+| Lines, circles and health bars | 57371 | 136665 | 2.38x |
+| Rounded rectangle outlines | 32989 | 76832 | 2.33x |
+| Rectangle outlines | 21049 | 34431 | 1.64x |
+| Score HUD and integer formatting | 133500 | 186777 | 1.40x |
+| Wrapped dialog text | 262101 | 342444 | 1.31x |
+| Fullscreen white fill | 2829 | 3618 | 1.28x |
+| Circle outlines | 26074 | 32629 | 1.25x |
 | Animated plus-mask actors | 23129 | 25930 | 1.12x |
 | OLED transfer and framebuffer clear | 18450 | 18623 | 1.01x |
 | Scrolling tile background | 92170 | 83155 | 0.90x |
-| Scaled title text | 166623 | 120577 | 0.72x |
-| Complete scrolling game frame | 161987 | 97165 | 0.60x |
+| Scaled title text | 166623 | 117857 | 0.71x |
+| Complete scrolling game frame | 161987 | 95822 | 0.59x |
 | Self-masked effects and erase | 36065 | 20531 | 0.57x |
-| Filled rounded rectangles | 203415 | 80460 | 0.40x |
-| Filled circles | 136250 | 33733 | 0.25x |
-| Filled rectangles | 181929 | 19371 | 0.11x |
+| Filled rounded rectangles | 203415 | 78588 | 0.39x |
+| Filled circles | 136250 | 33589 | 0.25x |
+| Filled rectangles | 181929 | 19227 | 0.11x |

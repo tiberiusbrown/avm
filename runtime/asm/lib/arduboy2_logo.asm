@@ -24,32 +24,32 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000         *UND*	00000000 __avm_framebuffer
 00000000 g     F .text._ZN12Arduboy2Base8bootLogoEv	00000009 Arduboy2Base::bootLogo()
-00000000 g     F .text._ZN12Arduboy2Base14drawLogoBitmapEi	0000001a Arduboy2Base::drawLogoBitmap(int)
+00000000 g     F .text._ZN12Arduboy2Base14drawLogoBitmapEi	00000019 Arduboy2Base::drawLogoBitmap(int)
 00000000         *UND*	00000000 Arduboy2Base::bootLogoShell(void (&)(int))
 00000000 g     O .rodata._ZN12Arduboy2Base12arduboy_logoE	000000b0 Arduboy2Base::arduboy_logo
 00000000         *UND*	00000000 Arduboy2Base::drawBitmap(int, int, unsigned char const AS1*, unsigned char, unsigned char, unsigned char)
-00000000 g     F .text._ZN8Arduboy28bootLogoEv	0000001f Arduboy2::bootLogo()
+00000000 g     F .text._ZN8Arduboy28bootLogoEv	0000001e Arduboy2::bootLogo()
 00000000         *UND*	00000000 Arduboy2::bootLogoExtra()
 00000000 g     F .text._ZN12Arduboy2Base25bootLogoSpritesSelfMaskedEv	00000009 Arduboy2Base::bootLogoSpritesSelfMasked()
 00000000 g     F .text._ZN12Arduboy2Base25drawLogoSpritesSelfMaskedEi	00000012 Arduboy2Base::drawLogoSpritesSelfMasked(int)
 00000000 g     O .rodata._ZN12Arduboy2Base19arduboy_logo_spriteE	000000b2 Arduboy2Base::arduboy_logo_sprite
-00000000 g     F .text._ZN8Arduboy225bootLogoSpritesSelfMaskedEv	0000001f Arduboy2::bootLogoSpritesSelfMasked()
+00000000 g     F .text._ZN8Arduboy225bootLogoSpritesSelfMaskedEv	0000001e Arduboy2::bootLogoSpritesSelfMasked()
 00000000 g     F .text._ZN12Arduboy2Base24bootLogoSpritesOverwriteEv	00000009 Arduboy2Base::bootLogoSpritesOverwrite()
 00000000 g     F .text._ZN12Arduboy2Base24drawLogoSpritesOverwriteEi	00000012 Arduboy2Base::drawLogoSpritesOverwrite(int)
-00000000 g     F .text._ZN8Arduboy224bootLogoSpritesOverwriteEv	0000001f Arduboy2::bootLogoSpritesOverwrite()
+00000000 g     F .text._ZN8Arduboy224bootLogoSpritesOverwriteEv	0000001e Arduboy2::bootLogoSpritesOverwrite()
 00000000 g     F .text._ZN12Arduboy2Base26bootLogoSpritesBSelfMaskedEv	00000009 Arduboy2Base::bootLogoSpritesBSelfMasked()
 00000000 g     F .text._ZN12Arduboy2Base26drawLogoSpritesBSelfMaskedEi	00000012 Arduboy2Base::drawLogoSpritesBSelfMasked(int)
-00000000 g     F .text._ZN8Arduboy226bootLogoSpritesBSelfMaskedEv	0000001f Arduboy2::bootLogoSpritesBSelfMasked()
+00000000 g     F .text._ZN8Arduboy226bootLogoSpritesBSelfMaskedEv	0000001e Arduboy2::bootLogoSpritesBSelfMasked()
 00000000 g     F .text._ZN12Arduboy2Base25bootLogoSpritesBOverwriteEv	00000009 Arduboy2Base::bootLogoSpritesBOverwrite()
 00000000 g     F .text._ZN12Arduboy2Base25drawLogoSpritesBOverwriteEi	00000012 Arduboy2Base::drawLogoSpritesBOverwrite(int)
-00000000 g     F .text._ZN8Arduboy225bootLogoSpritesBOverwriteEv	0000001f Arduboy2::bootLogoSpritesBOverwrite()
+00000000 g     F .text._ZN8Arduboy225bootLogoSpritesBOverwriteEv	0000001e Arduboy2::bootLogoSpritesBOverwrite()
 00000000 g     F .text._ZN8Arduboy212drawLogoTextEi	00000038 Arduboy2::drawLogoText(int)
 00000000         *UND*	00000000 Arduboy2::cursor_x
 00000000         *UND*	00000000 Arduboy2::cursor_y
 00000000         *UND*	00000000 Arduboy2::text_size
 00000000         *UND*	00000000 Arduboy2::text_raw
 00000000         *UND*	00000000 Arduboy2::print(char const AS1*)
-00000000 g     F .text._ZN8Arduboy212bootLogoTextEv	00000021 Arduboy2::bootLogoText()
+00000000 g     F .text._ZN8Arduboy212bootLogoTextEv	00000020 Arduboy2::bootLogoText()
 00000000         *UND*	00000000 Arduboy2Base::animateBootLogo(void (&)(int), unsigned char)
 
 Disassembly of section .text._ZN12Arduboy2Base8bootLogoEv:
@@ -72,7 +72,7 @@ Disassembly of section .text._ZN12Arduboy2Base14drawLogoBitmapEi:
  d6 fd                 adjsp	-0x3
  c6 58 10              ldi16	r6, 0x1058
  c3 01                 ldi8	r7, 0x1
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f1 3b                 stsp8	[sp+0x2], r7
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	Arduboy2Base::arduboy_logo
@@ -100,11 +100,11 @@ Disassembly of section .text._ZN8Arduboy28bootLogoEv:
 		R_AVM_FAR24	Arduboy2Base::bootLogoShell(void (&)(int))
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy28bootLogoEv
-		R_AVM_FAR24	.text._ZN8Arduboy28bootLogoEv+0x1d
+		R_AVM_FAR24	.text._ZN8Arduboy28bootLogoEv+0x1c
 <L0>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZN8Arduboy28bootLogoEv
@@ -158,11 +158,11 @@ Disassembly of section .text._ZN8Arduboy225bootLogoSpritesSelfMaskedEv:
 		R_AVM_FAR24	Arduboy2Base::bootLogoShell(void (&)(int))
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy225bootLogoSpritesSelfMaskedEv
-		R_AVM_FAR24	.text._ZN8Arduboy225bootLogoSpritesSelfMaskedEv+0x1d
+		R_AVM_FAR24	.text._ZN8Arduboy225bootLogoSpritesSelfMaskedEv+0x1c
 <L0>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZN8Arduboy225bootLogoSpritesSelfMaskedEv
@@ -216,11 +216,11 @@ Disassembly of section .text._ZN8Arduboy224bootLogoSpritesOverwriteEv:
 		R_AVM_FAR24	Arduboy2Base::bootLogoShell(void (&)(int))
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy224bootLogoSpritesOverwriteEv
-		R_AVM_FAR24	.text._ZN8Arduboy224bootLogoSpritesOverwriteEv+0x1d
+		R_AVM_FAR24	.text._ZN8Arduboy224bootLogoSpritesOverwriteEv+0x1c
 <L0>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZN8Arduboy224bootLogoSpritesOverwriteEv
@@ -274,11 +274,11 @@ Disassembly of section .text._ZN8Arduboy226bootLogoSpritesBSelfMaskedEv:
 		R_AVM_FAR24	Arduboy2Base::bootLogoShell(void (&)(int))
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy226bootLogoSpritesBSelfMaskedEv
-		R_AVM_FAR24	.text._ZN8Arduboy226bootLogoSpritesBSelfMaskedEv+0x1d
+		R_AVM_FAR24	.text._ZN8Arduboy226bootLogoSpritesBSelfMaskedEv+0x1c
 <L0>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZN8Arduboy226bootLogoSpritesBSelfMaskedEv
@@ -332,11 +332,11 @@ Disassembly of section .text._ZN8Arduboy225bootLogoSpritesBOverwriteEv:
 		R_AVM_FAR24	Arduboy2Base::bootLogoShell(void (&)(int))
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy225bootLogoSpritesBOverwriteEv
-		R_AVM_FAR24	.text._ZN8Arduboy225bootLogoSpritesBOverwriteEv+0x1d
+		R_AVM_FAR24	.text._ZN8Arduboy225bootLogoSpritesBOverwriteEv+0x1c
 <L0>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZN8Arduboy225bootLogoSpritesBOverwriteEv
@@ -398,11 +398,11 @@ Disassembly of section .text._ZN8Arduboy212bootLogoTextEv:
 		R_AVM_FAR24	Arduboy2Base::animateBootLogo(void (&)(int), unsigned char)
  c1 01                 ldi8	r5, 0x1
  84                    and	r5, r4
- f4 a5                 tst8	r5
+ 85                    tst8	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN8Arduboy212bootLogoTextEv
-		R_AVM_FAR24	.text._ZN8Arduboy212bootLogoTextEv+0x1f
+		R_AVM_FAR24	.text._ZN8Arduboy212bootLogoTextEv+0x1e
 <L0>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	_ZN8Arduboy212bootLogoTextEv

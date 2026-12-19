@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_ilogb.c
 00000000 l    d  .text.ilogbf	00000000 .text.ilogbf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.ilogbf	00000092 ilogbf
+00000000 g     F .text.ilogbf	00000090 ilogbf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.ilogbf:
@@ -16,7 +16,7 @@ Disassembly of section .text.ilogbf:
  f2 62                 mov32	q0, q2
  f1 21                 mov	r4, r1
  fa 77                 lsr16i	r4, 0x7
- f1 74                 zext8	r4
+ 90                    zext8	r4
  04                    mov	r5, r4
  f4 b5                 dec16	r5
  c2 fd                 ldi8	r6, 0xfd
@@ -24,7 +24,7 @@ Disassembly of section .text.ilogbf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ilogbf
-		R_AVM_FAR24	.text.ilogbf+0x1b
+		R_AVM_FAR24	.text.ilogbf+0x1a
 <L0>:
  c8 81                 addi.s8	r4, -0x7f
  b8                    pop16	r0
@@ -42,16 +42,16 @@ Disassembly of section .text.ilogbf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ilogbf
-		R_AVM_FAR24	.text.ilogbf+0x69
+		R_AVM_FAR24	.text.ilogbf+0x67
 <L1>:
  f1 29                 mov	r6, r1
  02                    mov	r4, r6
  fa 77                 lsr16i	r4, 0x7
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ilogbf
-		R_AVM_FAR24	.text.ilogbf+0x48
+		R_AVM_FAR24	.text.ilogbf+0x46
 <L2>:
  c8 81                 addi.s8	r4, -0x7f
  b8                    pop16	r0
@@ -61,7 +61,7 @@ Disassembly of section .text.ilogbf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ilogbf
-		R_AVM_FAR24	.text.ilogbf+0x5c
+		R_AVM_FAR24	.text.ilogbf+0x5a
 <L3>:
  02                    mov	r4, r6
  ff 0d                 u16tof
@@ -88,7 +88,7 @@ Disassembly of section .text.ilogbf:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ilogbf
-		R_AVM_FAR24	.text.ilogbf+0x8c
+		R_AVM_FAR24	.text.ilogbf+0x8a
 <L4>:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80

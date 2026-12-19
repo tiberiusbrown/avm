@@ -16,23 +16,23 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZN12Arduboy2Base24readShowBootLogoLEDsFlagEv	00000000 .text._ZN12Arduboy2Base24readShowBootLogoLEDsFlagEv
 00000000 l    d  .text._ZN12Arduboy2Base25writeShowBootLogoLEDsFlagEb	00000000 .text._ZN12Arduboy2Base25writeShowBootLogoLEDsFlagEb
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text._ZN13Arduboy2Audio5beginEv	00000016 Arduboy2Audio::begin()
+00000000 g     F .text._ZN13Arduboy2Audio5beginEv	00000015 Arduboy2Audio::begin()
 00000000         *UND*	00000000 eeprom_read_byte
 00000000         *UND*	00000000 Arduboy2Audio::on()
 00000000         *UND*	00000000 Arduboy2Audio::off()
-00000000 g     F .text._ZN13Arduboy2Audio9saveOnOffEv	0000000e Arduboy2Audio::saveOnOff()
+00000000 g     F .text._ZN13Arduboy2Audio9saveOnOffEv	0000000d Arduboy2Audio::saveOnOff()
 00000000         *UND*	00000000 avm_audio_get_volume
 00000000         *UND*	00000000 eeprom_update_byte
 00000000 g     F .text._ZN12Arduboy2Base10readUnitIDEv	00000017 Arduboy2Base::readUnitID()
-00000000 g     F .text._ZN12Arduboy2Base11writeUnitIDEj	00000019 Arduboy2Base::writeUnitID(unsigned int)
-00000000 g     F .text._ZN12Arduboy2Base12readUnitNameEPc	000000aa Arduboy2Base::readUnitName(char*)
+00000000 g     F .text._ZN12Arduboy2Base11writeUnitIDEj	00000016 Arduboy2Base::writeUnitID(unsigned int)
+00000000 g     F .text._ZN12Arduboy2Base12readUnitNameEPc	000000a4 Arduboy2Base::readUnitName(char*)
 00000000 g     F .text._ZN12Arduboy2Base13writeUnitNameEPKc	00000064 Arduboy2Base::writeUnitName(char const*)
 00000000 g     F .text._ZN12Arduboy2Base20readShowBootLogoFlagEv	0000000c Arduboy2Base::readShowBootLogoFlag()
-00000000 g     F .text._ZN12Arduboy2Base21writeShowBootLogoFlagEb	00000020 Arduboy2Base::writeShowBootLogoFlag(bool)
+00000000 g     F .text._ZN12Arduboy2Base21writeShowBootLogoFlagEb	0000001f Arduboy2Base::writeShowBootLogoFlag(bool)
 00000000 g     F .text._ZN12Arduboy2Base20readShowUnitNameFlagEv	00000006 Arduboy2Base::readShowUnitNameFlag()
 00000000 g     F .text._ZN12Arduboy2Base21writeShowUnitNameFlagEb	0000001a Arduboy2Base::writeShowUnitNameFlag(bool)
 00000000 g     F .text._ZN12Arduboy2Base24readShowBootLogoLEDsFlagEv	0000000c Arduboy2Base::readShowBootLogoLEDsFlag()
-00000000 g     F .text._ZN12Arduboy2Base25writeShowBootLogoLEDsFlagEb	00000020 Arduboy2Base::writeShowBootLogoLEDsFlag(bool)
+00000000 g     F .text._ZN12Arduboy2Base25writeShowBootLogoLEDsFlagEb	0000001f Arduboy2Base::writeShowBootLogoLEDsFlag(bool)
 
 Disassembly of section .text._ZN13Arduboy2Audio5beginEv:
 
@@ -42,11 +42,11 @@ Disassembly of section .text._ZN13Arduboy2Audio5beginEv:
  e3 00 00 00           callf	_ZN13Arduboy2Audio5beginEv
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	eeprom_read_byte
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN13Arduboy2Audio5beginEv
-		R_AVM_FAR24	.text._ZN13Arduboy2Audio5beginEv+0x12
+		R_AVM_FAR24	.text._ZN13Arduboy2Audio5beginEv+0x11
 <L0>:
  e2 00 00 00           jmpf	_ZN13Arduboy2Audio5beginEv
 		R_AVM_RELAX	*ABS*
@@ -62,7 +62,7 @@ Disassembly of section .text._ZN13Arduboy2Audio9saveOnOffEv:
 		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_get_volume
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  f8 0d                 cset.ne	r5
  c0 02                 ldi8	r4, 0x2
  e2 00 00 00           jmpf	_ZN13Arduboy2Audio9saveOnOffEv
@@ -94,14 +94,14 @@ Disassembly of section .text._ZN12Arduboy2Base11writeUnitIDEj:
 <Arduboy2Base::writeUnitID(unsigned int)>:
  d6 fe                 adjsp	-0x2
 		R_AVM_ALIGN	*ABS*+0x81
- f4 40                 stsp16	[sp+0x0], r4
+ 50                    stsp16	[sp+0x0], r4
  04                    mov	r5, r4
- f1 75                 zext8	r5
+ 95                    zext8	r5
  c0 08                 ldi8	r4, 0x8
  e3 00 00 00           callf	_ZN12Arduboy2Base11writeUnitIDEj
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	eeprom_update_byte
- f4 01                 ldsp16	r5, [sp+0x0]
+ 25                    ldsp16	r5, [sp+0x0]
  fa 88                 lsr16i	r5, 0x8
  c0 09                 ldi8	r4, 0x9
  d6 02                 adjsp	0x2
@@ -124,14 +124,14 @@ Disassembly of section .text._ZN12Arduboy2Base12readUnitNameEPc:
  04                    mov	r5, r4
  f2 39                 sub	r1, r1
  f4 b4                 dec16	r4
- f1 74                 zext8	r4
+ 90                    zext8	r4
  f0 02 fd              ldi8	r2, 0xfd
  f5 14                 cmp	r2, r4
  f1 21                 mov	r4, r1
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12readUnitNameEPc
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0xa1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0x9b
 <L0>:
  ee a0 20              st8	[r0+0], r5
  c0 0b                 ldi8	r4, 0xb
@@ -142,12 +142,12 @@ Disassembly of section .text._ZN12Arduboy2Base12readUnitNameEPc:
  c0 01                 ldi8	r4, 0x1
  09                    mov	r6, r5
  f4 b6                 dec16	r6
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f5 16                 cmp	r2, r6
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12readUnitNameEPc
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0xa1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0x9b
 <L1>:
  ee a0 21              st8	[r0+1], r5
  c0 0c                 ldi8	r4, 0xc
@@ -158,12 +158,12 @@ Disassembly of section .text._ZN12Arduboy2Base12readUnitNameEPc:
  c0 02                 ldi8	r4, 0x2
  09                    mov	r6, r5
  f4 b6                 dec16	r6
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f5 16                 cmp	r2, r6
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12readUnitNameEPc
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0xa1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0x9b
 <L2>:
  ee a0 22              st8	[r0+2], r5
  c0 0d                 ldi8	r4, 0xd
@@ -174,12 +174,12 @@ Disassembly of section .text._ZN12Arduboy2Base12readUnitNameEPc:
  c0 03                 ldi8	r4, 0x3
  09                    mov	r6, r5
  f4 b6                 dec16	r6
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f5 16                 cmp	r2, r6
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12readUnitNameEPc
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0xa1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0x9b
 <L3>:
  ee a0 23              st8	[r0+3], r5
  c0 0e                 ldi8	r4, 0xe
@@ -190,12 +190,12 @@ Disassembly of section .text._ZN12Arduboy2Base12readUnitNameEPc:
  c0 04                 ldi8	r4, 0x4
  09                    mov	r6, r5
  f4 b6                 dec16	r6
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f5 16                 cmp	r2, r6
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12readUnitNameEPc
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0xa1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0x9b
 <L4>:
  ee a0 24              st8	[r0+4], r5
  c0 0f                 ldi8	r4, 0xf
@@ -206,12 +206,12 @@ Disassembly of section .text._ZN12Arduboy2Base12readUnitNameEPc:
  c0 05                 ldi8	r4, 0x5
  09                    mov	r6, r5
  f4 b6                 dec16	r6
- f1 76                 zext8	r6
+ 9a                    zext8	r6
  f5 16                 cmp	r2, r6
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12readUnitNameEPc
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0xa1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12readUnitNameEPc+0x9b
 <L5>:
  ee a0 25              st8	[r0+5], r5
  c0 06                 ldi8	r4, 0x6
@@ -305,7 +305,7 @@ Disassembly of section .text._ZN12Arduboy2Base21writeShowBootLogoFlagEb:
  b0                    push16	r0
  f2 39                 sub	r1, r1
  c1 02                 ldi8	r5, 0x2
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 00 01              ldi8	r0, 0x1
  f1 20                 mov	r4, r0
@@ -374,7 +374,7 @@ Disassembly of section .text._ZN12Arduboy2Base25writeShowBootLogoLEDsFlagEb:
  b0                    push16	r0
  f2 39                 sub	r1, r1
  c1 04                 ldi8	r5, 0x4
- f4 a4                 tst8	r4
+ 80                    tst8	r4
  fb 4d                 cmov.ne	r1, r5
  f0 00 01              ldi8	r0, 0x1
  f1 20                 mov	r4, r0

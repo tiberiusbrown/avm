@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 kf_tan.c
 00000000 l    d  .text.__kernel_tanf	00000000 .text.__kernel_tanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__kernel_tanf	00000042 __kernel_tanf
+00000000 g     F .text.__kernel_tanf	00000040 __kernel_tanf
 
 Disassembly of section .text.__kernel_tanf:
 
@@ -15,7 +15,7 @@ Disassembly of section .text.__kernel_tanf:
  b1                    push16	r1
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
- f4 42                 stsp16	[sp+0x0], r6
+ 5a                    stsp16	[sp+0x0], r6
  f2 62                 mov32	q0, q2
  f2 6a                 mov32	q3, q0
  ff 02                 fmul
@@ -32,7 +32,7 @@ Disassembly of section .text.__kernel_tanf:
  c5 80 bf              ldi16	r5, 0xbf80
  f2 6a                 mov32	q3, q0
  ff 03                 fdiv
- f4 02                 ldsp16	r6, [sp+0x0]
+ 2a                    ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6
  fb 20                 cmov.eq	r4, r0
  fb 29                 cmov.eq	r5, r1

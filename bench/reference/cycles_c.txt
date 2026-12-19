@@ -1,10 +1,10 @@
-     1096787   aggregate_args.c
-      975452   aggregate_return.c
+     1068307   aggregate_args.c
+      929884   aggregate_return.c
      1256375   aliasing.c
      1691915   bit_count.c
      1645150   bitfields.c
       728686   boolean_select.c
-      230702   bounded_multiply.c
+      227854   bounded_multiply.c
        51763   bounded_shifts.c
      1265654   bubble1.c
      1124534   bubble2.c
@@ -54,7 +54,7 @@
       698192   dynamic_stack.c
       227120   fibonacci.c
      2663462   fir8.c
-     5363430   fixed_point.c
+     4998886   fixed_point.c
       896726   float.c
       805351   float_comparisons.c
       587311   float_conversions.c
@@ -198,14 +198,14 @@
        40310   math_trig_probe_identity_odd.c
       188068   math_trig_probe_inline_boundary.c
       188532   math_trig_probe_inline_cancel.c
-      377492   math_trig_probe_inline_cutoff.c
+      374644   math_trig_probe_inline_cutoff.c
        45124   math_trig_probe_inline_direct.c
       188316   math_trig_probe_inline_even.c
-     1102948   math_trig_probe_inline_extended.c
+     1091556   math_trig_probe_inline_extended.c
       119348   math_trig_probe_inline_first.c
       199804   math_trig_probe_inline_larger.c
       188228   math_trig_probe_inline_modest.c
-      521100   math_trig_probe_inline_normal.c
+      515404   math_trig_probe_inline_normal.c
       188500   math_trig_probe_inline_odd.c
        27556   math_trig_probe_loop_boundary.c
        27566   math_trig_probe_loop_cancel.c
@@ -220,14 +220,14 @@
        27382   math_trig_probe_loop_odd.c
       216422   math_trig_probe_outline_boundary.c
       216886   math_trig_probe_outline_cancel.c
-      384854   math_trig_probe_outline_cutoff.c
+      382006   math_trig_probe_outline_cutoff.c
        63654   math_trig_probe_outline_direct.c
       216670   math_trig_probe_outline_even.c
-     1114470   math_trig_probe_outline_extended.c
+     1103078   math_trig_probe_outline_extended.c
       131254   math_trig_probe_outline_first.c
       221870   math_trig_probe_outline_larger.c
       216582   math_trig_probe_outline_modest.c
-      532622   math_trig_probe_outline_normal.c
+      526926   math_trig_probe_outline_normal.c
       216854   math_trig_probe_outline_odd.c
        54054   math_trig_probe_quotient_modest.c
        87445   math_trig_probe_reconstruct_modest.c
@@ -265,16 +265,16 @@
       124059   math_trig_probe_tan_modest.c
       165811   math_trig_probe_tan_normal.c
       131419   math_trig_probe_tan_odd.c
-     1051110   math_trig_probe_window_extended.c
-      469262   math_trig_probe_window_normal.c
+     1039718   math_trig_probe_window_extended.c
+      463566   math_trig_probe_window_normal.c
        34250   math_trig_quotient_bias.c
        26754   math_trig_quotient_u16.c
        30253   math_trig_quotient_u32.c
        76195   math_trig_reconstruction.c
        62026   math_trig_reduce_direct.c
-      378029   math_trig_reduce_edge.c
+      375537   math_trig_reduce_edge.c
       185106   math_trig_reduce_game.c
-      457818   math_trig_reduce_large.c
+      453546   math_trig_reduce_large.c
       161645   math_trig_reduce_poles.c
        93516   math_trig_sin_direct.c
       109280   math_trig_sin_edge.c
@@ -332,24 +332,24 @@
       241989   stack_base_nested.c
      2376919   stack_frames.c
      6705266   state_machine.c
-     4179073   stdio_scan_float.c
-     4580769   stdio_scan_integer.c
-     2984129   stdio_scan_string.c
+     4127809   stdio_scan_float.c
+     4478241   stdio_scan_integer.c
+     2978433   stdio_scan_string.c
       153690   stdlib_abs.c
       920300   stdlib_atoi.c
-     5724687   stdlib_atol.c
-    48186541   stdlib_atoll.c
+     5644943   stdlib_atol.c
+    46876461   stdlib_atoll.c
       213643   stdlib_div.c
       185519   stdlib_labs.c
      1455288   stdlib_ldiv.c
       781965   stdlib_llabs.c
     33645183   stdlib_lldiv.c
-     4396440   stdlib_strtod.c
-     4379160   stdlib_strtof.c
-     6597095   stdlib_strtol.c
-    56829971   stdlib_strtoll.c
-     6669287   stdlib_strtoul.c
-    58189443   stdlib_strtoull.c
+     4305304   stdlib_strtod.c
+     4288024   stdlib_strtof.c
+     6500263   stdlib_strtol.c
+    55349011   stdlib_strtoll.c
+     6572455   stdlib_strtoul.c
+    56651523   stdlib_strtoull.c
      2127176   string_memchr.c
      4531630   string_memchr_p.c
     24635949   string_scan.c
@@ -398,5 +398,5 @@
       498034   wide_add_sub.c
      1044534   wide_compare.c
      1974895   wide_divmod.c
-      425478   wide_mul.c
+      396998   wide_mul.c
       178663   wide_shifts.c

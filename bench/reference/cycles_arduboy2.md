@@ -10,7 +10,7 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Fixed-point platform movement | 3498 | 85479 | 24.44x |
 | Input release and held-state checks | 105 | 2355 | 22.43x |
 | Headerless bitmap icons | 21939 | 415139 | 18.92x |
-| External-mask actors | 24305 | 441500 | 18.16x |
+| External-mask actors | 24305 | 435804 | 17.93x |
 | Enemy pursuit and hitbox checks | 13601 | 228559 | 16.80x |
 | Input press and action dispatch | 179 | 2307 | 12.89x |
 | Triangle outlines | 41456 | 504202 | 12.16x |

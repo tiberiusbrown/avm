@@ -34,6 +34,9 @@ AVM_ALWAYS_INLINE uint16_t avm_mul16(uint16_t left, uint16_t right)
     return left;
 }
 
+/* The widening byte multiplies read only bits 7:0 of each input. Passing
+ * the original words avoids zero extensions at the inline assembly boundary.
+ */
 AVM_ALWAYS_INLINE uint16_t avm_mulu8_w(uint16_t left, uint16_t right)
 {
     __asm__("mulu8.w %0, %1" : "+c"(left) : "c"(right));
@@ -71,19 +74,17 @@ AVM_ALWAYS_INLINE uint16_t avm_asr16_8(uint16_t value)
 AVM_ALWAYS_INLINE uint32_t avm_mul_signed16_full(uint16_t left,
                                                  uint16_t right)
 {
-    uint16_t left_low = (uint8_t)left;
-    uint16_t right_low = (uint8_t)right;
     uint16_t left_high = (uint8_t)(left >> 8);
     uint16_t right_high = (uint8_t)(right >> 8);
 
     avm_u32_words product = {
         .words = {
-            .low = avm_mulu8_w(left_low, right_low),
+            .low = avm_mulu8_w(left, right),
             .high = avm_muls8_w(left_high, right_high),
         },
     };
 
-    uint16_t partial = avm_mulsu8_w(left_high, right_low);
+    uint16_t partial = avm_mulsu8_w(left_high, right);
     uint16_t old_low = product.words.low;
     product.words.low =
         (uint16_t)(product.words.low + (partial << 8));
@@ -91,7 +92,7 @@ AVM_ALWAYS_INLINE uint32_t avm_mul_signed16_full(uint16_t left,
         (uint16_t)(product.words.high + avm_asr16_8(partial) +
                    (product.words.low < old_low));
 
-    partial = avm_mulsu8_w(right_high, left_low);
+    partial = avm_mulsu8_w(right_high, left);
     old_low = product.words.low;
     product.words.low =
         (uint16_t)(product.words.low + (partial << 8));
@@ -299,25 +300,23 @@ int32_t __avm_mulhisi3(int16_t left, int16_t right)
 AVM_NOINLINE
 uint32_t __avm_umulhisi3(uint16_t left, uint16_t right)
 {
-    uint16_t left_low = (uint8_t)left;
-    uint16_t right_low = (uint8_t)right;
     uint16_t left_high = (uint8_t)(left >> 8);
     uint16_t right_high = (uint8_t)(right >> 8);
 
     avm_u32_words product = {
         .words = {
-            .low = avm_mulu8_w(left_low, right_low),
+            .low = avm_mulu8_w(left, right),
             .high = avm_mulu8_w(left_high, right_high),
         },
     };
 
-    uint16_t partial = avm_mulu8_w(left_high, right_low);
+    uint16_t partial = avm_mulu8_w(left_high, right);
     uint16_t old_low = product.words.low;
     product.words.low = (uint16_t)(product.words.low + (partial << 8));
     product.words.high = (uint16_t)(product.words.high + (partial >> 8) +
                                     (product.words.low < old_low));
 
-    partial = avm_mulu8_w(right_high, left_low);
+    partial = avm_mulu8_w(right_high, left);
     old_low = product.words.low;
     product.words.low = (uint16_t)(product.words.low + (partial << 8));
     product.words.high = (uint16_t)(product.words.high + (partial >> 8) +

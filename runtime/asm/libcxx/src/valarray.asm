@@ -39,6 +39,7 @@ Disassembly of section .text._ZNSt3__18valarrayIjEC2Ej:
 
 <std::__1::valarray<unsigned int>::valarray(unsigned int)>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  f1 0d                 mov	r1, r5
  f1 04                 mov	r0, r4
@@ -84,6 +85,7 @@ Disassembly of section .text._ZNSt3__18valarrayIjED2Ev:
 
 <std::__1::valarray<unsigned int>::~valarray()>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  f1 0c                 mov	r1, r4
  ed 12 22              ld16	r0, [r1+2]
@@ -120,6 +122,7 @@ Disassembly of section .text._ZNSt3__18valarrayIjE6resizeEjj:
 
 <std::__1::valarray<unsigned int>::resize(unsigned int, unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -195,6 +198,7 @@ Disassembly of section .text._ZNSt3__16gslice6__initEj:
 
 <std::__1::gslice::__init(unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -301,6 +305,7 @@ Disassembly of section .text._ZNSt3__16gslice18__avm_init_indicesEj:
 
 <std::__1::gslice::__avm_init_indices(unsigned int)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0

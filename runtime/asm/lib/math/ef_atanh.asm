@@ -86,7 +86,7 @@ Disassembly of section .text.atanhf:
  f0 69 c8              cmp32	q3, q2
  fb 02                 cmov.eq	r0, r2
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f0 69 c8              cmp32	q3, q2
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*

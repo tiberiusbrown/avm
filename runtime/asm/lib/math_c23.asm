@@ -242,7 +242,7 @@ Disassembly of section .text.sinpif:
 		R_AVM_FAR24	.text.sinpif+0x14f
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	sinpif
@@ -321,7 +321,7 @@ Disassembly of section .text.sinpif:
  ef                    ret
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	sinpif
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.sinpif+0x14f
@@ -443,7 +443,7 @@ Disassembly of section .text.cospif:
 		R_AVM_FAR24	.text.cospif+0x10e
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	cospif
@@ -570,7 +570,7 @@ Disassembly of section .text.tanpif:
 		R_AVM_FAR24	.text.tanpif+0xb7
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	tanpif
@@ -645,7 +645,7 @@ Disassembly of section .text.tanpif:
  fb 37                 cmov.eq	r6, r7
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  a6                    xor	r5, r6
@@ -712,7 +712,7 @@ Disassembly of section .text.tanpif:
  ef                    ret
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	tanpif
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.tanpif+0x184
@@ -751,7 +751,7 @@ Disassembly of section .text.asinpif:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -801,7 +801,7 @@ Disassembly of section .text.atanpif:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -960,7 +960,7 @@ Disassembly of section .text.exp10m1f:
 <L4>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -1040,7 +1040,7 @@ Disassembly of section .text.exp2m1f:
 <L4>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -1074,7 +1074,7 @@ Disassembly of section .text.logp1f:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  ef                    ret
 
@@ -1112,7 +1112,7 @@ Disassembly of section .text.log2p1f:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -1151,7 +1151,7 @@ Disassembly of section .text.log10p1f:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -1350,7 +1350,7 @@ Disassembly of section .text.powrf:
 <L7>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	powrf
@@ -1427,7 +1427,7 @@ Disassembly of section .text.rootnf:
 <L3>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	rootnf
@@ -1653,7 +1653,7 @@ Disassembly of section .text.compoundnf:
 <L0>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  c7 c0 7f              ldi16	r7, 0x7fc0
  e2 00 00 00           jmpf	compoundnf
@@ -1974,7 +1974,7 @@ Disassembly of section .text.compoundnf:
 <L13>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	compoundnf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.compoundnf+0x12a
@@ -2194,7 +2194,7 @@ Disassembly of section .text.rsqrtf:
  fb 77                 cmov.ne	r6, r7
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  06                    mov	r5, r6
  a0                    xor	r4, r4
  ef                    ret
@@ -2339,7 +2339,7 @@ Disassembly of section .text.cospi:
 		R_AVM_FAR24	.text.cospi+0x10e
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	cospi
@@ -2501,7 +2501,7 @@ Disassembly of section .text.cospil:
 		R_AVM_FAR24	.text.cospil+0x10e
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	cospil
@@ -2594,7 +2594,7 @@ Disassembly of section .text.asinpi:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -2633,7 +2633,7 @@ Disassembly of section .text.asinpil:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -2694,7 +2694,7 @@ Disassembly of section .text.atanpi:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -2733,7 +2733,7 @@ Disassembly of section .text.atanpil:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -2971,7 +2971,7 @@ Disassembly of section .text.exp10m1:
 <L4>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3051,7 +3051,7 @@ Disassembly of section .text.exp10m1l:
 <L4>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3131,7 +3131,7 @@ Disassembly of section .text.exp2m1:
 <L4>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3211,7 +3211,7 @@ Disassembly of section .text.exp2m1l:
 <L4>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3245,7 +3245,7 @@ Disassembly of section .text.logp1:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  ef                    ret
 
@@ -3278,7 +3278,7 @@ Disassembly of section .text.logp1l:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  ef                    ret
 
@@ -3316,7 +3316,7 @@ Disassembly of section .text.log2p1:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3355,7 +3355,7 @@ Disassembly of section .text.log2p1l:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3394,7 +3394,7 @@ Disassembly of section .text.log10p1:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3433,7 +3433,7 @@ Disassembly of section .text.log10p1l:
 <L1>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret
@@ -3720,7 +3720,7 @@ Disassembly of section .text.powr:
 <L7>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	powr
@@ -3848,7 +3848,7 @@ Disassembly of section .text.powrl:
 <L7>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	powrl
@@ -3925,7 +3925,7 @@ Disassembly of section .text.rootn:
 <L3>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	rootn
@@ -4182,7 +4182,7 @@ Disassembly of section .text.rootnl:
 <L3>:
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
  e2 00 00 00           jmpf	rootnl
@@ -4449,7 +4449,7 @@ Disassembly of section .text.rsqrt:
  fb 77                 cmov.ne	r6, r7
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  06                    mov	r5, r6
  a0                    xor	r4, r4
  ef                    ret
@@ -4484,7 +4484,7 @@ Disassembly of section .text.rsqrtl:
  fb 77                 cmov.ne	r6, r7
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  06                    mov	r5, r6
  a0                    xor	r4, r4
  ef                    ret

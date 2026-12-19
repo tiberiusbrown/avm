@@ -132,7 +132,7 @@
        75603   math_logb.c
        86763   math_lrint.c
        60079   math_lround.c
-      102131   math_modf.c
+      101627   math_modf.c
        22785   math_nan.c
        77043   math_nearbyint.c
       124880   math_nextafter.c
@@ -328,7 +328,7 @@
      1626323   short_circuit.c
       354586   sieve.c
       284922   small_memops.c
-      149790   stack_array.c
+      149214   stack_array.c
       241989   stack_base_nested.c
      2376919   stack_frames.c
      6835186   state_machine.c
@@ -347,9 +347,9 @@
      4400680   stdlib_strtod.c
      4383400   stdlib_strtof.c
      6678343   stdlib_strtol.c
-    58623859   stdlib_strtoll.c
+    58546099   stdlib_strtoll.c
      6750535   stdlib_strtoul.c
-    60004675   stdlib_strtoull.c
+    59908195   stdlib_strtoull.c
      2127176   string_memchr.c
      4531630   string_memchr_p.c
     24635949   string_scan.c
@@ -397,6 +397,6 @@
       493448   volatile_rmw.c
       498034   wide_add_sub.c
      1044534   wide_compare.c
-     2070045   wide_divmod.c
+     2068623   wide_divmod.c
       425478   wide_mul.c
-      178735   wide_shifts.c
+      178663   wide_shifts.c

@@ -143,13 +143,13 @@ Disassembly of section .text.asctime:
 <L9>:
  f0 00 20              ldi8	r0, 0x20
  f0 48 00 00           stm8	[0x0], r0
-		R_AVM_DATA16	.data.asctime.result+0xa
+		R_AVM_RELAX_DATA16	.data.asctime.result+0xa
  f0 48 00 00           stm8	[0x0], r0
-		R_AVM_DATA16	.data.asctime.result+0x13
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x13
  f0 48 00 00           stm8	[0x0], r0
-		R_AVM_DATA16	.data.asctime.result+0x7
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x7
  f0 48 00 00           stm8	[0x0], r0
-		R_AVM_DATA16	.data.asctime.result+0x3
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x3
  ed b8 26              ld16	r5, [r4+6]
  09                    mov	r6, r5
  f0 03 0a              ldi8	r3, 0xa
@@ -157,13 +157,13 @@ Disassembly of section .text.asctime:
  0e                    mov	r7, r6
  cb 30                 addi.s8	r7, 0x30
  f0 4f 00 00           stm8	[0x0], r7
-		R_AVM_DATA16	.data.asctime.result+0x8
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x8
  f0 02 f6              ldi8	r2, 0xf6
  fe 32                 mul16	r6, r2
  19                    add	r6, r5
  ca 30                 addi.s8	r6, 0x30
  f0 4e 00 00           stm8	[0x0], r6
-		R_AVM_DATA16	.data.asctime.result+0x9
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x9
  ed b8 26              ld16	r5, [r4+6]
  cd 0a                 cmpi.s8	r5, 0xa
  d3 04                 brslt8	0x4 <L10>
@@ -172,19 +172,19 @@ Disassembly of section .text.asctime:
 		R_AVM_FAR24	.text.asctime+0x114
 <L10>:
  f0 48 00 00           stm8	[0x0], r0
-		R_AVM_DATA16	.data.asctime.result+0x8
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x8
  ed b8 24              ld16	r5, [r4+4]
  09                    mov	r6, r5
  ec b3                 sdiv16	r6, r3
  0e                    mov	r7, r6
  cb 30                 addi.s8	r7, 0x30
  f0 4f 00 00           stm8	[0x0], r7
-		R_AVM_DATA16	.data.asctime.result+0xb
+		R_AVM_RELAX_DATA16	.data.asctime.result+0xb
  fe 32                 mul16	r6, r2
  19                    add	r6, r5
  ca 30                 addi.s8	r6, 0x30
  f0 4e 00 00           stm8	[0x0], r6
-		R_AVM_DATA16	.data.asctime.result+0xc
+		R_AVM_RELAX_DATA16	.data.asctime.result+0xc
  d6 fe                 adjsp	-0x2
  f0 15 08              leasp	r5, 0x8
  f4 41                 stsp16	[sp+0x0], r5
@@ -194,7 +194,7 @@ Disassembly of section .text.asctime:
  f1 25                 mov	r5, r1
  c9 30                 addi.s8	r5, 0x30
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	.data.asctime.result+0xe
+		R_AVM_RELAX_DATA16	.data.asctime.result+0xe
  c2 64                 ldi8	r6, 0x64
  af                    xor	r7, r7
  f4 08                 ldsp16	r4, [sp+0x2]
@@ -222,7 +222,7 @@ Disassembly of section .text.asctime:
  f2 0a                 add	r1, r2
  f0 09 30              addi.s8	r1, 0x30
  f0 49 00 00           stm8	[0x0], r1
-		R_AVM_DATA16	.data.asctime.result+0xf
+		R_AVM_RELAX_DATA16	.data.asctime.result+0xf
  c1 30                 ldi8	r5, 0x30
  f1 0d                 mov	r1, r5
  91                    or	r4, r5
@@ -230,34 +230,34 @@ Disassembly of section .text.asctime:
  f4 11                 ldsp16	r5, [sp+0x4]
  f5 45                 ld16	r1, [r5]
  f0 4f 00 00           stm8	[0x0], r7
-		R_AVM_DATA16	.data.asctime.result+0x17
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x17
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	.data.asctime.result+0x16
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x16
  ca 30                 addi.s8	r6, 0x30
  f0 4e 00 00           stm8	[0x0], r6
-		R_AVM_DATA16	.data.asctime.result+0x15
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x15
  f0 08 30              addi.s8	r0, 0x30
  f0 48 00 00           stm8	[0x0], r0
-		R_AVM_DATA16	.data.asctime.result+0x14
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x14
  c0 3a                 ldi8	r4, 0x3a
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	.data.asctime.result+0x10
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x10
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	.data.asctime.result+0xd
+		R_AVM_RELAX_DATA16	.data.asctime.result+0xd
  c1 0a                 ldi8	r5, 0xa
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	.data.asctime.result+0x18
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x18
  f1 21                 mov	r4, r1
  ec a5                 sdiv16	r4, r5
  04                    mov	r5, r4
  c9 30                 addi.s8	r5, 0x30
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	.data.asctime.result+0x11
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x11
  fe 23                 mul16	r4, r3
  f2 21                 add	r4, r1
  c8 30                 addi.s8	r4, 0x30
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	.data.asctime.result+0x12
+		R_AVM_RELAX_DATA16	.data.asctime.result+0x12
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	.data.asctime.result
  01                    mov	r4, r5

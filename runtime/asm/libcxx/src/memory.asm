@@ -67,6 +67,7 @@ Disassembly of section .text._ZNSt3__112bad_weak_ptrD2Ev:
 
 <std::__1::bad_weak_ptr::~bad_weak_ptr()>:
  e2 00 00 00           jmpf	_ZNSt3__112bad_weak_ptrD2Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::exception::~exception()
 
@@ -74,6 +75,7 @@ Disassembly of section .text._ZNSt3__112bad_weak_ptrD0Ev:
 
 <std::__1::bad_weak_ptr::~bad_weak_ptr()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt3__112bad_weak_ptrD0Ev
 		R_AVM_RELAX	*ABS*
@@ -89,6 +91,7 @@ Disassembly of section .text._ZNKSt3__112bad_weak_ptr4whatEv:
 
 <std::__1::bad_weak_ptr::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret
 
@@ -96,11 +99,13 @@ Disassembly of section .text._ZNSt3__114__shared_countD2Ev:
 
 <std::__1::__shared_weak_count::~__shared_weak_count()>:
  ef                    ret
+		R_AVM_ALIGN	*ABS*+0x81
 
 Disassembly of section .text.unlikely._ZNSt3__114__shared_countD0Ev:
 
 <std::__1::__shared_count::~__shared_count()>:
  e3 00 00 00           callf	_ZNSt3__114__shared_countD0Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	abort
 
@@ -108,6 +113,7 @@ Disassembly of section .text.unlikely._ZNSt3__119__shared_weak_countD0Ev:
 
 <std::__1::__shared_weak_count::~__shared_weak_count()>:
  e3 00 00 00           callf	_ZNSt3__119__shared_weak_countD0Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	abort
 
@@ -115,6 +121,7 @@ Disassembly of section .text._ZNSt3__114__shared_count12__add_sharedEv:
 
 <std::__1::__shared_count::__add_shared()>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  c8 03                 addi.s8	r4, 0x3
  f0 6a c8              ld32	q3, [r4]
@@ -130,6 +137,7 @@ Disassembly of section .text._ZNSt3__114__shared_count16__release_sharedEv:
 
 <std::__1::__shared_count::__release_shared()>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -168,6 +176,7 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count12__add_sharedEv:
 
 <std::__1::__shared_weak_count::__add_shared()>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  c8 03                 addi.s8	r4, 0x3
  f0 6a c8              ld32	q3, [r4]
@@ -183,6 +192,7 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count10__add_weakEv:
 
 <std::__1::__shared_weak_count::__add_weak()>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  c8 07                 addi.s8	r4, 0x7
  f0 6a c8              ld32	q3, [r4]
@@ -198,6 +208,7 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count16__release_sharedEv:
 
 <std::__1::__shared_weak_count::__release_shared()>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -263,6 +274,7 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count14__release_weakEv:
 
 <std::__1::__shared_weak_count::__release_weak()>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  04                    mov	r5, r4
  c9 07                 addi.s8	r5, 0x7
@@ -299,6 +311,7 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count4lockEv:
 
 <std::__1::__shared_weak_count::lock()>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  04                    mov	r5, r4
  c9 03                 addi.s8	r5, 0x3
@@ -329,6 +342,7 @@ Disassembly of section .text._ZNKSt3__119__shared_weak_count13__get_deleterERKSt
 
 <std::__1::__shared_weak_count::__get_deleter(std::type_info const&) const>:
  a0                    xor	r4, r4
+		R_AVM_ALIGN	*ABS*+0x81
  ef                    ret
 
 Disassembly of section .text._ZNSt3__15alignEjjRPvRj:

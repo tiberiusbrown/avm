@@ -135,7 +135,7 @@ Disassembly of section .text.vfwscanf:
  f3 00                 st8	[r4], r0
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	vfwscanf
 		R_AVM_RELAX	*ABS*
@@ -213,7 +213,7 @@ Disassembly of section .text.vwscanf:
  04                    mov	r5, r4
  c3 21                 ldi8	r7, 0x21
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  8c                    and	r7, r4
  cf 01                 cmpi.s8	r7, 0x1
  d0 04                 breq8	0x4 <L0>
@@ -230,17 +230,17 @@ Disassembly of section .text.vwscanf:
  c3 80                 ldi8	r7, 0x80
  93                    or	r4, r7
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  e2 00 00 00           jmpf	vwscanf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.vwscanf+0x47
  c1 09                 ldi8	r5, 0x9
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c1 08                 ldi8	r5, 0x8
  91                    or	r4, r5
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	vwscanf
 		R_AVM_RELAX	*ABS*
@@ -332,7 +332,7 @@ Disassembly of section .text.fwscanf:
  ee e0 20              st8	[r0+0], r7
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	fwscanf
 		R_AVM_RELAX	*ABS*
@@ -437,7 +437,7 @@ Disassembly of section .text.wscanf:
  f4 42                 stsp16	[sp+0x0], r6
  c3 21                 ldi8	r7, 0x21
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  8c                    and	r7, r4
  cf 01                 cmpi.s8	r7, 0x1
  d0 04                 breq8	0x4 <L0>
@@ -454,17 +454,17 @@ Disassembly of section .text.wscanf:
  c3 80                 ldi8	r7, 0x80
  93                    or	r4, r7
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  e2 00 00 00           jmpf	wscanf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.wscanf+0x4d
  c1 09                 ldi8	r5, 0x9
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c1 08                 ldi8	r5, 0x8
  91                    or	r4, r5
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  c4 ff ff              ldi16	r4, 0xffff
  e2 00 00 00           jmpf	wscanf
 		R_AVM_RELAX	*ABS*

@@ -638,7 +638,7 @@ Disassembly of section .text.unlikely.avm_narrow_report:
 <L4>:
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f2 69                 mov32	q2, q1
  d6 04                 adjsp	0x4
  b8                    pop16	r0

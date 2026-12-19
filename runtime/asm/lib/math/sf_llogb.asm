@@ -70,7 +70,7 @@ Disassembly of section .text.llogbf:
  f2 63                 mov32	q0, q3
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  af                    xor	r7, r7
  f0 69 8c              cmp32	q2, q3

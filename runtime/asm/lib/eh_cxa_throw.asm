@@ -9,6 +9,7 @@ Disassembly of section .text:
 
 <__cxa_throw>:
  c8 cb                 addi.s8	r4, -0x35
+		R_AVM_ALIGN	*ABS*+0x182
  ee 18 24              st16	[r4+4], r0
  ee 38 26              st16	[r4+6], r1
  ee 58 28              st16	[r4+8], r2

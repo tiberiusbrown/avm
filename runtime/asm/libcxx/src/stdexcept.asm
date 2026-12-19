@@ -132,6 +132,7 @@ Disassembly of section .text._ZNSt11logic_errorC2ERKNSt3__112basic_stringIcNS0_1
 
 <std::logic_error::logic_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)>:
  b2                    push16	r2
+		R_AVM_ALIGN	*ABS*+0x81
  b1                    push16	r1
  b0                    push16	r0
  f1 0d                 mov	r1, r5
@@ -187,6 +188,7 @@ Disassembly of section .text._ZNSt11logic_errorC2EPKc:
 
 <std::logic_error::logic_error(char const*)>:
  b2                    push16	r2
+		R_AVM_ALIGN	*ABS*+0x81
  b1                    push16	r1
  b0                    push16	r0
  f1 0d                 mov	r1, r5
@@ -235,6 +237,7 @@ Disassembly of section .text._ZNSt11logic_errorC2ERKS_:
 
 <std::logic_error::logic_error(std::logic_error const&)>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	vtable for std::logic_error+0x6
@@ -256,6 +259,7 @@ Disassembly of section .text._ZNSt11logic_erroraSERKS_:
 
 <std::logic_error::operator=(std::logic_error const&)>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  ed da 23              ld16	r6, [r5+3]
  ed b8 23              ld16	r5, [r4+3]
  ee d8 23              st16	[r4+3], r6
@@ -288,6 +292,7 @@ Disassembly of section .text._ZNSt13runtime_errorC2ERKNSt3__112basic_stringIcNS0
 
 <std::runtime_error::runtime_error(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)>:
  b2                    push16	r2
+		R_AVM_ALIGN	*ABS*+0x81
  b1                    push16	r1
  b0                    push16	r0
  f1 0d                 mov	r1, r5
@@ -343,6 +348,7 @@ Disassembly of section .text._ZNSt13runtime_errorC2EPKc:
 
 <std::runtime_error::runtime_error(char const*)>:
  b2                    push16	r2
+		R_AVM_ALIGN	*ABS*+0x81
  b1                    push16	r1
  b0                    push16	r0
  f1 0d                 mov	r1, r5
@@ -391,6 +397,7 @@ Disassembly of section .text._ZNSt13runtime_errorC2ERKS_:
 
 <std::runtime_error::runtime_error(std::runtime_error const&)>:
  b1                    push16	r1
+		R_AVM_ALIGN	*ABS*+0x81
  b0                    push16	r0
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	vtable for std::runtime_error+0x6
@@ -412,6 +419,7 @@ Disassembly of section .text._ZNSt13runtime_erroraSERKS_:
 
 <std::runtime_error::operator=(std::runtime_error const&)>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  ed da 23              ld16	r6, [r5+3]
  ed b8 23              ld16	r5, [r4+3]
  ee d8 23              st16	[r4+3], r6
@@ -444,18 +452,21 @@ Disassembly of section .text._ZNKSt11logic_error4whatEv:
 
 <std::logic_error::what() const>:
  ed 98 23              ld16	r4, [r4+3]
+		R_AVM_ALIGN	*ABS*+0x81
  ef                    ret
 
 Disassembly of section .text._ZNKSt13runtime_error4whatEv:
 
 <std::runtime_error::what() const>:
  ed 98 23              ld16	r4, [r4+3]
+		R_AVM_ALIGN	*ABS*+0x81
  ef                    ret
 
 Disassembly of section .text._ZNSt11logic_errorD2Ev:
 
 <std::invalid_argument::~invalid_argument()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	vtable for std::logic_error+0x6
  c3 00                 ldi8	r7, 0x0
@@ -494,6 +505,7 @@ Disassembly of section .text._ZNSt11logic_errorD0Ev:
 
 <std::logic_error::~logic_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::logic_error+0x6
@@ -532,6 +544,7 @@ Disassembly of section .text._ZNSt12domain_errorD0Ev:
 
 <std::domain_error::~domain_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::logic_error+0x6
@@ -570,6 +583,7 @@ Disassembly of section .text._ZNSt16invalid_argumentD0Ev:
 
 <std::invalid_argument::~invalid_argument()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::logic_error+0x6
@@ -608,6 +622,7 @@ Disassembly of section .text._ZNSt12length_errorD0Ev:
 
 <std::length_error::~length_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::logic_error+0x6
@@ -646,6 +661,7 @@ Disassembly of section .text._ZNSt12out_of_rangeD0Ev:
 
 <std::out_of_range::~out_of_range()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::logic_error+0x6
@@ -684,6 +700,7 @@ Disassembly of section .text._ZNSt13runtime_errorD2Ev:
 
 <std::underflow_error::~underflow_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_PROG_LO16	vtable for std::runtime_error+0x6
  c3 00                 ldi8	r7, 0x0
@@ -722,6 +739,7 @@ Disassembly of section .text._ZNSt13runtime_errorD0Ev:
 
 <std::runtime_error::~runtime_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::runtime_error+0x6
@@ -760,6 +778,7 @@ Disassembly of section .text._ZNSt11range_errorD0Ev:
 
 <std::range_error::~range_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::runtime_error+0x6
@@ -798,6 +817,7 @@ Disassembly of section .text._ZNSt14overflow_errorD0Ev:
 
 <std::overflow_error::~overflow_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::runtime_error+0x6
@@ -836,6 +856,7 @@ Disassembly of section .text._ZNSt15underflow_errorD0Ev:
 
 <std::underflow_error::~underflow_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_PROG_LO16	vtable for std::runtime_error+0x6

@@ -117,7 +117,7 @@ Disassembly of section .text.asinf:
 		R_AVM_FAR24	.text.asinf+0xb0
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 c0 7f              ldi16	r4, 0x7fc0
  93                    or	r4, r7
  04                    mov	r5, r4

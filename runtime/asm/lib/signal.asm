@@ -56,7 +56,7 @@ Disassembly of section .text.signal:
 		R_AVM_FAR24	.text.signal+0x43
  c2 16                 ldi8	r6, 0x16
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
@@ -80,7 +80,7 @@ Disassembly of section .text.raise:
 <L0>:
  c0 16                 ldi8	r4, 0x16
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f0 04 ff ff           ldi16	r0, 0xffff
  e2 00 00 00           jmpf	raise
 		R_AVM_RELAX	*ABS*

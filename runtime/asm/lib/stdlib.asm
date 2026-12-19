@@ -240,7 +240,7 @@ Disassembly of section .text.atoi:
 <L12>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f4 00                 ldsp16	r4, [sp+0x0]
  24                    sub	r5, r4
  f4 0a                 ldsp16	r6, [sp+0x2]
@@ -640,7 +640,7 @@ Disassembly of section .text.parse_ulong:
  f4 38                 ldsp16	r4, [sp+0xe]
  f0 35 10              ldsp16	r5, [sp+0x10]
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	parse_ulong
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.parse_ulong+0x250
@@ -1198,7 +1198,7 @@ Disassembly of section .text.parse_ullong:
  f0 30 1c              ldsp16	r0, [sp+0x1c]
  f0 31 1e              ldsp16	r1, [sp+0x1e]
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	parse_ullong
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.parse_ullong+0x320
@@ -1472,7 +1472,7 @@ Disassembly of section .text.atol:
 <L13>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f0 32 00              ldsp16	r2, [sp+0x0]
  f0 33 02              ldsp16	r3, [sp+0x2]
  f7 79                 sub32	q2, q1
@@ -1742,7 +1742,7 @@ Disassembly of section .text.atoll:
 <L12>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f0 34 14              ldsp16	r4, [sp+0x14]
  f0 35 16              ldsp16	r5, [sp+0x16]
  f0 30 18              ldsp16	r0, [sp+0x18]

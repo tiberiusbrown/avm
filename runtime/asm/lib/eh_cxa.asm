@@ -12,7 +12,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.__avm_eh_rethrow_primary	00000000 .text.__avm_eh_rethrow_primary
 00000000 l    d  .text.__avm_eh_resume	00000000 .text.__avm_eh_resume
 00000000 l    d  .text.__cxa_begin_catch	00000000 .text.__cxa_begin_catch
-00000000 l     F .text.catch_object	000000e9 catch_object
+00000000 l     F .text.catch_object	000000e3 catch_object
 00000000 l    d  .text.catch_object	00000000 .text.catch_object
 00000000 l    d  .text.__cxa_get_exception_ptr	00000000 .text.__cxa_get_exception_ptr
 00000000 l    d  .text.__cxa_end_catch	00000000 .text.__cxa_end_catch
@@ -167,7 +167,7 @@ Disassembly of section .text.__avm_eh_throw:
 
 <__avm_eh_throw>:
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f6 2d                 tst16	r5
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -188,7 +188,7 @@ Disassembly of section .text.__avm_eh_throw:
  f4 ad                 inc16	r5
  ee b8 53              st16	[r4+51], r5
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	__avm_eh_throw
 		R_AVM_RELAX	*ABS*
@@ -293,7 +293,7 @@ Disassembly of section .text.__avm_eh_rethrow_header:
 
 <__avm_eh_rethrow_header>:
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -316,7 +316,7 @@ Disassembly of section .text.__avm_eh_rethrow:
 
 <__avm_eh_rethrow>:
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -330,7 +330,7 @@ Disassembly of section .text.__avm_eh_rethrow:
 		R_AVM_FAR24	.text.__avm_eh_rethrow+0xab
 <L1>:
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  ed c8 34              ld8u	r6, [r4+20]
  ce 02                 cmpi.s8	r6, 0x2
  d0 04                 breq8	0x4 <L2>
@@ -354,7 +354,7 @@ Disassembly of section .text.__avm_eh_rethrow:
  f0 01 81              ldi8	r1, 0x81
  ee 28 34              st8	[r4+20], r1
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f1 14                 mov	r2, r4
  f0 0a 15              addi.s8	r2, 0x15
  0c                    mov	r7, r4
@@ -451,7 +451,7 @@ Disassembly of section .text.__avm_eh_rethrow_primary:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	abort
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  ed a8 34              ld8u	r5, [r4+20]
  cd 02                 cmpi.s8	r5, 0x2
  d0 04                 breq8	0x4 <L1>
@@ -482,7 +482,7 @@ Disassembly of section .text.__avm_eh_resume:
 
 <__avm_eh_resume>:
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -562,7 +562,7 @@ Disassembly of section .text.__cxa_begin_catch:
  b0                    push16	r0
  f1 04                 mov	r0, r4
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f5 04                 cmp	r0, r4
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -584,12 +584,12 @@ Disassembly of section .text.__cxa_begin_catch:
  ee a0 34              st8	[r0+20], r5
  a5                    xor	r5, r5
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  ee b0 51              st16	[r0+49], r5
  f0 58 00 00           stm16	[0x0], r0
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  b8                    pop16	r0
  ef                    ret
  e3 00 00 00           callf	__cxa_begin_catch
@@ -632,7 +632,7 @@ Disassembly of section .text.catch_object:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xe5
+		R_AVM_FAR24	.text.catch_object+0xdf
 <L3>:
  a5                    xor	r5, r5
  c2 03                 ldi8	r6, 0x3
@@ -642,7 +642,7 @@ Disassembly of section .text.catch_object:
 		R_AVM_FAR24	memset
  e2 00 00 00           jmpf	catch_object
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.catch_object+0xdc
+		R_AVM_FAR24	.text.catch_object+0xd6
  ed 9a 43              ld16	r4, [r5+35]
  f6 2c                 tst16	r4
  d1 04                 brne8	0x4 <L4>
@@ -655,7 +655,7 @@ Disassembly of section .text.catch_object:
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xe5
+		R_AVM_FAR24	.text.catch_object+0xdf
 <L5>:
  14                    add	r5, r4
  c9 35                 addi.s8	r5, 0x35
@@ -665,25 +665,25 @@ Disassembly of section .text.catch_object:
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xe5
+		R_AVM_FAR24	.text.catch_object+0xdf
 <L6>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	catch_object
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.catch_object+0xdc
+		R_AVM_FAR24	.text.catch_object+0xd6
  ed fa 32              ld16	r7, [r5+18]
  cf 03                 cmpi.s8	r7, 0x3
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xe5
+		R_AVM_FAR24	.text.catch_object+0xdf
 <L7>:
  ed ba 43              ld16	r5, [r5+35]
  f6 2d                 tst16	r5
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xe5
+		R_AVM_FAR24	.text.catch_object+0xdf
 <L8>:
  f1 20                 mov	r4, r0
  06                    mov	r5, r6
@@ -691,13 +691,13 @@ Disassembly of section .text.catch_object:
  d7 0f                 sys	memcpy
  e2 00 00 00           jmpf	catch_object
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.catch_object+0xdc
+		R_AVM_FAR24	.text.catch_object+0xd6
  ed fa 32              ld16	r7, [r5+18]
  cf 02                 cmpi.s8	r7, 0x2
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xe5
+		R_AVM_FAR24	.text.catch_object+0xdf
 <L9>:
  a0                    xor	r4, r4
  f5 49                 ld16	r1, [r6]
@@ -707,7 +707,7 @@ Disassembly of section .text.catch_object:
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xd3
+		R_AVM_FAR24	.text.catch_object+0xcd
 <L10>:
  f1 11                 mov	r2, r1
  f2 4b                 sub	r3, r3
@@ -721,22 +721,18 @@ Disassembly of section .text.catch_object:
  d2 04                 brult8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	catch_object
-		R_AVM_FAR24	.text.catch_object+0xe5
+		R_AVM_FAR24	.text.catch_object+0xdf
 <L11>:
  f4 52                 stsp16	[sp+0x4], r6
  f4 5b                 stsp16	[sp+0x6], r7
  0b                    mov	r6, r7
- af                    xor	r7, r7
  fa 58                 lsl16i	r6, 0x8
  f4 42                 stsp16	[sp+0x0], r6
- f4 4b                 stsp16	[sp+0x2], r7
- f4 12                 ldsp16	r6, [sp+0x4]
- 02                    mov	r4, r6
+ f4 10                 ldsp16	r4, [sp+0x4]
  fa 78                 lsr16i	r4, 0x8
- f4 02                 ldsp16	r6, [sp+0x0]
- 92                    or	r4, r6
- f4 12                 ldsp16	r6, [sp+0x4]
  0c                    mov	r7, r4
+ 9e                    or	r7, r6
+ f4 12                 ldsp16	r6, [sp+0x4]
  a0                    xor	r4, r4
  ee 8a 4f              st8	[r5+47], r4
  ee ea 4e              st8	[r5+46], r7
@@ -756,7 +752,7 @@ Disassembly of section .text.__cxa_get_exception_ptr:
 
 <__cxa_get_exception_ptr>:
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  31                    cmp	r4, r5
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -782,7 +778,7 @@ Disassembly of section .text.__cxa_end_catch:
 <__cxa_end_catch>:
  b0                    push16	r0
  f0 50 00 00           ldm16	r0, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  f6 28                 tst16	r0
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -812,7 +808,7 @@ Disassembly of section .text.__cxa_end_catch:
 <L3>:
  ed b0 51              ld16	r5, [r0+49]
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  a5                    xor	r5, r5
  ee b0 51              st16	[r0+49], r5
  f4 b4                 dec16	r4
@@ -827,7 +823,7 @@ Disassembly of section .text.__cxa_end_catch:
  b8                    pop16	r0
  ef                    ret
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f5 05                 cmp	r0, r5
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
@@ -847,7 +843,7 @@ Disassembly of section .text.__cxa_end_catch:
 <L6>:
  ed b0 51              ld16	r5, [r0+49]
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  ee 80 34              st8	[r0+20], r4
  a0                    xor	r4, r4
  ee 90 51              st16	[r0+49], r4
@@ -883,7 +879,7 @@ Disassembly of section .text.__cxa_current_primary_exception:
 <__cxa_current_primary_exception>:
  a0                    xor	r4, r4
  f0 55 00 00           ldm16	r5, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals+0x2
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals+0x2
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
@@ -1003,7 +999,7 @@ Disassembly of section .text.__cxa_uncaught_exceptions:
 
 <__cxa_uncaught_exceptions>:
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f6 2c                 tst16	r4
  f8 0c                 cset.ne	r4
  ef                    ret

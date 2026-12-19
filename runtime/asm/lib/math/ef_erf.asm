@@ -93,7 +93,7 @@ Disassembly of section .text.erff:
 <L5>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	erff
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.erff+0xcb
@@ -295,7 +295,7 @@ Disassembly of section .text.erfcf:
 <L7>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	erfcf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.erfcf+0xe1
@@ -344,7 +344,7 @@ Disassembly of section .text.erfcf:
 		R_AVM_FAR24	.text.erfcf+0xdf
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  af                    xor	r7, r7
  e2 00 00 00           jmpf	erfcf

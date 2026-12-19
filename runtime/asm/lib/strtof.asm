@@ -729,7 +729,7 @@ Disassembly of section .text.strtof:
 <L54>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  f0 37 16              ldsp16	r7, [sp+0x16]
  97                    or	r5, r7
  f1 04                 mov	r0, r4

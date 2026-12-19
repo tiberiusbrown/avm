@@ -88,7 +88,7 @@ Disassembly of section .text.vfwprintf:
  f9 c1                 or	r6, r0
  ee c2 20              st8	[r1+0], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
@@ -122,7 +122,7 @@ Disassembly of section .text.vwprintf:
  c4 ff ff              ldi16	r4, 0xffff
  c2 22                 ldi8	r6, 0x22
  f0 47 00 00           ldm8u	r7, [0x0]
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  8b                    and	r6, r7
  ce 02                 cmpi.s8	r6, 0x2
  d0 04                 breq8	0x4 <L0>
@@ -139,7 +139,7 @@ Disassembly of section .text.vwprintf:
  c4 80 ff              ldi16	r4, 0xff80
  9c                    or	r7, r4
  f0 4f 00 00           stm8	[0x0], r7
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  e2 00 00 00           jmpf	vwprintf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.vwprintf+0x3b
@@ -170,11 +170,11 @@ Disassembly of section .text.vwprintf:
 		R_AVM_FAR24	.text.vwprintf+0x51
  c1 16                 ldi8	r5, 0x16
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c1 08                 ldi8	r5, 0x8
  97                    or	r5, r7
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  b8                    pop16	r0
  ba                    pop16	r2
  ef                    ret
@@ -249,7 +249,7 @@ Disassembly of section .text.fwprintf:
  f9 e1                 or	r7, r0
  57                    st8	[r5], r7
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  d6 02                 adjsp	0x2
  b8                    pop16	r0
  ba                    pop16	r2
@@ -289,7 +289,7 @@ Disassembly of section .text.wprintf:
  f0 3a 00              stsp16	[sp+0x0], r2
  c3 22                 ldi8	r7, 0x22
  f0 45 00 00           ldm8u	r5, [0x0]
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  8d                    and	r7, r5
  cf 02                 cmpi.s8	r7, 0x2
  d0 04                 breq8	0x4 <L0>
@@ -306,7 +306,7 @@ Disassembly of section .text.wprintf:
  c4 80 ff              ldi16	r4, 0xff80
  94                    or	r5, r4
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  e2 00 00 00           jmpf	wprintf
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.wprintf+0x42
@@ -335,11 +335,11 @@ Disassembly of section .text.wprintf:
 		R_AVM_FAR24	.text.wprintf+0x54
  c2 16                 ldi8	r6, 0x16
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c2 08                 ldi8	r6, 0x8
  99                    or	r6, r5
  f0 4e 00 00           stm8	[0x0], r6
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  d6 02                 adjsp	0x2
  ba                    pop16	r2
  ef                    ret

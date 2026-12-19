@@ -44,7 +44,7 @@ Disassembly of section .text.fseek:
  9b                    or	r6, r7
  52                    st8	[r4], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -75,7 +75,7 @@ Disassembly of section .text.ftell:
  9b                    or	r6, r7
  52                    st8	[r4], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
  ef                    ret
@@ -107,7 +107,7 @@ Disassembly of section .text.fgetpos:
  9b                    or	r6, r7
  52                    st8	[r4], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -138,7 +138,7 @@ Disassembly of section .text.fsetpos:
  9b                    or	r6, r7
  52                    st8	[r4], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
 
@@ -163,7 +163,7 @@ Disassembly of section .text.rewind:
 <L1>:
  c1 1d                 ldi8	r5, 0x1d
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	rewind
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	clearerr
@@ -171,7 +171,7 @@ Disassembly of section .text.rewind:
  9b                    or	r6, r7
  52                    st8	[r4], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	rewind
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	clearerr

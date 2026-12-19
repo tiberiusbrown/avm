@@ -9,5 +9,6 @@ Disassembly of section .text:
 
 <_Unwind_Resume>:
  e2 00 00 00           jmpf	_Unwind_Resume
+		R_AVM_ALIGN	*ABS*+0x182
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_eh_resume

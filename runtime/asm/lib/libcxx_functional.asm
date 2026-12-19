@@ -26,6 +26,7 @@ Disassembly of section .text._ZNSt3__117bad_function_callD2Ev:
 
 <std::__1::bad_function_call::~bad_function_call()>:
  e2 00 00 00           jmpf	_ZNSt3__117bad_function_callD2Ev
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::exception::~exception()
 
@@ -33,6 +34,7 @@ Disassembly of section .text._ZNSt3__117bad_function_callD0Ev:
 
 <std::__1::bad_function_call::~bad_function_call()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt3__117bad_function_callD0Ev
 		R_AVM_RELAX	*ABS*
@@ -48,5 +50,6 @@ Disassembly of section .text._ZNKSt3__117bad_function_call4whatEv:
 
 <std::__1::bad_function_call::what() const>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1
  ef                    ret

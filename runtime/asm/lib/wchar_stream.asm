@@ -83,7 +83,7 @@ Disassembly of section .text.fwide:
  53                    st8	[r4], r7
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  b8                    pop16	r0
  ef                    ret
@@ -130,7 +130,7 @@ Disassembly of section .text.fgetwc:
  51                    st8	[r4], r5
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  09                    mov	r6, r5
@@ -203,7 +203,7 @@ Disassembly of section .text.fputwc:
  56                    st8	[r5], r6
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  0e                    mov	r7, r6
@@ -268,7 +268,7 @@ Disassembly of section .text.fgetws:
  f3 09                 st8	[r6], r1
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  a0                    xor	r4, r4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -386,7 +386,7 @@ Disassembly of section .text.fputws:
  93                    or	r4, r7
  54                    st8	[r5], r4
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  0c                    mov	r7, r4
@@ -462,7 +462,7 @@ Disassembly of section .text.getwc:
  51                    st8	[r4], r5
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  09                    mov	r6, r5
@@ -506,7 +506,7 @@ Disassembly of section .text.getwchar:
 <getwchar>:
  c0 21                 ldi8	r4, 0x21
  f0 45 00 00           ldm8u	r5, [0x0]
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  81                    and	r4, r5
  cc 01                 cmpi.s8	r4, 0x1
  d0 04                 breq8	0x4 <L0>
@@ -535,11 +535,11 @@ Disassembly of section .text.getwchar:
 		R_AVM_FAR24	.text.getwchar+0x51
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c0 08                 ldi8	r4, 0x8
  94                    or	r5, r4
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  01                    mov	r4, r5
@@ -562,14 +562,14 @@ Disassembly of section .text.getwchar:
  94                    or	r5, r4
  c4 ff ff              ldi16	r4, 0xffff
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  ef                    ret
  c0 ef                 ldi8	r4, 0xef
  84                    and	r5, r4
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_stdin+0x1
+		R_AVM_RELAX_DATA16	__avm_stdin+0x1
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	__avm_stdin
+		R_AVM_RELAX_DATA16	__avm_stdin
  ef                    ret
  c0 16                 ldi8	r4, 0x16
  e2 00 00 00           jmpf	getwchar
@@ -610,7 +610,7 @@ Disassembly of section .text.putwc:
  56                    st8	[r5], r6
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  0e                    mov	r7, r6
@@ -636,7 +636,7 @@ Disassembly of section .text.putwchar:
 <putwchar>:
  c2 22                 ldi8	r6, 0x22
  f0 45 00 00           ldm8u	r5, [0x0]
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  89                    and	r6, r5
  ce 02                 cmpi.s8	r6, 0x2
  d0 04                 breq8	0x4 <L0>
@@ -653,16 +653,16 @@ Disassembly of section .text.putwchar:
  c2 80                 ldi8	r6, 0x80
  96                    or	r5, r6
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  d7 00                 sys	debug_putc
  ef                    ret
  c0 09                 ldi8	r4, 0x9
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c0 08                 ldi8	r4, 0x8
  94                    or	r5, r4
  f0 4d 00 00           stm8	[0x0], r5
-		R_AVM_DATA16	__avm_stdout
+		R_AVM_RELAX_DATA16	__avm_stdout
  c4 ff ff              ldi16	r4, 0xffff
  ef                    ret
  09                    mov	r6, r5
@@ -734,7 +734,7 @@ Disassembly of section .text.ungetwc:
  57                    st8	[r5], r7
  c1 09                 ldi8	r5, 0x9
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ef                    ret

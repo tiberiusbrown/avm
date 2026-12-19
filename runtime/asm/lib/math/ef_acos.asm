@@ -125,7 +125,7 @@ Disassembly of section .text.acosf:
 		R_AVM_FAR24	.text.acosf+0xbe
  c0 21                 ldi8	r4, 0x21
  f0 5c 00 00           stm16	[0x0], r4
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  c4 c0 7f              ldi16	r4, 0x7fc0
  f9 85                 or	r4, r1
  f1 28                 mov	r6, r0

@@ -65,6 +65,6 @@ Disassembly of section .text.avm_sqrt_special:
 <L4>:
  c2 21                 ldi8	r6, 0x21
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  ff 16                 fsqrt
  ef                    ret

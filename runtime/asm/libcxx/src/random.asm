@@ -84,6 +84,7 @@ Disassembly of section .text._ZNSt3__113random_deviceC2ERKNS_12basic_stringIcNS_
 
 <std::__1::random_device::random_device(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -234,11 +235,13 @@ Disassembly of section .text._ZNSt3__113random_deviceD2Ev:
 
 <std::__1::random_device::~random_device()>:
  ef                    ret
+		R_AVM_ALIGN	*ABS*+0x81
 
 Disassembly of section .text._ZNSt3__113random_deviceclEv:
 
 <std::__1::random_device::operator()()>:
  d6 fe                 adjsp	-0x2
+		R_AVM_ALIGN	*ABS*+0x81
  f0 14 00              leasp	r4, 0x0
  e3 00 00 00           callf	_ZNSt3__113random_deviceclEv
 		R_AVM_RELAX	*ABS*
@@ -299,6 +302,7 @@ Disassembly of section .text._ZNKSt3__113random_device7entropyEv:
 
 <std::__1::random_device::entropy() const>:
  a0                    xor	r4, r4
+		R_AVM_ALIGN	*ABS*+0x81
  a5                    xor	r5, r5
  ef                    ret
 
@@ -306,6 +310,7 @@ Disassembly of section .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9al
 
 <std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__throw_out_of_range[abi:n240000ie23]()>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.flash.str1.1+0x5e
  e3 00 00 00           callf	_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_out_of_rangeB11n240000ie23Ev
 		R_AVM_RELAX	*ABS*
@@ -356,6 +361,7 @@ Disassembly of section .text._ZNSt12out_of_rangeC2B11n240000ie23EPKc:
 
 <std::out_of_range::out_of_range[abi:n240000ie23](char const*)>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZNSt12out_of_rangeC2B11n240000ie23EPKc
 		R_AVM_RELAX	*ABS*
@@ -373,6 +379,7 @@ Disassembly of section .text._ZN12_GLOBAL__N_125__avm_random_device_errorD0Ev:
 
 <(anonymous namespace)::__avm_random_device_error::~__avm_random_device_error()>:
  b0                    push16	r0
+		R_AVM_ALIGN	*ABS*+0x81
  f1 04                 mov	r0, r4
  e3 00 00 00           callf	_ZN12_GLOBAL__N_125__avm_random_device_errorD0Ev
 		R_AVM_RELAX	*ABS*
@@ -388,6 +395,7 @@ Disassembly of section .text._ZNK12_GLOBAL__N_125__avm_random_device_error4whatE
 
 <(anonymous namespace)::__avm_random_device_error::what() const>:
  ed 98 23              ld16	r4, [r4+3]
+		R_AVM_ALIGN	*ABS*+0x81
  ef                    ret
 
 Disassembly of section .text._ZN12_GLOBAL__N_116__avm_random_bitEv:

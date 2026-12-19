@@ -28,7 +28,7 @@ Disassembly of section .text.__avm_register_local_dtor:
 
 <__avm_register_local_dtor>:
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  c7 00 00              ldi16	r7, 0x0
 		R_AVM_DATA16	__avm_local_dtor_slots_start
  f6 2e                 tst16	r6
@@ -45,12 +45,12 @@ Disassembly of section .text.__avm_register_local_dtor:
  f7 5c                 st16	[r7+], r4
  5d                    st8	[r7], r5
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  10                    add	r4, r4
  ee 9c 23              st16	[r6+3], r4
  ca 05                 addi.s8	r6, 0x5
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  ef                    ret
  e3 00 00 00           callf	__avm_register_local_dtor
 		R_AVM_RELAX	*ABS*
@@ -68,7 +68,7 @@ Disassembly of section .text.__avm_register_exit_callback:
 		R_AVM_FAR24	.text.__avm_register_exit_callback+0x36
 <L0>:
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  c7 00 00              ldi16	r7, 0x0
 		R_AVM_DATA16	__avm_local_dtor_slots_start
  f6 2e                 tst16	r6
@@ -85,17 +85,17 @@ Disassembly of section .text.__avm_register_exit_callback:
  f7 5c                 st16	[r7+], r4
  5d                    st8	[r7], r5
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  10                    add	r4, r4
  c1 01                 ldi8	r5, 0x1
  94                    or	r5, r4
  ee bc 23              st16	[r6+3], r5
  ca 05                 addi.s8	r6, 0x5
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  ef                    ret
  f0 46 00 00           ldm8u	r6, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  0e                    mov	r7, r6
  1f                    add	r7, r7
  1e                    add	r7, r6
@@ -175,7 +175,7 @@ Disassembly of section .text.__avm_note_global_ctor:
  c0 03                 ldi8	r4, 0x3
  ec b4                 sdiv16	r6, r4
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
@@ -208,7 +208,7 @@ Disassembly of section .text.__avm_run_local_dtors:
 		R_AVM_FAR24	.text.__avm_run_local_dtors+0xb5
 <L1>:
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
@@ -229,7 +229,7 @@ Disassembly of section .text.__avm_run_local_dtors:
  01                    mov	r4, r5
  f4 8c                 lsr16.1	r4
  f0 57 00 00           ldm16	r7, [0x0]
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  33                    cmp	r4, r7
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
@@ -241,7 +241,7 @@ Disassembly of section .text.__avm_run_local_dtors:
  f7 22                 ld16	r2, [r4+]
  f5 33                 ld8u	r3, [r4]
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
  f4 a5                 tst8	r5
@@ -251,13 +251,13 @@ Disassembly of section .text.__avm_run_local_dtors:
 		R_AVM_FAR24	.text.__avm_run_local_dtors+0x66
 <L5>:
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  f4 b4                 dec16	r4
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  e9                    callp	q1
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
@@ -282,7 +282,7 @@ Disassembly of section .text.__avm_run_local_dtors:
 		R_AVM_FAR24	.text.__avm_run_local_dtors+0xb5
 <L8>:
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  f4 a4                 tst8	r4
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
@@ -293,7 +293,7 @@ Disassembly of section .text.__avm_run_local_dtors:
 		R_AVM_DATA16	__avm_local_dtor_slots_start
  f4 b4                 dec16	r4
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  04                    mov	r5, r4
  15                    add	r5, r5
  14                    add	r5, r4
@@ -302,7 +302,7 @@ Disassembly of section .text.__avm_run_local_dtors:
  4d                    ld8u	r7, [r5]
  eb                    callp	q3
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  f4 a4                 tst8	r4
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
@@ -380,7 +380,7 @@ Disassembly of section .text.__avm_before_global_dtor:
  c0 03                 ldi8	r4, 0x3
  ec 94                 sdiv16	r2, r4
  f0 54 00 00           ldm16	r4, [0x0]
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  f5 22                 cmp	r4, r2
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
@@ -392,7 +392,7 @@ Disassembly of section .text.__avm_before_global_dtor:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.__avm_before_global_dtor+0x133
  f0 5a 00 00           stm16	[0x0], r2
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_termination_entry_size
  cc 05                 cmpi.s8	r4, 0x5
@@ -412,7 +412,7 @@ Disassembly of section .text.__avm_before_global_dtor:
 		R_AVM_FAR24	.text.__avm_before_global_dtor+0x12b
 <L5>:
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
@@ -433,7 +433,7 @@ Disassembly of section .text.__avm_before_global_dtor:
  01                    mov	r4, r5
  f4 8c                 lsr16.1	r4
  f0 57 00 00           ldm16	r7, [0x0]
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  33                    cmp	r4, r7
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
@@ -445,7 +445,7 @@ Disassembly of section .text.__avm_before_global_dtor:
  f7 20                 ld16	r0, [r4+]
  f5 31                 ld8u	r1, [r4]
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  c0 01                 ldi8	r4, 0x1
  84                    and	r5, r4
  f4 a5                 tst8	r5
@@ -455,13 +455,13 @@ Disassembly of section .text.__avm_before_global_dtor:
 		R_AVM_FAR24	.text.__avm_before_global_dtor+0xdc
 <L9>:
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  f4 b4                 dec16	r4
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  e8                    callp	q0
  f0 56 00 00           ldm16	r6, [0x0]
-		R_AVM_DATA16	__avm_termination_next
+		R_AVM_RELAX_DATA16	__avm_termination_next
  f6 2e                 tst16	r6
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
@@ -486,7 +486,7 @@ Disassembly of section .text.__avm_before_global_dtor:
 		R_AVM_FAR24	.text.__avm_before_global_dtor+0x12b
 <L12>:
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  f4 a4                 tst8	r4
  d1 04                 brne8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
@@ -497,7 +497,7 @@ Disassembly of section .text.__avm_before_global_dtor:
 		R_AVM_DATA16	__avm_local_dtor_slots_start
  f4 b4                 dec16	r4
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  04                    mov	r5, r4
  15                    add	r5, r5
  14                    add	r5, r4
@@ -506,7 +506,7 @@ Disassembly of section .text.__avm_before_global_dtor:
  4d                    ld8u	r7, [r5]
  eb                    callp	q3
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	__avm_atexit_count
+		R_AVM_RELAX_DATA16	__avm_atexit_count
  f4 a4                 tst8	r4
  d0 04                 breq8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
@@ -516,7 +516,7 @@ Disassembly of section .text.__avm_before_global_dtor:
  c0 01                 ldi8	r4, 0x1
  f4 b2                 dec16	r2
  f0 5a 00 00           stm16	[0x0], r2
-		R_AVM_DATA16	__avm_termination_phase
+		R_AVM_RELAX_DATA16	__avm_termination_phase
  d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1

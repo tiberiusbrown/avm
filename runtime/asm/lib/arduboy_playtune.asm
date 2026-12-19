@@ -32,6 +32,7 @@ Disassembly of section .text._ZN15ArduboyPlaytuneC2EPFbvE:
 
 <ArduboyPlaytune::ArduboyPlaytune(bool (*)())>:
  c4 00 00              ldi16	r4, 0x0
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_DATA16	.data..L_MergedGlobals
  f7 46                 st16	[r4+], r6
  53                    st8	[r4], r7
@@ -41,6 +42,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune9playScoreEPU3AS1KjS1_:
 
 <ArduboyPlaytune::playScore(unsigned int const AS1*, unsigned int const AS1*)>:
  b3                    push16	r3
+		R_AVM_ALIGN	*ABS*+0x81
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
@@ -110,6 +112,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune9stopScoreEv:
 
 <ArduboyPlaytune::stopScore()>:
  c0 03                 ldi8	r4, 0x3
+		R_AVM_ALIGN	*ABS*+0x81
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune9stopScoreEv
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_tones_stop
@@ -118,6 +121,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune13closeChannelsEv:
 
 <ArduboyPlaytune::closeChannels()>:
  e2 00 00 00           jmpf	_ZN15ArduboyPlaytune13closeChannelsEv
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_audio_disable
 
@@ -125,6 +129,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune7playingEv:
 
 <ArduboyPlaytune::playing()>:
  e3 00 00 00           callf	_ZN15ArduboyPlaytune7playingEv
+		R_AVM_ALIGN	*ABS*+0x81
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	avm_tones_playing
  c1 03                 ldi8	r5, 0x3
@@ -137,6 +142,7 @@ Disassembly of section .text._ZN15ArduboyPlaytune4toneEjm:
 
 <ArduboyPlaytune::tone(unsigned int, unsigned long)>:
  b2                    push16	r2
+		R_AVM_ALIGN	*ABS*+0x81
  b1                    push16	r1
  b0                    push16	r0
  f2 63                 mov32	q0, q3

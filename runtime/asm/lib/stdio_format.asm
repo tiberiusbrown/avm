@@ -76,7 +76,7 @@ Disassembly of section .text.vfprintf:
  f9 c1                 or	r6, r0
  ee c2 20              st8	[r1+0], r6
  f0 5d 00 00           stm16	[0x0], r5
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
@@ -149,7 +149,7 @@ Disassembly of section .text.fprintf:
  f9 e1                 or	r7, r0
  57                    st8	[r5], r7
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  d6 02                 adjsp	0x2
  b8                    pop16	r0
  ba                    pop16	r2

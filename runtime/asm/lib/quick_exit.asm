@@ -10,7 +10,7 @@ SYMBOL TABLE:
 00000001 l     O .data..L_MergedGlobals	00000060 quick_exit_callbacks
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.at_quick_exit	0000003c at_quick_exit
-00000000 g     F .text.quick_exit	00000035 quick_exit
+00000000 g     F .text.quick_exit	00000033 quick_exit
 00000000         *UND*	00000000 _Exit
 
 Disassembly of section .text.at_quick_exit:
@@ -32,7 +32,7 @@ Disassembly of section .text.at_quick_exit:
 		R_AVM_FAR24	.text.at_quick_exit+0x36
 <L0>:
  f0 47 00 00           ldm8u	r7, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  cf 20                 cmpi.s8	r7, 0x20
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
@@ -42,7 +42,7 @@ Disassembly of section .text.at_quick_exit:
  0b                    mov	r6, r7
  f4 ae                 inc16	r6
  f0 4e 00 00           stm8	[0x0], r6
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  0b                    mov	r6, r7
  1a                    add	r6, r6
  1b                    add	r6, r7
@@ -62,22 +62,20 @@ Disassembly of section .text.at_quick_exit:
 Disassembly of section .text.quick_exit:
 
 <quick_exit>:
- b1                    push16	r1
- b0                    push16	r0
  f1 04                 mov	r0, r4
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f4 a4                 tst8	r4
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	quick_exit
-		R_AVM_FAR24	.text.quick_exit+0x2f
+		R_AVM_FAR24	.text.quick_exit+0x2d
 <L0>:
  f0 05 00 00           ldi16	r1, 0x0
 		R_AVM_DATA16	.data..L_MergedGlobals+0x1
  f4 b4                 dec16	r4
  f0 4c 00 00           stm8	[0x0], r4
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  04                    mov	r5, r4
  15                    add	r5, r5
  14                    add	r5, r4
@@ -86,12 +84,12 @@ Disassembly of section .text.quick_exit:
  4d                    ld8u	r7, [r5]
  eb                    callp	q3
  f0 44 00 00           ldm8u	r4, [0x0]
-		R_AVM_DATA16	.data..L_MergedGlobals
+		R_AVM_RELAX_DATA16	.data..L_MergedGlobals
  f4 a4                 tst8	r4
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	quick_exit
-		R_AVM_FAR24	.text.quick_exit+0x14
+		R_AVM_FAR24	.text.quick_exit+0x12
 <L1>:
  f1 20                 mov	r4, r0
  e3 00 00 00           callf	quick_exit

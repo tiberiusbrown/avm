@@ -79,7 +79,7 @@ Disassembly of section .text.expm1f:
 <L3>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
-		R_AVM_DATA16	__avm_errno
+		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	expm1f
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text.expm1f+0x26

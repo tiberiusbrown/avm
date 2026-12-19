@@ -54,7 +54,7 @@ Disassembly of section .text:
  b0                    push16	r0
  f0 d8 02              ldm16	r6, [0x102]
  f0 dc 00              ldm16	r7, [0x100]
- c4 20 0e              ldi16	r4, 0xe20
+ c4 1e 0e              ldi16	r4, 0xe1e
  c1 00                 ldi8	r5, 0x0
  d7 22                 sys	set_sprite
  c0 0f                 ldi8	r4, 0xf

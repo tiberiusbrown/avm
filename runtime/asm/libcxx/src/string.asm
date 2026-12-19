@@ -351,7 +351,7 @@ SYMBOL TABLE:
 00000000  w    O .flash._ZNSt3__16__itoa10__pow10_32E	00000028 std::__1::__itoa::__pow10_32
 00000000  w    F .text._ZNSt3__16__itoa13__base_10_u32B11n240000ie23EPcm	000002ed .hidden std::__1::__itoa::__base_10_u32[abi:n240000ie23](char*, unsigned long)
 00000000 g     F .text._ZNSt3__19to_stringEl	000000ef std::__1::to_string(long)
-00000000 g     F .text._ZNSt3__19to_stringEx	0000026e std::__1::to_string(long long)
+00000000 g     F .text._ZNSt3__19to_stringEx	00000259 std::__1::to_string(long long)
 00000000  w    O .flash._ZNSt3__16__itoa10__pow10_64E	000000a0 std::__1::__itoa::__pow10_64
 00000000         *UND*	00000000 __avm_udivmoddi4
 00000000         *UND*	00000000 __avm_udivmodsi4
@@ -361,19 +361,19 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt3__19to_stringEy	00000172 std::__1::to_string(unsigned long long)
 00000000 g     F .text._ZNSt3__110to_wstringEi	00000101 std::__1::to_wstring(int)
 00000000 g     F .text._ZNSt3__110to_wstringEl	000000ff std::__1::to_wstring(long)
-00000000 g     F .text._ZNSt3__110to_wstringEx	00000281 std::__1::to_wstring(long long)
+00000000 g     F .text._ZNSt3__110to_wstringEx	00000267 std::__1::to_wstring(long long)
 00000000 g     F .text._ZNSt3__110to_wstringEj	00000082 std::__1::to_wstring(unsigned int)
 00000000 g     F .text._ZNSt3__110to_wstringEm	00000080 std::__1::to_wstring(unsigned long)
 00000000 g     F .text._ZNSt3__110to_wstringEy	0000018c std::__1::to_wstring(unsigned long long)
-00000000 g     F .text._ZNSt3__19to_stringEf	00000128 std::__1::to_string(float)
+00000000 g     F .text._ZNSt3__19to_stringEf	00000127 std::__1::to_string(float)
 00000000         *UND*	00000000 snprintf
-00000000 g     F .text._ZNSt3__19to_stringEd	00000128 std::__1::to_string(double)
-00000000 g     F .text._ZNSt3__19to_stringEe	00000128 std::__1::to_string(long double)
-00000000 g     F .text._ZNSt3__110to_wstringEf	00000136 std::__1::to_wstring(float)
+00000000 g     F .text._ZNSt3__19to_stringEd	00000127 std::__1::to_string(double)
+00000000 g     F .text._ZNSt3__19to_stringEe	00000127 std::__1::to_string(long double)
+00000000 g     F .text._ZNSt3__110to_wstringEf	00000135 std::__1::to_wstring(float)
 00000000         *UND*	00000000 swprintf
 00000000  w    F .text._ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEED2Ev	00000018 std::__1::basic_string<wchar_t, std::__1::char_traits<wchar_t>, std::__1::allocator<wchar_t>>::~basic_string()
-00000000 g     F .text._ZNSt3__110to_wstringEd	00000136 std::__1::to_wstring(double)
-00000000 g     F .text._ZNSt3__110to_wstringEe	00000136 std::__1::to_wstring(long double)
+00000000 g     F .text._ZNSt3__110to_wstringEd	00000135 std::__1::to_wstring(double)
+00000000 g     F .text._ZNSt3__110to_wstringEe	00000135 std::__1::to_wstring(long double)
 00000000         *UND*	00000000 std::logic_error::logic_error(char const*)
 00000000         *UND*	00000000 vtable for std::length_error
 00000000         *UND*	00000000 vtable for std::out_of_range
@@ -13240,15 +13240,14 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x36
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x35
 <L0>:
- f4 58                 stsp16	[sp+0x6], r4
- f4 61                 stsp16	[sp+0x8], r5
+ f0 7e 06              stsp32	[sp+0x6], q2
  f2 64                 mov32	q1, q0
  20                    ldsp16	r4, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x56
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x52
  f2 67                 mov32	q1, q3
  c2 2d                 ldi8	r6, 0x2d
  f0 2e 26              stsp8	[sp+0x26], r6
@@ -13258,8 +13257,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f7 63                 add32	q0, q3
  f2 6b                 mov32	q3, q1
  f7 76                 sub32	q1, q2
- f0 3a 06              stsp16	[sp+0x6], r2
- f0 3b 08              stsp16	[sp+0x8], r3
+ f0 7d 06              stsp32	[sp+0x6], q1
  f2 67                 mov32	q1, q3
  f7 74                 sub32	q1, q0
  f0 14 27              leasp	r4, 0x27
@@ -13269,7 +13267,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x100
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0xed
 <L1>:
  50                    stsp16	[sp+0x0], r4
  f1 23                 mov	r4, r3
@@ -13290,10 +13288,8 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  35                    ldsp16	r5, [sp+0x2]
  fb 2c                 cmov.eq	r5, r4
  75                    stsp16	[sp+0x2], r5
- f0 3a 3a              stsp16	[sp+0x3a], r2
- f0 3b 3c              stsp16	[sp+0x3c], r3
- f0 32 06              ldsp16	r2, [sp+0x6]
- f0 33 08              ldsp16	r3, [sp+0x8]
+ f0 7d 3a              stsp32	[sp+0x3a], q1
+ f0 79 06              ldsp32	q1, [sp+0x6]
  f1 23                 mov	r4, r3
  ff 0d                 u16tof
  fa 87                 lsr16i	r5, 0x7
@@ -13309,8 +13305,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f9 81                 or	r4, r0
  35                    ldsp16	r5, [sp+0x2]
  f1 05                 mov	r0, r5
- f0 32 3a              ldsp16	r2, [sp+0x3a]
- f0 33 3c              ldsp16	r3, [sp+0x3c]
+ f0 79 3a              ldsp32	q1, [sp+0x3a]
  f0 69 4c              cmp32	q1, q3
  fb 04                 cmov.eq	r0, r4
  c0 40                 ldi8	r4, 0x40
@@ -13326,11 +13321,9 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  1a                    add	r6, r6
  f2 06                 add	r0, r6
  f0 6a 00              ld32	q0, [r0]
- f0 32 06              ldsp16	r2, [sp+0x6]
- f0 33 08              ldsp16	r3, [sp+0x8]
+ f0 79 06              ldsp32	q1, [sp+0x6]
  f0 69 40              cmp32	q1, q0
- f0 32 3a              ldsp16	r2, [sp+0x3a]
- f0 33 3c              ldsp16	r3, [sp+0x3c]
+ f0 79 3a              ldsp32	q1, [sp+0x3a]
  f0 31 04              ldsp16	r1, [sp+0x4]
  f8 10                 cset.ult	r0
  c5 00 00              ldi16	r5, 0x0
@@ -13350,16 +13343,15 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x20d
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x1f8
 <L2>:
  f0 69 4c              cmp32	q1, q3
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x125
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x111
 <L3>:
- f4 1a                 ldsp16	r6, [sp+0x6]
- f4 23                 ldsp16	r7, [sp+0x8]
+ f0 7b 06              ldsp32	q3, [sp+0x6]
  e3 00 00 00           callf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::__1::__itoa::__base_10_u32[abi:n240000ie23](char*, unsigned long)
@@ -13370,16 +13362,15 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x26a
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x255
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x21b
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x206
  50                    stsp16	[sp+0x0], r4
  c6 00 e4              ldi16	r6, 0xe400
  c7 0b 54              ldi16	r7, 0x540b
- f4 18                 ldsp16	r4, [sp+0x6]
- f4 21                 ldsp16	r5, [sp+0x8]
+ f0 7a 06              ldsp32	q2, [sp+0x6]
  f0 69 8c              cmp32	q2, q3
  f8 16                 cset.ult	r6
  f0 00 02              ldi8	r0, 0x2
@@ -13391,7 +13382,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x17e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x169
 <L5>:
  d6 f6                 adjsp	-0xa
  f0 16 28              leasp	r6, 0x28
@@ -13420,7 +13411,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f0 37 20              ldsp16	r7, [sp+0x20]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x183
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x16e
  f0 31 00              ldsp16	r1, [sp+0x0]
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -13502,13 +13493,13 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x26a
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x255
 <L6>:
  f0 0d 05              cmpi.s8	r1, 0x5
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x232
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x21d
 <L7>:
  f1 25                 mov	r5, r1
  15                    add	r5, r5
@@ -13517,7 +13508,7 @@ Disassembly of section .text._ZNSt3__19to_stringEx:
  f6 1d                 st8	[r7+], r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x259
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEx+0x244
  f0 04 fe ff           ldi16	r0, 0xfffe
  f9 04                 and	r0, r1
  f0 08 02              addi.s8	r0, 0x2
@@ -14208,15 +14199,14 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x39
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x36
 <L0>:
- f0 38 08              stsp16	[sp+0x8], r0
- f0 39 0a              stsp16	[sp+0xa], r1
+ f0 7c 08              stsp32	[sp+0x8], q0
  f2 67                 mov32	q1, q3
  2a                    ldsp16	r6, [sp+0x0]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x59
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x53
  f2 66                 mov32	q1, q2
  c0 2d                 ldi8	r4, 0x2d
  f0 2c 24              stsp8	[sp+0x24], r4
@@ -14226,8 +14216,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f7 6e                 add32	q3, q2
  f2 69                 mov32	q2, q1
  f7 74                 sub32	q1, q0
- f0 3a 08              stsp16	[sp+0x8], r2
- f0 3b 0a              stsp16	[sp+0xa], r3
+ f0 7d 08              stsp32	[sp+0x8], q1
  f2 66                 mov32	q1, q2
  f7 77                 sub32	q1, q3
  f0 16 25              leasp	r6, 0x25
@@ -14237,7 +14226,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0xf7
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0xe5
 <L1>:
  f1 23                 mov	r4, r3
  ff 0d                 u16tof
@@ -14254,10 +14243,8 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  21                    sub	r4, r5
  f6 2b                 tst16	r3
  fb 34                 cmov.eq	r6, r4
- f0 3a 38              stsp16	[sp+0x38], r2
- f0 3b 3a              stsp16	[sp+0x3a], r3
- f0 32 08              ldsp16	r2, [sp+0x8]
- f0 33 0a              ldsp16	r3, [sp+0xa]
+ f0 7d 38              stsp32	[sp+0x38], q1
+ f0 79 08              ldsp32	q1, [sp+0x8]
  f1 23                 mov	r4, r3
  ff 0d                 u16tof
  fa 87                 lsr16i	r5, 0x7
@@ -14274,8 +14261,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f4 5b                 stsp16	[sp+0x6], r7
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
- f0 32 38              ldsp16	r2, [sp+0x38]
- f0 33 3a              ldsp16	r3, [sp+0x3a]
+ f0 79 38              ldsp32	q1, [sp+0x38]
  f0 69 40              cmp32	q1, q0
  fb 34                 cmov.eq	r6, r4
  c0 40                 ldi8	r4, 0x40
@@ -14291,8 +14277,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  15                    add	r5, r5
  19                    add	r6, r5
  f0 6a cc              ld32	q3, [r6]
- f0 30 08              ldsp16	r0, [sp+0x8]
- f0 31 0a              ldsp16	r1, [sp+0xa]
+ f0 78 08              ldsp32	q0, [sp+0x8]
  f0 69 0c              cmp32	q0, q3
  f8 16                 cset.ult	r6
  c7 00 00              ldi16	r7, 0x0
@@ -14313,17 +14298,16 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x20e
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x1f4
 <L2>:
  f0 69 48              cmp32	q1, q2
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x11f
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x10c
 <L3>:
  02                    mov	r4, r6
- f4 22                 ldsp16	r6, [sp+0x8]
- f4 2b                 ldsp16	r7, [sp+0xa]
+ f0 7b 08              ldsp32	q3, [sp+0x8]
  e3 00 00 00           callf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	std::__1::__itoa::__base_10_u32[abi:n240000ie23](char*, unsigned long)
@@ -14335,16 +14319,15 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x27d
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x263
 <L4>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x21e
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x204
  5a                    stsp16	[sp+0x0], r6
  f0 04 00 e4           ldi16	r0, 0xe400
  f0 05 0b 54           ldi16	r1, 0x540b
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
+ f0 7a 08              ldsp32	q2, [sp+0x8]
  f0 69 80              cmp32	q2, q0
  f8 14                 cset.ult	r4
  f2 6b                 mov32	q3, q1
@@ -14357,7 +14340,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d0 04                 breq8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x17e
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x167
 <L5>:
  d6 f6                 adjsp	-0xa
  f0 14 26              leasp	r4, 0x26
@@ -14366,8 +14349,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f0 3b 06              stsp16	[sp+0x6], r3
  f0 38 00              stsp16	[sp+0x0], r0
  f0 39 02              stsp16	[sp+0x2], r1
- f0 34 12              ldsp16	r4, [sp+0x12]
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f0 7a 12              ldsp32	q2, [sp+0x12]
  e3 00 00 00           callf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_udivmoddi4
@@ -14385,10 +14367,9 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  f0 33 1e              ldsp16	r3, [sp+0x1e]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x187
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x16d
  f0 31 00              ldsp16	r1, [sp+0x0]
- f0 32 08              ldsp16	r2, [sp+0x8]
- f0 33 0a              ldsp16	r3, [sp+0xa]
+ f0 79 08              ldsp32	q1, [sp+0x8]
  d6 f6                 adjsp	-0xa
  f0 14 1e              leasp	r4, 0x1e
  f4 60                 stsp16	[sp+0x8], r4
@@ -14466,13 +14447,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x27d
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x263
 <L6>:
  f0 0e 05              cmpi.s8	r2, 0x5
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x23d
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x223
 <L7>:
  f4 82                 lsl16.1	r2
  f4 13                 ldsp16	r7, [sp+0x4]
@@ -14483,11 +14464,11 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x277
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x25d
 <L8>:
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x26b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x251
  f0 04 fe ff           ldi16	r0, 0xfffe
  f9 08                 and	r0, r2
  f0 08 02              addi.s8	r0, 0x2
@@ -14509,7 +14490,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x277
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x25d
 <L9>:
  f7 0e                 ld8u	r6, [r5+]
  f6 06                 st8	[r4+], r6
@@ -14517,7 +14498,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEx:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEx
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x26b
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEx+0x251
 <L10>:
  a5                    xor	r5, r5
  51                    st8	[r4], r5
@@ -14944,8 +14925,7 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
  d6 f6                 adjsp	-0xa
- f4 2a                 ldsp16	r6, [sp+0xa]
- f4 33                 ldsp16	r7, [sp+0xc]
+ f0 7b 0a              ldsp32	q3, [sp+0xa]
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
  f0 3b 04              stsp16	[sp+0x4], r3
@@ -14962,18 +14942,18 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x7e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x7d
 <L0>:
  f5 05                 cmp	r0, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xb5
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xb4
 <L1>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x82
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0x81
  f4 80                 lsl16.1	r0
  f9 05                 or	r0, r1
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -14993,13 +14973,13 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xa6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xa5
 <L3>:
  f0 38 08              stsp16	[sp+0x8], r0
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xad
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xac
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15020,7 +15000,7 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xd8
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xd7
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15031,19 +15011,19 @@ Disassembly of section .text._ZNSt3__19to_stringEf:
  f0 30 04              ldsp16	r0, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xf6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xf5
  f4 a1                 tst8	r1
  f0 30 04              ldsp16	r0, [sp+0x4]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xec
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xeb
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xf0
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEf+0xef
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15124,8 +15104,7 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
  d6 f6                 adjsp	-0xa
- f4 2a                 ldsp16	r6, [sp+0xa]
- f4 33                 ldsp16	r7, [sp+0xc]
+ f0 7b 0a              ldsp32	q3, [sp+0xa]
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
  f0 3b 04              stsp16	[sp+0x4], r3
@@ -15142,18 +15121,18 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x7e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x7d
 <L0>:
  f5 05                 cmp	r0, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xb5
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xb4
 <L1>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x82
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0x81
  f4 80                 lsl16.1	r0
  f9 05                 or	r0, r1
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -15173,13 +15152,13 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xa6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xa5
 <L3>:
  f0 38 08              stsp16	[sp+0x8], r0
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xad
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xac
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15200,7 +15179,7 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xd8
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xd7
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15211,19 +15190,19 @@ Disassembly of section .text._ZNSt3__19to_stringEd:
  f0 30 04              ldsp16	r0, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xf6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xf5
  f4 a1                 tst8	r1
  f0 30 04              ldsp16	r0, [sp+0x4]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xec
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xeb
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xf0
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEd+0xef
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15304,8 +15283,7 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
  d6 f6                 adjsp	-0xa
- f4 2a                 ldsp16	r6, [sp+0xa]
- f4 33                 ldsp16	r7, [sp+0xc]
+ f0 7b 0a              ldsp32	q3, [sp+0xa]
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
  f0 3b 04              stsp16	[sp+0x4], r3
@@ -15322,18 +15300,18 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x7e
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x7d
 <L0>:
  f5 05                 cmp	r0, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xb5
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xb4
 <L1>:
  f1 05                 mov	r0, r5
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x82
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0x81
  f4 80                 lsl16.1	r0
  f9 05                 or	r0, r1
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -15353,13 +15331,13 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xa6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xa5
 <L3>:
  f0 38 08              stsp16	[sp+0x8], r0
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xad
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xac
  f1 20                 mov	r4, r0
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15380,7 +15358,7 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xd8
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xd7
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15391,19 +15369,19 @@ Disassembly of section .text._ZNSt3__19to_stringEe:
  f0 30 04              ldsp16	r0, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xf6
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xf5
  f4 a1                 tst8	r1
  f0 30 04              ldsp16	r0, [sp+0x4]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xec
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xeb
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__19to_stringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xf0
+		R_AVM_FAR24	.text._ZNSt3__19to_stringEe+0xef
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15492,8 +15470,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
  d6 f6                 adjsp	-0xa
- f4 2a                 ldsp16	r6, [sp+0xa]
- f4 33                 ldsp16	r7, [sp+0xc]
+ f0 7b 0a              ldsp32	q3, [sp+0xa]
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
  f0 3b 04              stsp16	[sp+0x4], r3
@@ -15510,18 +15487,18 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x8c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x8b
 <L0>:
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xc3
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xc2
 <L1>:
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x90
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x8f
  f4 81                 lsl16.1	r1
  f9 21                 or	r1, r0
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -15541,13 +15518,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xb4
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xb3
 <L3>:
  f0 39 08              stsp16	[sp+0x8], r1
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xbb
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xba
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15568,7 +15545,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xe6
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xe5
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15579,19 +15556,19 @@ Disassembly of section .text._ZNSt3__110to_wstringEf:
  f0 30 04              ldsp16	r0, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x104
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0x103
  f4 a0                 tst8	r0
  f0 30 04              ldsp16	r0, [sp+0x4]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xfa
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xf9
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xfe
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEf+0xfd
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15680,8 +15657,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
  d6 f6                 adjsp	-0xa
- f4 2a                 ldsp16	r6, [sp+0xa]
- f4 33                 ldsp16	r7, [sp+0xc]
+ f0 7b 0a              ldsp32	q3, [sp+0xa]
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
  f0 3b 04              stsp16	[sp+0x4], r3
@@ -15698,18 +15674,18 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x8c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x8b
 <L0>:
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xc3
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xc2
 <L1>:
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x90
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x8f
  f4 81                 lsl16.1	r1
  f9 21                 or	r1, r0
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -15729,13 +15705,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xb4
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xb3
 <L3>:
  f0 39 08              stsp16	[sp+0x8], r1
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xbb
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xba
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15756,7 +15732,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xe6
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xe5
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15767,19 +15743,19 @@ Disassembly of section .text._ZNSt3__110to_wstringEd:
  f0 30 04              ldsp16	r0, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x104
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0x103
  f4 a0                 tst8	r0
  f0 30 04              ldsp16	r0, [sp+0x4]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xfa
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xf9
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEd
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xfe
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEd+0xfd
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15868,8 +15844,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  02                    mov	r4, r6
  fb 65                 cmov.ne	r4, r5
  d6 f6                 adjsp	-0xa
- f4 2a                 ldsp16	r6, [sp+0xa]
- f4 33                 ldsp16	r7, [sp+0xc]
+ f0 7b 0a              ldsp32	q3, [sp+0xa]
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
  f0 3b 04              stsp16	[sp+0x4], r3
@@ -15886,18 +15861,18 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x8c
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x8b
 <L0>:
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xc3
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xc2
 <L1>:
  f1 0d                 mov	r1, r5
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x90
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x8f
  f4 81                 lsl16.1	r1
  f9 21                 or	r1, r0
  f3 58                 ldsp8u	r4, [sp+0x6]
@@ -15917,13 +15892,13 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xb4
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xb3
 <L3>:
  f0 39 08              stsp16	[sp+0x8], r1
  f4 28                 ldsp16	r4, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xbb
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xba
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4
@@ -15944,7 +15919,7 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xe6
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xe5
 <L4>:
  24                    sub	r5, r4
  f0 14 06              leasp	r4, 0x6
@@ -15955,19 +15930,19 @@ Disassembly of section .text._ZNSt3__110to_wstringEe:
  f0 30 04              ldsp16	r0, [sp+0x4]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x104
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0x103
  f4 a0                 tst8	r0
  f0 30 04              ldsp16	r0, [sp+0x4]
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xfa
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xf9
 <L5>:
  f4 61                 stsp16	[sp+0x8], r5
  f0 32 0a              ldsp16	r2, [sp+0xa]
  e2 00 00 00           jmpf	_ZNSt3__110to_wstringEe
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xfe
+		R_AVM_FAR24	.text._ZNSt3__110to_wstringEe+0xfd
  01                    mov	r4, r5
  10                    add	r4, r4
  f1 48                 stsp8	[sp+0x6], r4

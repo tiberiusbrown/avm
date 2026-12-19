@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 time_mktime.c
 00000000 l    d  .text.mktime	00000000 .text.mktime
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.mktime	0000018c mktime
+00000000 g     F .text.mktime	00000180 mktime
 00000000         *UND*	00000000 __avm_time_floor
 00000000         *UND*	00000000 __avm_mulsi3
 00000000         *UND*	00000000 __avm_time_days
@@ -70,15 +70,13 @@ Disassembly of section .text.mktime:
  ed d4 26              ld16	r6, [r2+6]
  0e                    mov	r7, r6
  fa ef                 asr16i	r7, 0xf
- f4 62                 stsp16	[sp+0x8], r6
- f4 6b                 stsp16	[sp+0xa], r7
+ f0 7f 08              stsp32	[sp+0x8], q3
  0b                    mov	r6, r7
  fa df                 asr16i	r6, 0xf
  f1 16                 mov	r2, r6
  f1 1e                 mov	r3, r6
  f7 64                 add32	q1, q0
- f4 22                 ldsp16	r6, [sp+0x8]
- f4 2b                 ldsp16	r7, [sp+0xa]
+ f0 7b 08              ldsp32	q3, [sp+0x8]
  f7 6b                 add32	q2, q3
  f0 69 8c              cmp32	q2, q3
  f8 16                 cset.ult	r6
@@ -93,8 +91,7 @@ Disassembly of section .text.mktime:
 		R_AVM_FAR24	__avm_muldi3
  d6 08                 adjsp	0x8
  f2 66                 mov32	q1, q2
- f4 6a                 stsp16	[sp+0xa], r6
- f4 73                 stsp16	[sp+0xc], r7
+ f0 7f 0a              stsp32	[sp+0xa], q3
  d6 f8                 adjsp	-0x8
  c4 10 0e              ldi16	r4, 0xe10
  a5                    xor	r5, r5
@@ -113,10 +110,8 @@ Disassembly of section .text.mktime:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_muldi3
  d6 08                 adjsp	0x8
- f4 58                 stsp16	[sp+0x6], r4
- f4 61                 stsp16	[sp+0x8], r5
- f0 3e 10              stsp16	[sp+0x10], r6
- f0 3f 12              stsp16	[sp+0x12], r7
+ f0 7e 06              stsp32	[sp+0x6], q2
+ f0 7f 10              stsp32	[sp+0x10], q3
  d6 f8                 adjsp	-0x8
  a0                    xor	r4, r4
  a5                    xor	r5, r5
@@ -144,13 +139,10 @@ Disassembly of section .text.mktime:
  f0 14 18              leasp	r4, 0x18
  f0 3c 10              stsp16	[sp+0x10], r4
  50                    stsp16	[sp+0x0], r4
- f4 30                 ldsp16	r4, [sp+0xc]
- f4 39                 ldsp16	r5, [sp+0xe]
- f0 30 12              ldsp16	r0, [sp+0x12]
- f0 31 14              ldsp16	r1, [sp+0x14]
+ f0 7a 0c              ldsp32	q2, [sp+0xc]
+ f0 78 12              ldsp32	q0, [sp+0x12]
  f7 62                 add32	q0, q2
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
+ f0 7a 08              ldsp32	q2, [sp+0x8]
  f7 66                 add32	q1, q2
  f0 69 48              cmp32	q1, q2
  f8 14                 cset.ult	r4
@@ -207,7 +199,7 @@ Disassembly of section .text.mktime:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	mktime
-		R_AVM_FAR24	.text.mktime+0x17f
+		R_AVM_FAR24	.text.mktime+0x173
 <L0>:
  f0 34 14              ldsp16	r4, [sp+0x14]
  f4 39                 ldsp16	r5, [sp+0xe]

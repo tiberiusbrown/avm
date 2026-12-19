@@ -8,7 +8,7 @@ Disassembly of section .text:
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
  f0 01 0f              ldi8	r1, 0xf
- f0 06 56 0d           ldi16	r2, 0xd56
+ f0 06 bd 0c           ldi16	r2, 0xcbd
  f0 03 00              ldi8	r3, 0x0
 <L0>:
  f1 20                 mov	r4, r0

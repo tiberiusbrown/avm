@@ -400,6 +400,8 @@ STSP16 [SP+8],r4 (upper short)
 LDSP8U r0,[SP+32] (cold)
 LDSP8S r0,[SP+32] (cold)
 STSP8 [SP+32],r0 (cold)
+LDSP32 q0,[SP+32]
+STSP32 [SP+32],q3
 LDSP16 r0,[SP+32] (cold)
 STSP16 [SP+32],r0 (cold)
 LDM8U r0,0x0600

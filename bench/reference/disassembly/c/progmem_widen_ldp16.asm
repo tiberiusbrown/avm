@@ -5,17 +5,17 @@ Disassembly of section .text:
 
 <avm_test_main>:
  d7 01                 sys	debug_break
- c4 87 0d              ldi16	r4, 0xd87
+ c4 e7 0c              ldi16	r4, 0xce7
  c1 00                 ldi8	r5, 0x0
  c2 40                 ldi8	r6, 0x40
  d5 1f                 call8	sum_byte_pairs
  f0 f0 00              stm16	[0x100], r4
- c4 88 0d              ldi16	r4, 0xd88
+ c4 e8 0c              ldi16	r4, 0xce8
  c1 00                 ldi8	r5, 0x0
  c2 3f                 ldi8	r6, 0x3f
  d5 13                 call8	sum_byte_pairs
  f0 f0 02              stm16	[0x102], r4
- c4 89 0d              ldi16	r4, 0xd89
+ c4 e9 0c              ldi16	r4, 0xce9
  c1 00                 ldi8	r5, 0x0
  c2 41                 ldi8	r6, 0x41
  d5 07                 call8	sum_byte_pairs
@@ -26,8 +26,7 @@ Disassembly of section .text:
 
 <sum_byte_pairs>:
  f0 6e 08              enter	0x8
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  a0                    xor	r4, r4
  c1 01                 ldi8	r5, 0x1
  5a                    stsp16	[sp+0x0], r6
@@ -37,14 +36,12 @@ Disassembly of section .text:
 <L0>:
  35                    ldsp16	r5, [sp+0x2]
  85                    tst8	r5
- d1 09                 brne8	0x9 <L1>
+ d1 06                 brne8	0x6 <L1>
  2a                    ldsp16	r6, [sp+0x0]
- f0 32 04              ldsp16	r2, [sp+0x4]
- f0 33 06              ldsp16	r3, [sp+0x6]
- d4 0d                 jmp8	0xd <L2>
+ f0 79 04              ldsp32	q1, [sp+0x4]
+ d4 0a                 jmp8	0xa <L2>
 <L1>:
- f0 32 04              ldsp16	r2, [sp+0x4]
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 79 04              ldsp32	q1, [sp+0x4]
  f0 66 c4              ldp16	r6, [q1+]
  12                    add	r4, r6
  2a                    ldsp16	r6, [sp+0x0]
@@ -64,7 +61,7 @@ Disassembly of section .text:
  a3                    xor	r4, r7
  f4 af                 inc16	r7
  cf 08                 cmpi.s8	r7, 0x8
- d1 cc                 brne8	-0x34 <L0>
+ d1 d2                 brne8	-0x2e <L0>
  f0 6f 08              leave	0x8
 
 <memset>:

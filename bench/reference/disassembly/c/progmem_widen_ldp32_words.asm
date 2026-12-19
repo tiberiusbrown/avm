@@ -7,7 +7,7 @@ Disassembly of section .text:
  b1                    push16	r1
  b0                    push16	r0
  d7 01                 sys	debug_break
- f0 04 8c 0d           ldi16	r0, 0xd8c
+ f0 04 ec 0c           ldi16	r0, 0xcec
  f0 01 00              ldi8	r1, 0x0
  c2 40                 ldi8	r6, 0x40
  f2 68                 mov32	q2, q0
@@ -17,7 +17,7 @@ Disassembly of section .text:
  f2 68                 mov32	q2, q0
  d5 15                 call8	sum_words
  f0 f0 02              stm16	[0x102], r4
- c4 8e 0d              ldi16	r4, 0xd8e
+ c4 ee 0c              ldi16	r4, 0xcee
  c1 00                 ldi8	r5, 0x0
  c2 3f                 ldi8	r6, 0x3f
  d5 09                 call8	sum_words
@@ -30,8 +30,7 @@ Disassembly of section .text:
 
 <sum_words>:
  f0 6e 08              enter	0x8
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  a0                    xor	r4, r4
  c1 01                 ldi8	r5, 0x1
  5a                    stsp16	[sp+0x0], r6
@@ -41,14 +40,12 @@ Disassembly of section .text:
 <L0>:
  35                    ldsp16	r5, [sp+0x2]
  85                    tst8	r5
- d1 09                 brne8	0x9 <L1>
+ d1 06                 brne8	0x6 <L1>
  2a                    ldsp16	r6, [sp+0x0]
- f0 32 04              ldsp16	r2, [sp+0x4]
- f0 33 06              ldsp16	r3, [sp+0x6]
- d4 0d                 jmp8	0xd <L2>
+ f0 79 04              ldsp32	q1, [sp+0x4]
+ d4 0a                 jmp8	0xa <L2>
 <L1>:
- f0 32 04              ldsp16	r2, [sp+0x4]
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 79 04              ldsp32	q1, [sp+0x4]
  f0 66 c4              ldp16	r6, [q1+]
  12                    add	r4, r6
  2a                    ldsp16	r6, [sp+0x0]
@@ -68,7 +65,7 @@ Disassembly of section .text:
  a3                    xor	r4, r7
  f4 af                 inc16	r7
  cf 08                 cmpi.s8	r7, 0x8
- d1 cc                 brne8	-0x34 <L0>
+ d1 d2                 brne8	-0x2e <L0>
  f0 6f 08              leave	0x8
 
 <memset>:

@@ -87,7 +87,7 @@ Disassembly of section .text.asinf:
  f2 68                 mov32	q2, q0
  ff 01                 fsub
  c6 00 80              ldi16	r6, 0x8000
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f9 c4                 and	r6, r1
  96                    or	r5, r6
  f0 6f 04              leave	0x4

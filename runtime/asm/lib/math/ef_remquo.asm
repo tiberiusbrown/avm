@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_remquo.c
 00000000 l    d  .text.remquof	00000000 .text.remquof
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.remquof	00000166 remquof
+00000000 g     F .text.remquof	00000159 remquof
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.remquof:
@@ -17,8 +17,7 @@ Disassembly of section .text.remquof:
  f2 39                 sub	r1, r1
  f0 38 12              stsp16	[sp+0x12], r0
  ee 30 20              st16	[r0+0], r1
- f0 3a 04              stsp16	[sp+0x4], r2
- f0 3b 06              stsp16	[sp+0x6], r3
+ f0 7d 04              stsp32	[sp+0x4], q1
  ff 09                 fabs	q1
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
@@ -26,7 +25,7 @@ Disassembly of section .text.remquof:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x6f
+		R_AVM_FAR24	.text.remquof+0x68
 <L0>:
  02                    mov	r4, r6
  07                    mov	r5, r7
@@ -41,17 +40,16 @@ Disassembly of section .text.remquof:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x6f
+		R_AVM_FAR24	.text.remquof+0x68
 <L1>:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
  f0 69 4c              cmp32	q1, q3
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x159
+		R_AVM_FAR24	.text.remquof+0x14c
 <L2>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -59,7 +57,7 @@ Disassembly of section .text.remquof:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x159
+		R_AVM_FAR24	.text.remquof+0x14c
 <L3>:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
@@ -67,17 +65,14 @@ Disassembly of section .text.remquof:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x78
+		R_AVM_FAR24	.text.remquof+0x70
 <L4>:
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f0 6f 14              leave	0x14
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  ff 00                 fadd
  f0 6f 14              leave	0x14
- f4 78                 stsp16	[sp+0xe], r4
- f0 3d 10              stsp16	[sp+0x10], r5
+ f0 7e 0e              stsp32	[sp+0xe], q2
  aa                    xor	r6, r6
  c7 00 41              ldi16	r7, 0x4100
  f2 68                 mov32	q2, q0
@@ -87,8 +82,7 @@ Disassembly of section .text.remquof:
  f2 69                 mov32	q2, q1
  ff 1b                 fmod
  f2 66                 mov32	q1, q2
- f0 3a 0a              stsp16	[sp+0xa], r2
- f0 3b 0c              stsp16	[sp+0xc], r3
+ f0 7d 0a              stsp32	[sp+0xa], q1
  aa                    xor	r6, r6
  c7 80 40              ldi16	r7, 0x4080
  f2 68                 mov32	q2, q0
@@ -103,8 +97,7 @@ Disassembly of section .text.remquof:
  f2 69                 mov32	q2, q1
  ff 01                 fsub
  f2 66                 mov32	q1, q2
- f4 28                 ldsp16	r4, [sp+0xa]
- f4 31                 ldsp16	r5, [sp+0xc]
+ f0 7a 0a              ldsp32	q2, [sp+0xa]
  fc 14                 cmov.ult	r2, r4
  fc 1d                 cmov.ult	r3, r5
  f2 68                 mov32	q2, q0
@@ -116,7 +109,7 @@ Disassembly of section .text.remquof:
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0xe5
+		R_AVM_FAR24	.text.remquof+0xd7
 <L5>:
  f2 6b                 mov32	q3, q1
  f0 32 08              ldsp16	r2, [sp+0x8]
@@ -124,7 +117,7 @@ Disassembly of section .text.remquof:
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0xfe
+		R_AVM_FAR24	.text.remquof+0xf0
 <L6>:
  f2 68                 mov32	q2, q0
  ff 01                 fsub
@@ -132,11 +125,11 @@ Disassembly of section .text.remquof:
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x128
+		R_AVM_FAR24	.text.remquof+0x11a
 <L7>:
  e2 00 00 00           jmpf	remquof
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.remquof+0x115
+		R_AVM_FAR24	.text.remquof+0x107
  c0 02                 ldi8	r4, 0x2
  f4 21                 ldsp16	r5, [sp+0x8]
  94                    or	r5, r4
@@ -150,7 +143,7 @@ Disassembly of section .text.remquof:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x108
+		R_AVM_FAR24	.text.remquof+0xfa
 <L8>:
  02                    mov	r4, r6
  07                    mov	r5, r7
@@ -165,20 +158,20 @@ Disassembly of section .text.remquof:
  d8 04                 bruge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x128
+		R_AVM_FAR24	.text.remquof+0x11a
 <L9>:
  f0 69 c8              cmp32	q3, q2
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x136
+		R_AVM_FAR24	.text.remquof+0x128
 <L10>:
  c0 01                 ldi8	r4, 0x1
  f9 53                 testand8	r2, r4
  d1 04                 brne8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remquof
-		R_AVM_FAR24	.text.remquof+0x136
+		R_AVM_FAR24	.text.remquof+0x128
 <L11>:
  02                    mov	r4, r6
  07                    mov	r5, r7
@@ -189,13 +182,13 @@ Disassembly of section .text.remquof:
  f4 aa                 inc16	r2
  e2 00 00 00           jmpf	remquof
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.remquof+0x138
+		R_AVM_FAR24	.text.remquof+0x12a
  5a                    stsp16	[sp+0x0], r6
  7f                    stsp16	[sp+0x2], r7
  c0 07                 ldi8	r4, 0x7
  f9 88                 and	r4, r2
- f4 1b                 ldsp16	r7, [sp+0x6]
- f0 31 10              ldsp16	r1, [sp+0x10]
+ f0 7b 04              ldsp32	q3, [sp+0x4]
+ f0 78 0e              ldsp32	q0, [sp+0xe]
  f9 3e                 xor	r1, r7
  a5                    xor	r5, r5
  24                    sub	r5, r4

@@ -18,7 +18,7 @@ SYMBOL TABLE:
 00000000 g     F .text.__avm_register_exit_callback	00000049 __avm_register_exit_callback
 00000000         *UND*	00000000 __avm_termination_entry_size
 00000000  w      *UND*	00000000 __avm_atexit_count
-00000000 g     F .text.__avm_note_global_ctor	00000066 __avm_note_global_ctor
+00000000 g     F .text.__avm_note_global_ctor	00000063 __avm_note_global_ctor
 00000000         *UND*	00000000 __fini_array_end
 00000000         *UND*	00000000 __fini_array_start
 00000000 g     F .text.__avm_run_local_dtors	000000b6 __avm_run_local_dtors
@@ -127,7 +127,7 @@ Disassembly of section .text.__avm_note_global_ctor:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_note_global_ctor
-		R_AVM_FAR24	.text.__avm_note_global_ctor+0x53
+		R_AVM_FAR24	.text.__avm_note_global_ctor+0x50
 <L0>:
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_PROG_LO16	__fini_array_start
@@ -145,13 +145,12 @@ Disassembly of section .text.__avm_note_global_ctor:
  f2 4b                 sub	r3, r3
  f7 6d                 add32	q3, q1
  f0 63 00              ldp24	q0, [q0]
- f0 32 00              ldsp16	r2, [sp+0x0]
- f0 33 02              ldsp16	r3, [sp+0x2]
+ f0 79 00              ldsp32	q1, [sp+0x0]
  f0 69 04              cmp32	q0, q1
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_note_global_ctor
-		R_AVM_FAR24	.text.__avm_note_global_ctor+0x57
+		R_AVM_FAR24	.text.__avm_note_global_ctor+0x54
 <L1>:
  f2 63                 mov32	q0, q3
  f1 71                 zext8	r1

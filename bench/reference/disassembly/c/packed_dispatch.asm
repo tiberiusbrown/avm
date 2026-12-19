@@ -9,7 +9,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  d7 01                 sys	debug_break
  f0 05 00 01           ldi16	r1, 0x100
- f0 06 78 0d           ldi16	r2, 0xd78
+ f0 06 df 0c           ldi16	r2, 0xcdf
  f0 03 00              ldi8	r3, 0x0
  09                    mov	r6, r5
  d4 07                 jmp8	0x7 <L1>

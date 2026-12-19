@@ -5,7 +5,7 @@ Disassembly of section .text:
 
 <avm_test_main>:
  d7 01                 sys	debug_break
- c4 39 0f              ldi16	r4, 0xf39
+ c4 a0 0e              ldi16	r4, 0xea0
  c1 00                 ldi8	r5, 0x0
  d7 22                 sys	set_sprite
  f0 d4 02              ldm16	r5, [0x102]

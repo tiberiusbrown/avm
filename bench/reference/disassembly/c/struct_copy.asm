@@ -6,7 +6,7 @@ Disassembly of section .text:
 <avm_test_main>:
  f0 6e 04              enter	0x4
  c4 04 01              ldi16	r4, 0x104
- c6 7a 0d              ldi16	r6, 0xd7a
+ c6 e1 0c              ldi16	r6, 0xce1
  c3 00                 ldi8	r7, 0x0
  c1 c0                 ldi8	r5, 0xc0
  d7 10                 sys	memcpy_p

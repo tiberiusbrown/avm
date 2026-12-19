@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_remainder.c
 00000000 l    d  .text.remainderf	00000000 .text.remainderf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.remainderf	000000c8 remainderf
+00000000 g     F .text.remainderf	000000c5 remainderf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.remainderf:
@@ -22,7 +22,7 @@ Disassembly of section .text.remainderf:
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xb4
+		R_AVM_FAR24	.text.remainderf+0xb1
 <L0>:
  2a                    ldsp16	r6, [sp+0x0]
  3f                    ldsp16	r7, [sp+0x2]
@@ -34,7 +34,7 @@ Disassembly of section .text.remainderf:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xb4
+		R_AVM_FAR24	.text.remainderf+0xb1
 <L1>:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
@@ -42,7 +42,7 @@ Disassembly of section .text.remainderf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xbb
+		R_AVM_FAR24	.text.remainderf+0xb8
 <L2>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -50,7 +50,7 @@ Disassembly of section .text.remainderf:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xbb
+		R_AVM_FAR24	.text.remainderf+0xb8
 <L3>:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
@@ -58,10 +58,9 @@ Disassembly of section .text.remainderf:
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	remainderf
-		R_AVM_FAR24	.text.remainderf+0xb1
+		R_AVM_FAR24	.text.remainderf+0xae
 <L4>:
- f4 60                 stsp16	[sp+0x8], r4
- f4 69                 stsp16	[sp+0xa], r5
+ f0 7e 08              stsp32	[sp+0x8], q2
  f2 68                 mov32	q2, q0
  f2 6a                 mov32	q3, q0
  ff 00                 fadd
@@ -69,8 +68,7 @@ Disassembly of section .text.remainderf:
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
  ff 1b                 fmod
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  f2 6a                 mov32	q3, q0
  ff 14                 fcmp
  5a                    stsp16	[sp+0x0], r6
@@ -79,8 +77,7 @@ Disassembly of section .text.remainderf:
  f2 66                 mov32	q1, q2
  20                    ldsp16	r4, [sp+0x0]
  cc 02                 cmpi.s8	r4, 0x2
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  fc 54                 cmov.uge	r2, r4
  fc 5d                 cmov.uge	r3, r5
  f2 68                 mov32	q2, q0
@@ -109,7 +106,7 @@ Disassembly of section .text.remainderf:
  0d                    mov	r7, r5
  a0                    xor	r4, r4
  c5 00 80              ldi16	r5, 0x8000
- f0 31 0a              ldsp16	r1, [sp+0xa]
+ f0 78 08              ldsp32	q0, [sp+0x8]
  f9 a4                 and	r5, r1
  a2                    xor	r4, r6
  a7                    xor	r5, r7

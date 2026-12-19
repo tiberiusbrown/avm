@@ -1,8 +1,8 @@
 {
-  "compiler_sha256": "eb3f7806bb89b7fe24781d5ebf49673c3266f6f0c51b0e188a6bef776deea742",
-  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git 3536bd27d4a4464e3a9b3f2778e1c400f1a60727)",
+  "compiler_sha256": "9ac1ad35a57e1e223b91ae58b8d14deacc657de75a0f3cf2ca4d0034c20a9e2d",
+  "compiler_version": "clang version 24.0.0git (https://github.com/tiberiusbrown/llvm-project.git 59e5188de46128981a285fbdb3c46161582b65ab)",
   "configuration": "RelWithDebInfo",
-  "interpreter_sha256": "db2664cf94ffaa12e806ad81a601f32911c7893d52dbec27bd896e869d8b4c1b",
+  "interpreter_sha256": "d518c393e500d318893aa88e48aeb2c3dbed2bae4bc5a233151948d08399cc97",
   "optimization": "-O2",
   "target_triple": "avm-unknown-arduboyfx",
   "workloads": {

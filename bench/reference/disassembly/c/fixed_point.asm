@@ -68,7 +68,7 @@ Disassembly of section .text:
  f2 24                 add	r5, r0
  ed 94 22              ld16	r4, [r2+2]
  ee b4 1c              st16	[r2-4], r5
- e1 6d 0a              call16	__avm_mulhisi3
+ e1 d4 09              call16	__avm_mulhisi3
  c2 80                 ldi8	r6, 0x80
  af                    xor	r7, r7
  f7 6e                 add32	q3, q2

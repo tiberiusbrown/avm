@@ -7,7 +7,7 @@ Disassembly of section .text:
  b1                    push16	r1
  b0                    push16	r0
  d7 01                 sys	debug_break
- f0 04 d9 0d           ldi16	r0, 0xdd9
+ f0 04 3a 0d           ldi16	r0, 0xd3a
  f0 01 00              ldi8	r1, 0x0
  c2 80                 ldi8	r6, 0x80
  f2 68                 mov32	q2, q0
@@ -17,7 +17,7 @@ Disassembly of section .text:
  f2 68                 mov32	q2, q0
  d5 15                 call8	sum_bytes
  f0 f0 02              stm16	[0x102], r4
- c4 da 0d              ldi16	r4, 0xdda
+ c4 3b 0d              ldi16	r4, 0xd3b
  c1 00                 ldi8	r5, 0x0
  c2 7f                 ldi8	r6, 0x7f
  d5 09                 call8	sum_bytes
@@ -41,21 +41,19 @@ Disassembly of section .text:
 <L0>:
  25                    ldsp16	r5, [sp+0x0]
  85                    tst8	r5
- d1 16                 brne8	0x16 <L1>
+ d1 13                 brne8	0x13 <L1>
  f0 30 06              ldsp16	r0, [sp+0x6]
- f0 32 02              ldsp16	r2, [sp+0x2]
- f0 33 04              ldsp16	r3, [sp+0x4]
+ f0 79 02              ldsp32	q1, [sp+0x2]
  f1 24                 mov	r5, r0
  c9 fe                 addi.s8	r5, -0x2
  0d                    mov	r7, r5
  c2 02                 ldi8	r6, 0x2
  8e                    and	r7, r6
  8f                    tst8	r7
- d1 3d                 brne8	0x3d <L3>
- d4 1a                 jmp8	0x1a <L2>
+ d1 3a                 brne8	0x3a <L3>
+ d4 17                 jmp8	0x17 <L2>
 <L1>:
- f0 32 02              ldsp16	r2, [sp+0x2]
- f0 33 04              ldsp16	r3, [sp+0x4]
+ f0 79 02              ldsp32	q1, [sp+0x2]
  f0 65 a4              ldp8u	r5, [q1+]
  11                    add	r4, r5
  f0 30 06              ldsp16	r0, [sp+0x6]
@@ -85,7 +83,7 @@ Disassembly of section .text:
  f9 86                 xor	r4, r1
  f4 a9                 inc16	r1
  f0 0d 08              cmpi.s8	r1, 0x8
- d1 ad                 brne8	-0x53 <L0>
+ d1 b3                 brne8	-0x4d <L0>
  d4 2b                 jmp8	0x2b <L6>
 <L3>:
  08                    mov	r6, r4
@@ -116,7 +114,7 @@ Disassembly of section .text:
  f9 86                 xor	r4, r1
  f4 a9                 inc16	r1
  f0 0d 08              cmpi.s8	r1, 0x8
- d1 80                 brne8	-0x80 <L0>
+ d1 86                 brne8	-0x7a <L0>
 <L6>:
  f0 6f 08              leave	0x8
 

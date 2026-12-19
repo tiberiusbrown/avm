@@ -4,7 +4,7 @@ math_sf_fdim.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_fdim.c
 00000000 l    d  .text.fdimf	00000000 .text.fdimf
-00000000 l     F .text.unlikely.avm_fdim_special	0000005b avm_fdim_special
+00000000 l     F .text.unlikely.avm_fdim_special	00000058 avm_fdim_special
 00000000 l    d  .text.unlikely.avm_fdim_special	00000000 .text.unlikely.avm_fdim_special
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.fdimf	0000005f fdimf
@@ -95,12 +95,11 @@ Disassembly of section .text.unlikely.avm_fdim_special:
  f2 30                 sub	r0, r0
  f0 05 80 7f           ldi16	r1, 0x7f80
  f0 69 04              cmp32	q0, q1
- f0 32 00              ldsp16	r2, [sp+0x0]
- f0 33 02              ldsp16	r3, [sp+0x2]
+ f0 79 00              ldsp32	q1, [sp+0x0]
  d8 04                 bruge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_fdim_special
-		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x54
+		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x51
 <L0>:
  f9 c8                 and	r6, r2
  f9 ec                 and	r7, r3
@@ -110,7 +109,7 @@ Disassembly of section .text.unlikely.avm_fdim_special:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_fdim_special
-		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x54
+		R_AVM_FAR24	.text.unlikely.avm_fdim_special+0x51
 <L1>:
  f2 6b                 mov32	q3, q1
  ff 14                 fcmp

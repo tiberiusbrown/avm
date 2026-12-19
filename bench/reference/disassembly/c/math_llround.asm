@@ -7,7 +7,7 @@ Disassembly of section .text:
  f0 6e 00              enter	0x0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 70 0e           ldi16	r2, 0xe70
+ f0 06 cf 0d           ldi16	r2, 0xdcf
  f0 03 00              ldi8	r3, 0x0
  f0 05 04 01           ldi16	r1, 0x104
 <L0>:
@@ -19,7 +19,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
- e1 5a 0a              call16	llroundf
+ e1 c1 09              call16	llroundf
  f0 6b c2              st32	[r1], q3
  c6 00 01              ldi16	r6, 0x100
  f0 6b 8c              st32	[r6], q2
@@ -46,7 +46,7 @@ Disassembly of section .text:
  f2 30                 sub	r0, r0
  f0 05 00 5f           ldi16	r1, 0x5f00
  f0 69 c0              cmp32	q3, q0
- dd 95 00              bruge16	0x95 <L5>
+ dd 8d 00              bruge16	0x8d <L5>
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff 4e           ldi16	r1, 0x4eff
  f0 69 0c              cmp32	q0, q3
@@ -57,8 +57,7 @@ Disassembly of section .text:
  0e                    mov	r7, r6
  f0 6f 08              leave	0x8
 <L0>:
- f4 50                 stsp16	[sp+0x4], r4
- f4 59                 stsp16	[sp+0x6], r5
+ f0 7e 04              stsp32	[sp+0x4], q2
  c0 7f                 ldi8	r4, 0x7f
  83                    and	r4, r7
  c1 80                 ldi8	r5, 0x80
@@ -76,7 +75,7 @@ Disassembly of section .text:
  18                    add	r6, r4
  af                    xor	r7, r7
  f2 69                 mov32	q2, q1
- d5 7a                 call8	__avm_ashlsi3
+ d5 73                 call8	__avm_ashlsi3
  f2 62                 mov32	q0, q2
  c0 b6                 ldi8	r4, 0xb6
  2a                    ldsp16	r6, [sp+0x0]
@@ -84,7 +83,7 @@ Disassembly of section .text:
  08                    mov	r6, r4
  af                    xor	r7, r7
  f2 69                 mov32	q2, q1
- e1 99 00              call16	__avm_lshrsi3
+ e1 92 00              call16	__avm_lshrsi3
  f2 66                 mov32	q1, q2
  d4 11                 jmp8	0x11 <L2>
 <L1>:
@@ -94,15 +93,14 @@ Disassembly of section .text:
  08                    mov	r6, r4
  af                    xor	r7, r7
  f2 69                 mov32	q2, q1
- d5 5e                 call8	__avm_ashlsi3
+ d5 57                 call8	__avm_ashlsi3
  f2 66                 mov32	q1, q2
  f2 30                 sub	r0, r0
  f2 39                 sub	r1, r1
 <L2>:
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f0 7a 04              ldsp32	q2, [sp+0x4]
  f0 69 c8              cmp32	q3, q2
  d9 07                 brsge8	0x7 <L3>
  f2 6b                 mov32	q3, q1
@@ -114,15 +112,13 @@ Disassembly of section .text:
  f0 69 08              cmp32	q0, q2
  08                    mov	r6, r4
  0d                    mov	r7, r5
- f0 38 00              stsp16	[sp+0x0], r0
- f0 39 02              stsp16	[sp+0x2], r1
+ f0 7c 00              stsp32	[sp+0x0], q0
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 05 ff ff           ldi16	r1, 0xffff
  fb 70                 cmov.ne	r6, r0
  fb 79                 cmov.ne	r7, r1
  f7 7d                 sub32	q3, q1
- f0 30 00              ldsp16	r0, [sp+0x0]
- f0 31 02              ldsp16	r1, [sp+0x2]
+ f0 78 00              ldsp32	q0, [sp+0x0]
  f7 78                 sub32	q2, q0
 <L4>:
  f0 6f 08              leave	0x8

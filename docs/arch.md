@@ -1017,7 +1017,12 @@ SP = low16(SP + sign_extend8(simm8))
 
 ## 23. `F0` cold-form page
 
-Valid secondary values are `00-6F` and `80-FF`. Values `70-7F` are invalid.
+Valid secondary values are `00-6F` and `78-FF`. Values `70-77` are invalid.
+
+`F0 78+q k` (LDSP32) and `F0 7C+q k` (STSP32) transfer the four bytes
+of q0 through q3 in little-endian order at SP plus an unsigned byte offset.
+SP and CC are preserved. The low word is at the lower address.
+A stored program pointer still occupies exactly three bytes.
 
 `F0 6E n` (ENTER) pushes r3, r2, r1 and r0 in that order and reserves
 `n` additional bytes below the saved words. `F0 6F n` (LEAVE) releases

@@ -28,6 +28,7 @@
       454603   conditional_fdiv_skipped.c
       569607   conditional_fdiv_taken.c
       423627   conditional_fdiv_unlikely.c
+      412405   conditional_record_scan.c
      6393920   constant_arith.c
        20156   constant_init.c
       126138   count_leading_zeros.c

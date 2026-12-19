@@ -143,7 +143,8 @@ jobs:
                 libxkbcommon-devel alsa-lib-devel pulseaudio-libs-devel \
                 mesa-libGL-devel
               dnf -y install gcc-toolset-14-binutils-gold || true
-              pip install ninja
+              export PATH=/opt/python/cp312-cp312/bin:$PATH
+              python -m pip install ninja
               linker=
               command -v ld.gold >/dev/null && linker=-DLLVM_USE_LINKER=gold
               cmake -S . -B build -G Ninja $AVM_CMAKE_OPTIONS $linker \

@@ -24,6 +24,7 @@ POP16 r0
 ADJSP simm8
 GETSP r0
 SETSP r0
+LEA.SP r4,r0,32
 LEASP r0,32 (cold)
 ADD3 r4,r0,r1
 ADD r4,r5 (upper one-byte)

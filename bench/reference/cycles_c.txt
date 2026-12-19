@@ -325,7 +325,7 @@
       410671   record_field_lookup.c
      1336914   record_scan.c
       133865   record_stride.c
-      366077   record_stride_nested.c
+      349389   record_stride_nested.c
      2052542   register_cleanup.c
      1260239   reverse_walk.c
       867455   rotate32.c
@@ -346,7 +346,7 @@
       152502   stdlib_abs.c
       884108   stdlib_atoi.c
      5319951   stdlib_atol.c
-    41576109   stdlib_atoll.c
+    41508397   stdlib_atoll.c
       209227   stdlib_div.c
       183791   stdlib_labs.c
      1345080   stdlib_ldiv.c
@@ -355,9 +355,9 @@
      4026392   stdlib_strtod.c
      4009112   stdlib_strtof.c
      6154727   stdlib_strtol.c
-    50589723   stdlib_strtoll.c
+    50513179   stdlib_strtoll.c
      6221447   stdlib_strtoul.c
-    51811691   stdlib_strtoull.c
+    51732203   stdlib_strtoull.c
      2105896   string_memchr.c
      4444334   string_memchr_p.c
     24300717   string_scan.c
@@ -406,5 +406,5 @@
       466962   wide_add_sub.c
       982070   wide_compare.c
      1764994   wide_divmod.c
-      368430   wide_mul.c
+      366958   wide_mul.c
       157451   wide_shifts.c

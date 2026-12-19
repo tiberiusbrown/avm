@@ -24,6 +24,7 @@
    35   ADJSP simm8
    48   GETSP r0
    55   SETSP r0
+   54   LEA.SP r4,r0,32
    60   LEASP r0,32 (cold)
    55   ADD3 r4,r0,r1
    17   ADD r4,r5 (upper one-byte)

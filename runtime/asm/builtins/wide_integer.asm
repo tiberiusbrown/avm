@@ -18,7 +18,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.__fixunssfdi	00000000 .text.__fixunssfdi
 00000000 l    d  .text.__fixsfdi	00000000 .text.__fixsfdi
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__avm_muldi3	00000091 __avm_muldi3
+00000000 g     F .text.__avm_muldi3	00000090 __avm_muldi3
 00000000         *UND*	00000000 __avm_umulhisi3
 00000000 g     F .text.__avm_udivmoddi4	00000140 __avm_udivmoddi4
 00000000 g     F .text.__avm_udivdi3	00000126 __avm_udivdi3
@@ -62,8 +62,7 @@ Disassembly of section .text.__avm_muldi3:
  f0 11 08              leasp	r1, 0x8
  f4 58                 stsp16	[sp+0x6], r4
  10                    add	r4, r4
- f0 15 10              leasp	r5, 0x10
- 14                    add	r5, r4
+ ed a9 10              lea.sp	r5, r4, 0x10
  f0 16 1c              leasp	r6, 0x1c
  61                    ld16	r4, [r5]
  70                    stsp16	[sp+0x2], r4
@@ -90,7 +89,7 @@ Disassembly of section .text.__avm_muldi3:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_muldi3
-		R_AVM_FAR24	.text.__avm_muldi3+0x4d
+		R_AVM_FAR24	.text.__avm_muldi3+0x4c
 <L0>:
  f0 31 18              ldsp16	r1, [sp+0x18]
  f0 09 02              addi.s8	r1, 0x2

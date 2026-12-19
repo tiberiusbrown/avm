@@ -3522,7 +3522,9 @@ Sections 9 and 19 give the cycle targets used when sizing and arranging the refe
 - `MOV32` permits every pair alias; upper-pair copies use two compact `MOV` instructions.
 - Binary `FF` operations permit `qD == qS`; the helper bridge captures required inputs before writing the destination.
 - Every cold-memory `RRSPEC` bit pattern selects valid registers and modifiers. Reserved postincrement-load alias combinations are rejected by the assembler and backend.
-- `ED-EE` specifier bit 0 is reserved and is rejected before architectural writeback or data-space memory access.
+- `ED ddd0iii1 k` reads the index, adds SP and an unbiased unsigned offset
+  and writes rD in 54 cycles. All other odd ED and EE specifiers are rejected
+  before architectural writeback or data-space memory access.
 
 ## 29. Bounded-table footprint
 

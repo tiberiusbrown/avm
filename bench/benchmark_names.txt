@@ -324,6 +324,8 @@ CMP r0,r1 (full F5)
 CMP32 q0,q1 (cold F0)
 CMPI.S8 r4,simm8 (upper)
 CMPI.S8 r0,simm8 (cold lower)
+TESTAND8 r0,r4
+TESTAND16 r4,r0
 TST8 r4
 TST8 r0
 TST16 r0

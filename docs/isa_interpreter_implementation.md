@@ -658,7 +658,7 @@ Sharing the startup seek and `JMP8` continuations, shortening operand decode, an
 | `F6` | Bounded dense 4-word page B | 2 | 38-39 |
 | `F7` | Four-word load slots, five-word store and arithmetic slots, and decoded trailing forms | 2 | See Section 16 |
 | `F8` | Shared runtime simple-condition decoder | 2 | 41 |
-| `F9` | Dedicated runtime-decoded full-register bitwise page | 2 | 49-51 |
+| `F9` | Dedicated runtime-decoded full-register bitwise page | 2 | 49-54 |
 | `FA` | Upper-register immediate/register-count 16-bit shift page | 2 | count-dependent; 42-80 |
 | `FB` | `CMOV.EQ` / `CMOV.NE` condition-family prefix | 2 | 36 false; 37 true |
 | `FC` | `CMOV.ULT` / `CMOV.UGE` condition-family prefix | 2 | 36 false; 37 true |
@@ -1713,10 +1713,14 @@ bits 1:0  operation
 00  AND rD,rS
 01  OR  rD,rS
 10  XOR rD,rS
-11  invalid
+11  TESTAND8 if d < s, TESTAND16 otherwise
 ```
 
-All 64 register combinations are representable for each valid operation. Combinations where both operands are upper registers are legal duplicate encodings, but assemblers should use the one-byte `80-AF` upper-register forms.
+TESTAND sets C, Z and S as TST of the masked byte or word and preserves
+both registers. Its operands commute. The assembler sorts them for the
+requested width and emits TST8 for a byte test with equal operands.
+AND, OR and XOR preserve CC and write rD. For two upper registers the
+assembler selects the equivalent one-byte operation.
 
 ### 18.1. Primary-slot entry and 17-cycle secondary cadence
 
@@ -1819,14 +1823,29 @@ The last source load reuses `ZH` once the source address is dead.
     rjmp  cluster_a_tail_18
 
 .Lf9_high_operation:
-    ; High group: XOR=10, invalid=11.
-    brcs  .Lf9_invalid
+    ; High group: XOR=10, TESTAND=11.
+    brcs  .Lf9_test
     eor   r0, r25
     eor   r1, r31
     rjmp  .Lf9_store
 
-.Lf9_invalid:
-    rjmp  trap_entry
+.Lf9_test:
+    ; X still points at the high byte of rD. Compare its doubled
+    ; register index with rS in ZL to select byte (d < s) or word.
+    and   r0, r25
+    and   r1, r31
+    subi  r26, 9
+    cp    r26, r30
+    brsh  .Lf9_test_word
+    cp    r0, ZERO
+    rjmp  .Lf9_test_commit
+.Lf9_test_word:
+    cp    r0, ZERO
+    cpc   r1, ZERO
+.Lf9_test_commit:
+    in    PRIMARY_OPCODE, SREG
+    rjmp  flags_commit_18
+
 ```
 
 Three-bit register indices always select `r0-r7`.
@@ -1839,8 +1858,8 @@ Three-bit register indices always select `r0-r7`.
 | Destination pointer decode | 4 | 8 |
 | Source index decode and operation-bit extraction | 3 | 6 |
 | Four operand loads | 4 | 8 |
-| Operation dispatch, three ALU paths, shared writeback, and invalid shim | 16 | 32 |
-| **Dedicated `F9` handler** | **36** | **72** |
+| Operation dispatch, three ALU paths, shared writeback, and mask test | 26 | 52 |
+| **Dedicated `F9` handler** | **46** | **92** |
 
 The primary slot is part of the fixed 2,048-byte primary table and adds no incremental bytes to this page-specific total.
 
@@ -2942,7 +2961,7 @@ The generic and `F7` decoders use the standard cycle-17/18 `IN; OUT` handoff. Th
 | `EF` `RET` | 110 |
 | `F0-F7` dense pages | Fast forms use their page cadence; measured cold forms span 53-352 cycles by family |
 | `F8` shared CSET decoder | 41 cycles |
-| `F9` runtime bitwise page | AND 49, OR 50, XOR 51 cycles |
+| `F9` runtime bitwise page | AND 49, OR 50, XOR 51, TESTAND 54 cycles |
 | `FA` immediate and register-count shifts | Count-dependent values in Section 19; 42-80 cycles |
 | `FB-FD` conditional moves | 36 cycles false / 37 cycles true |
 | `FE MUL16` | 46 cycles |
@@ -2995,7 +3014,7 @@ Pages using the generic decoder share the comparison and overflow branch. The th
 
 For two- through four-word pages, these two valid-path cycles can replace cadence padding. For larger pages, the check remains worthwhile even if it contributes to a small overrun: omitting the unused table tail saves hundreds or thousands of bytes.
 
-The nine bounded-table pages check the upper bound in their respective decoders. `F8` checks `secondary < 0x30` in its dedicated decoder. `FB-FD` use `secondary < 0x80`; bit 6 selects the inverse condition and bits 5:0 index the shared table. `F9` needs no register-field bounds check because each operand is a three-bit index; operation value `11` traps locally. `FE` uses `secondary < 0x40`. The duplicate upper-register combinations removed from `F1`, `F2`, and `F5`, together with the contiguous `MOV32` additions in `F2`, leave each valid range contiguous.
+The nine bounded-table pages check the upper bound in their respective decoders. `F8` checks `secondary < 0x30` in its dedicated decoder. `FB-FD` use `secondary < 0x80`; bit 6 selects the inverse condition and bits 5:0 index the shared table. `F9` needs no register-field bounds check because each operand is a three-bit index; operation value `11` tests the masked result. `FE` uses `secondary < 0x40`. The duplicate upper-register combinations removed from `F1`, `F2`, and `F5`, together with the contiguous `MOV32` additions in `F2`, leave each valid range contiguous.
 
 ---
 

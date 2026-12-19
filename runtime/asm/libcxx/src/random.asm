@@ -14,7 +14,7 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZNSt3__113random_deviceclEv	00000000 .text._ZNSt3__113random_deviceclEv
 00000000 l     F .text._ZN12_GLOBAL__N_117__avm_random_wordERj	00000030 (anonymous namespace)::__avm_random_word(unsigned int&)
 00000000 l    d  .text._ZN12_GLOBAL__N_117__avm_random_wordERj	00000000 .text._ZN12_GLOBAL__N_117__avm_random_wordERj
-00000000 l     F .text._ZN12_GLOBAL__N_116__avm_random_bitEv	00000038 (anonymous namespace)::__avm_random_bit()
+00000000 l     F .text._ZN12_GLOBAL__N_116__avm_random_bitEv	00000037 (anonymous namespace)::__avm_random_bit()
 00000000 l    d  .text._ZNKSt3__113random_device7entropyEv	00000000 .text._ZNKSt3__113random_device7entropyEv
 00000000 l    d  .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_out_of_rangeB11n240000ie23Ev	00000000 .text._ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_out_of_rangeB11n240000ie23Ev
 00000000 l    d  .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc	00000000 .text._ZNSt3__120__throw_out_of_rangeB11n240000ie23EPKc
@@ -406,12 +406,11 @@ Disassembly of section .text._ZN12_GLOBAL__N_116__avm_random_bitEv:
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_random_device_sample
  f9 82                 xor	r4, r0
- f9 84                 and	r4, r1
- 80                    tst8	r4
+ f9 33                 testand8	r1, r4
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12_GLOBAL__N_116__avm_random_bitEv
-		R_AVM_FAR24	.text._ZN12_GLOBAL__N_116__avm_random_bitEv+0x31
+		R_AVM_FAR24	.text._ZN12_GLOBAL__N_116__avm_random_bitEv+0x30
 <L0>:
  f4 b2                 dec16	r2
  f6 2a                 tst16	r2

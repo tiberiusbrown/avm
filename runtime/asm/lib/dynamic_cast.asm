@@ -4,7 +4,7 @@ dynamic_cast.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 dynamic_cast.c
 00000000 l    d  .text.__dynamic_cast	00000000 .text.__dynamic_cast
-00000000 l     F .text.cross_edge	0000029c cross_edge
+00000000 l     F .text.cross_edge	0000029b cross_edge
 00000000 l    d  .text.cross_edge	00000000 .text.cross_edge
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.__dynamic_cast	000005db __dynamic_cast
@@ -953,7 +953,7 @@ Disassembly of section .text.cross_edge:
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cross_edge
-		R_AVM_FAR24	.text.cross_edge+0x178
+		R_AVM_FAR24	.text.cross_edge+0x177
 <L6>:
  c0 02                 ldi8	r4, 0x2
  f0 6f 16              leave	0x16
@@ -1017,19 +1017,18 @@ Disassembly of section .text.cross_edge:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cross_edge
-		R_AVM_FAR24	.text.cross_edge+0x283
+		R_AVM_FAR24	.text.cross_edge+0x282
 <L10>:
  c1 01                 ldi8	r5, 0x1
  f0 30 0c              ldsp16	r0, [sp+0xc]
- f9 a0                 and	r5, r0
  f4 18                 ldsp16	r4, [sp+0x6]
  ed d8 24              ld16	r6, [r4+4]
- 85                    tst8	r5
+ f9 17                 testand8	r0, r5
  c0 02                 ldi8	r4, 0x2
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cross_edge
-		R_AVM_FAR24	.text.cross_edge+0x21b
+		R_AVM_FAR24	.text.cross_edge+0x21a
 <L11>:
  af                    xor	r7, r7
  f0 32 08              ldsp16	r2, [sp+0x8]
@@ -1082,7 +1081,7 @@ Disassembly of section .text.cross_edge:
  d8 04                 bruge8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cross_edge
-		R_AVM_FAR24	.text.cross_edge+0x28d
+		R_AVM_FAR24	.text.cross_edge+0x28c
 <L13>:
  f4 30                 ldsp16	r4, [sp+0xc]
  90                    zext8	r4
@@ -1091,7 +1090,7 @@ Disassembly of section .text.cross_edge:
  d2 04                 brult8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cross_edge
-		R_AVM_FAR24	.text.cross_edge+0x288
+		R_AVM_FAR24	.text.cross_edge+0x287
 <L14>:
  02                    mov	r4, r6
  a5                    xor	r5, r5
@@ -1166,7 +1165,7 @@ Disassembly of section .text.cross_edge:
  d1 04                 brne8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cross_edge
-		R_AVM_FAR24	.text.cross_edge+0x292
+		R_AVM_FAR24	.text.cross_edge+0x291
 <L17>:
  f7 61                 add32	q0, q1
  f0 06 fd ff           ldi16	r2, 0xfffd
@@ -1175,7 +1174,7 @@ Disassembly of section .text.cross_edge:
  d8 04                 bruge8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	cross_edge
-		R_AVM_FAR24	.text.cross_edge+0x297
+		R_AVM_FAR24	.text.cross_edge+0x296
 <L18>:
  f0 63 00              ldp24	q0, [q0]
  f0 38 12              stsp16	[sp+0x12], r0
@@ -1200,7 +1199,7 @@ Disassembly of section .text.cross_edge:
  f0 30 0c              ldsp16	r0, [sp+0xc]
  e2 00 00 00           jmpf	cross_edge
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.cross_edge+0x150
+		R_AVM_FAR24	.text.cross_edge+0x14f
  c0 02                 ldi8	r4, 0x2
  f0 6f 16              leave	0x16
  c0 02                 ldi8	r4, 0x2

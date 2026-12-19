@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_tan.c
 00000000 l    d  .text.tanf	00000000 .text.tanf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.tanf	00000065 tanf
+00000000 g     F .text.tanf	00000063 tanf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.tanf:
@@ -19,7 +19,7 @@ Disassembly of section .text.tanf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanf
-		R_AVM_FAR24	.text.tanf+0x4e
+		R_AVM_FAR24	.text.tanf+0x4c
 <L0>:
  ff 1c                 frempio2
  5a                    stsp16	[sp+0x0], r6
@@ -38,14 +38,13 @@ Disassembly of section .text.tanf:
  0d                    mov	r7, r5
  f0 00 01              ldi8	r0, 0x1
  20                    ldsp16	r4, [sp+0x0]
- f9 10                 and	r0, r4
+ f9 13                 testand8	r0, r4
  a0                    xor	r4, r4
  c5 80 bf              ldi16	r5, 0xbf80
- f4 a0                 tst8	r0
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	tanf
-		R_AVM_FAR24	.text.tanf+0x60
+		R_AVM_FAR24	.text.tanf+0x5e
 <L1>:
  ff 03                 fdiv
  f0 6f 02              leave	0x2

@@ -18,7 +18,7 @@ SYMBOL TABLE:
 00000000         *UND*	00000000 __avm_errno
 00000000 g     F .text.fgetwc	0000006e fgetwc
 00000000 g     F .text.fputwc	00000049 fputwc
-00000000 g     F .text.fgetws	000000b5 fgetws
+00000000 g     F .text.fgetws	000000b4 fgetws
 00000000 g     F .text.fputws	00000062 fputws
 00000000 g     F .text.getwc	0000006e getwc
 00000000 g     F .text.getwchar	0000006c getwchar
@@ -26,7 +26,7 @@ SYMBOL TABLE:
 00000000 g     F .text.putwc	00000049 putwc
 00000000 g     F .text.putwchar	00000046 putwchar
 00000000         *UND*	00000000 __avm_stdout
-00000000 g     F .text.ungetwc	00000082 ungetwc
+00000000 g     F .text.ungetwc	0000007e ungetwc
 
 Disassembly of section .text.fwide:
 
@@ -258,7 +258,7 @@ Disassembly of section .text.fgetws:
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgetws
-		R_AVM_FAR24	.text.fgetws+0x77
+		R_AVM_FAR24	.text.fgetws+0x76
 <L3>:
  e2 00 00 00           jmpf	fgetws
 		R_AVM_RELAX	*ABS*
@@ -279,29 +279,28 @@ Disassembly of section .text.fgetws:
  d3 04                 brslt8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgetws
-		R_AVM_FAR24	.text.fgetws+0x7d
+		R_AVM_FAR24	.text.fgetws+0x7c
 <L4>:
  f2 30                 sub	r0, r0
  cd 01                 cmpi.s8	r5, 0x1
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgetws
-		R_AVM_FAR24	.text.fgetws+0x77
+		R_AVM_FAR24	.text.fgetws+0x76
 <L5>:
  f4 b5                 dec16	r5
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgetws
-		R_AVM_FAR24	.text.fgetws+0xae
+		R_AVM_FAR24	.text.fgetws+0xad
 <L6>:
  c3 10                 ldi8	r7, 0x10
- f9 e4                 and	r7, r1
- 8f                    tst8	r7
+ f9 3f                 testand8	r1, r7
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgetws
-		R_AVM_FAR24	.text.fgetws+0x89
+		R_AVM_FAR24	.text.fgetws+0x88
 <L7>:
  c0 04                 ldi8	r4, 0x4
  f9 31                 or	r1, r4
@@ -327,13 +326,13 @@ Disassembly of section .text.fgetws:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgetws
-		R_AVM_FAR24	.text.fgetws+0xac
+		R_AVM_FAR24	.text.fgetws+0xab
 <L8>:
  cd 01                 cmpi.s8	r5, 0x1
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	fgetws
-		R_AVM_FAR24	.text.fgetws+0xae
+		R_AVM_FAR24	.text.fgetws+0xad
 <L9>:
  c1 04                 ldi8	r5, 0x4
  f9 35                 or	r1, r5
@@ -691,13 +690,13 @@ Disassembly of section .text.ungetwc:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetwc
-		R_AVM_FAR24	.text.ungetwc+0x4c
+		R_AVM_FAR24	.text.ungetwc+0x4a
 <L0>:
  f6 2d                 tst16	r5
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetwc
-		R_AVM_FAR24	.text.ungetwc+0x46
+		R_AVM_FAR24	.text.ungetwc+0x44
 <L1>:
  4d                    ld8u	r7, [r5]
  c2 21                 ldi8	r6, 0x21
@@ -706,29 +705,27 @@ Disassembly of section .text.ungetwc:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetwc
-		R_AVM_FAR24	.text.ungetwc+0x42
+		R_AVM_FAR24	.text.ungetwc+0x40
 <L2>:
  cf 40                 cmpi.s8	r7, 0x40
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetwc
-		R_AVM_FAR24	.text.ungetwc+0x4f
+		R_AVM_FAR24	.text.ungetwc+0x4d
 <L3>:
  c6 80 ff              ldi16	r6, 0xff80
  9e                    or	r7, r6
  57                    st8	[r5], r7
  f0 00 10              ldi8	r0, 0x10
- 0b                    mov	r6, r7
- f9 c0                 and	r6, r0
- 8a                    tst8	r6
+ f9 1f                 testand8	r0, r7
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetwc
-		R_AVM_FAR24	.text.ungetwc+0x4c
+		R_AVM_FAR24	.text.ungetwc+0x4a
 <L4>:
  e2 00 00 00           jmpf	ungetwc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.ungetwc+0x67
+		R_AVM_FAR24	.text.ungetwc+0x63
  c2 08                 ldi8	r6, 0x8
  9e                    or	r7, r6
  57                    st8	[r5], r7
@@ -744,16 +741,14 @@ Disassembly of section .text.ungetwc:
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetwc
-		R_AVM_FAR24	.text.ungetwc+0x78
+		R_AVM_FAR24	.text.ungetwc+0x74
 <L5>:
  f0 00 10              ldi8	r0, 0x10
- 0b                    mov	r6, r7
- f9 c0                 and	r6, r0
- 8a                    tst8	r6
+ f9 1f                 testand8	r0, r7
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	ungetwc
-		R_AVM_FAR24	.text.ungetwc+0x4c
+		R_AVM_FAR24	.text.ungetwc+0x4a
 <L6>:
  c0 eb                 ldi8	r4, 0xeb
  8c                    and	r7, r4
@@ -764,11 +759,11 @@ Disassembly of section .text.ungetwc:
  f1 21                 mov	r4, r1
  e2 00 00 00           jmpf	ungetwc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.ungetwc+0x4c
+		R_AVM_FAR24	.text.ungetwc+0x4a
  c2 08                 ldi8	r6, 0x8
  9e                    or	r7, r6
  57                    st8	[r5], r7
  c1 16                 ldi8	r5, 0x16
  e2 00 00 00           jmpf	ungetwc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.ungetwc+0x48
+		R_AVM_FAR24	.text.ungetwc+0x46

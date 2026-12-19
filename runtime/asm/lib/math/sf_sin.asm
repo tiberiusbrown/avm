@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 sf_sin.c
 00000000 l    d  .text.sinf	00000000 .text.sinf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.sinf	0000006d sinf
+00000000 g     F .text.sinf	0000006b sinf
 00000000         *UND*	00000000 __avm_errno
 
 Disassembly of section .text.sinf:
@@ -20,7 +20,7 @@ Disassembly of section .text.sinf:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinf
-		R_AVM_FAR24	.text.sinf+0x5b
+		R_AVM_FAR24	.text.sinf+0x59
 <L0>:
  ff 1c                 frempio2
  5a                    stsp16	[sp+0x0], r6
@@ -28,20 +28,19 @@ Disassembly of section .text.sinf:
  0d                    mov	r7, r5
  f0 00 01              ldi8	r0, 0x1
  20                    ldsp16	r4, [sp+0x0]
- f9 10                 and	r0, r4
+ f9 13                 testand8	r0, r4
  02                    mov	r4, r6
  ff 02                 fmul
- f4 a0                 tst8	r0
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	sinf
-		R_AVM_FAR24	.text.sinf+0x3c
+		R_AVM_FAR24	.text.sinf+0x3a
 <L1>:
  ff 15 03 70 8e 05 3c b1 9f 2a be e8 ff 7f 3f  fpoly	3, 0.00815163552, -0.166624799, 0.999998569
  ff 02                 fmul
  e2 00 00 00           jmpf	sinf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.sinf+0x4f
+		R_AVM_FAR24	.text.sinf+0x4d
  ff 15 04 bf 12 b2 ba 76 9e 2a 3d d0 ff ff be 00 00 80 3f      fpoly	4, -0.0013585909, 0.0416550264, -0.499998569, 1.0
  2f                    ldsp16	r7, [sp+0x0]
  fa 6e                 lsl16i	r7, 0xe

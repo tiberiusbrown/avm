@@ -188,7 +188,7 @@ Disassembly of section .text:
  f7 17                 ld8u	r7, [r6+]
  f4 6a                 stsp16	[sp+0xa], r6
  f0 03 10              ldi8	r3, 0x10
- f9 7c                 and	r3, r7
+ f9 7f                 testand8	r3, r7
  c2 0f                 ldi8	r6, 0xf
  8e                    and	r7, r6
  7f                    stsp16	[sp+0x2], r7
@@ -215,7 +215,6 @@ Disassembly of section .text:
  3a                    ldsp16	r6, [sp+0x2]
  fa 16                 lsr16v	r5, r6
  fa 02                 shl16v	r4, r6
- f4 a3                 tst8	r3
  fb 7c                 cmov.ne	r7, r4
  7f                    stsp16	[sp+0x2], r7
  aa                    xor	r6, r6
@@ -237,11 +236,11 @@ Disassembly of section .text:
  cb 04                 addi.s8	r7, 0x4
  f4 b5                 dec16	r5
  f6 2d                 tst16	r5
- d1 a2                 brne8	-0x5e <L2>
+ d1 a4                 brne8	-0x5c <L2>
  f4 11                 ldsp16	r5, [sp+0x4]
  f4 ad                 inc16	r5
  cd 08                 cmpi.s8	r5, 0x8
- db 48 ff              brne16	-0xb8 <L0>
+ db 4a ff              brne16	-0xb6 <L0>
  c4 00 01              ldi16	r4, 0x100
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break

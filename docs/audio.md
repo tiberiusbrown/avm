@@ -1195,7 +1195,10 @@ contains one edge is `(f & 0xFE) - 127`, where `f` is the high fraction of the
 interval in 0..255:
 
 * **Rising edge** (the phase wrapped this sample): `f = covered(min(phase, threshold))`,
-  where `phase` is the new phase and `threshold` is `duty * 256`.
+  where `phase` is the new phase and `threshold` is `duty * 256`. When the phase
+  reaches or passes the threshold after wrapping, the whole high portion fits
+  in the sample. Its fraction comes from the single product `duty * R` because
+  the threshold's low byte is zero.
 * **Falling edge** (no wrap, and `phase - threshold < increment`): `f = 255 - covered(phase - threshold)`.
 * `covered(x) = (x * R) >> 8` modulo 256, where `R = floor(65536 / increment)` is the
   voice's 8-bit reciprocal. Foreground computes it with the pitch (below) and publishes it
@@ -1237,8 +1240,9 @@ accumulation, an active triangle voice costs **35 cycles** and a saw voice
 **31**, independent of phase, amplitude, and duty. A pulse voice costs
 **28** when the sample is wholly high, **31** when it is wholly low (**43** when the
 high bytes of the time past the threshold and of the increment tie), **54** with a rising
-edge and **68** with a falling edge. Each stopped voice takes **5 cycles**. The triangle,
-saw and edge paths are out of line, after the interrupt's `RETI`, and use only the registers
+edge (**45** when clamped to the threshold) and **68** with a falling edge. Each stopped
+voice takes **5 cycles**. The triangle, saw and edge paths are out of line, after the
+interrupt's `RETI`, and use only the registers
 the interrupt already saves. A single shared edge routine for the three voices would save only about 18
 bytes: the voice-dependent loads cannot be shared (the voice data are separate arrays), the
 four free registers cannot hold the two products and their operands without one more
@@ -1652,8 +1656,8 @@ case, every pulse voice on a falling edge with a pending packet, is 373 cycles a
 default gain and 393 at gain 255, below the shortest 1024-cycle sample interval. Over
 the seven game songs the interrupt averages 138 to 161 cycles at 15625 Hz.
 PWM writes complete at 18 cycles at both rates. FX, FX-C and Mini
-firmware is 28780 bytes, leaving 916 bytes below the 29696-byte boundary.
-[Tone mode](#tone-mode) accounts for 660 of those bytes.
+firmware is 28,804 bytes, leaving 892 bytes below the 29,696-byte boundary.
+[Tone mode](#tone-mode) accounts for 686 of those bytes.
 Independent attenuation adds 44 flash bytes and two SRAM bytes. Preparing a
 four-active-voice packet adds at most 44 cycles (2.75 us at 16 MHz), with no
 additional sample-interrupt work. At 250 packets/s this adds 0.069 percentage
@@ -1680,11 +1684,15 @@ AVMS streams.
 
 | Function | SYS 0x38 command | Effect |
 | --- | ---: | --- |
-| `avm_tones_play(voice, sequence)` | 17 | Play a sequence in program storage, replacing what the voice played. |
+| `avm_tones_play(voice, sequence)` | 20 | Play a sequence anywhere in the 24-bit program address space, replacing what the voice played. |
 | `avm_tones_play_ram(voice, sequence)` | 17 | The same from RAM. The array is read while it plays. |
 | `avm_tones_stop(mask)` | 18 | Stop the voices in the mask; `AVM_TONES_ALL` stops all three. |
 | `avm_tones_volume_mode(mode)` | 19 | Follow each note's loudness (default), or force normal or high volume. |
 | `avm_tones_playing()` | none | Mask of the voices that are playing or holding a note. |
+
+Existing images can still use command 17 for flash addresses below `0x800000`
+or for SRAM with bit 23 set. Games built with the new `avm_tones_play` wrapper
+need firmware that supports command 20.
 
 ```c
 #include <avm/tones.h>
@@ -1718,13 +1726,14 @@ ending with `AVM_TONES_END` (`0x8000`) or `AVM_TONES_REPEAT` (`0x8001`).
 
 - The period is in microseconds, 1..32767; `AVM_TONES_HZ()` converts a
   frequency. 0 is a rest, and bit 15 (`AVM_TONES_LOUD`) requests high volume.
+  The high-volume 1-microsecond encoding (`0x8001`) is reserved for repetition.
 - The duration is in milliseconds. 0 holds the note until the voice is stopped
   or given another sequence.
 - Notes change on 4 ms ticks, so a change can be up to 4 ms late. The excess is
   taken from the next note, so tempo does not drift. A note shorter than the
   service interval may not be heard.
-- A repeating sequence needs at least one note before `AVM_TONES_REPEAT`.
-  Malformed sequences are not checked and can hang the interpreter.
+- `AVM_TONES_REPEAT` rewinds the sequence. A sequence that starts with it is
+  empty and stops the voice.
 
 Voices started by separate calls can be one tick apart. As with AVMS streams,
 long native calls can delay service. Timer3 follows the period to the
@@ -1770,9 +1779,10 @@ Arduboy2, it advances silently.
 
 Tone mode reuses AVMS RAM, which is why the two exclude each other. Each voice
 is an 11-byte record `{cursor:u24, start:u24, wait_ms:u16, status:u8,
-period:u16}` with status 0 stopped, 1 playing or 2 holding. Cursor bit 23
-selects SRAM. Voices 0 and 1 are at `0A31` and `0A3C`, over the desired voice
-banks, and voice 2 is at `0A5A`, over the staging records.
+period:u16}`. Status bit 0 indicates a playing voice, bit 1 indicates a held
+note and bit 7 selects SRAM for the active voice. A stopped voice has status
+zero. Voices 0 and 1 are at `0A31` and `0A3C`, over the desired voice banks,
+and voice 2 is at `0A5A`, over the staging records.
 `runtime/lib/tones_state.c` reads the mode byte and the status bytes at `0A39`,
 `0A44` and `0A62` directly; change it together with the interpreter.
 

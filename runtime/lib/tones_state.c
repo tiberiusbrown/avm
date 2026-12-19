@@ -8,13 +8,14 @@
 #define TONES_STATUS1 (*(uint8_t const volatile *)0x0a44)
 #define TONES_STATUS2 (*(uint8_t const volatile *)0x0a62)
 
-/* Bit 23 of a source address selects SRAM. */
+/* Bit 23 of a legacy play source selects SRAM. */
 #define TONES_RAM_SOURCE 0x800000UL
 
 void __avm_tones_play(uint32_t source, uint8_t voice);
+void __avm_tones_play_flash(uint16_t const AVM_PROGMEM *sequence, uint8_t voice);
 
 void avm_tones_play(uint8_t voice, uint16_t const AVM_PROGMEM *sequence) {
-    __avm_tones_play((uint32_t)sequence, voice);
+    __avm_tones_play_flash(sequence, voice);
 }
 
 void avm_tones_play_ram(uint8_t voice, uint16_t const *sequence) {

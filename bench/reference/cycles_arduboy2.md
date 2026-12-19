@@ -9,8 +9,8 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Particle simulation and pixel plotting | 1899 | 47784 | 25.16x |
 | Fixed-point platform movement | 3498 | 85479 | 24.44x |
 | Input release and held-state checks | 105 | 2355 | 22.43x |
-| Headerless bitmap icons | 21939 | 415139 | 18.92x |
-| External-mask actors | 24305 | 427612 | 17.59x |
+| Headerless bitmap icons | 21939 | 415601 | 18.94x |
+| External-mask actors | 24305 | 427996 | 17.61x |
 | Enemy pursuit and hitbox checks | 13601 | 228559 | 16.80x |
 | Input press and action dispatch | 179 | 2307 | 12.89x |
 | Triangle outlines | 41456 | 504202 | 12.16x |
@@ -20,15 +20,15 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Lines, circles and health bars | 57371 | 139171 | 2.43x |
 | Rounded rectangle outlines | 32989 | 79152 | 2.40x |
 | Rectangle outlines | 21049 | 34575 | 1.64x |
-| Score HUD and integer formatting | 133500 | 190701 | 1.43x |
-| Wrapped dialog text | 262101 | 349806 | 1.33x |
+| Score HUD and integer formatting | 133500 | 190776 | 1.43x |
+| Wrapped dialog text | 262101 | 349962 | 1.34x |
 | Fullscreen white fill | 2829 | 3636 | 1.29x |
 | Circle outlines | 26074 | 33509 | 1.29x |
 | Animated plus-mask actors | 23129 | 25930 | 1.12x |
 | OLED transfer and framebuffer clear | 18450 | 18625 | 1.01x |
 | Scrolling tile background | 92170 | 83155 | 0.90x |
-| Scaled title text | 166623 | 120537 | 0.72x |
-| Complete scrolling game frame | 161987 | 97154 | 0.60x |
+| Scaled title text | 166623 | 120585 | 0.72x |
+| Complete scrolling game frame | 161987 | 97175 | 0.60x |
 | Self-masked effects and erase | 36065 | 20531 | 0.57x |
 | Filled rounded rectangles | 203415 | 80476 | 0.40x |
 | Filled circles | 136250 | 33749 | 0.25x |

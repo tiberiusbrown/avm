@@ -152,7 +152,8 @@ def pulse_values(position, increment, duty):
     past_high = high - duty
     past = (past_high << 8) | low
     falling = ~wrapped & ~below & (past < increment)
-    rising = covered(np.where(below, high, duty), low)
+    # At the threshold the low phase byte is zero, so only duty * recip remains.
+    rising = np.where(below, covered(high, low), duty * recip)
     fraction = np.where(wrapped, rising,
                         np.where(below, 255,
                                  np.where(falling, 255 - covered(np.where(falling, past_high, 0), low), 0)))

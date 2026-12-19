@@ -20,8 +20,9 @@
     .byte 8
     .popsection
 .endm
-; Internal: void __avm_tones_play(uint32_t source, uint8_t voice), where bit 23
-; of the source selects SRAM.
+; Legacy play uses bit 23 of the source to select SRAM.
 tones_api __avm_tones_play, 17
 tones_api avm_tones_stop, 18
 tones_api avm_tones_volume_mode, 19
+; Flash play uses all 24 bits of the source address.
+tones_api __avm_tones_play_flash, 20

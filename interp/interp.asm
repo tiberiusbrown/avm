@@ -145,8 +145,9 @@
 ; and 1, and the unpublished staging records for voice 2.
 ;
 ; A voice record is {cursor:u24, start:u24, wait_ms:u16, status:u8, period:u16}.
-; Status is 0 stopped, 1 playing, 2 holding. Cursor bit 23 selects SRAM. The
-; period is in microseconds, with bit 15 requesting high volume.
+; Status is 0 when stopped, bit 0 playing or bit 1 holding. Bit 7 selects
+; SRAM for an active voice, leaving all 24 cursor bits available for flash.
+; The period is in microseconds, with bit 15 requesting high volume.
 #define data_tones_mode              data_audio_duty_spare
 #define data_tones_volume_mode       data_audio_noise_spare
 #define TONE_START    3
@@ -3678,7 +3679,7 @@ jmp_far_wait:
 
 ; Keep the unknown-service trap within conditional-branch reach of the guard.
 invalid_syscall_func:
-    rjmp invalid_syscall_func
+    rjmp invalid_secondary_instruction_func
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; SYS service dispatch
@@ -6263,6 +6264,12 @@ f0_coldmem:
     brts  f0_coldmem_store
 
 f0_coldmem_load:
+    ; A postincrement load cannot return both results in one register.
+    ; Compare the decoded register addresses before reading either operand.
+    cp    r26, r30
+    sbrc  F0_COLDMEM_SPEC, 0
+    breq  f0_cold32_invalid
+
     ; Preserve the architectural pointer's register-file address.
     mov   r0, r30
 
@@ -6360,8 +6367,8 @@ f0_coldmem_store:
     rjmp  cluster_a_tail_18
 
 f0_coldmem_end:
-.if (f0_coldmem_end - f0_coldmem_start) != 164
-    .error "F0 general-pointer subsystem must occupy exactly eighty-two AVR words"
+.if (f0_coldmem_end - f0_coldmem_start) != 170
+    .error "F0 general-pointer subsystem must occupy exactly eighty-five AVR words"
 .endif
 
 ; F0 retains one-word veneers for every cold form. All valid secondaries
@@ -6838,8 +6845,8 @@ cluster_b_end:
     .error "secondary cadence Cluster B must occupy 12 AVR words"
 .endif
 
-; F4-F7 contain their exact native slots. A nearby invalid-secondary shim is
-; used only by the reserved postincrement-load alias entries in F7.
+; F4-F7 contain their exact native slots. The invalid-secondary shim is in
+; range of both the reserved F7 load aliases and the FA immediate table.
 secondary_tables_before_cluster_c:
 secondary_invalid_b_func:
     rjmp invalid_secondary_instruction_func
@@ -7478,7 +7485,7 @@ fa_immediate_jump_table:
     rjmp  fa_asr_r6
     rjmp  fa_asr_r7
 fa_immediate_invalid:
-    rjmp  fa_immediate_invalid
+    rjmp  secondary_invalid_b_func
 fa_immediate_jump_table_end:
 .if (fa_immediate_jump_table_end - fa_immediate_jump_table) != (13 * 2)
     .error "FA immediate jump table must occupy exactly thirteen AVR words"
@@ -8350,6 +8357,18 @@ ff_cluster_tail_18:
 ; Keep the active instruction read open throughout; the fourth byte handoff
 ; prefetches the next coefficient (or the following primary opcode).
 ff_poly:
+    ; The table JMP lands on cycle 14. Clear scratch registers while the
+    ; count is in flight, then read it on cycle 17. Trap before borrowing
+    ; guest registers or pushing anything onto the native stack.
+    clr   r25
+    clr   r27
+    clr   r31
+    in    r24, SPDR
+    out   SPDR, ZERO
+    tst   r24
+    brne  .Lff_poly_count_valid
+    jmp   invalid_secondary_instruction_func
+.Lff_poly_count_valid:
     push  r8
     push  r12
     push  r13
@@ -8358,15 +8377,8 @@ ff_poly:
     push  r22
     push  r23
     movw  r12, r18
-    in    r8, SPDR
-    out   SPDR, ZERO
-    tst   r8
-    brne  .Lff_poly_count_valid
-    jmp   invalid_secondary_instruction_func
-.Lff_poly_count_valid:
+    mov   r8, r24
     ; Advance once to the final coefficient byte; dispatch adds the last one.
-    mov   r24, r8
-    clr   r25
     lsl   r24
     rol   r25
     lsl   r24
@@ -8378,8 +8390,6 @@ ff_poly:
     rcall ff_poly_coefficient
     movw  r22, r18
     movw  r24, r20
-    clr   r27
-    clr   r31
     dec   r8
     breq  .Lff_poly_done
     ; The first accumulator is a binary32 coefficient, so its extension is
@@ -12666,6 +12676,7 @@ format_conversion_program_string:
     rcall format_arg_program_pointer
 .Lformat_program_pointer_ready:
     ; %s from the AS0 flash window enters here with an image-relative r24:r26.
+    clr   r19                       ; high byte of measured/remaining length
     sts   data_format_progstr_original+0, r24
     sts   data_format_progstr_original+1, r25
     sts   data_format_progstr_original+2, r26
@@ -12675,35 +12686,20 @@ format_conversion_program_string:
     sts   data_format_string_length+0, ZERO
     sts   data_format_string_length+1, ZERO
 
-    ; Precision zero reads no program byte.
-    sbrs  r18, FORMAT_FLAG_PRECISION
-    rjmp  .Lformat_program_string_measure_loop
-    mov   r24, r14
-    or    r24, r15
-    breq  .Lformat_program_string_measured
-1:
-
 .Lformat_program_string_measure_loop:
-    ; Stop when bounded precision has already been reached.
-    sbrs  r18, FORMAT_FLAG_PRECISION
-    rjmp  .Lformat_program_string_measure_choose
-    lds   r24, data_format_string_length+0
-    lds   r25, data_format_string_length+1
-    cp    r24, r14
-    cpc   r25, r15
-    brsh  .Lformat_program_string_measured
-.Lformat_program_string_measure_choose:
     ldi   r20, 12
     sbrs  r18, FORMAT_FLAG_PRECISION
     rjmp  .Lformat_program_string_measure_read
+    ; Bound each read by the remaining precision. Zero reads no program byte.
     movw  r24, r14
     lds   r26, data_format_string_length+0
     lds   r27, data_format_string_length+1
     sub   r24, r26
     sbc   r25, r27
+    breq  .Lformat_program_string_measured
     tst   r25
     brne  .Lformat_program_string_measure_read
-    cpi   r24, 12
+    cp    r24, r20
     brsh  .Lformat_program_string_measure_read
     mov   r20, r24
 .Lformat_program_string_measure_read:
@@ -12718,30 +12714,23 @@ format_conversion_program_string:
     sts   data_format_progstr_cursor+1, r25
     sts   data_format_progstr_cursor+2, r26
 
-    mov   r24, r22
-    clr   r25
-    tst   r23
-    breq  .Lformat_program_string_measure_add
-    dec   r24
-.Lformat_program_string_measure_add:
+    sub   r22, r23                 ; exclude the terminator from the length
     lds   r26, data_format_string_length+0
     lds   r27, data_format_string_length+1
-    add   r26, r24
-    adc   r27, r25
-    brcc  .Lformat_program_string_measure_store
-    ser   r26
-    ser   r27
-    ori   r17, (1 << FORMAT_STATUS_COUNT_OVERFLOW)
-.Lformat_program_string_measure_store:
+    add   r26, r22
+    adc   r27, ZERO
+    adc   r19, ZERO
     sts   data_format_string_length+0, r26
     sts   data_format_string_length+1, r27
     tst   r23
     breq  .Lformat_program_string_measure_loop
-1:
-
 .Lformat_program_string_measured:
     lds   r24, data_format_string_length+0
     lds   r25, data_format_string_length+1
+    tst   r19
+    breq  1f
+    movw  r24, r12                  ; length exceeds any width, so pad by zero
+1:
     rcall format_compute_padding
     rcall format_emit_pre_padding
 
@@ -12755,14 +12744,13 @@ format_conversion_program_string:
     lds   r13, data_format_string_length+1
 
 .Lformat_program_string_emit_loop:
-    mov   r24, r12
-    or    r24, r13
-    breq  .Lformat_program_string_emit_done
+    mov   r24, r13
+    or    r24, r19
     ldi   r20, 12
-    tst   r13
     brne  .Lformat_program_string_emit_read
-    mov   r24, r12
-    cpi   r24, 12
+    tst   r12
+    breq  .Lformat_program_string_emit_done
+    cp    r12, r20
     brsh  .Lformat_program_string_emit_read
     mov   r20, r12
 .Lformat_program_string_emit_read:
@@ -12778,6 +12766,7 @@ format_conversion_program_string:
     sts   data_format_progstr_cursor+2, r26
     sub   r12, r22
     sbc   r13, ZERO
+    sbc   r19, ZERO
     ldi   r30, lo8(data_format_digit_buffer)
     ldi   r31, hi8(data_format_digit_buffer)
     mov   r24, r22
@@ -16040,24 +16029,23 @@ audio_queue_fade:
 ; Tone mode
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; A sequence is {period_us:u16, duration_ms:u16} pairs ending in 0x8000 (end) or
-; 0x8001 (repeat). Period 0 rests and duration 0 holds. Voice 2, the effect
-; voice, replaces voice 0 on the Timer4 output while it plays; voice 1 uses
-; Timer3. When only the Timer4 output sounds, a high-volume note drives both
-; speaker pins in antiphase.
+; 0x8001 (repeat, reserved from the loud periods). Period 0 rests and duration 0
+; holds. Voice 2, the effect voice, replaces voice 0 on the Timer4 output while
+; it plays. Voice 1 uses Timer3. When only the Timer4 output sounds, a high-volume
+; note drives both speaker pins in antiphase.
 ;
 ; SYS 0x38 commands, entered after audio_save (other commands are ignored):
-;   17  play: r4:r5 = 24-bit sequence pointer (bit 23 = SRAM), r6 = voice 0..2
+;   17  legacy play: r4:r5 = 24-bit sequence pointer (bit 23 = SRAM), r6 = voice 0..2
 ;   18  stop: r4 = voice mask
 ;   19  volume mode: r4 = 0 per note, 1 always normal, 2 always high
+;   20  flash play: r4:r5 = 24-bit flash pointer, r6 = voice 0..2
 tones_commands:
     cpi  r24, 17
-    brne 1f
-    rjmp tones_cmd_play
-1:
+    breq tones_cmd_play
+    cpi  r24, 20
+    breq tones_cmd_play
     cpi  r24, 18
-    brne 1f
-    rjmp tones_cmd_stop
-1:
+    breq tones_cmd_stop
     cpi  r24, 19
     brne 1f
     sts  data_tones_volume_mode, VM_R4L
@@ -16077,6 +16065,15 @@ audio_enable_output:
 
 tones_cmd_play:
     rcall tones_enter
+    mov  r25, VM_R5L
+    ldi  r24, 1 ; playing from flash
+    cpi  VM_R7L, 17
+    brne 1f
+    sbrs r25, 7
+    rjmp 1f
+    ldi  r24, 0x81 ; playing from SRAM
+    clr  r25 ; only the low two address bytes address SRAM
+1:
     ldi  r30, lo8(data_tones_voice0)
     cpi  VM_R6L, 1
     brlo 1f
@@ -16087,13 +16084,13 @@ tones_cmd_play:
     ldi  r31, hi8(data_tones_voice0)
     st   Z, VM_R4L
     std  Z+1, VM_R4H
-    std  Z+2, VM_R5L
+    std  Z+2, r25
     std  Z+TONE_START, VM_R4L
     std  Z+TONE_START+1, VM_R4H
-    std  Z+TONE_START+2, VM_R5L
+    std  Z+TONE_START+2, r25
     std  Z+TONE_WAIT, ZERO ; due now, so the first note loads below
     std  Z+TONE_WAIT+1, ZERO
-    std  Z+TONE_STATUS, ONE
+    std  Z+TONE_STATUS, r24
     movw r16, r30
     clr  r18
     clr  r19
@@ -16211,9 +16208,9 @@ tones_advance:
     movw r20, r18
 .Ltones_loop:
     movw r30, r16
-    ldd  r24, Z+TONE_STATUS
-    cpi  r24, 1
-    brne .Ltones_return
+    ldd  r27, Z+TONE_STATUS
+    sbrs r27, 0 ; advance a playing voice
+    ret
     ldd  r24, Z+TONE_WAIT
     ldd  r25, Z+TONE_WAIT+1
     cp   r20, r24
@@ -16223,17 +16220,13 @@ tones_advance:
     sbc  r25, r21
     std  Z+TONE_WAIT, r24
     std  Z+TONE_WAIT+1, r25
-.Ltones_return:
     ret
 .Ltones_next:
     sub  r20, r24
     sbc  r21, r25
     ld   r24, Z
     ldd  r25, Z+1
-    ldd  r26, Z+2
-    ldi  r30, lo8(data_audio_event)
-    ldi  r31, hi8(data_audio_event)
-    sbrs r26, 7
+    sbrs r27, 7 ; source space comes from the status, independent of the cursor
     rjmp .Ltones_flash
     movw r30, r24
     ldi  r26, lo8(data_audio_event)
@@ -16246,6 +16239,9 @@ tones_advance:
     brne 1b
     rjmp .Ltones_record
 .Ltones_flash:
+    ldd  r26, Z+2
+    ldi  r30, lo8(data_audio_event)
+    ldi  r31, hi8(data_audio_event)
     ldi  r27, 4
     mov  r0, r27
     mov  r1, ZERO
@@ -16259,7 +16255,13 @@ tones_advance:
     cpi  r24, 2
     brsh .Ltones_note
     cpi  r24, 1
-    breq .Ltones_repeat
+    brne 1f
+    ; A repeat before any timed note stops the voice instead of reading itself forever.
+    ldd  r24, Z+TONE_WAIT
+    ldd  r25, Z+TONE_WAIT+1
+    or   r24, r25
+    brne .Ltones_repeat
+1:
     rjmp tones_clear_voice
 .Ltones_repeat:
     std  Z+TONE_WAIT, ZERO ; already charged: load the first note now
@@ -16290,7 +16292,8 @@ tones_advance:
     breq 1f
     rjmp .Ltones_loop
 1:
-    ldi  r24, 2 ; duration 0 holds
+    ldd  r24, Z+TONE_STATUS
+    inc  r24 ; duration 0: playing becomes holding, with the same source flag
     std  Z+TONE_STATUS, r24
     ret
 
@@ -16485,8 +16488,8 @@ bootloader_reset_wait:
 ; which holds while the increment stays below both the threshold and its complement.
 ; A sample without an edge needs no multiplication: for amplitudes 0..31, +127 and -127
 ; round to exactly +amplitude and -amplitude.
-; Tonal paths: pulse 28 (wholly high), 31 (wholly low), 54 (rising edge), 68 (falling edge);
-; 35 triangle; 31 saw; stopped: 5 cycles.
+; Tonal paths: pulse 28 (wholly high), 31 (wholly low), 54 (rising edge), 45 (clamped
+; rising edge), 68 (falling edge); 35 triangle; 31 saw; stopped: 5 cycles.
 .macro audio_wave channel
 audio_wave_begin\channel:
     lds  r20, data_audio_controls+3*\channel+2
@@ -16663,7 +16666,11 @@ audio_pulse_rise\channel:
     lds  r0, data_audio_duty+\channel
     cp   r21, r0
     brlo 1f
-    mov  r21, r0 ; threshold below the phase: the whole high part fits in the sample
+    ; The whole high part fits in the sample. The clamped phase has a zero low byte.
+    lds  r21, data_audio_recip+\channel
+    mul  r0, r21
+    mov  r21, r0
+    rjmp audio_pulse_scale\channel
 1:
     clt ; rising edge: the high fraction is covered(min(phase, threshold))
 audio_pulse_covered\channel:
@@ -16675,9 +16682,9 @@ audio_pulse_covered\channel:
     mul  r0, r20
     add  r21, r1 ; r1 is rewritten by the mix before anything reads it
     lds  r20, data_audio_controls+3*\channel+2 ; a pulse's control is its amplitude
-    brtc 2f
+    brtc audio_pulse_scale\channel
     com  r21
-2:
+audio_pulse_scale\channel:
     andi r21, 0xfe
     subi r21, 127 ; 0xfe-127 = +127, 0-127 = -127
     rjmp audio_wave_mix\channel

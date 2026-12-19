@@ -15,7 +15,7 @@
    35   ZEXT8 r0
    37   SEXT8 r0
    48   SWAP8 r0
-   37   BSWAP16 r0
+   46   BSWAP16 r0
    53   BOOL r0 (zero)
    53   BOOL r0 (nonzero)
    66   ENTER 16
@@ -151,7 +151,7 @@
    37   MULU8.W r4,r5
    37   MULS8.W r4,r5
    37   MULSU8.W r4,r5
-   46   MUL16 r0,r1
+   56   MUL16 r0,r1
    58   UDIV16 r0,r1 (0xa5a5 / 0x0000; zero-divisor fast path)
   121   UDIV16 r2,r3 (0x0007 / 0x00ff; 8-bit core, quotient popcount 0)
   122   UDIV16 r1,r6 (0x0080 / 0x0001; 8-bit core, quotient popcount 1)
@@ -371,7 +371,7 @@
   258   LD8U r0,[r6+] (flash dense F7)
    52   LD16 r0,[r6+] (dense F7)
   274   LD16 r0,[r6+] (flash dense F7)
-   38   ST8 [r6+],r0 (dense F6)
+   53   ST8 [r6+],r0 (dense F6)
    40   ST16 [r6+],r0 (dense F7)
    75   LD8U r0,[r1] (cold general F0)
   278   LD8U r0,[r1] (flash cold general F0)
@@ -391,7 +391,7 @@
   302   LD16 r0,[r1+] (flash cold general F0)
    73   ST8 [r1+],r0 (cold general F0)
    74   ST16 [r1+],r0 (cold general F0)
-   60   LDSP8U r4,[SP+8] (upper short)
+   56   LDSP8U r4,[SP+8] (upper short)
    35   STSP8 [SP+8],r4 (upper short)
    18   LDSP16 r4,[SP+0] (primary)
    18   STSP16 [SP+0],r4 (primary)

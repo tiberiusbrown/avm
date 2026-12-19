@@ -2128,9 +2128,9 @@ primary_F0_cold_veneer_page:
 emit_primary_bounded_page primary_F1_dense_2word_page, 0x78, f1_table, bounded_width_2_decode
 ; F2 bound 0x6C, three-word slots.
 emit_primary_bounded_page primary_F2_dense_3word_page_a, 0x6C, f2_table, secondary_width_3_stub
-; F3 bound 0x80, three-word slots.
+; F3 uses three-word slots below 0x40 and a shared stack-load decoder above.
 emit_primary_bounded_page primary_F3_dense_3word_page_b, 0x40, f3_table, secondary_width_3_stub
-; F4 bound 0xB8, three-word slots.
+; F4 uses three-word slots below 0xB8 and decodes ADD3 at 0xC0 and above.
 ; F4 holds the hottest secondary forms (compact LDSP16/STSP16, INC16/DEC16,
 ; TST8), so it has its own decoder: the slot loads the width-three multiplier
 ; instead of the limit, and f4_decode compares against an immediate bound.
@@ -2142,8 +2142,13 @@ primary_F4_dense_3word_page_c:
     assert_primary_slot_width primary_F4_dense_3word_page_c
 ; F5 bound 0x60, four-word slots.
 emit_primary_bounded_page primary_F5_dense_4word_page_a, 0x60, f5_table, secondary_width_4_stub
-; F6 bound 0x50, four-word slots.
-emit_primary_bounded_page primary_F6_dense_4word_page_b, 0x50, f6_table, secondary_width_4_stub
+; F6 keeps four-word slots for 28-4F and decodes 00-27 directly.
+primary_F6_dense_4word_page_b:
+    ldi  SECONDARY_MULTIPLIER, 4
+    ldi  r30, lo8(pm(f6_table))
+    ldi  r31, hi8(pm(f6_table))
+    rjmp f6_decode
+    assert_primary_slot_width primary_F6_dense_4word_page_b
 ; F7 loads use four-word slots. Bias Z to index the entries that follow at
 ; five words per opcode. The load path adds back one word per load slot.
 primary_F7_split_dense_page:
@@ -2189,8 +2194,13 @@ primary_FA_shift_page:
 emit_primary_cmov_page primary_FB_cmov_eq_ne_page,  (1 << SREG_Z)
 emit_primary_cmov_page primary_FC_cmov_ult_uge_page, (1 << SREG_C)
 emit_primary_cmov_page primary_FD_cmov_slt_sge_page, (1 << SREG_S)
-; FE bound 0x40, two-word forwarding slots.
-emit_primary_bounded_page primary_FE_mul16_page, 0x40, fe_forward_table, bounded_width_2_decode
+; FE decodes both operands directly for its 64 register combinations.
+primary_FE_mul16_page:
+    clr  r27
+    clr  r31
+    nop
+    rjmp fe_mul16_dynamic
+    assert_primary_slot_width primary_FE_mul16_page
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; 0xFF: bounded fixed-register floating-point page
@@ -2831,7 +2841,47 @@ f9_bitop_end:
     .error "dedicated F9 runtime bitwise handler must occupy exactly 46 AVR words"
 .endif
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; FE 00dddsss. X addresses rS and Z indexes rD. Read all four operand
+; bytes before writing the result so that multiplying a word by itself works.
+; Only the two low cross-product bytes contribute to the low 16 bits.
+fe_mul16_dynamic:
+    add  VM_PCL, ONE
+    adc  VM_PCM, ZERO
+    cli
+    out  SPDR, ZERO
+    in   SECONDARY_OPCODE, SPDR
+    sei
+    adc  VM_PCH, ZERO
+    cpi  SECONDARY_OPCODE, 0x40
+    brsh .Lfe_dynamic_invalid
+
+    mov  r26, SECONDARY_OPCODE
+    lsl  r26
+    andi r26, 0x0e
+    subi r26, -8
+    mov  r30, SECONDARY_OPCODE
+    lsr  r30
+    lsr  r30
+    andi r30, 0x0e
+
+    ld   r24, X+
+    ld   r25, X
+    ldd  r26, Z+8
+    ldd  r27, Z+9
+
+    mul  r27, r24
+    mov  r27, r0
+    mul  r26, r25
+    add  r27, r0
+    mul  r26, r24
+    add  r27, r1
+    std  Z+8, r0
+    std  Z+9, r27
+    rjmp cluster_a_tail_18
+.Lfe_dynamic_invalid:
+    rjmp invalid_secondary_instruction_func
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; FA combined immediate/register-count shift decoder
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
@@ -2896,15 +2946,15 @@ fa_shift_decode_end:
 ; Generic bounded-secondary decoders
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-; F1 and FE use two-word executable-table slots. Their primary prefix
-; slots preload the entry limit and table base, then jump directly to the
-; shared width-two decoder below. FA uses the dedicated combined shift decoder
+; F1 uses two-word executable-table slots. Its primary prefix slot preloads
+; the entry limit and table base, then jumps to the width-two decoder below.
+; FA uses the dedicated combined shift decoder
 ; above. Bypassing a multiplier-loading stub leaves
 ; enough time to use the exact 17-cycle reverse SPI handoff.
 ;
-; F2, F3, F5, and F6 use the generic multiplier decoder. Their primary prefix
+; F2, F3 and F5 use the generic multiplier decoder. Their primary prefix
 ; slots preload the entry limit and table base in Z. The two width stubs
-; supply the natural slot width. F0, F4, and F7 use dedicated decoders.
+; supply the natural slot width. F0, F4, F6 and F7 use dedicated decoders.
 
 bounded_width_2_decode_start:
 bounded_width_2_decode:
@@ -3109,13 +3159,75 @@ f8_cset_decode_end:
     .error "shared F8 decoder/dispatch must occupy exactly thirty-two AVR words"
 .endif
 
+; Bias the table index by 0x28. Unsigned underflow routes ST8+ and
+; BSWAP16 to the shared path together with out-of-range secondaries.
+f6_decode:
+    add  VM_PCL, ONE
+    adc  VM_PCM, ZERO
+    adc  VM_PCH, ZERO
+    in   SECONDARY_OPCODE, SPDR
+    out  SPDR, ZERO
+
+    subi SECONDARY_OPCODE, 0x28
+    cpi  SECONDARY_OPCODE, 0x28
+    brsh f6_slow
+    mul  SECONDARY_OPCODE, SECONDARY_MULTIPLIER
+    add  r30, r0
+    adc  r31, r1
+    nop
+    nop
+    ijmp
+
+; Load the source before writing through the pointer. A store of the
+; pointer itself uses its original low byte, then updates the full address.
+f6_slow:
+    subi SECONDARY_OPCODE, -0x28
+    cpi  SECONDARY_OPCODE, 0x20
+    brsh .Lf6_bswap_or_invalid
+
+    mov  r26, SECONDARY_OPCODE
+    lsl  r26
+    andi r26, 0x0e
+    subi r26, -8
+    clr  r27
+    ld   r25, X
+
+    mov  r30, SECONDARY_OPCODE
+    lsr  r30
+    lsr  r30
+    andi r30, 6
+    subi r30, -16
+    clr  r31
+    ld   r26, Z+
+    ld   r27, Z
+    st   X+, r25
+    st   Z, r27
+    st   -Z, r26
+    rjmp cluster_a_tail_18
+
+.Lf6_bswap_or_invalid:
+    cpi  SECONDARY_OPCODE, 0x28
+    brsh .Lf6_invalid
+    mov  r26, SECONDARY_OPCODE
+    andi r26, 7
+    lsl  r26
+    subi r26, -8
+    clr  r27
+    ld   r24, X+
+    ld   r25, X
+    st   X, r24
+    st   -X, r25
+    rjmp cluster_a_tail_18
+.Lf6_invalid:
+    rjmp invalid_secondary_instruction_func
+
 ; Runtime-decoded trailing families. The dense tables stop before these
 ; secondaries, which together occupied 600 bytes of table for instructions that
 ; almost never execute: F3 LDSP8U (0x40-0x7F), F1 SWAP8/GETSP/SETSP (0x78-0x8F)
 ; and F7 ASR32.1/BOOL (0x84-0x8F). The overflow lands here on cycle 25 or
 ; later with the secondary in r24, the page's lowered limit in r25 and its table
-; base in Z; the limits are unique except that F3 and FE share 0x40, which the
-; table base separates. Every handler decodes its register at run time, performs
+; base in Z. With FE decoded separately only F3 has a limit of 0x40.
+; Every handler decodes its register at run time, performs
 ; the operation and enters the standard dispatch far later than cycle 35, so
 ; the following opcode's read is legal. Each costs about twenty cycles more than
 ; its former table entry.
@@ -3125,10 +3237,6 @@ secondary_overflow_dispatch:
     cpi  SECONDARY_LIMIT, 0x84
     breq f7_overflow
     cpi  SECONDARY_LIMIT, 0x40
-    brne .Lov_invalid
-    ldi  r26, hi8(pm(f3_table))
-    cpi  r30, lo8(pm(f3_table))
-    cpc  r31, r26
     brne .Lov_invalid
 
 ; F3 40-7F: LDSP8U rD,[SP+q] for rD in r4-r7 (secondary bits 1:0) and q = 0-15
@@ -4560,30 +4668,6 @@ invalid_secondary_instruction_func:
     .endif
 .endm
 
-.macro emit_f6_st8_post addr, srcl
-.Lf6_st8_post_start_\@:
-    movw  r26, \addr
-    st    X+, \srcl
-    movw  \addr, r26
-    rjmp  cluster_b_tail_18
-.Lf6_st8_post_end_\@:
-    .if (.Lf6_st8_post_end_\@ - .Lf6_st8_post_start_\@) != 8
-        .error "F6 ST8 postincrement slot is not exactly four words"
-    .endif
-.endm
-
-.macro emit_f6_bswap16 dstl, dsth
-.Lf6_bswap16_start_\@:
-    mov   SECONDARY_OPCODE, \dstl
-    mov   \dstl, \dsth
-    mov   \dsth, SECONDARY_OPCODE
-    rjmp  cluster_b_tail_18
-.Lf6_bswap16_end_\@:
-    .if (.Lf6_bswap16_end_\@ - .Lf6_bswap16_start_\@) != 8
-        .error "F6 BSWAP16 slot is not exactly four words"
-    .endif
-.endm
-
 .macro emit_f6_tst16 dstl, dsth
 .Lf6_tst16_start_\@:
     cp    \dstl, ZERO
@@ -4741,7 +4825,7 @@ f7_post_writeback_\addr:
 ; Cluster A also supplies the unchanged one-cycle primary landing for
 ; LD8U/POP16 and the cold F0 callers formerly beside cluster_tail_18.
 ; Cluster A serves F0/F1/F2/F3, the dedicated F9 decoder, cold F0 bodies,
-; and the FB-FD condition gate/table. FA and FE shared bodies use Cluster C.
+; and the FB-FD condition gate/table. The FA shift bodies use Cluster C.
 ; The CMOV false path reaches this landing twelve cycles after launching the
 ; following-primary transfer. NOP plus the two-cycle RJMP supply exactly three
 ; cycles, so the reverse tail's OUT lands on cycle 17. The two-cycle F1 landing
@@ -7359,47 +7443,7 @@ f5_table_end:
 .endif
 
 f6_table:
-    ; F6: bounded four-word postincrement-store and unary table
-    emit_f6_st8_post r16, r8
-    emit_f6_st8_post r16, r10
-    emit_f6_st8_post r16, r12
-    emit_f6_st8_post r16, r14
-    emit_f6_st8_post r16, r16
-    emit_f6_st8_post r16, r18
-    emit_f6_st8_post r16, r20
-    emit_f6_st8_post r16, r22
-    emit_f6_st8_post r18, r8
-    emit_f6_st8_post r18, r10
-    emit_f6_st8_post r18, r12
-    emit_f6_st8_post r18, r14
-    emit_f6_st8_post r18, r16
-    emit_f6_st8_post r18, r18
-    emit_f6_st8_post r18, r20
-    emit_f6_st8_post r18, r22
-    emit_f6_st8_post r20, r8
-    emit_f6_st8_post r20, r10
-    emit_f6_st8_post r20, r12
-    emit_f6_st8_post r20, r14
-    emit_f6_st8_post r20, r16
-    emit_f6_st8_post r20, r18
-    emit_f6_st8_post r20, r20
-    emit_f6_st8_post r20, r22
-    emit_f6_st8_post r22, r8
-    emit_f6_st8_post r22, r10
-    emit_f6_st8_post r22, r12
-    emit_f6_st8_post r22, r14
-    emit_f6_st8_post r22, r16
-    emit_f6_st8_post r22, r18
-    emit_f6_st8_post r22, r20
-    emit_f6_st8_post r22, r22
-    emit_f6_bswap16 r8, r9
-    emit_f6_bswap16 r10, r11
-    emit_f6_bswap16 r12, r13
-    emit_f6_bswap16 r14, r15
-    emit_f6_bswap16 r16, r17
-    emit_f6_bswap16 r18, r19
-    emit_f6_bswap16 r20, r21
-    emit_f6_bswap16 r22, r23
+    ; F6: four-word slots for secondaries 28-4F
     emit_f6_tst16 r8, r9
     emit_f6_tst16 r10, r11
     emit_f6_tst16 r12, r13
@@ -7441,7 +7485,7 @@ f6_table:
     emit_f6_neg16 r20, r21
     emit_f6_neg16 r22, r23
 f6_table_end:
-.if (f6_table_end - f6_table) != (2 * 0x50 * 4)
+.if (f6_table_end - f6_table) != (2 * 0x28 * 4)
     .error "f6_table has incorrect size"
 .endif
 
@@ -7593,9 +7637,8 @@ emit_f7_post_flash 1, primary_ld8u_flash
 emit_f7_post_flash 2, primary_ld16_flash
 
 ; FA contains immediate body jumps,
-; register-count forwarding entries, and destination-specialized shift bodies;
-; FE contains forwarding entries and destination-specialized multiplication
-; bodies. FB-FD validate secondary < 0x80 in the shared condition gate,
+; register-count forwarding entries, and destination-specialized shift bodies.
+; FB-FD validate secondary < 0x80 in the shared condition gate,
 ; then use bits 5:0 to select one of the 64 two-word MOVW entries below.
 secondary_tables_after_cluster_c:
 ; FA contains a thirteen-entry immediate body-jump table, 48 two-word
@@ -7848,131 +7891,9 @@ cmov_table_end:
     .error "cmov_table has incorrect size"
 .endif
 
-; FE contains a 64-entry two-word forwarding table followed by eight
-; destination-specialized MUL16 bodies. Each forwarding entry preserves the
-; complete source operand in native X before the selected body captures and
-; overwrites the architectural destination. This makes every source/destination
-; alias legal, including MUL16 rD,rD.
-
-.macro emit_fe_mul16_forward src, target
-.Lfe_forward_start_\@:
-    movw  r26, \src
-    rjmp  \target
-.Lfe_forward_end_\@:
-    .if (.Lfe_forward_end_\@ - .Lfe_forward_start_\@) != 4
-        .error "FE MUL16 forwarding entry is not exactly two AVR words"
-    .endif
-.endm
-
-.macro emit_fe_mul16_body label, dstl, dsth
-\label:
-    movw  r30, \dstl       ; preserve original destination aL:aH
-
-    mul   r30, r26          ; aL * bL
-    movw  \dstl, r0       ; low product supplies result bits 15:0
-
-    mul   r31, r26          ; aH * bL
-    add   \dsth, r0       ; add its low byte into result high byte
-
-    mul   r30, r27          ; aL * bH
-    add   \dsth, r0       ; add its low byte into result high byte
-
-    rjmp  cluster_c_tail_18
-.Lfe_body_end_\@:
-    .if (.Lfe_body_end_\@ - \label) != 16
-        .error "FE MUL16 shared body is not exactly eight AVR words"
-    .endif
-.endm
-
-fe_forward_table:
-    emit_fe_mul16_forward r8, fe_mul16_r0
-    emit_fe_mul16_forward r10, fe_mul16_r0
-    emit_fe_mul16_forward r12, fe_mul16_r0
-    emit_fe_mul16_forward r14, fe_mul16_r0
-    emit_fe_mul16_forward r16, fe_mul16_r0
-    emit_fe_mul16_forward r18, fe_mul16_r0
-    emit_fe_mul16_forward r20, fe_mul16_r0
-    emit_fe_mul16_forward r22, fe_mul16_r0
-    emit_fe_mul16_forward r8, fe_mul16_r1
-    emit_fe_mul16_forward r10, fe_mul16_r1
-    emit_fe_mul16_forward r12, fe_mul16_r1
-    emit_fe_mul16_forward r14, fe_mul16_r1
-    emit_fe_mul16_forward r16, fe_mul16_r1
-    emit_fe_mul16_forward r18, fe_mul16_r1
-    emit_fe_mul16_forward r20, fe_mul16_r1
-    emit_fe_mul16_forward r22, fe_mul16_r1
-    emit_fe_mul16_forward r8, fe_mul16_r2
-    emit_fe_mul16_forward r10, fe_mul16_r2
-    emit_fe_mul16_forward r12, fe_mul16_r2
-    emit_fe_mul16_forward r14, fe_mul16_r2
-    emit_fe_mul16_forward r16, fe_mul16_r2
-    emit_fe_mul16_forward r18, fe_mul16_r2
-    emit_fe_mul16_forward r20, fe_mul16_r2
-    emit_fe_mul16_forward r22, fe_mul16_r2
-    emit_fe_mul16_forward r8, fe_mul16_r3
-    emit_fe_mul16_forward r10, fe_mul16_r3
-    emit_fe_mul16_forward r12, fe_mul16_r3
-    emit_fe_mul16_forward r14, fe_mul16_r3
-    emit_fe_mul16_forward r16, fe_mul16_r3
-    emit_fe_mul16_forward r18, fe_mul16_r3
-    emit_fe_mul16_forward r20, fe_mul16_r3
-    emit_fe_mul16_forward r22, fe_mul16_r3
-    emit_fe_mul16_forward r8, fe_mul16_r4
-    emit_fe_mul16_forward r10, fe_mul16_r4
-    emit_fe_mul16_forward r12, fe_mul16_r4
-    emit_fe_mul16_forward r14, fe_mul16_r4
-    emit_fe_mul16_forward r16, fe_mul16_r4
-    emit_fe_mul16_forward r18, fe_mul16_r4
-    emit_fe_mul16_forward r20, fe_mul16_r4
-    emit_fe_mul16_forward r22, fe_mul16_r4
-    emit_fe_mul16_forward r8, fe_mul16_r5
-    emit_fe_mul16_forward r10, fe_mul16_r5
-    emit_fe_mul16_forward r12, fe_mul16_r5
-    emit_fe_mul16_forward r14, fe_mul16_r5
-    emit_fe_mul16_forward r16, fe_mul16_r5
-    emit_fe_mul16_forward r18, fe_mul16_r5
-    emit_fe_mul16_forward r20, fe_mul16_r5
-    emit_fe_mul16_forward r22, fe_mul16_r5
-    emit_fe_mul16_forward r8, fe_mul16_r6
-    emit_fe_mul16_forward r10, fe_mul16_r6
-    emit_fe_mul16_forward r12, fe_mul16_r6
-    emit_fe_mul16_forward r14, fe_mul16_r6
-    emit_fe_mul16_forward r16, fe_mul16_r6
-    emit_fe_mul16_forward r18, fe_mul16_r6
-    emit_fe_mul16_forward r20, fe_mul16_r6
-    emit_fe_mul16_forward r22, fe_mul16_r6
-    emit_fe_mul16_forward r8, fe_mul16_r7
-    emit_fe_mul16_forward r10, fe_mul16_r7
-    emit_fe_mul16_forward r12, fe_mul16_r7
-    emit_fe_mul16_forward r14, fe_mul16_r7
-    emit_fe_mul16_forward r16, fe_mul16_r7
-    emit_fe_mul16_forward r18, fe_mul16_r7
-    emit_fe_mul16_forward r20, fe_mul16_r7
-    emit_fe_mul16_forward r22, fe_mul16_r7
-fe_forward_table_end:
-.if (fe_forward_table_end - fe_forward_table) != (2 * 0x40 * 2)
-    .error "fe_forward_table has incorrect size"
-.endif
-
-; Each body is eight words and twelve native cycles including its final RJMP.
-; The omitted aH*bH term contributes only above result bit 15.
-emit_fe_mul16_body fe_mul16_r0, r8, r9
-emit_fe_mul16_body fe_mul16_r1, r10, r11
-emit_fe_mul16_body fe_mul16_r2, r12, r13
-emit_fe_mul16_body fe_mul16_r3, r14, r15
-emit_fe_mul16_body fe_mul16_r4, r16, r17
-emit_fe_mul16_body fe_mul16_r5, r18, r19
-emit_fe_mul16_body fe_mul16_r6, r20, r21
-emit_fe_mul16_body fe_mul16_r7, r22, r23
-
-fe_mul16_bodies_end:
-.if (fe_mul16_bodies_end - fe_forward_table_end) != (8 * 8 * 2)
-    .error "FE MUL16 shared bodies must occupy exactly 128 bytes"
-.endif
-
 ; Size of the active secondary executable tables.
-.if ((f0_veneer_table_end - f0_veneer_table) + (f1_table_end - f1_table) + (f2_table_end - f2_table) + (f3_table_end - f3_table) + (f4_table_end - f4_table) + (f5_table_end - f5_table) + (f6_table_end - f6_table) + (f7_table_end - f7_table) + (fa_immediate_jump_table_end - fa_immediate_jump_table) + (fa_forward_table_end - fa_forward_table) + (cmov_table_end - cmov_table) + (fe_forward_table_end - fe_forward_table)) != 6166
-    .error "secondary executable tables must occupy exactly 6166 bytes"
+.if ((f0_veneer_table_end - f0_veneer_table) + (f1_table_end - f1_table) + (f2_table_end - f2_table) + (f3_table_end - f3_table) + (f4_table_end - f4_table) + (f5_table_end - f5_table) + (f6_table_end - f6_table) + (f7_table_end - f7_table) + (fa_immediate_jump_table_end - fa_immediate_jump_table) + (fa_forward_table_end - fa_forward_table) + (cmov_table_end - cmov_table)) != 5590
+    .error "secondary executable tables must occupy exactly 5590 bytes"
 .endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -304,6 +304,10 @@ struct harness {
         tick(); until([&]{ return (boundary() && pc() != address) || cpu().pc == sym("invalid_secondary_instruction_func"); });
         if (c.empty()) {
             require(cpu().pc == sym("invalid_secondary_instruction_func"), "zero count did not trap");
+            for (unsigned r = 8; r < 24; ++r)
+                require(cpu().data[r] == before[r], "zero count changed guest register");
+            require(cpu().sp() == sp && word(28) == 0x0980, "zero count changed a stack pointer");
+            require(cpu().data[absim::reg::addr::GPIOR0] == flags, "zero count changed guest flags");
             return;
         }
         require(boundary(), "valid fpoly trapped");

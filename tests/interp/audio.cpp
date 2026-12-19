@@ -66,7 +66,7 @@ unsigned covered(unsigned x, unsigned recip) {
 int pulse_sample(uint16_t before, uint16_t inc, unsigned duty, unsigned recip) {
     unsigned phase=unsigned(before)+inc; bool wrap=phase>0xffff; phase&=0xffff;
     unsigned high=phase>>8, low=phase&255, fraction;
-    if(wrap) fraction=covered(((high<duty ? high : duty)<<8)|low,recip);
+    if(wrap) fraction=covered(std::min(phase,duty<<8),recip);
     else if(high<duty) fraction=255;
     else {
         unsigned past=((high-duty)<<8)|low;
@@ -1268,6 +1268,19 @@ void synthesis(harness& h) {
         }
         h.c().data[2]=zero;
     });
+    h.test("zero and narrow pulse duty at phase wrap",[&]{
+        h.command(5,128);
+        for(unsigned ch=0;ch<4;++ch) h.control(ch,255);
+        h.word(controls,1097);
+        h.control(0,31,0);
+        h.word(phases,64694); // post-wrap phase 0x00ff
+        h.synth_sample();
+        require(h.c().data[held_sample]==4,"zero-duty pulse went high at phase wrap");
+        h.control(0,31,1);
+        h.word(phases,64950); // post-wrap phase 0x01ff
+        h.synth_sample();
+        require(h.c().data[held_sample]==60,"narrow pulse exceeded its duty at phase wrap");
+    });
     h.test("pulse threshold boundaries and independent full-phase sweeps at both rates",[&]{
         require(!h.symbols.count("audio_waveforms"),"obsolete waveform table remains");
         unsigned cases=0;
@@ -1285,7 +1298,7 @@ void synthesis(harness& h) {
                     require(h.word(phases+2*ch)==target,"pulse phase addition mismatch");
                     ++cases;
                 };
-                for(unsigned duty : {0u,1u,32u,64u,128u,192u,224u,254u,255u})
+                for(unsigned duty : {0u,1u,2u,3u,32u,64u,128u,192u,224u,254u,255u})
                 for(unsigned amp : {0u,1u,7u,15u,23u,31u})
                 for(unsigned inc : {0u,1u,1097u,65535u})
                 for(unsigned position : threshold_positions(duty)) check(duty,amp,inc,position);
@@ -1380,9 +1393,8 @@ void synthesis(harness& h) {
         std::cout<<"stopped tonal synthesis: 5 cycles on all channels and waveforms\n";
     });
     h.test("pulse paths: cycle counts and values for every kind of sample",[&]{
-        // Counted by hand from the instructions: 28 wholly high, 31 wholly low, 43 low with
-        // the high bytes tied, 54 rising edge, 68 falling edge, including the 20 shared by all.
-        unsigned cases=0, paths[5]{};
+        // The timings include the 20 cycles shared by all pulse paths.
+        unsigned cases=0, paths[6]{};
         for(unsigned ch=0;ch<3;++ch) {
             auto begin="audio_wave_begin"+std::to_string(ch), end="audio_wave_end"+std::to_string(ch);
             for(unsigned selected=0;selected<2;++selected) {
@@ -1403,14 +1415,14 @@ void synthesis(harness& h) {
                             unsigned top=h.c().sp(), deepest=top;
                             auto cycles=h.until([&]{deepest=std::min(deepest,unsigned(h.c().sp()));return h.c().pc==h.sym(end.c_str());});
                             unsigned phase=unsigned(before)+inc, high=(phase>>8)&255, kind;
-                            if(phase>0xffff) kind=3;
+                            if(phase>0xffff) kind=high<duty ? 3 : 4;
                             else if(high<duty) kind=0;
                             else if(inc>>8 < high-duty) kind=1;
                             else {
                                 auto past=((high-duty)<<8)|(phase&255);
-                                kind=past>=inc ? 2 : 4;
+                                kind=past>=inc ? 2 : 5;
                             }
-                            static constexpr unsigned expected_cycles[5]{28,31,43,54,68};
+                            static constexpr unsigned expected_cycles[6]{28,31,43,54,45,68};
                             require(cycles==expected_cycles[kind],"pulse path cycle count changed");
                             require(top==h.c().sp() && top==deepest,"pulse path must not touch the stack");
                             ++paths[kind];
@@ -1426,9 +1438,10 @@ void synthesis(harness& h) {
                 h.control(ch,0); h.word(controls+3*ch,0);
             }
         }
-        for(unsigned kind=0;kind<5;++kind) require(paths[kind],"a pulse path was never exercised");
+        for(unsigned count : paths) require(count,"a pulse path was never exercised");
         std::cout<<"pulse paths: "<<cases<<" samples; high "<<paths[0]<<", low "<<paths[1]+paths[2]
-            <<", rising "<<paths[3]<<", falling "<<paths[4]<<"; 28 high, 31 low, 54 rising, 68 falling cycles\n";
+            <<", rising "<<paths[3]<<", clamped rising "<<paths[4]<<", falling "<<paths[5]
+            <<"; 28 high, 31 low, 54 rising, 45 clamped rising, 68 falling cycles\n";
     });
     h.test("noise states, amplitudes, gates and exact instruction timing",[&]{
         unsigned cases=0;
@@ -2841,13 +2854,68 @@ void format_fields(char** args) {
         check("%12.5d",12,5,true,program);
         check("%00012.00005d",12,5,true,program);
     }
+
+    auto run_sys=[&](uint8_t service) {
+        h.quiet();
+        h.asset(0x7000,{0xd7,service,0x00});
+        h.word(4,0x7000); h.c().data[6]=0;
+        h.c().pc=uint16_t(h.sym("seek_and_dispatch_func")); h.tick();
+        h.until([&]{return h.boundary();});
+        auto sp=h.c().sp();
+        h.tick();
+        h.until([&]{
+            minsp=std::min(minsp,unsigned(h.c().sp()));
+            return h.boundary();
+        },8000000);
+        require(h.c().sp()==sp,"program string fixture leaked native stack");
+    };
+    constexpr uint32_t string_address=0x20000, font_address=0x31000;
+    constexpr unsigned length=65536+12;
+    std::vector<uint8_t> source(length+1,'x');
+    source.front()=source[length-1]='A';
+    source.back()=0;
+    h.asset(string_address,source);
+    // Only A has a glyph. Its 1-by-8 bitmap lights the first and last pixels.
+    h.asset(font_address,{8,'A',1, 8,0,1,0,7,0,2, 0x81});
+    h.word(16,uint16_t(font_address)); h.word(18,uint16_t(font_address>>16));
+    run_sys(0x31); // SET_TEXT_FONT
+
+    h.word(12,0x400);
+    h.word(0x400,uint16_t(string_address)); h.c().data[0x402]=uint8_t(string_address>>16);
+    h.word(0x403,0x410); // %n pointer follows the packed 24-bit %S pointer.
+    auto set_format=[&](std::string const& format) {
+        std::copy_n(format.c_str(),format.size()+1,h.c().data.begin()+0x300);
+        h.word(20,0x300);
+    };
+    set_format("%65535S%n");
+    h.word(16,3); h.word(18,8);
+    std::fill_n(h.c().data.begin()+0x583,3,0);
+    run_sys(0x35); // DRAW_TEXTFV
+    require(h.word(16)==7 && h.word(18)==8,"long %S did not advance for both glyphs");
+    require(h.c().data[0x583]==0x81 && h.c().data[0x585]==0x81,"long %S did not draw both glyphs");
+
+    h.word(16,0x100); h.word(18,4);
+    h.word(0x410,0xffff);
+    run_sys(0x2f); // VSNPRINTF
+    require(h.word(16)==0xffff,"long %S did not report sticky count overflow");
+    require(h.word(0x410)==uint16_t(length),"%n did not receive the low 16 bits of the long %S count");
+    require(h.c().data[0x100]=='A' && h.c().data[0x101]=='x' &&
+        h.c().data[0x102]=='x' && h.c().data[0x103]==0,"bounded long %S wrote the wrong prefix");
+
+    set_format("%.65535S");
+    h.c().serial_bytes.clear();
+    run_sys(0x3d); // DEBUG_PRINTFV
+    auto const& output=h.c().serial_bytes;
+    require(output.size()==65535 && std::equal(output.begin(),output.end(),source.begin()),
+        "long %S debug output exceeded its precision or changed bytes");
+
     require(minsp>=scratch_end,"format field native stack collided with private workspace");
     std::cout<<"format fields: "<<cases<<" RAM/program width/precision cases passed; native stack "
-        <<0xb00-minsp<<" bytes\n";
+        <<0xb00-minsp<<" bytes\nlong program strings: text, buffer, and debug cases passed\n";
 }
 void sys_bounds(char** args) {
     harness h(args);
-    auto table=h.sym("sys_dispatch_table"), trap=h.sym("invalid_syscall_func");
+    auto table=h.sym("sys_dispatch_table"), trap=h.sym("invalid_secondary_instruction_func");
     auto services=h.sym("sys_dispatch_table_end")-table;
     require(services==0x40,"SYS table has wrong size");
     for(unsigned id=0;id<256;++id) {
@@ -2856,10 +2924,6 @@ void sys_bounds(char** args) {
         auto regs=h.c().data;
         h.c().pc=uint16_t(h.sym("sys_dispatch_func"));
         h.until([&]{return h.c().pc==(id<services?table+id:trap);},32);
-        if(id>=services) {
-            for(unsigned i=0;i<10;++i) h.tick();
-            require(h.c().pc==trap,"invalid SYS escaped trap");
-        }
         for(unsigned r=2;r<24;++r) require(h.c().data[r]==regs[r],"SYS guard changed guest register");
         require(h.c().data[reg::addr::GPIOR0]==flags,"SYS guard changed guest flags");
         require(h.c().sp()==sp,"SYS guard changed native stack");
@@ -2995,7 +3059,7 @@ void core_audio(char** args) {
         <<"Timer1 including entry/vector: "<<h.isrmin<<".."<<h.isrmax<<" cycles; CPU "
         <<100.*h.isrmax/2048<<"%\nobserved idle service gap: "<<h.latencymax/16000.<<" ms\n";
 }
-// Tone mode: SYS 0x38 commands 17..19, driven by the 4 ms service with Timer1 off. Speaker
+// Tone mode: SYS 0x38 commands 17..20, driven by the 4 ms service with Timer1 off. Speaker
 // pins are timed with the CPU parked, so only the timers move them.
 constexpr unsigned tones_voice[3]={notes,notes+11,update_controls}, tones_mode=duty_spare;
 constexpr unsigned tone_end=0x8000, tone_repeat=0x8001, tone_loud=0x8000;
@@ -3008,7 +3072,7 @@ void tones(char** args) {
         for(auto v : values) { bytes.push_back(uint8_t(v)); bytes.push_back(uint8_t(v>>8)); }
         h.asset(at,bytes);
     };
-    auto play=[&](unsigned voice, uint32_t at) { h.command(17,at,voice); };
+    auto play=[&](unsigned voice, uint32_t at) { h.command(20,at,voice); };
     auto wait=[&](unsigned voice) { return h.word(tones_voice[voice]+6); };
     auto status=[&](unsigned voice) { return c.data[tones_voice[voice]+8]; };
     auto period=[&](unsigned voice) { return h.word(tones_voice[voice]+9); };
@@ -3043,9 +3107,9 @@ void tones(char** args) {
         ++h.cases;
     };
 
-    // Melody alone, on PC7 through Timer4.
+    // Melody alone, on PC7 through Timer4, using the legacy flash command.
     sequence(0x20000,{1000,0});
-    play(0,0x20000);
+    h.command(17,0x20000,0);
     require(c.data[tones_mode]==1 && c.data[reg::addr::TIMSK1]==0 && c.data[reg::addr::TCCR1B]==0,
         "tone mode left the synthesis timer running");
     require(c.data[reg::addr::TCCR4A]==0x82 && c.data[reg::addr::TCCR3A]==0 && status(0)==2,
@@ -3145,15 +3209,38 @@ void tones(char** args) {
     require(status(0)==0 && period(0)==0 && c.data[reg::addr::TCCR4A]==0,"END did not stop the voice");
     silent();
 
-    // A sequence in SRAM, selected by bit 23 of the source.
+    // The same source value selects SRAM with command 17 and flash with command 20.
     const std::array<unsigned,5> ram{1200,8,1400,8,tone_repeat};
     for(unsigned i=0;i<ram.size();++i) h.word(0x300+2*i,uint16_t(ram[i]));
-    play(1,0x800300);
-    require(period(1)==1200 && wait(1)==8,"SRAM sequence did not start");
+    sequence(0x800300,{1500,8,1600,8,tone_repeat});
+    h.command(17,0x800300,1);
+    play(0,0x800300);
+    require(period(1)==1200 && wait(1)==8 && status(1)==0x81,"SRAM sequence did not start");
+    require(period(0)==1500 && wait(0)==8 && status(0)==1,"upper flash sequence did not start");
     h.elapsed(2);
     require(period(1)==1400 && wait(1)==8,"SRAM sequence did not advance");
+    require(period(0)==1600 && wait(0)==8,"upper flash sequence did not advance");
     h.elapsed(2);
     require(period(1)==1200 && wait(1)==8,"SRAM sequence did not repeat");
+    require(period(0)==1500 && wait(0)==8,"upper flash sequence did not repeat");
+    ++h.cases;
+
+    // A record spans the 23-bit boundary. The last duration has only its high byte set.
+    sequence(0x7ffffd,{600,8,700,256,tone_repeat});
+    play(2,0x7ffffd);
+    require(period(2)==600 && wait(2)==8,"flash record that spans the boundary did not load");
+    h.elapsed(2);
+    require(period(2)==700 && wait(2)==256,"flash cursor changed source space at the boundary");
+    h.elapsed(64);
+    require(period(2)==600 && wait(2)==8 && status(2)==1,"flash sequence did not rewind across the boundary");
+    ++h.cases;
+
+    sequence(0x801000,{tone_repeat});
+    play(2,0x801000);
+    require(status(2)==0 && period(2)==0,"empty flash repeat did not stop the voice");
+    h.word(0x300,tone_repeat);
+    h.command(17,0x800300,1);
+    require(status(1)==0 && period(1)==0,"empty SRAM repeat did not stop the voice");
     ++h.cases;
 
     // Volume zero mutes without stopping; the volume mode overrides each note's request.

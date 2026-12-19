@@ -30,7 +30,7 @@ if HAS_AUDIO:
         structure,
         valid_candidate,
     )
-    from avm_audio_render import decode, render
+    from avm_audio_render import decode, pulse_values, render
 
 
 def noise_next(state):
@@ -57,7 +57,7 @@ def scalar_pulse(before, inc, duty):
     phase = total & 65535
     high = phase >> 8
     if total > 65535:
-        fraction = covered((min(high, duty) << 8) | (phase & 255))
+        fraction = covered(min(phase, duty << 8))
     elif high < duty:
         fraction = 255
     else:
@@ -221,6 +221,15 @@ class RenderTests(unittest.TestCase):
             # master 128 is four times unity: amplitude 31 is 31*127/128 rounded, times four.
             expected = [128 + 4*((scalar_pulse(n*inc % 65536, inc, 64)*31 + 64) // 128) for n in range(100)]
             np.testing.assert_array_equal(result.pcm[first:first+100], expected)
+
+    def test_pulse_clamps_the_complete_phase_on_wrap(self):
+        # One increment wraps to each of these phases. Once the entire high
+        # interval fits in the sample, its size no longer depends on phase.
+        position = 65536 + np.arange(1097, dtype=np.int64)
+        np.testing.assert_array_equal(pulse_values(position, 1097, 0), -127)
+        narrow = pulse_values(position, 1097, 1)
+        np.testing.assert_array_equal(narrow[256:], -69)
+        self.assertEqual(narrow[64], -113)
 
     def test_pulse_tracks_the_exact_average_of_the_ideal_waveform(self):
         # Where one edge falls in a sample, the value stays within 254/R + 2 of 254 steps of the

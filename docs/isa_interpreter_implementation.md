@@ -1114,7 +1114,7 @@ Fast dense memory instructions require pointers in upper registers. Two three-by
 
 | Secondary | Encoding | Operation | Total bytes | Measured cycles |
 |---:|---|---|---:|---:|
-| `6C` | `dddWaaaP` | Load | 3 | 70-77 |
+| `6C` | `dddWaaaP` | Load | 3 | 75–82 (RAM), 296–320 (flash) |
 | `6D` | `dddWaaaP` | Store | 3 | 68-74 |
 
 ```text
@@ -1140,7 +1140,7 @@ F0 6D ddd0aaa1    ST8 [rA+],rS
 F0 6D ddd1aaa1    ST16 [rA+],rS
 ```
 
-Postincrement loads reserve `rD == rA`, because one architectural register cannot simultaneously receive the loaded value and the updated pointer. Ordinary loads and all stores permit data/pointer overlap.
+Postincrement loads with `rD == rA` enter the invalid-secondary trap before reading memory. Ordinary loads and all stores permit data/pointer overlap.
 
 #### 9.5.1. Independent exact-cadence landing
 
@@ -1190,6 +1190,11 @@ The load path advances native `Z` while reading memory. The `P` bit decides whet
 
 ```asm
 f0_coldmem_load:
+    ; Check for a prohibited alias only on postincrement loads.
+    cp    XL, ZL
+    sbrc  spec, 0
+    breq  f0_cold32_invalid
+
     ; Preserve the architectural pointer's register-file address.
     mov   r0, ZL
 
@@ -1197,6 +1202,8 @@ f0_coldmem_load:
     ld    r24, Z+
     ld    r25, Z
     movw  Z, r24
+    cpi   ZH, 0x0b
+    brsh  f0_coldmem_flash
 
     ; Load one byte, zero-extend, and conditionally load the high byte.
     ld    r24, Z+
@@ -1262,10 +1269,11 @@ Loading the effective address directly into `X` removes the old address-copy seq
 | Cadence-slot classification, specifier consume, and restart | 8 | 16 |
 | Two register-file pointer decoders | 9 | 18 |
 | Load/store branch | 1 | 2 |
-| Unified load path | 13 | 26 |
+| Unified load path including alias and flash checks | 18 | 36 |
 | Shared postincrement load writeback | 3 | 6 |
+| Flash-window load and optional pointer writeback | 34 | 68 |
 | Direct-X unified store path | 12 | 24 |
-| **Cold general-pointer subsystem** | **46** | **92** |
+| **Cold general-pointer subsystem** | **85** | **170** |
 
 The two one-word `F0` veneers occupy four bytes in the fixed executable table but replace trap entries.
 
@@ -1278,16 +1286,16 @@ F0 primary -> secondary    17
 secondary -> specifier     17
 ```
 
-The measured final intervals and complete latencies are:
+The measured final intervals and complete latencies for RAM accesses are
 
 | Operation | Final execution interval | Complete cycles |
 |---|---:|---:|
-| `LD8U rD,[rA]` | 36 | **70** |
-| `LD16 rD,[rA]` | 37 | **71** |
+| `LD8U rD,[rA]` | 41 | **75** |
+| `LD16 rD,[rA]` | 42 | **76** |
 | `ST8 [rA],rS` | 34 | **68** |
 | `ST16 [rA],rS` | 35 | **69** |
-| `LD8U rD,[rA+]` | 42 | **76** |
-| `LD16 rD,[rA+]` | 43 | **77** |
+| `LD8U rD,[rA+]` | 47 | **81** |
+| `LD16 rD,[rA+]` | 48 | **82** |
 | `ST8 [rA+],rS` | 39 | **73** |
 | `ST16 [rA+],rS` | 40 | **74** |
 
@@ -3923,6 +3931,9 @@ A thorough implementation should:
 
 ### Native inline Horner evaluation (`FF 15`)
 
+`ff_poly` reads the coefficient count into scratch register `r24` on cycle
+17 after the count fetch starts. A zero count enters the invalid-secondary
+trap with the guest registers and native stack intact. For a valid count,
 `ff_poly` saves the count register, the two registers retaining the high half
 of `x`, and `q3` on the native stack. The low half of `x` stays in its original
 `r16:r17`, which the floating helpers do not touch. The accumulator remains in the floating helper A registers
@@ -3951,6 +3962,9 @@ The three fatal paths, `stack_overflow_func`,
 each load a reason into native `r25` and jump to `trap_dispatch_func`. The reasons
 are 1 (stack overflow), 2 (invalid primary), and 3 (invalid secondary). Native
 `r25` is interpreter scratch and not guest state.
+
+Reserved `FA F0–FF` shifts, unsupported SYS service identifiers and
+aliased `F0 6C` postincrement loads all take the invalid-secondary path.
 
 `trap_dispatch_func` checks, in order:
 

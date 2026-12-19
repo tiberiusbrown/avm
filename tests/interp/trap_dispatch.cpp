@@ -5,6 +5,7 @@
 #include <array>
 #include <cstdint>
 #include <fstream>
+#include <initializer_list>
 #include <iostream>
 #include <iterator>
 #include <memory>
@@ -81,6 +82,7 @@ uint32_t guest_pc(absim::atmega32u4_t const& cpu)
 // Guest registers r0-r7 live at data[8..23]; SP at data[28..29].
 constexpr unsigned kRegs = 8;
 constexpr unsigned kVmSp = 28;
+constexpr unsigned kDataPage = 0x0a00;
 constexpr unsigned kStartupFlags = 0x0a04;
 constexpr unsigned kTrapActive = 1u << 1;
 constexpr unsigned kStackBase = 0x0900;
@@ -101,6 +103,11 @@ uint8_t stack_pattern(unsigned i)
 uint8_t static_pattern(unsigned address)
 {
     return uint8_t(0x3c + address * 11);
+}
+
+uint16_t register_pattern(unsigned i, uint16_t salt)
+{
+    return uint16_t(0x1234 + i * 0x1123 + salt);
 }
 
 struct fatal_t {
@@ -164,11 +171,16 @@ struct machine_t {
         }
     }
 
-    // Stop at a guest instruction boundary and freeze the periodic timer.
-    absim::arduboy_t::tt_state_t at(uint32_t guest)
+    void reach(uint32_t guest)
     {
         until([&] { return boundary() && guest_pc(cpu()) == guest; }, 20000000,
               "guest instruction boundary");
+    }
+
+    // Stop at a guest instruction boundary and freeze the periodic timer.
+    absim::arduboy_t::tt_state_t at(uint32_t guest)
+    {
+        reach(guest);
         cpu().st(absim::reg::addr::TIMSK0, 0);
         cpu().st(absim::reg::addr::TCCR0B, 0);
         absim::arduboy_t::tt_state_t state;
@@ -191,7 +203,7 @@ fatal_t fault_at(machine_t& m, uint32_t site, uint16_t sp, uint16_t salt = 0)
     auto& cpu = m.cpu();
     require(m.boundary() && guest_pc(cpu) == site, "fault site not at boundary");
     for(unsigned i = 0; i < kRegs; ++i)
-        write_word(cpu, 8 + i * 2, uint16_t(0x1234 + i * 0x1123 + salt));
+        write_word(cpu, 8 + i * 2, register_pattern(i, salt));
     write_word(cpu, kVmSp, sp);
     cpu.data[absim::reg::addr::GPIOR0] = kGuestFlags;
     for(unsigned i = 0; i < kStackSize; ++i)
@@ -199,7 +211,10 @@ fatal_t fault_at(machine_t& m, uint32_t site, uint16_t sp, uint16_t salt = 0)
     for(unsigned address = 0x100; address < 0x500; ++address)
         cpu.data[address] = static_pattern(address);
 
-    m.until([&] { return cpu.pc == m.dispatch; }, 200000, "native trap dispatch");
+    m.tick();
+    m.until([&] { return cpu.pc == m.dispatch || m.boundary(); }, 200000,
+            "native trap dispatch");
+    require(cpu.pc == m.dispatch, "faulting instruction reached the next guest boundary");
 
     fatal_t fatal{};
     fatal.pc = guest_pc(cpu);
@@ -356,6 +371,25 @@ std::vector<uint8_t> report_frame(machine_t& m)
     return frame;
 }
 
+fatal_t check_invalid_secondary(machine_t& m, uint32_t site, uint16_t salt = 0)
+{
+    constexpr uint16_t guest_sp = 0x0950;
+    auto& cpu = m.cpu();
+    auto native_sp = cpu.sp();
+    auto fatal = fault_at(m, site, guest_sp, salt);
+    require(fatal.reason == 3, "invalid-secondary reason is not 3");
+    require(fatal.sp == guest_sp && cpu.sp() == native_sp, "invalid secondary changed a stack pointer");
+    require(fatal.flags == kGuestFlags, "invalid secondary changed guest flags");
+    for(unsigned i = 0; i < kRegs; ++i)
+        require(fatal.regs[i] == register_pattern(i, salt), "invalid secondary changed guest register");
+    for(unsigned i = 0; i < kStackSize; ++i)
+        require(fatal.stack[i] == stack_pattern(i), "invalid secondary changed guest stack");
+    m.reach(m.entry);
+    require(cpu.sp() == native_sp, "trap handoff leaked native stack");
+    check_context(m, fatal);
+    return fatal;
+}
+
 std::vector<uint8_t> test_invalid_secondary(char const* hex, char const* lst,
                                             char const* image_path, char const* listing,
                                             uint16_t salt)
@@ -365,16 +399,47 @@ std::vector<uint8_t> test_invalid_secondary(char const* hex, char const* lst,
     m.report = symbol(listing, "__avm_trap_report", false);
     uint32_t site = symbol(listing, "invalid_secondary_site", false);
     m.at(site);
-    auto fatal = fault_at(m, site, 0x0950, salt);
-    require(fatal.reason == 3, "invalid-secondary reason is not 3");
-    m.until([&] { return m.boundary() && guest_pc(m.cpu()) == m.entry; }, 500000,
-            "trap entry");
-    check_context(m, fatal);
+    auto fatal = check_invalid_secondary(m, site, salt);
     check_trampoline(m, fatal);
     auto frame = report_frame(m);
     std::cout << "Invalid-secondary trap (register salt 0x" << std::hex << salt << std::dec
               << "): context, stack copy, SP reset, and BR5N report verified.\n";
     return frame;
+}
+
+void test_invalid_encodings(char const* hex, char const* lst, char const* image_path,
+                            char const* listing)
+{
+    machine_t m(hex, lst, image_path);
+    m.entry = symbol(listing, "__avm_trap_entry", false);
+    uint32_t site = symbol(listing, "invalid_secondary_site", false);
+    auto start = m.at(symbol(listing, "_start", false));
+    auto check = [&](std::initializer_list<uint8_t> bytes) {
+        m.restore(start);
+        // Patch the fault site before the guest instruction stream reaches it.
+        uint32_t base = uint32_t(word(m.cpu(), kDataPage)) << 8;
+        m.emulator->peripherals.fx.write_bytes(base + site, bytes.begin(), bytes.size());
+        try {
+            m.reach(site);
+            check_invalid_secondary(m, site);
+        } catch(std::runtime_error const& error) {
+            std::ostringstream message;
+            message << "invalid encoding" << std::hex;
+            for(auto byte : bytes)
+                message << ' ' << unsigned(byte);
+            message << " failed: " << error.what();
+            throw std::runtime_error(message.str());
+        }
+    };
+    for(unsigned secondary = 0xf0; secondary <= 0xff; ++secondary)
+        check({0xfa, uint8_t(secondary)});
+    for(uint8_t syscall : {0x40, 0x80, 0xff})
+        check({0xd7, syscall});
+    for(unsigned reg = 0; reg < kRegs; ++reg)
+        for(unsigned width : {0, 1})
+            check({0xf0, 0x6c, uint8_t((reg << 5) | (width << 4) | (reg << 1) | 1)});
+    check({0xff, 0x15, 0x00});
+    std::cout << "Invalid FA, SYS, postincrement loads, and FPOLY preserved the original trap state.\n";
 }
 
 std::vector<uint8_t> test_stack_overflow(char const* hex, char const* lst,
@@ -466,6 +531,7 @@ int main(int argc, char** argv)
         auto invalid = test_invalid_secondary(argv[1], argv[2], argv[3], argv[4], 0);
         auto salted = test_invalid_secondary(argv[1], argv[2], argv[3], argv[4], 0x0101);
         check_distinct(invalid, salted, "changed register values");
+        test_invalid_encodings(argv[1], argv[2], argv[3], argv[4]);
         auto overflow = test_stack_overflow(argv[1], argv[2], argv[3], argv[4]);
         check_distinct(invalid, overflow, "changed trap reason and PC");
         test_reentrant(argv[1], argv[2], argv[3], argv[4]);

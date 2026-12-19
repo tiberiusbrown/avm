@@ -2135,7 +2135,7 @@ have no generic LLVM representation.
 | `0x3D` | `debug_printfv` | `r6 = RAM format`, `r2 = va_list cursor` | signed count or `-1` in `r4` | AS0 format/argument reads, including window format and `%s` pointers, indirect AS0/AS1 reads, `%n` AS0 writes; observable debug output |
 | `0x3E` | `draw_tilemap` | `r4 = x`, `r5 = y`, `r6 = map`, `r7 = rows << 8 \| cols`, `r2 = stride`, `r0 = flags` | None | Data-space (RAM or window) map, selected-sprite and program-space reads; framebuffer reads and writes |
 | `0x3F` | `eeprom_program` | Prepared native EEPROM controller registers | None | Starts an internal EEPROM write |
-| `0x40-0xFF` | Reserved | — | — | — |
+| `0x40-0xFF` | Reserved | — | — | Invalid-secondary trap |
 
 Every defined service preserves:
 
@@ -3556,7 +3556,9 @@ For `%s` and `%S`, the effective string length is the number of bytes before
 the first zero, capped by precision when specified. The service determines that
 length before right-aligned output so leading padding is correct. Precision
 zero emits an empty string without dereferencing the string pointer. Program-
-string pointer advancement for `%S` is modulo `2^24`.
+string pointer advancement for `%S` is modulo `2^24`. The formatter tracks
+the full 24-bit string length independently of the 16-bit output counter.
+An unbounded `%S` continues to its terminator even after the count overflows.
 
 Formatting is byte-oriented and locale-independent. The supported language has
 no positional-argument or locale-specific conversion. `%lc` and `%ls` use
@@ -3959,14 +3961,18 @@ or concurrent execution of a text or formatted-output service is unsupported.
 | 13 | Set synthesis rate | `low8(r4) = 0` (7812.5 Hz) or `1` (15625 Hz); other values ignored |
 | 14 | Set music looping | `low8(r4) = 0` disables, nonzero enables; default disabled; persists across playback controls |
 | 16 | Queue music with a fade | `q2[23:0] = program pointer`; a new fade saves the current music attenuation and reduces it by one per 4 ms, then restores it and uses normal music PLAY; an active fade replaces only the queued pointer |
-| 17 | Play tone sequence | `q2[23:0] = sequence pointer`, bit 23 selecting data space; `low8(r6) = voice 0..2`; enters tone mode |
+| 17 | Play tone sequence with tagged pointer | Bit 23 of `q2` selects SRAM (low 16 bits) when set or flash (low 23 bits) when clear. `low8(r6) = voice 0..2` |
 | 18 | Stop tone voices | `low8(r4) = voice mask`; no effect outside tone mode |
 | 19 | Set tone volume mode | `low8(r4) = 0` per note, 1 always normal, 2 always high |
+| 20 | Play tone sequence in flash | `q2[23:0] = program pointer`, `low8(r6) = voice 0..2` |
 
-Commands 17..19 form tone mode, which drives Timer3 and Timer4 from note
-sequences without the synthesis interrupt ([audio.md](audio.md#tone-mode)).
-Entering it stops both streams. Commands 0, 1 and 10 leave it, as does command
-7; command 6 has no effect in it. A zero shared gain mutes tone output.
+Commands 17 and 20 enter [tone mode](audio.md#tone-mode), which drives
+Timer3 and Timer4 from note sequences without the synthesis interrupt.
+Entering tone mode stops both streams. Command 17 retains the original
+tagged encoding for existing images. Command 20 takes a full 24-bit flash
+address, including when a sequence crosses `0x7FFFFF`.
+Commands 0, 1, 7 and 10 leave tone mode. Command 6 has no effect in tone mode.
+A zero shared gain mutes tone output.
 
 All inputs and architectural flags are preserved except the status result.
 Reserved commands (including the unassigned 15) have no command effect, but may service pending elapsed time.

@@ -7,9 +7,10 @@ SYMBOL TABLE:
 00000000 l    d  .text.avm_tones_play_ram	00000000 .text.avm_tones_play_ram
 00000000 l    d  .text.avm_tones_playing	00000000 .text.avm_tones_playing
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.avm_tones_play	00000011 avm_tones_play
-00000000         *UND*	00000000 __avm_tones_play
+00000000 g     F .text.avm_tones_play	0000000e avm_tones_play
+00000000         *UND*	00000000 __avm_tones_play_flash
 00000000 g     F .text.avm_tones_play_ram	0000000a avm_tones_play_ram
+00000000         *UND*	00000000 __avm_tones_play
 00000000 g     F .text.avm_tones_playing	0000002d avm_tones_playing
 
 Disassembly of section .text.avm_tones_play:
@@ -17,15 +18,14 @@ Disassembly of section .text.avm_tones_play:
 <avm_tones_play>:
  b0                    push16	r0
  f1 04                 mov	r0, r4
- c4 ff ff              ldi16	r4, 0xffff
- c1 ff                 ldi8	r5, 0xff
- 82                    and	r4, r6
- 87                    and	r5, r7
+ f1 77                 zext8	r7
+ 02                    mov	r4, r6
+ 07                    mov	r5, r7
  f1 28                 mov	r6, r0
  b8                    pop16	r0
  e2 00 00 00           jmpf	avm_tones_play
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	__avm_tones_play
+		R_AVM_FAR24	__avm_tones_play_flash
 
 Disassembly of section .text.avm_tones_play_ram:
 

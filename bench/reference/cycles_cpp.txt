@@ -1,7 +1,7 @@
      1204584   aggregate_byte_dispatch.cpp
      1539533   aggregate_byte_packing.cpp
-     2187800   aggregate_byte_packing_hoisted.cpp
-     1042749   lambda_capture.cpp
+     2193944   aggregate_byte_packing_hoisted.cpp
+     1045053   lambda_capture.cpp
       546028   member_pointers.cpp
      8306252   ranges_sort.cpp
       621693   scoped_lifetime.cpp

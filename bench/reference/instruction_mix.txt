@@ -17,112 +17,112 @@ Rounded percentages may differ from 100% by the last printed decimal.
 
 Instruction families (descending balanced cycle share)
 Family                          Balanced %   Pooled %    Total cycles    Executions   Cycles/op
-LOAD                                16.438     15.886         5030403         82515      60.963
-MOV                                 15.109     10.955         3469120        109126      31.790
-BRANCH                              11.208     17.574         5565124         69764      79.771
-ADD                                  8.622      9.207         2915434        103123      28.271
-FPOLY                                6.848      0.886          280536           192    1461.125
-CMP                                  6.054      8.849         2802192         77140      36.326
-STORE                                5.259      5.110         1618075         37846      42.754
-SYS                                  3.755      7.143         2261797          3168     713.951
-CALL/RET                             3.428      2.666          844248          6944     121.579
-SHIFT                                3.067      4.914         1555980         28112      55.349
+LOAD                                16.462     15.959         5058051         82515      61.299
+MOV                                 15.105     10.946         3469120        109126      31.790
+BRANCH                              11.201     17.559         5565124         69764      79.771
+ADD                                  8.618      9.199         2915434        103123      28.271
+FPOLY                                6.848      0.885          280536           192    1461.125
+CMP                                  6.051      8.842         2802192         77140      36.326
+STORE                                5.258      5.105         1618075         37846      42.754
+SYS                                  3.755      7.136         2261797          3168     713.951
+CALL/RET                             3.428      2.664          844248          6944     121.579
+SHIFT                                3.065      4.909         1555980         28112      55.349
 FADD                                 2.290      0.949          300648          1812     165.921
-STACK                                2.166      0.902          285664         10832      26.372
-XOR                                  2.070      2.041          646170         30138      21.440
+STACK                                2.166      0.901          285664         10832      26.372
+XOR                                  2.070      2.039          646170         30138      21.440
 FMUL                                 2.006      0.459          145486           780     186.521
-AND                                  1.949      1.826          578216         16040      36.048
-SUB                                  1.656      3.361         1064154         30006      35.465
-SELECT                               1.650      1.882          595865         15619      38.150
-FCONVERT                             1.315      0.544          172242          1501     114.751
-EXTEND                               1.216      1.969          623631         17701      35.231
-FCMP                                 0.859      0.426          134800          1760      76.591
-MUL                                  0.655      1.350          427456         11296      37.841
-OR                                   0.603      0.528          167178          6237      26.804
+AND                                  1.948      1.824          578216         16040      36.048
+SUB                                  1.655      3.358         1064154         30006      35.465
+SELECT                               1.649      1.880          595865         15619      38.150
+FCONVERT                             1.315      0.543          172242          1501     114.751
+EXTEND                               1.215      1.968          623631         17701      35.231
+FCMP                                 0.859      0.425          134800          1760      76.591
+MUL                                  0.654      1.349          427456         11296      37.841
+OR                                   0.603      0.527          167178          6237      26.804
 FDIV                                 0.602      0.426          135055           256     527.559
 FSUB                                 0.572      0.069           21956           120     182.967
 FSQRT                                0.402      0.050           15744            32     492.000
 FABS                                 0.097      0.011            3456            96      36.000
 DIV                                  0.084      0.014            4480            32     140.000
 NOT                                  0.020      0.003             864            24      36.000
-TOTAL: balanced 100.000%; pooled 100.000%; 31665974 cycles; 662212 executions; 47.818 cycles/op
+TOTAL: balanced 100.000%; pooled 100.000%; 31693622 cycles; 662212 executions; 47.860 cycles/op
 
 Instruction encodings (descending balanced cycle share)
 Encoding                      Family       Bytes  Balanced %   Pooled %    Total cycles    Executions   Cycles/op
-FPOLY/FF                      FPOLY          var       6.848      0.886          280536           192    1461.125
-BRNE8                         BRANCH           2       5.506      8.163         2584780         25240     102.408
-LDI16                         MOV              3       4.213      1.732          548607         10757      51.000
-LDSP16_COMPACT/F4             LOAD             2       2.996      2.669          845136         23476      36.000
-SYS.draw_overwrite            SYS              2       2.978      6.919         2190885          2528     866.648
-MOV16.general/F1              MOV              2       2.828      2.104          666295         19037      35.000
+FPOLY/FF                      FPOLY          var       6.848      0.885          280536           192    1461.125
+BRNE8                         BRANCH           2       5.502      8.156         2584780         25240     102.408
+LDI16                         MOV              3       4.212      1.731          548607         10757      51.000
+LDSP16_COMPACT/F4             LOAD             2       2.995      2.667          845136         23476      36.000
+SYS.draw_overwrite            SYS              2       2.978      6.913         2190885          2528     866.648
+MOV16.general/F1              MOV              2       2.827      2.102          666295         19037      35.000
 LDP32/F0                      LOAD             3       2.731      0.301           95328           288     331.000
-STSP16_COMPACT/F4             STORE            2       2.520      2.382          754128         20948      36.000
-ADD16.upper                   ADD              1       2.406      2.701          855304         50312      17.000
-LDI8                          MOV              2       2.340      3.148          996778         29317      34.000
+STSP16_COMPACT/F4             STORE            2       2.519      2.379          754128         20948      36.000
+ADD16.upper                   ADD              1       2.405      2.699          855304         50312      17.000
+LDI8                          MOV              2       2.339      3.145          996778         29317      34.000
 FADD/FF                       FADD             2       2.290      0.949          300648          1812     165.921
 FMUL/FF                       FMUL             2       2.006      0.459          145486           780     186.521
-MOV32.general/F2              MOV              2       1.981      0.758          240012          6667      36.000
-MOV16.upper                   MOV              1       1.806      1.951          617763         36339      17.000
-ADD16.general/F2              ADD              2       1.705      2.113          669024         18584      36.000
+MOV32.general/F2              MOV              2       1.981      0.757          240012          6667      36.000
+MOV16.upper                   MOV              1       1.806      1.949          617763         36339      17.000
+ADD16.general/F2              ADD              2       1.705      2.111          669024         18584      36.000
 LDM8U_PAGED/F0                LOAD             3       1.553      0.349          110592          2048      54.000
-RET                           CALL/RET         1       1.549      1.206          381920          3472     110.000
-ADD32/F7                      ADD              2       1.532      1.304          412984         10868      38.000
-LDSP16/F0                     LOAD             3       1.458      1.689          534924          9906      54.000
+RET                           CALL/RET         1       1.549      1.205          381920          3472     110.000
+ADD32/F7                      ADD              2       1.532      1.303          412984         10868      38.000
+LDSP16/F0                     LOAD             3       1.458      1.688          534924          9906      54.000
 COLDLDI16/F0                  MOV              4       1.456      0.351          111186          1566      71.000
-DPLD8U                        LOAD             3       1.419      1.171          370944          6624      56.000
-BREQ8                         BRANCH           2       1.370      3.797         1202452         24676      48.730
+DPLD8U                        LOAD             3       1.418      1.170          370944          6624      56.000
+BREQ8                         BRANCH           2       1.369      3.794         1202452         24676      48.730
 CALL16                        CALL/RET         3       1.367      1.020          323136          2376     136.000
 CMP32/F0                      CMP              3       1.359      0.417          132184          1612      82.000
-CMPIS8                        CMP              2       1.345      2.441          772940         22084      35.000
-AND16.general/F9              AND              2       1.332      1.477          467852          9548      49.000
-XOR16.upper                   XOR              1       1.293      1.407          445434         26202      17.000
-LD32/F0                       LOAD             3       1.117      0.721          228416          2752      83.000
-LSR16I/FA                     SHIFT            2       1.110      2.308          730856         12504      58.450
-DEC16/F4                      SUB              2       1.073      2.904          919440         25540      36.000
-LDP8U/F0                      LOAD             3       1.024      1.817          575488          2048     281.000
-ADDI16.s8.upper               ADD              2       0.982      1.062          336350          9610      35.000
-BRULT8                        BRANCH           2       0.982      0.121           38184           456      83.737
-LDP24/F0                      LOAD             3       0.940      0.513          162304           512     317.000
-STSP16/F0                     STORE            3       0.937      1.079          341712          6328      54.000
-TST16/F6                      CMP              2       0.933      1.919          607544         15988      38.000
-INC16/F4                      ADD              2       0.901      0.670          212004          5889      36.000
-ZEXT8/F1                      EXTEND           2       0.869      1.730          547855         15653      35.000
-FCMP/FF                       FCMP             2       0.859      0.426          134800          1760      76.591
-CMP16.general/F5              CMP              2       0.808      1.452          459800         12100      38.000
-ASR16I/FA                     SHIFT            2       0.808      1.128          357312          6156      58.043
-ADDI16.s8.lower/F0            ADD              3       0.801      1.189          376488          6972      54.000
-XOR16.general/F9              XOR              2       0.777      0.634          200736          3936      51.000
+CMPIS8                        CMP              2       1.344      2.439          772940         22084      35.000
+AND16.general/F9              AND              2       1.331      1.476          467852          9548      49.000
+XOR16.upper                   XOR              1       1.293      1.405          445434         26202      17.000
+LD32/F0                       LOAD             3       1.116      0.721          228416          2752      83.000
+LSR16I/FA                     SHIFT            2       1.110      2.306          730856         12504      58.450
+DEC16/F4                      SUB              2       1.072      2.901          919440         25540      36.000
+LDP8U/F0                      LOAD             3       1.024      1.816          575488          2048     281.000
+BRULT8                        BRANCH           2       0.982      0.120           38184           456      83.737
+ADDI16.s8.upper               ADD              2       0.982      1.061          336350          9610      35.000
+LDP24/F0                      LOAD             3       0.940      0.512          162304           512     317.000
+STSP16/F0                     STORE            3       0.936      1.078          341712          6328      54.000
+TST16/F6                      CMP              2       0.932      1.917          607544         15988      38.000
+INC16/F4                      ADD              2       0.900      0.669          212004          5889      36.000
+ZEXT8/F1                      EXTEND           2       0.869      1.729          547855         15653      35.000
+FCMP/FF                       FCMP             2       0.859      0.425          134800          1760      76.591
+CMP16.general/F5              CMP              2       0.808      1.451          459800         12100      38.000
+ASR16I/FA                     SHIFT            2       0.807      1.127          357312          6156      58.043
+ADDI16.s8.lower/F0            ADD              3       0.800      1.188          376488          6972      54.000
+XOR16.general/F9              XOR              2       0.777      0.633          200736          3936      51.000
 ADJSP                         STACK            2       0.749      0.571          180880          5168      35.000
 PUSH16                        STACK            1       0.728      0.170           53808          2832      19.000
-BRUGE8                        BRANCH           2       0.718      1.431          453008          4148     109.211
+BRUGE8                        BRANCH           2       0.718      1.429          453008          4148     109.211
 POP16                         STACK            1       0.690      0.161           50976          2832      18.000
-COLDCMPIS8/F0                 CMP              3       0.684      0.299           94820          1724      55.000
-TST8/F4                       CMP              2       0.677      1.955          619056         17196      36.000
-DPLD16                        LOAD             3       0.655      1.659          525312          9216      57.000
-AND16.upper                   AND              1       0.617      0.349          110364          6492      17.000
+COLDCMPIS8/F0                 CMP              3       0.683      0.299           94820          1724      55.000
+TST8/F4                       CMP              2       0.677      1.953          619056         17196      36.000
+DPLD16                        LOAD             3       0.655      1.657          525312          9216      57.000
+AND16.upper                   AND              1       0.616      0.348          110364          6492      17.000
 FDIV/FF                       FDIV             2       0.602      0.426          135055           256     527.559
 ST32/F0                       STORE            3       0.582      0.070           22320           279      80.000
-BRSGE8                        BRANCH           2       0.578      2.633          833636         10256      81.283
+BRSGE8                        BRANCH           2       0.576      2.630          833636         10256      81.283
 FSUB/FF                       FSUB             2       0.572      0.069           21956           120     182.967
-F7LD8U_POST/F7                LOAD             2       0.565      1.061          336000          6720      50.000
+F7LD8U_POST/F7                LOAD             2       0.565      1.060          336000          6720      50.000
 JMP8                          BRANCH           2       0.539      0.526          166616          1412     118.000
 SUB16.general/F2              SUB              2       0.520      0.351          111204          3089      36.000
-CMOV_EQ/FB                    SELECT           2       0.520      0.547          173178          4776      36.260
-CALL8                         CALL/RET         2       0.512      0.440          139192          1096     127.000
-COLDLDI8/F0                   MOV              3       0.485      0.911          288479          5443      53.000
-LSL16I/FA                     SHIFT            2       0.482      0.988          312848          6744      46.389
+CMOV_EQ/FB                    SELECT           2       0.519      0.546          173178          4776      36.260
+CALL8                         CALL/RET         2       0.512      0.439          139192          1096     127.000
+COLDLDI8/F0                   MOV              3       0.484      0.910          288479          5443      53.000
+LSL16I/FA                     SHIFT            2       0.482      0.987          312848          6744      46.389
 DPST8                         STORE            3       0.477      0.262           82944          1536      54.000
-SHL16V/FA                     SHIFT            2       0.435      0.460          145516          2516      57.836
+SHL16V/FA                     SHIFT            2       0.435      0.459          145516          2516      57.836
 FSQRT/FF                      FSQRT            2       0.402      0.050           15744            32     492.000
-OR16.general/F9               OR               2       0.399      0.293           92650          1853      50.000
-F5LD8U/F5                     LOAD             2       0.399      0.769          243552          5664      43.000
-GPLD8U_POST/F0                LOAD             3       0.386      2.018          638976          8192      78.000
-GPLD16_POST/F0                LOAD             3       0.371      0.255           80896          1024      79.000
+GPLD8U_POST/F0                LOAD             3       0.400      2.094          663552          8192      81.000
+OR16.general/F9               OR               2       0.399      0.292           92650          1853      50.000
+F5LD8U/F5                     LOAD             2       0.399      0.768          243552          5664      43.000
+GPLD16_POST/F0                LOAD             3       0.384      0.265           83968          1024      82.000
 JMP16                         BRANCH           3       0.349      0.181           57240           424     135.000
 SEXT8/F6                      EXTEND           2       0.347      0.239           75776          2048      37.000
 JMPP                          BRANCH           1       0.326      0.178           56320           512     110.000
 FTOU32/FF                     FCONVERT         2       0.321      0.149           47088           384     122.625
-LDP32_POST/F0                 LOAD             3       0.317      0.563          178176           512     348.000
+LDP32_POST/F0                 LOAD             3       0.317      0.562          178176           512     348.000
 SYS.memcpy                    SYS              2       0.304      0.068           21632           320      67.600
 FTOS16/FF                     FCONVERT         2       0.300      0.093           29532           233     126.747
 LEASP/F0                      ADD              3       0.294      0.168           53280           888      60.000
@@ -136,26 +136,26 @@ BRUGE16                       BRANCH           3       0.224      0.124         
 BRNE16                        BRANCH           3       0.224      0.108           34224           508      67.370
 SYS.memmove                   SYS              2       0.218      0.049           15552           128     121.500
 OR16.upper                    OR               1       0.204      0.235           74528          4384      17.000
-MULU8W/F3                     MUL              2       0.195      0.479          151552          4096      37.000
+MULU8W/F3                     MUL              2       0.195      0.478          151552          4096      37.000
 DPST16                        STORE            3       0.180      0.711          225280          4096      55.000
 STM16_PAGED/F0                STORE            3       0.177      0.039           12483           219      57.000
 FTOS32/FF                     FCONVERT         2       0.171      0.079           25128           192     130.875
 LD8U                          LOAD             1       0.164      0.118           37360          1868      20.000
 F7LD16_POST/F7                LOAD             2       0.154      0.084           26624           512      52.000
-STSP8_COMPACT/F1              STORE            2       0.148      0.279           88200          2520      35.000
+STSP8_COMPACT/F1              STORE            2       0.148      0.278           88200          2520      35.000
 S16TOF/FF                     FCONVERT         2       0.144      0.017            5386            52     103.577
 S32TOF/FF                     FCONVERT         2       0.143      0.066           20964           192     109.188
-STSP8/F0                      STORE            3       0.136      0.255           80640          1344      60.000
+STSP8/F0                      STORE            3       0.136      0.254           80640          1344      60.000
 BRSLT8                        BRANCH           2       0.124      0.110           34888           364      95.846
 CSET_NE/F8                    SELECT           2       0.122      0.054           17056           416      41.000
-MULSU8W/F3                    MUL              2       0.121      0.479          151552          4096      37.000
-F5LD16/F5                     LOAD             2       0.120      0.071           22528           512      44.000
+MULSU8W/F3                    MUL              2       0.121      0.478          151552          4096      37.000
+F5LD16/F5                     LOAD             2       0.119      0.071           22528           512      44.000
 LSR16V/FA                     SHIFT            2       0.115      0.016            5068            84      60.333
-CMOV_ULT/FC                   SELECT           2       0.114      0.300           94908          2604      36.447
+CMOV_ULT/FC                   SELECT           2       0.113      0.299           94908          2604      36.447
 BOOL/F7                       SELECT           2       0.113      0.011            3392            64      53.000
 BREQ16                        BRANCH           3       0.111      0.100           31764           608      52.243
 FABS/FF                       FABS             2       0.097      0.011            3456            96      36.000
-CMOV_SLT/FD                   SELECT           2       0.089      0.237           74896          2080      36.008
+CMOV_SLT/FD                   SELECT           2       0.089      0.236           74896          2080      36.008
 SDIV16                        DIV              2       0.084      0.014            4480            32     140.000
 CMOV_NE/FB                    SELECT           2       0.080      0.011            3450            94      36.702
 LD16                          LOAD             1       0.062      0.034           10752           512      21.000
@@ -172,19 +172,19 @@ LSR16_1/F4                    SHIFT            2       0.026      0.004         
 SUB16.upper                   SUB              1       0.026      0.048           15232           896      17.000
 SYS.set_sprite                SYS              2       0.023      0.054           17216            64     269.000
 NOT16/F4                      NOT              2       0.020      0.003             864            24      36.000
-ASR16V/FA                     SHIFT            2       0.018      0.003             792            12      66.000
+ASR16V/FA                     SHIFT            2       0.018      0.002             792            12      66.000
 LSR32_1/F7                    SHIFT            2       0.014      0.002             608            16      38.000
 LDM16_PAGED/F0                LOAD             3       0.010      0.022            7095           129      55.000
 ASR32_1/F7                    SHIFT            2       0.006      0.001             244             4      61.000
-TOTAL: balanced 100.000%; pooled 100.000%; 31665974 cycles; 662212 executions; 47.818 cycles/op
+TOTAL: balanced 100.000%; pooled 100.000%; 31693622 cycles; 662212 executions; 47.860 cycles/op
 
 Per-benchmark breakdown
 loop_shapes.c: 3266708 cycles; 77603 executions; 42.095 cycles/op
   raw 3266743 - baseline 35 = 3266708; leading 15; trailing 20; normal delta 0
   Families: BRANCH 30.632% MOV 17.278% CMP 15.208% ADD 10.580% SUB 8.816% LOAD 6.817%
-state_machine.c: 6613106 cycles; 150855 executions; 43.837 cycles/op
-  raw 6613141 - baseline 35 = 6613106; leading 15; trailing 20; normal delta 0
-  Families: BRANCH 34.103% CMP 17.162% LOAD 11.683% MOV 9.406% SUB 5.669% EXTEND 4.336%
+state_machine.c: 6637682 cycles; 150855 executions; 44.000 cycles/op
+  raw 6637717 - baseline 35 = 6637682; leading 15; trailing 20; normal delta 0
+  Families: BRANCH 33.976% CMP 17.098% LOAD 12.010% MOV 9.371% SUB 5.648% EXTEND 4.320%
 pointer_walk.c: 695805 cycles; 17011 executions; 40.903 cycles/op
   raw 695840 - baseline 35 = 695805; leading 15; trailing 20; normal delta 0
   Families: ADD 27.677% LOAD 16.566% STORE 13.336% MOV 10.404% EXTEND 10.302% XOR 10.007%
@@ -197,12 +197,12 @@ progmem_walk.c: 2248914 cycles; 41156 executions; 54.644 cycles/op
 stack_frames.c: 2376919 cycles; 52824 executions; 44.997 cycles/op
   raw 2376954 - baseline 35 = 2376919; leading 15; trailing 20; normal delta 0
   Families: BRANCH 32.173% LOAD 14.247% ADD 11.381% CMP 10.743% SUB 10.178% STORE 7.215%
-mixed_width.c: 1036912 cycles; 23171 executions; 44.750 cycles/op
-  raw 1036947 - baseline 35 = 1036912; leading 15; trailing 20; normal delta 0
-  Families: LOAD 26.719% SHIFT 18.072% ADD 16.498% MOV 14.002% STORE 8.062% BRANCH 5.871%
-multiply.c: 754074 cycles; 20044 executions; 37.621 cycles/op
-  raw 754109 - baseline 35 = 754074; leading 15; trailing 20; normal delta 0
-  Families: LOAD 24.957% MOV 21.084% ADD 20.204% MUL 8.759% BRANCH 8.037% AND 5.636%
+mixed_width.c: 1038448 cycles; 23171 executions; 44.817 cycles/op
+  raw 1038483 - baseline 35 = 1038448; leading 15; trailing 20; normal delta 0
+  Families: LOAD 26.828% SHIFT 18.045% ADD 16.474% MOV 13.981% STORE 8.050% BRANCH 5.862%
+multiply.c: 755610 cycles; 20044 executions; 37.698 cycles/op
+  raw 755645 - baseline 35 = 755610; leading 15; trailing 20; normal delta 0
+  Families: LOAD 25.109% MOV 21.041% ADD 20.163% MUL 8.741% BRANCH 8.021% AND 5.624%
 wide_shifts.c: 176879 cycles; 4306 executions; 41.077 cycles/op
   raw 176914 - baseline 35 = 176879; leading 15; trailing 20; normal delta 0
   Families: LOAD 21.466% STORE 16.047% BRANCH 12.316% MOV 11.155% SHIFT 8.471% STACK 7.816%
@@ -495,19 +495,19 @@ Unobserved executable forms:
 
 Quantitative summary
 Highest-cost families by balanced share:
-  LOAD: 16.438% balanced; 15.886% pooled
-  MOV: 15.109% balanced; 10.955% pooled
-  BRANCH: 11.208% balanced; 17.574% pooled
-  ADD: 8.622% balanced; 9.207% pooled
-  FPOLY: 6.848% balanced; 0.886% pooled
+  LOAD: 16.462% balanced; 15.959% pooled
+  MOV: 15.105% balanced; 10.946% pooled
+  BRANCH: 11.201% balanced; 17.559% pooled
+  ADD: 8.618% balanced; 9.199% pooled
+  FPOLY: 6.848% balanced; 0.885% pooled
 Top 10 encodings by balanced share (cumulative):
   FPOLY/FF                          6.848%  cumulative 6.848%
-  BRNE8                             5.506%  cumulative 12.354%
-  LDI16                             4.213%  cumulative 16.567%
-  LDSP16_COMPACT/F4                 2.996%  cumulative 19.562%
-  SYS.draw_overwrite                2.978%  cumulative 22.540%
-  MOV16.general/F1                  2.828%  cumulative 25.369%
-  LDP32/F0                          2.731%  cumulative 28.100%
-  STSP16_COMPACT/F4                 2.520%  cumulative 30.619%
-  ADD16.upper                       2.406%  cumulative 33.025%
-  LDI8                              2.340%  cumulative 35.365%
+  BRNE8                             5.502%  cumulative 12.351%
+  LDI16                             4.212%  cumulative 16.563%
+  LDSP16_COMPACT/F4                 2.995%  cumulative 19.557%
+  SYS.draw_overwrite                2.978%  cumulative 22.535%
+  MOV16.general/F1                  2.827%  cumulative 25.363%
+  LDP32/F0                          2.731%  cumulative 28.093%
+  STSP16_COMPACT/F4                 2.519%  cumulative 30.612%
+  ADD16.upper                       2.405%  cumulative 33.017%
+  LDI8                              2.339%  cumulative 35.356%

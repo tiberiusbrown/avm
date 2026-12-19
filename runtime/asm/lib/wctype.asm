@@ -61,7 +61,7 @@ SYMBOL TABLE:
 00000000 g     F .text.iswxdigit	00000004 iswxdigit
 00000000         *UND*	00000000 isxdigit
 00000000 g     F .text.wctype	000000e2 wctype
-00000000 g     F .text.iswctype	000000b7 iswctype
+00000000 g     F .text.iswctype	000000b3 iswctype
 00000000 g     F .text.towlower	00000004 towlower
 00000000         *UND*	00000000 tolower
 00000000 g     F .text.towupper	00000004 towupper
@@ -344,19 +344,19 @@ Disassembly of section .text.iswctype:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0x8e
+		R_AVM_FAR24	.text.iswctype+0x8a
 <L2>:
  cd 02                 cmpi.s8	r5, 0x2
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xa2
+		R_AVM_FAR24	.text.iswctype+0x9e
 <L3>:
  cd 03                 cmpi.s8	r5, 0x3
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xb6
+		R_AVM_FAR24	.text.iswctype+0xb2
 <L4>:
  02                    mov	r4, r6
  e2 00 00 00           jmpf	iswctype
@@ -366,69 +366,67 @@ Disassembly of section .text.iswctype:
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0x71
+		R_AVM_FAR24	.text.iswctype+0x6f
 <L5>:
  cd 07                 cmpi.s8	r5, 0x7
  d1 04                 brne8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0x93
+		R_AVM_FAR24	.text.iswctype+0x8f
 <L6>:
  cd 08                 cmpi.s8	r5, 0x8
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xa7
+		R_AVM_FAR24	.text.iswctype+0xa3
 <L7>:
  cd 09                 cmpi.s8	r5, 0x9
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xb6
+		R_AVM_FAR24	.text.iswctype+0xb2
 <L8>:
  02                    mov	r4, r6
  e2 00 00 00           jmpf	iswctype
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	ispunct
- cd 04                 cmpi.s8	r5, 0x4
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0x98
+		R_AVM_FAR24	.text.iswctype+0x94
 <L9>:
  cd 05                 cmpi.s8	r5, 0x5
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xac
+		R_AVM_FAR24	.text.iswctype+0xa8
 <L10>:
  cd 06                 cmpi.s8	r5, 0x6
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xb6
+		R_AVM_FAR24	.text.iswctype+0xb2
 <L11>:
  02                    mov	r4, r6
  e2 00 00 00           jmpf	iswctype
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	isgraph
- cd 0a                 cmpi.s8	r5, 0xa
  d1 04                 brne8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0x9d
+		R_AVM_FAR24	.text.iswctype+0x99
 <L12>:
  cd 0b                 cmpi.s8	r5, 0xb
  d1 04                 brne8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xb1
+		R_AVM_FAR24	.text.iswctype+0xad
 <L13>:
  cd 0c                 cmpi.s8	r5, 0xc
  d0 04                 breq8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	iswctype
-		R_AVM_FAR24	.text.iswctype+0xb6
+		R_AVM_FAR24	.text.iswctype+0xb2
 <L14>:
  02                    mov	r4, r6
  e2 00 00 00           jmpf	iswctype

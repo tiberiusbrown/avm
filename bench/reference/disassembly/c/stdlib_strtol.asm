@@ -134,7 +134,7 @@ Disassembly of section .text:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  c2 16                 ldi8	r6, 0x16
- e0 80 01              jmp16	384 <L21>
+ e0 7d 01              jmp16	381 <L21>
 <L1>:
  f0 3a 00              stsp16	[sp+0x0], r2
  f0 3d 12              stsp16	[sp+0x12], r5
@@ -143,7 +143,7 @@ Disassembly of section .text:
 <L2>:
  f1 10                 mov	r2, r0
  f0 6c 81              ld8u	r4, [r0+]
- e1 7b 01              call16	isspace
+ e1 78 01              call16	isspace
  f6 2c                 tst16	r4
  d1 f4                 brne8	-0xc <L2>
  ed 84 20              ld8u	r4, [r2+0]
@@ -252,7 +252,7 @@ Disassembly of section .text:
  f0 3d 12              stsp16	[sp+0x12], r5
  f4 72                 stsp16	[sp+0xc], r6
  f4 7b                 stsp16	[sp+0xe], r7
- e1 26 0c              call16	__avm_udivmodsi4
+ e1 23 0c              call16	__avm_udivmodsi4
  d6 02                 adjsp	0x2
  f2 62                 mov32	q0, q2
  a0                    xor	r4, r4
@@ -299,18 +299,17 @@ Disassembly of section .text:
 <L17>:
  f4 0a                 ldsp16	r6, [sp+0x2]
  f5 16                 cmp	r2, r6
- d8 27                 bruge8	0x27 <L19>
+ d8 24                 bruge8	0x24 <L19>
  f0 69 08              cmp32	q0, q2
  d2 b4                 brult8	-0x4c <L12>
- f0 69 80              cmp32	q2, q0
  d1 06                 brne8	0x6 <L18>
  f4 22                 ldsp16	r6, [sp+0x8]
  f5 2a                 cmp	r6, r2
- d2 a9                 brult8	-0x57 <L12>
+ d2 ac                 brult8	-0x54 <L12>
 <L18>:
  6b                    ld16	r6, [r7]
  f6 2e                 tst16	r6
- d1 a7                 brne8	-0x59 <L13>
+ d1 aa                 brne8	-0x56 <L13>
  f4 2a                 ldsp16	r6, [sp+0xa]
  f4 33                 ldsp16	r7, [sp+0xc]
  e1 54 0b              call16	__avm_mulsi3
@@ -320,7 +319,7 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  f7 6b                 add32	q2, q3
  f4 1b                 ldsp16	r7, [sp+0x6]
- d4 95                 jmp8	-0x6b <L13>
+ d4 98                 jmp8	-0x68 <L13>
 <L19>:
  f4 02                 ldsp16	r6, [sp+0x0]
  f6 2e                 tst16	r6

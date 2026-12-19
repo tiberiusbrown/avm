@@ -24,7 +24,7 @@ Disassembly of section .text:
  10                    add	r4, r4
  10                    add	r4, r4
  a5                    xor	r5, r5
- c6 40 0f              ldi16	r6, 0xf40
+ c6 34 0f              ldi16	r6, 0xf34
  c3 00                 ldi8	r7, 0x0
  f7 6b                 add32	q2, q3
  f0 64 88              ldp32	q2, [q2]
@@ -86,23 +86,23 @@ Disassembly of section .text:
  f0 69 4c              cmp32	q1, q3
  f0 30 00              ldsp16	r0, [sp+0x0]
  f0 31 02              ldsp16	r1, [sp+0x2]
- da fa 00              breq16	0xfa <L10>
+ da ee 00              breq16	0xee <L10>
  aa                    xor	r6, r6
  af                    xor	r7, r7
  f0 69 0c              cmp32	q0, q3
- da f2 00              breq16	0xf2 <L10>
+ da e6 00              breq16	0xe6 <L10>
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
  f0 69 0c              cmp32	q0, q3
  d1 10                 brne8	0x10 <L1>
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
- e0 db 00              jmp16	219 <L9>
+ e0 cf 00              jmp16	207 <L9>
 <L0>:
  f4 10                 ldsp16	r4, [sp+0x4]
  f4 19                 ldsp16	r5, [sp+0x6]
  ff 00                 fadd
- e0 d2 00              jmp16	210 <L9>
+ e0 c6 00              jmp16	198 <L9>
 <L1>:
  f4 78                 stsp16	[sp+0xe], r4
  f0 3d 10              stsp16	[sp+0x10], r5
@@ -198,17 +198,12 @@ Disassembly of section .text:
 <L8>:
  c0 07                 ldi8	r4, 0x7
  f9 88                 and	r4, r2
- f4 12                 ldsp16	r6, [sp+0x4]
  f4 1b                 ldsp16	r7, [sp+0x6]
- f0 30 0e              ldsp16	r0, [sp+0xe]
  f0 31 10              ldsp16	r1, [sp+0x10]
- f9 1a                 xor	r0, r6
  f9 3e                 xor	r1, r7
  a5                    xor	r5, r5
  24                    sub	r5, r4
- f2 42                 sub	r2, r2
- f2 4b                 sub	r3, r3
- f0 69 04              cmp32	q0, q1
+ f6 29                 tst16	r1
  fd 25                 cmov.slt	r4, r5
  f0 35 12              ldsp16	r5, [sp+0x12]
  74                    st16	[r5], r4

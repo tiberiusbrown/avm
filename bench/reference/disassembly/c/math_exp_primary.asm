@@ -77,7 +77,7 @@ Disassembly of section .text:
  aa                    xor	r6, r6
  c7 80 7f              ldi16	r7, 0x7f80
  f0 69 0c              cmp32	q0, q3
- d1 54                 brne8	0x54 <L2>
+ d1 51                 brne8	0x51 <L2>
  08                    mov	r6, r4
  0d                    mov	r7, r5
  a0                    xor	r4, r4
@@ -87,11 +87,9 @@ Disassembly of section .text:
  f0 69 0c              cmp32	q0, q3
  fd 26                 cmov.slt	r4, r6
  fd 2f                 cmov.slt	r5, r7
- e0 de 00              jmp16	222 <L6>
+ e0 db 00              jmp16	219 <L6>
 <L0>:
- aa                    xor	r6, r6
- af                    xor	r7, r7
- f0 69 8c              cmp32	q2, q3
+ cd 00                 cmpi.s8	r5, 0x0
  d3 17                 brslt8	0x17 <L1>
  c6 18 72              ldi16	r6, 0x7218
  c7 b1 42              ldi16	r7, 0x42b1

@@ -6,9 +6,9 @@ SYMBOL TABLE:
 00000000 l    d  .text.expf	00000000 .text.expf
 00000000 l    d  .text.__avm_expf_noerrno	00000000 .text.__avm_expf_noerrno
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.expf	0000014a expf
+00000000 g     F .text.expf	00000147 expf
 00000000         *UND*	00000000 __avm_errno
-00000000 g     F .text.__avm_expf_noerrno	00000125 __avm_expf_noerrno
+00000000 g     F .text.__avm_expf_noerrno	00000122 __avm_expf_noerrno
 
 Disassembly of section .text.expf:
 
@@ -35,7 +35,7 @@ Disassembly of section .text.expf:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x93
+		R_AVM_FAR24	.text.expf+0x90
 <L1>:
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -48,14 +48,12 @@ Disassembly of section .text.expf:
  fd 2f                 cmov.slt	r5, r7
  e2 00 00 00           jmpf	expf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.expf+0x143
- aa                    xor	r6, r6
- af                    xor	r7, r7
- f0 69 8c              cmp32	q2, q3
+		R_AVM_FAR24	.text.expf+0x140
+ cd 00                 cmpi.s8	r5, 0x0
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x69
+		R_AVM_FAR24	.text.expf+0x66
 <L2>:
  c6 18 72              ldi16	r6, 0x7218
  c7 b1 42              ldi16	r7, 0x42b1
@@ -63,7 +61,7 @@ Disassembly of section .text.expf:
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x69
+		R_AVM_FAR24	.text.expf+0x66
 <L3>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
@@ -72,14 +70,14 @@ Disassembly of section .text.expf:
  c5 80 7f              ldi16	r5, 0x7f80
  e2 00 00 00           jmpf	expf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.expf+0x143
+		R_AVM_FAR24	.text.expf+0x140
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
  f0 69 c8              cmp32	q3, q2
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x9b
+		R_AVM_FAR24	.text.expf+0x98
 <L4>:
  c6 b6 f1              ldi16	r6, 0xf1b6
  c7 cf 42              ldi16	r7, 0x42cf
@@ -87,7 +85,7 @@ Disassembly of section .text.expf:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x9b
+		R_AVM_FAR24	.text.expf+0x98
 <L5>:
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
@@ -96,13 +94,13 @@ Disassembly of section .text.expf:
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	expf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.expf+0x143
+		R_AVM_FAR24	.text.expf+0x140
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
  e2 00 00 00           jmpf	expf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.expf+0x143
+		R_AVM_FAR24	.text.expf+0x140
  c6 3b aa              ldi16	r6, 0xaa3b
  c7 b8 3f              ldi16	r7, 0x3fb8
  f2 66                 mov32	q1, q2
@@ -113,7 +111,7 @@ Disassembly of section .text.expf:
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x124
+		R_AVM_FAR24	.text.expf+0x121
 <L6>:
  f1 2b                 mov	r6, r3
  fa 9f                 lsr16i	r6, 0xf
@@ -139,7 +137,7 @@ Disassembly of section .text.expf:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x13e
+		R_AVM_FAR24	.text.expf+0x13b
 <L7>:
  fa 47                 lsl16i	r5, 0x7
  c4 00 32              ldi16	r4, 0x3200
@@ -160,14 +158,14 @@ Disassembly of section .text.expf:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	expf
-		R_AVM_FAR24	.text.expf+0x143
+		R_AVM_FAR24	.text.expf+0x140
 <L8>:
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	expf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.expf+0x143
+		R_AVM_FAR24	.text.expf+0x140
  ff 15 05 66 01 1d 3c 23 fe 64 3d bc 01 76 3e 96 70 31 3f 00 00 80 3f  fpoly	5, 0.00958285294, 0.0559064262, 0.240240991, 0.693124175, 1.0
  08                    mov	r6, r4
  0d                    mov	r7, r5
@@ -207,7 +205,7 @@ Disassembly of section .text.__avm_expf_noerrno:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_expf_noerrno
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x85
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x82
 <L1>:
  aa                    xor	r6, r6
  af                    xor	r7, r7
@@ -218,14 +216,12 @@ Disassembly of section .text.__avm_expf_noerrno:
  fd 3d                 cmov.slt	r7, r5
  e2 00 00 00           jmpf	__avm_expf_noerrno
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11c
- aa                    xor	r6, r6
- af                    xor	r7, r7
- f0 69 8c              cmp32	q2, q3
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x119
+ cd 00                 cmpi.s8	r5, 0x0
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_expf_noerrno
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x61
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x5e
 <L2>:
  c6 17 72              ldi16	r6, 0x7217
  c7 b1 42              ldi16	r7, 0x42b1
@@ -233,20 +229,20 @@ Disassembly of section .text.__avm_expf_noerrno:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_expf_noerrno
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x61
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x5e
 <L3>:
  a0                    xor	r4, r4
  c5 80 7f              ldi16	r5, 0x7f80
  e2 00 00 00           jmpf	__avm_expf_noerrno
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11e
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11b
  c6 ff ff              ldi16	r6, 0xffff
  c7 ff ff              ldi16	r7, 0xffff
  f0 69 c8              cmp32	q3, q2
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_expf_noerrno
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x8d
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x8a
 <L4>:
  c6 b5 f1              ldi16	r6, 0xf1b5
  c7 cf 42              ldi16	r7, 0x42cf
@@ -254,19 +250,19 @@ Disassembly of section .text.__avm_expf_noerrno:
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_expf_noerrno
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x8d
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x8a
 <L5>:
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  e2 00 00 00           jmpf	__avm_expf_noerrno
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11e
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11b
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
  e2 00 00 00           jmpf	__avm_expf_noerrno
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11e
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11b
  c6 3b aa              ldi16	r6, 0xaa3b
  c7 b8 3f              ldi16	r7, 0x3fb8
  f2 66                 mov32	q1, q2
@@ -277,7 +273,7 @@ Disassembly of section .text.__avm_expf_noerrno:
  d2 04                 brult8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_expf_noerrno
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0xff
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0xfc
 <L6>:
  f1 2b                 mov	r6, r3
  fa 9f                 lsr16i	r6, 0xf
@@ -301,7 +297,7 @@ Disassembly of section .text.__avm_expf_noerrno:
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_expf_noerrno
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x117
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x114
 <L7>:
  fa 67                 lsl16i	r7, 0x7
  c6 00 32              ldi16	r6, 0x3200
@@ -315,7 +311,7 @@ Disassembly of section .text.__avm_expf_noerrno:
  ff 02                 fmul
  e2 00 00 00           jmpf	__avm_expf_noerrno
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11e
+		R_AVM_FAR24	.text.__avm_expf_noerrno+0x11b
  ff 15 05 66 01 1d 3c 23 fe 64 3d bc 01 76 3e 96 70 31 3f 00 00 80 3f  fpoly	5, 0.00958285294, 0.0559064262, 0.240240991, 0.693124175, 1.0
  af                    xor	r7, r7
  fa 67                 lsl16i	r7, 0x7

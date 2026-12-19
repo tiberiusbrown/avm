@@ -78,8 +78,8 @@ Disassembly of section .text:
  f1 74                 zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 41 06              call16	__avm_umulhisi3
- f0 06 ae 18           ldi16	r2, 0x18ae
+ e1 39 06              call16	__avm_umulhisi3
+ f0 06 a6 18           ldi16	r2, 0x18a6
  f0 03 00              ldi8	r3, 0x0
  f7 66                 add32	q1, q2
  c0 7f                 ldi8	r4, 0x7f
@@ -395,11 +395,11 @@ Disassembly of section .text:
  f1 74                 zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 d9 03              call16	__avm_umulhisi3
- c6 b2 18              ldi16	r6, 0x18b2
+ e1 d1 03              call16	__avm_umulhisi3
+ c6 aa 18              ldi16	r6, 0x18aa
  c3 00                 ldi8	r7, 0x0
  f7 6e                 add32	q3, q2
- f0 04 ae 18           ldi16	r0, 0x18ae
+ f0 04 a6 18           ldi16	r0, 0x18a6
  f0 01 00              ldi8	r1, 0x0
  f7 62                 add32	q0, q2
  f0 64 80              ldp32	q2, [q0]
@@ -863,11 +863,8 @@ Disassembly of section .text:
  f0 30 02              ldsp16	r0, [sp+0x2]
  f2 39                 sub	r1, r1
  f2 38                 sub	r1, r0
- f2 42                 sub	r2, r2
- f2 4b                 sub	r3, r3
- f0 36 12              ldsp16	r6, [sp+0x12]
  f0 37 14              ldsp16	r7, [sp+0x14]
- f0 69 c4              cmp32	q3, q1
+ cf 00                 cmpi.s8	r7, 0x0
  fd 01                 cmov.slt	r0, r1
  f0 36 3a              ldsp16	r6, [sp+0x3a]
  f5 58                 st16	[r6], r0

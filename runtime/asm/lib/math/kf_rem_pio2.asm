@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 kf_rem_pio2.c
 00000000 l    d  .text.__kernel_rem_pio2f	00000000 .text.__kernel_rem_pio2f
 00000000 l     O .rodata.avm_reduce_windows	00000500 avm_reduce_windows
-00000000 l     F .text.avm_reduce_extended	00000403 avm_reduce_extended
+00000000 l     F .text.avm_reduce_extended	000003fb avm_reduce_extended
 00000000 l    d  .text.avm_reduce_extended	00000000 .text.avm_reduce_extended
 00000000 l    d  .text.avm_rem_pio2f_medium	00000000 .text.avm_rem_pio2f_medium
 00000000 l    d  .rodata.avm_reduce_windows	00000000 .rodata.avm_reduce_windows
@@ -844,11 +844,8 @@ Disassembly of section .text.avm_reduce_extended:
  f0 30 02              ldsp16	r0, [sp+0x2]
  f2 39                 sub	r1, r1
  f2 38                 sub	r1, r0
- f2 42                 sub	r2, r2
- f2 4b                 sub	r3, r3
- f0 36 12              ldsp16	r6, [sp+0x12]
  f0 37 14              ldsp16	r7, [sp+0x14]
- f0 69 c4              cmp32	q3, q1
+ cf 00                 cmpi.s8	r7, 0x0
  fd 01                 cmov.slt	r0, r1
  f0 36 3a              ldsp16	r6, [sp+0x3a]
  f5 58                 st16	[r6], r0

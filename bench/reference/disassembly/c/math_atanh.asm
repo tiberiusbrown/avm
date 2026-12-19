@@ -10,7 +10,7 @@ Disassembly of section .text:
  b0                    push16	r0
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 9a 0f           ldi16	r2, 0xf9a
+ f0 06 94 0f           ldi16	r2, 0xf94
  f0 03 00              ldi8	r3, 0x0
  f0 05 00 01           ldi16	r1, 0x100
 <L0>:
@@ -83,7 +83,7 @@ Disassembly of section .text:
  ff 00                 fadd
  f2 6b                 mov32	q3, q1
  ff 03                 fdiv
- d5 3f                 call8	log1pf
+ d5 39                 call8	log1pf
  f0 04 00 80           ldi16	r0, 0x8000
  f9 04                 and	r0, r1
  aa                    xor	r6, r6
@@ -99,10 +99,8 @@ Disassembly of section .text:
 <L3>:
  f0 00 21              ldi8	r0, 0x21
  f0 02 22              ldi8	r2, 0x22
- f0 69 c8              cmp32	q3, q2
  fb 02                 cmov.eq	r0, r2
  f0 e0 04              stm16	[0x104], r0
- f0 69 c8              cmp32	q3, q2
  d1 13                 brne8	0x13 <L4>
  c4 00 80              ldi16	r4, 0x8000
  f9 84                 and	r4, r1
@@ -113,11 +111,11 @@ Disassembly of section .text:
  fb 77                 cmov.ne	r6, r7
  06                    mov	r5, r6
  a0                    xor	r4, r4
- d4 d5                 jmp8	-0x2b <L2>
+ d4 db                 jmp8	-0x25 <L2>
 <L4>:
  a0                    xor	r4, r4
  c5 c0 7f              ldi16	r5, 0x7fc0
- d4 cf                 jmp8	-0x31 <L2>
+ d4 d5                 jmp8	-0x2b <L2>
 
 <log1pf>:
  b3                    push16	r3

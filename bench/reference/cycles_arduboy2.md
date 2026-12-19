@@ -20,7 +20,7 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Lines, circles and health bars | 57371 | 139279 | 2.43x |
 | Rounded rectangle outlines | 32989 | 79584 | 2.41x |
 | Rectangle outlines | 21049 | 34575 | 1.64x |
-| Score HUD and integer formatting | 133500 | 190771 | 1.43x |
+| Score HUD and integer formatting | 133500 | 190701 | 1.43x |
 | Wrapped dialog text | 262101 | 349806 | 1.33x |
 | Fullscreen white fill | 2829 | 3636 | 1.29x |
 | Circle outlines | 26074 | 33509 | 1.29x |
@@ -28,7 +28,7 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | OLED transfer and framebuffer clear | 18450 | 18625 | 1.01x |
 | Scrolling tile background | 92170 | 83155 | 0.90x |
 | Scaled title text | 166623 | 120537 | 0.72x |
-| Complete scrolling game frame | 161987 | 97189 | 0.60x |
+| Complete scrolling game frame | 161987 | 97154 | 0.60x |
 | Self-masked effects and erase | 36065 | 20531 | 0.57x |
 | Filled rounded rectangles | 203415 | 80476 | 0.40x |
 | Filled circles | 136250 | 34613 | 0.25x |

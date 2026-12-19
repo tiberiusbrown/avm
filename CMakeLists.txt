@@ -95,6 +95,8 @@ set(CLANG_BUILD_TOOLS                  OFF         CACHE BOOL   "" FORCE)
 set(LLD_BUILD_TOOLS                    OFF         CACHE BOOL   "" FORCE)
 set(CLANG_ENABLE_STATIC_ANALYZER       OFF         CACHE BOOL   "" FORCE)
 set(CLANG_ENABLE_ARCMT                 OFF         CACHE BOOL   "" FORCE)
+# ClangIR is unused by AVM and would build MLIR into the compiler.
+set(CLANG_ENABLE_CIR                   OFF         CACHE BOOL   "" FORCE)
 set(LLVM_BUILD_TESTS                   OFF         CACHE BOOL   "" FORCE)
 set(LLVM_BUILD_EXAMPLES                OFF         CACHE BOOL   "" FORCE)
 set(LLVM_BUILD_BENCHMARKS              OFF         CACHE BOOL   "" FORCE)
@@ -255,15 +257,33 @@ install(DIRECTORY "${AVM_SYSROOT_DIR}/"
     PATTERN ".runtime-stamp" EXCLUDE PATTERN ".avm-headers" EXCLUDE)
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/deps/llvm-project/LICENSE.TXT"
     DESTINATION share/licenses/libc++ COMPONENT avm-sdk)
-install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/runtime/font-notices.md"
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+    "${CMAKE_CURRENT_SOURCE_DIR}/runtime/font-notices.md"
     DESTINATION share/licenses/avm COMPONENT avm-sdk)
 
 add_subdirectory(interp)
 include(AvmSdk)
-add_custom_target(avm_sdk_install
-    COMMAND "${CMAKE_COMMAND}" --install "${CMAKE_BINARY_DIR}"
-        --config RelWithDebInfo --component avm-sdk --prefix "${CMAKE_BINARY_DIR}/avm-sdk-install"
-    DEPENDS avm_sdk COMMENT "Installing the relocatable AVM SDK" VERBATIM)
+set(AVM_SDK_PREFIX "${CMAKE_BINARY_DIR}/avm-sdk-install")
+if(CMAKE_HOST_WIN32)
+    set(AVM_SDK_ARCHIVE "avm-sdk-${CMAKE_HOST_SYSTEM_NAME}-${CMAKE_HOST_SYSTEM_PROCESSOR}.zip")
+else()
+    set(AVM_SDK_ARCHIVE "avm-sdk-${CMAKE_HOST_SYSTEM_NAME}-${CMAKE_HOST_SYSTEM_PROCESSOR}.tar.xz")
+endif()
+# Release and MinSizeRel installs are stripped; avm_sdk_package archives them.
+# Other configurations keep debug info and skip packaging.
+foreach(AVM_SDK_STEP IN ITEMS install package)
+    set(AVM_SDK_PACKAGE_FLAG OFF)
+    if(AVM_SDK_STEP STREQUAL "package")
+        set(AVM_SDK_PACKAGE_FLAG ON)
+    endif()
+    add_custom_target(avm_sdk_${AVM_SDK_STEP}
+        COMMAND "${CMAKE_COMMAND}"
+            "-DAVM_BUILD_DIR=${CMAKE_BINARY_DIR}" "-DAVM_CONFIG=$<CONFIG>"
+            "-DAVM_PREFIX=${AVM_SDK_PREFIX}" "-DAVM_STRIP=${CMAKE_STRIP}"
+            "-DAVM_PACKAGE=${AVM_SDK_PACKAGE_FLAG}" "-DAVM_ARCHIVE=${AVM_SDK_ARCHIVE}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/InstallAvmSdk.cmake"
+        DEPENDS avm_sdk COMMENT "AVM SDK ${AVM_SDK_STEP}" VERBATIM)
+endforeach()
 if(AVM_BUILD_DEBUGGER)
     add_subdirectory(debug)
 endif()

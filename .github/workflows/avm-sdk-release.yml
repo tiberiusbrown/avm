@@ -1,0 +1,226 @@
+name: AVM SDK release
+
+# Builds the distributable SDK for each platform whenever a version tag is
+# pushed (which includes tags created by publishing a release in the GitHub
+# UI) and attaches the packages to that release. Manual runs build the
+# packages and keep them as workflow artifacts without touching any release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to build
+        type: choice
+        default: all
+        options:
+          - all
+          - linux-x86_64
+          - linux-aarch64
+          - windows-x86_64
+          - macos-arm64
+
+concurrency:
+  group: avm-sdk-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # LLVM's own configuration is trimmed to what the SDK needs: no tests, and
+  # no optional host libraries that would become runtime dependencies of the
+  # shipped tools.
+  AVM_CMAKE_OPTIONS: >-
+    -DCMAKE_BUILD_TYPE=Release
+    -DAVM_WITH_ARDENS=ON -DAVM_BUILD_TESTS=OFF -DAVM_BUILD_BENCHMARKS=OFF
+    -DAVM_BUILD_EXAMPLES=OFF -DAVM_BUILD_DEBUGGER=ON
+    -DLLVM_INCLUDE_TESTS=OFF -DCLANG_INCLUDE_TESTS=OFF -DLLDB_INCLUDE_TESTS=OFF
+    -DLLVM_ENABLE_LIBEDIT=OFF -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_ZSTD=OFF
+    -DLLVM_ENABLE_TERMINFO=OFF -DLLVM_ENABLE_LIBPFM=OFF
+    -DLLVM_PARALLEL_LINK_JOBS=2
+
+jobs:
+  # The interpreter firmware is the only output that needs an AVR toolchain
+  # and it is identical on every host, so build it once and share it.
+  interpreter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Install AVR toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build gcc-avr binutils-avr avr-libc
+      - name: Build interpreter firmware
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DAVM_WITH_ARDENS=OFF -DAVM_BUILD_TESTS=OFF -DAVM_BUILD_BENCHMARKS=OFF
+          cmake --build build --target avm_interpreter avm_interpreter_fxc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interpreter
+          if-no-files-found: error
+          path: |
+            build/interp/interp.o
+            build/interp/interp.elf
+            build/interp/interp.map
+            build/interp/interp.lst
+            build/interp/interp.hex
+            build/interp/fxc/interp.o
+            build/interp/fxc/interp.elf
+            build/interp/fxc/interp.map
+            build/interp/fxc/interp.lst
+            build/interp/fxc/interp.hex
+
+  # Tag pushes build every platform; manual runs may select one.
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - id: select
+        env:
+          PLATFORM: ${{ inputs.platform || 'all' }}
+        run: |
+          jq -cn --arg platform "$PLATFORM" '
+            [
+              {name: "linux-x86_64", runner: "ubuntu-24.04",
+               container: "quay.io/pypa/manylinux_2_28_x86_64"},
+              {name: "linux-aarch64", runner: "ubuntu-24.04-arm",
+               container: "quay.io/pypa/manylinux_2_28_aarch64"},
+              {name: "windows-x86_64", runner: "windows-2022"},
+              {name: "macos-arm64", runner: "macos-15"}
+            ] | map(select($platform == "all" or .name == $platform))
+              | {include: .}' > matrix.json
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+          cat matrix.json
+
+  package:
+    needs: [interpreter, plan]
+    name: package (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/download-artifact@v4
+        with:
+          name: interpreter
+          path: ${{ runner.temp }}/interpreter
+      - uses: mozilla-actions/sccache-action@v0.0.11
+
+      # ---- Linux: build inside an old-glibc container so the tools run on
+      # any distribution with glibc 2.28 or newer. The container is driven
+      # with docker run (not the job-level container) because the actions
+      # runtime does not work inside every old image.
+      - name: Free disk space
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+      - name: Build SDK package (Linux container)
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" \
+            -v "$RUNNER_TEMP/interpreter:/interpreter:ro" \
+            -v "$SCCACHE_PATH:/usr/local/bin/sccache:ro" \
+            -e SCCACHE_GHA_ENABLED -e ACTIONS_CACHE_URL -e ACTIONS_RESULTS_URL \
+            -e ACTIONS_RUNTIME_TOKEN -e ACTIONS_CACHE_SERVICE_V2 \
+            -e AVM_CMAKE_OPTIONS \
+            "${{ matrix.container }}" bash -euxo pipefail -c '
+              git config --global --add safe.directory "*"
+              dnf -y install \
+                libX11-devel libXext-devel libXcursor-devel libXi-devel \
+                libXfixes-devel libXrandr-devel libXScrnSaver-devel libXtst-devel \
+                libxkbcommon-devel alsa-lib-devel pulseaudio-libs-devel \
+                mesa-libGL-devel
+              dnf -y install gcc-toolset-14-binutils-gold || true
+              pip install ninja
+              linker=
+              command -v ld.gold >/dev/null && linker=-DLLVM_USE_LINKER=gold
+              cmake -S . -B build -G Ninja $AVM_CMAKE_OPTIONS $linker \
+                -DAVM_PREBUILT_INTERPRETER_DIR=/interpreter \
+                -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache \
+                -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc" \
+                -DCMAKE_SHARED_LINKER_FLAGS="-static-libstdc++ -static-libgcc"
+              cmake --build build --target avm_sdk_package
+              sccache --show-stats
+            '
+          sudo chown -R "$(id -u):$(id -g)" build
+
+      # ---- Windows (MSVC, static CRT so no redistributable is required).
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Build SDK package (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          cmake -S . -B build -G Ninja $AVM_CMAKE_OPTIONS \
+            -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded \
+            -DAVM_PREBUILT_INTERPRETER_DIR="${RUNNER_TEMP//\\//}/interpreter" \
+            -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl \
+            -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          cmake --build build --target avm_sdk_package
+          sccache --show-stats
+
+      # ---- macOS.
+      - name: Build SDK package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install ninja
+          cmake -S . -B build -G Ninja $AVM_CMAKE_OPTIONS \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 \
+            -DAVM_PREBUILT_INTERPRETER_DIR="$RUNNER_TEMP/interpreter" \
+            -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          cmake --build build --target avm_sdk_package
+          sccache --show-stats
+
+      - name: Rename package
+        shell: bash
+        run: |
+          set -eu
+          package=$(ls build/avm-sdk-*.tar.xz build/avm-sdk-*.zip | head -n 1)
+          ext=${package##*/}; ext=${ext#*.}
+          version=${GITHUB_REF_NAME}
+          [ "$GITHUB_REF_TYPE" = tag ] || version=${GITHUB_SHA::8}
+          mkdir -p dist
+          mv "$package" "dist/avm-sdk-$version-${{ matrix.name }}.$ext"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avm-sdk-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: avm-sdk-*
+          path: dist
+          merge-multiple: true
+      - name: Publish to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          (cd dist && sha256sum avm-sdk-* > SHA256SUMS)
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            prerelease=
+            case "$GITHUB_REF_NAME" in *-*) prerelease=--prerelease ;; esac
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes $prerelease
+          fi
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber

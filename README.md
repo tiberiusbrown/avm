@@ -72,6 +72,8 @@ cmake --install build --config RelWithDebInfo --component avm-sdk --prefix build
 `avm_interpreter_update` refreshes the firmware snapshots in `interp/reference/`;
 `avm_audio_demo_update` refreshes the demo package explicitly.
 
+`avm_sdk_install` installs the SDK into `build/avm-sdk-install` and, for Release and MinSizeRel builds, strips the host tools. `avm_sdk_package` additionally archives that install (`.tar.xz`, or `.zip` on Windows) and does nothing for other configurations. The `AVM SDK release` workflow ([.github/workflows/avm-sdk-release.yml](.github/workflows/avm-sdk-release.yml)) runs both for every pushed `v*` tag on Linux (x86_64 and aarch64, built in a glibc 2.28 container), Windows, and macOS, and attaches the archives and a `SHA256SUMS` file to the release. Only the interpreter firmware needs an AVR toolchain; the workflow builds it once and passes it to the other builds with `-DAVM_PREBUILT_INTERPRETER_DIR=<dir>`, a copy of another build's `build/interp`.
+
 Installed SDK consumers can use `find_package(AVM CONFIG REQUIRED)` and `avm_add_program(...)`. Set `AVM_DIR` to `<sdk>/share/avm/cmake`, or add the SDK prefix to `CMAKE_PREFIX_PATH`. The audio demo uses this same interface; enable `AVM_BUILD_EXAMPLES` to build it in-tree. Its tracked music headers are regenerated only by the explicit `audio_demo_assets` target.
 The installed sysroot supplies native and full-LTO variants of the standard
 startup objects. Pass `-flto=full` in both `COMPILE_OPTIONS` and

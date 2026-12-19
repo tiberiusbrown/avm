@@ -3,6 +3,8 @@ set(AVM_INTERPRETER_MAX_SIZE 29696 CACHE STRING "Maximum interpreter image size"
 set(AVM_AVR_GCC "" CACHE FILEPATH "AVR C compiler")
 set(AVM_AVR_OBJCOPY "" CACHE FILEPATH "AVR objcopy")
 set(AVM_AVR_OBJDUMP "" CACHE FILEPATH "AVR objdump")
+set(AVM_PREBUILT_INTERPRETER_DIR "" CACHE PATH
+    "Copy interpreter firmware from this build/interp directory instead of building it with an AVR toolchain")
 avm_add_firmware(avm_interpreter DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 avm_add_firmware(avm_interpreter_fxc DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/fxc"
     PREAMBLE "#define AVM_DEVICE_ARDUBOY_FXC\n")

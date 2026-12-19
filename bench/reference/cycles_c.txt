@@ -137,10 +137,10 @@
        77043   math_nearbyint.c
       124880   math_nextafter.c
       480337   math_pow.c
-      473148   math_pow_bounded.c
+      472956   math_pow_bounded.c
       407428   math_pow_crossover.c
-      478178   math_pow_extreme.c
-      449971   math_pow_integer.c
+      478050   math_pow_extreme.c
+      449555   math_pow_integer.c
       419634   math_pow_near_one.c
       167318   math_remainder.c
       229534   math_remquo.c
@@ -399,4 +399,4 @@
      1044534   wide_compare.c
      1974895   wide_divmod.c
       396998   wide_mul.c
-      178663   wide_shifts.c
+      178303   wide_shifts.c

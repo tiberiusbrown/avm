@@ -77,10 +77,10 @@ SYMBOL TABLE:
 00000000 g     F .text.stdc_leading_zeros_uc	00000056 stdc_leading_zeros_uc
 00000000 g     F .text.stdc_leading_ones_uc	0000005d stdc_leading_ones_uc
 00000000 g     F .text.stdc_trailing_zeros_uc	0000002e stdc_trailing_zeros_uc
-00000000 g     F .text.stdc_trailing_ones_uc	00000033 stdc_trailing_ones_uc
+00000000 g     F .text.stdc_trailing_ones_uc	00000031 stdc_trailing_ones_uc
 00000000 g     F .text.stdc_first_leading_zero_uc	0000005d stdc_first_leading_zero_uc
 00000000 g     F .text.stdc_first_leading_one_uc	00000056 stdc_first_leading_one_uc
-00000000 g     F .text.stdc_first_trailing_zero_uc	00000032 stdc_first_trailing_zero_uc
+00000000 g     F .text.stdc_first_trailing_zero_uc	00000030 stdc_first_trailing_zero_uc
 00000000 g     F .text.stdc_first_trailing_one_uc	0000002b stdc_first_trailing_one_uc
 00000000 g     F .text.stdc_count_zeros_uc	0000001a stdc_count_zeros_uc
 00000000 g     F .text.stdc_count_ones_uc	00000019 stdc_count_ones_uc
@@ -91,10 +91,10 @@ SYMBOL TABLE:
 00000000 g     F .text.stdc_leading_zeros_us	000000bc stdc_leading_zeros_us
 00000000 g     F .text.stdc_leading_ones_us	000000bc stdc_leading_ones_us
 00000000 g     F .text.stdc_trailing_zeros_us	0000002b stdc_trailing_zeros_us
-00000000 g     F .text.stdc_trailing_ones_us	0000002f stdc_trailing_ones_us
+00000000 g     F .text.stdc_trailing_ones_us	0000002d stdc_trailing_ones_us
 00000000 g     F .text.stdc_first_leading_zero_us	000000bc stdc_first_leading_zero_us
 00000000 g     F .text.stdc_first_leading_one_us	000000bc stdc_first_leading_one_us
-00000000 g     F .text.stdc_first_trailing_zero_us	0000002e stdc_first_trailing_zero_us
+00000000 g     F .text.stdc_first_trailing_zero_us	0000002c stdc_first_trailing_zero_us
 00000000 g     F .text.stdc_first_trailing_one_us	00000028 stdc_first_trailing_one_us
 00000000 g     F .text.stdc_count_zeros_us	0000001a stdc_count_zeros_us
 00000000 g     F .text.stdc_count_ones_us	00000019 stdc_count_ones_us
@@ -105,10 +105,10 @@ SYMBOL TABLE:
 00000000 g     F .text.stdc_leading_zeros_ui	000000bc stdc_leading_zeros_ui
 00000000 g     F .text.stdc_leading_ones_ui	000000bc stdc_leading_ones_ui
 00000000 g     F .text.stdc_trailing_zeros_ui	0000002b stdc_trailing_zeros_ui
-00000000 g     F .text.stdc_trailing_ones_ui	0000002f stdc_trailing_ones_ui
+00000000 g     F .text.stdc_trailing_ones_ui	0000002d stdc_trailing_ones_ui
 00000000 g     F .text.stdc_first_leading_zero_ui	000000bc stdc_first_leading_zero_ui
 00000000 g     F .text.stdc_first_leading_one_ui	000000bc stdc_first_leading_one_ui
-00000000 g     F .text.stdc_first_trailing_zero_ui	0000002e stdc_first_trailing_zero_ui
+00000000 g     F .text.stdc_first_trailing_zero_ui	0000002c stdc_first_trailing_zero_ui
 00000000 g     F .text.stdc_first_trailing_one_ui	00000028 stdc_first_trailing_one_ui
 00000000 g     F .text.stdc_count_zeros_ui	0000001a stdc_count_zeros_ui
 00000000 g     F .text.stdc_count_ones_ui	00000019 stdc_count_ones_ui
@@ -346,8 +346,7 @@ Disassembly of section .text.stdc_trailing_ones_uc:
  ef                    ret
  c0 08                 ldi8	r4, 0x8
  ef                    ret
- c5 ff ff              ldi16	r5, 0xffff
- a1                    xor	r4, r5
+ f4 9c                 not16	r4
  a5                    xor	r5, r5
  08                    mov	r6, r4
  c3 02                 ldi8	r7, 0x2
@@ -360,7 +359,7 @@ Disassembly of section .text.stdc_trailing_ones_uc:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_trailing_ones_uc
-		R_AVM_FAR24	.text.stdc_trailing_ones_uc+0x1e
+		R_AVM_FAR24	.text.stdc_trailing_ones_uc+0x1c
 <L2>:
  01                    mov	r4, r5
  ef                    ret
@@ -512,7 +511,7 @@ Disassembly of section .text.stdc_first_trailing_zero_uc:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_uc
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_uc+0x30
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_uc+0x2e
 <L0>:
  c1 01                 ldi8	r5, 0x1
  08                    mov	r6, r4
@@ -521,10 +520,9 @@ Disassembly of section .text.stdc_first_trailing_zero_uc:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_uc
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_uc+0x2e
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_uc+0x2c
 <L1>:
- c5 ff ff              ldi16	r5, 0xffff
- a1                    xor	r4, r5
+ f4 9c                 not16	r4
  c1 01                 ldi8	r5, 0x1
  08                    mov	r6, r4
  c3 02                 ldi8	r7, 0x2
@@ -537,7 +535,7 @@ Disassembly of section .text.stdc_first_trailing_zero_uc:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_uc
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_uc+0x1b
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_uc+0x19
 <L2>:
  01                    mov	r4, r5
  ef                    ret
@@ -1189,8 +1187,7 @@ Disassembly of section .text.stdc_trailing_ones_us:
  ef                    ret
  c0 10                 ldi8	r4, 0x10
  ef                    ret
- c5 ff ff              ldi16	r5, 0xffff
- a1                    xor	r4, r5
+ f4 9c                 not16	r4
  a5                    xor	r5, r5
  c2 02                 ldi8	r6, 0x2
  0c                    mov	r7, r4
@@ -1201,7 +1198,7 @@ Disassembly of section .text.stdc_trailing_ones_us:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_trailing_ones_us
-		R_AVM_FAR24	.text.stdc_trailing_ones_us+0x1f
+		R_AVM_FAR24	.text.stdc_trailing_ones_us+0x1d
 <L2>:
  01                    mov	r4, r5
  ef                    ret
@@ -1488,7 +1485,7 @@ Disassembly of section .text.stdc_first_trailing_zero_us:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_us
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_us+0x2c
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_us+0x2a
 <L0>:
  c1 01                 ldi8	r5, 0x1
  08                    mov	r6, r4
@@ -1497,10 +1494,9 @@ Disassembly of section .text.stdc_first_trailing_zero_us:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_us
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_us+0x2a
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_us+0x28
 <L1>:
- c5 ff ff              ldi16	r5, 0xffff
- a1                    xor	r4, r5
+ f4 9c                 not16	r4
  c1 01                 ldi8	r5, 0x1
  c2 02                 ldi8	r6, 0x2
  f4 ad                 inc16	r5
@@ -1511,7 +1507,7 @@ Disassembly of section .text.stdc_first_trailing_zero_us:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_us
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_us+0x1c
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_us+0x1a
 <L2>:
  01                    mov	r4, r5
  ef                    ret
@@ -2408,8 +2404,7 @@ Disassembly of section .text.stdc_trailing_ones_ui:
  ef                    ret
  c0 10                 ldi8	r4, 0x10
  ef                    ret
- c5 ff ff              ldi16	r5, 0xffff
- a1                    xor	r4, r5
+ f4 9c                 not16	r4
  a5                    xor	r5, r5
  c2 02                 ldi8	r6, 0x2
  0c                    mov	r7, r4
@@ -2420,7 +2415,7 @@ Disassembly of section .text.stdc_trailing_ones_ui:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_trailing_ones_ui
-		R_AVM_FAR24	.text.stdc_trailing_ones_ui+0x1f
+		R_AVM_FAR24	.text.stdc_trailing_ones_ui+0x1d
 <L2>:
  01                    mov	r4, r5
  ef                    ret
@@ -2707,7 +2702,7 @@ Disassembly of section .text.stdc_first_trailing_zero_ui:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_ui
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_ui+0x2c
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_ui+0x2a
 <L0>:
  c1 01                 ldi8	r5, 0x1
  08                    mov	r6, r4
@@ -2716,10 +2711,9 @@ Disassembly of section .text.stdc_first_trailing_zero_ui:
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_ui
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_ui+0x2a
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_ui+0x28
 <L1>:
- c5 ff ff              ldi16	r5, 0xffff
- a1                    xor	r4, r5
+ f4 9c                 not16	r4
  c1 01                 ldi8	r5, 0x1
  c2 02                 ldi8	r6, 0x2
  f4 ad                 inc16	r5
@@ -2730,7 +2724,7 @@ Disassembly of section .text.stdc_first_trailing_zero_ui:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_first_trailing_zero_ui
-		R_AVM_FAR24	.text.stdc_first_trailing_zero_ui+0x1c
+		R_AVM_FAR24	.text.stdc_first_trailing_zero_ui+0x1a
 <L2>:
  01                    mov	r4, r5
  ef                    ret

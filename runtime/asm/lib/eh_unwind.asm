@@ -29,7 +29,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.list_named	00000000 .text.list_named
 00000000 l    d  .text.match_list	00000000 .text.match_list
 00000000 l     F .text.rtti_kind	000000ac rtti_kind
-00000000 l     F .text.match_pointer_chain	00000216 match_pointer_chain
+00000000 l     F .text.match_pointer_chain	00000215 match_pointer_chain
 00000000 l     F .text.match_object_base	00000602 match_object_base
 00000000 l     F .text.match_pointer_base	000004d0 match_pointer_base
 00000000 l     F .text.match_null_base	000003b2 match_null_base
@@ -4199,7 +4199,7 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0xee
+		R_AVM_FAR24	.text.match_pointer_chain+0xed
 <L0>:
  06                    mov	r5, r6
  f4 30                 ldsp16	r4, [sp+0xc]
@@ -4210,12 +4210,12 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0xf4
+		R_AVM_FAR24	.text.match_pointer_chain+0xf3
 <L1>:
  f4 4b                 stsp16	[sp+0x2], r7
  f4 41                 stsp16	[sp+0x0], r5
- c5 ff ff              ldi16	r5, 0xffff
- a6                    xor	r5, r6
+ 06                    mov	r5, r6
+ f4 9d                 not16	r5
  c3 03                 ldi8	r7, 0x3
  f4 30                 ldsp16	r4, [sp+0xc]
  83                    and	r4, r7
@@ -4224,7 +4224,7 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0xf9
+		R_AVM_FAR24	.text.match_pointer_chain+0xf8
 <L2>:
  f4 62                 stsp16	[sp+0x8], r6
  8b                    and	r6, r7
@@ -4233,13 +4233,13 @@ Disassembly of section .text.match_pointer_chain:
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x6e
+		R_AVM_FAR24	.text.match_pointer_chain+0x6d
 <L3>:
  f4 a4                 tst8	r4
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0xfe
+		R_AVM_FAR24	.text.match_pointer_chain+0xfd
 <L4>:
  f4 a4                 tst8	r4
  f8 0e                 cset.ne	r6
@@ -4255,7 +4255,7 @@ Disassembly of section .text.match_pointer_chain:
  d8 04                 bruge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x103
+		R_AVM_FAR24	.text.match_pointer_chain+0x102
 <L5>:
  c4 f5 ff              ldi16	r4, 0xfff5
  c1 ff                 ldi8	r5, 0xff
@@ -4263,7 +4263,7 @@ Disassembly of section .text.match_pointer_chain:
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x13e
+		R_AVM_FAR24	.text.match_pointer_chain+0x13d
 <L6>:
  f4 7a                 stsp16	[sp+0xe], r6
  c2 0a                 ldi8	r6, 0xa
@@ -4275,7 +4275,7 @@ Disassembly of section .text.match_pointer_chain:
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x144
+		R_AVM_FAR24	.text.match_pointer_chain+0x143
 <L7>:
  f2 69                 mov32	q2, q1
  e3 00 00 00           callf	match_pointer_chain
@@ -4291,13 +4291,13 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x109
+		R_AVM_FAR24	.text.match_pointer_chain+0x108
 <L8>:
  cc 04                 cmpi.s8	r4, 0x4
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x109
+		R_AVM_FAR24	.text.match_pointer_chain+0x108
 <L9>:
  f4 2a                 ldsp16	r6, [sp+0xa]
  02                    mov	r4, r6
@@ -4307,7 +4307,7 @@ Disassembly of section .text.match_pointer_chain:
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x138
+		R_AVM_FAR24	.text.match_pointer_chain+0x137
 <L10>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 39                 ldsp16	r5, [sp+0xe]
@@ -4321,28 +4321,28 @@ Disassembly of section .text.match_pointer_chain:
  c0 03                 ldi8	r4, 0x3
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  c0 03                 ldi8	r4, 0x3
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  f0 69 40              cmp32	q1, q0
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x14a
+		R_AVM_FAR24	.text.match_pointer_chain+0x149
 <L11>:
  f0 00 40              ldi8	r0, 0x40
  f4 08                 ldsp16	r4, [sp+0x2]
@@ -4354,7 +4354,7 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x15a
+		R_AVM_FAR24	.text.match_pointer_chain+0x159
 <L12>:
  c0 05                 ldi8	r4, 0x5
  c2 03                 ldi8	r6, 0x3
@@ -4366,44 +4366,44 @@ Disassembly of section .text.match_pointer_chain:
  3e                    cmp	r7, r6
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19c
+		R_AVM_FAR24	.text.match_pointer_chain+0x19b
  c0 04                 ldi8	r4, 0x4
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  c0 03                 ldi8	r4, 0x3
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  c0 03                 ldi8	r4, 0x3
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  f4 29                 ldsp16	r5, [sp+0xa]
  f4 a5                 tst8	r5
  af                    xor	r7, r7
  d1 04                 brne8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x17d
+		R_AVM_FAR24	.text.match_pointer_chain+0x17c
 <L13>:
  03                    mov	r4, r7
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  f4 19                 ldsp16	r5, [sp+0x6]
  cd 05                 cmpi.s8	r5, 0x5
  d0 04                 breq8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
 <L14>:
  f4 29                 ldsp16	r5, [sp+0xa]
  f4 a5                 tst8	r5
  d1 04                 brne8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x1fa
+		R_AVM_FAR24	.text.match_pointer_chain+0x1f9
 <L15>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 40                 cmpi.s8	r4, 0x40
@@ -4411,18 +4411,18 @@ Disassembly of section .text.match_pointer_chain:
  d8 04                 bruge8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x126
+		R_AVM_FAR24	.text.match_pointer_chain+0x125
 <L16>:
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  f4 19                 ldsp16	r5, [sp+0x6]
  c9 fc                 addi.s8	r5, -0x4
  cd fd                 cmpi.s8	r5, -0x3
  d8 04                 bruge8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x1a5
+		R_AVM_FAR24	.text.match_pointer_chain+0x1a4
 <L17>:
  04                    mov	r5, r4
  c9 fc                 addi.s8	r5, -0x4
@@ -4430,7 +4430,7 @@ Disassembly of section .text.match_pointer_chain:
  d8 04                 bruge8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x1a5
+		R_AVM_FAR24	.text.match_pointer_chain+0x1a4
 <L18>:
  c3 80                 ldi8	r7, 0x80
  a0                    xor	r4, r4
@@ -4448,7 +4448,7 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x155
+		R_AVM_FAR24	.text.match_pointer_chain+0x154
 <L19>:
  c0 03                 ldi8	r4, 0x3
  a5                    xor	r5, r5
@@ -4463,14 +4463,14 @@ Disassembly of section .text.match_pointer_chain:
  d8 04                 bruge8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x155
+		R_AVM_FAR24	.text.match_pointer_chain+0x154
 <L20>:
  f0 60 c8              ldp8u	r6, [q2]
  ce 76                 cmpi.s8	r6, 0x76
  d0 04                 breq8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x155
+		R_AVM_FAR24	.text.match_pointer_chain+0x154
 <L21>:
  c2 01                 ldi8	r6, 0x1
  af                    xor	r7, r7
@@ -4480,26 +4480,26 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x155
+		R_AVM_FAR24	.text.match_pointer_chain+0x154
 <L22>:
  f4 18                 ldsp16	r4, [sp+0x6]
  cc 05                 cmpi.s8	r4, 0x5
  d1 04                 brne8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x155
+		R_AVM_FAR24	.text.match_pointer_chain+0x154
 <L23>:
  c0 05                 ldi8	r4, 0x5
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
  07                    mov	r5, r7
  f9 a0                 and	r5, r0
  f4 a5                 tst8	r5
  d0 04                 breq8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x126
+		R_AVM_FAR24	.text.match_pointer_chain+0x125
 <L24>:
  f4 20                 ldsp16	r4, [sp+0x8]
  f9 80                 and	r4, r0
@@ -4508,11 +4508,11 @@ Disassembly of section .text.match_pointer_chain:
  d0 04                 breq8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	match_pointer_chain
-		R_AVM_FAR24	.text.match_pointer_chain+0x19e
+		R_AVM_FAR24	.text.match_pointer_chain+0x19d
 <L25>:
  e2 00 00 00           jmpf	match_pointer_chain
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.match_pointer_chain+0x126
+		R_AVM_FAR24	.text.match_pointer_chain+0x125
 
 Disassembly of section .text.match_pointer_base:
 

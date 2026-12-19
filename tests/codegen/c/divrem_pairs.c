@@ -12,6 +12,31 @@ extern int32_t __avm_divmodsi4(int32_t, int32_t, int32_t *);
 extern uint64_t __avm_udivmoddi4(uint64_t, uint64_t, uint64_t *);
 extern int64_t __avm_divmoddi4(int64_t, int64_t, int64_t *);
 
+static volatile uint16_t constant_divrem_input;
+
+static __attribute__((noinline)) int check_constant_unsigned16(void)
+{
+    static const struct { uint16_t n, sum3, sum5; } AVM_PROGMEM cases[] = {
+        {0x0000u, 0x0000u, 0x0000u},
+        {0x0002u, 0x0002u, 0x0002u},
+        {0x0003u, 0x0001u, 0x0003u},
+        {0x0004u, 0x0002u, 0x0004u},
+        {0x0005u, 0x0003u, 0x0001u},
+        {0x7fffu, 0x2aabu, 0x199bu},
+        {0x8000u, 0x2aacu, 0x199cu},
+        {0xfffeu, 0x5556u, 0x3336u},
+        {0xffffu, 0x5555u, 0x3333u},
+    };
+
+    for (uint16_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+        constant_divrem_input = cases[i].n;
+        uint16_t n = constant_divrem_input;
+        CHECK(n / 3u + n % 3u == cases[i].sum3);
+        CHECK(n / 5u + n % 5u == cases[i].sum5);
+    }
+    return 0;
+}
+
 struct divrem32_case { uint32_t n, d, q, r; };
 struct divrem64_case { uint64_t n, d, q, r; };
 
@@ -197,6 +222,7 @@ static __attribute__((noinline)) int check_signed64(void)
 
 int avm_test_main(void)
 {
+    CHECK(check_constant_unsigned16() == 0);
     CHECK(check_unsigned32() == 0);
     CHECK(check_signed32() == 0);
     CHECK(check_unsigned64() == 0);

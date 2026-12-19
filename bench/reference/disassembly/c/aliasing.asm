@@ -44,35 +44,27 @@ Disassembly of section .text:
  ef                    ret
 
 <overlap>:
- b3                    push16	r3
- b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
- f1 04                 mov	r0, r4
+ 08                    mov	r6, r4
  a0                    xor	r4, r4
- f1 14                 mov	r2, r4
+ f1 06                 mov	r0, r6
+ f0 08 40              addi.s8	r0, 0x40
 <L0>:
- f1 0d                 mov	r1, r5
- f2 0a                 add	r1, r2
- f1 28                 mov	r6, r0
- f2 2a                 add	r6, r2
  4e                    ld8u	r7, [r6]
- ed 62 20              ld8u	r3, [r1+0]
- f2 2f                 add	r7, r3
+ f5 35                 ld8u	r1, [r5]
+ f2 2d                 add	r7, r1
  5b                    st8	[r6], r7
- f9 ee                 xor	r7, r3
- ee e2 20              st8	[r1+0], r7
+ f9 e6                 xor	r7, r1
+ f6 0f                 st8	[r5+], r7
  f1 77                 zext8	r7
  13                    add	r4, r7
- 4a                    ld8u	r6, [r6]
- 12                    add	r4, r6
- f4 aa                 inc16	r2
- f0 0e 40              cmpi.s8	r2, 0x40
- d1 e0                 brne8	-0x20 <L0>
+ f7 17                 ld8u	r7, [r6+]
+ 13                    add	r4, r7
+ f5 28                 cmp	r6, r0
+ d1 ec                 brne8	-0x14 <L0>
  b8                    pop16	r0
  b9                    pop16	r1
- ba                    pop16	r2
- bb                    pop16	r3
  ef                    ret
 
 <memset>:

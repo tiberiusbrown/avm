@@ -53,7 +53,7 @@
        20949   draw_text_P.c
       698192   dynamic_stack.c
       227120   fibonacci.c
-     2758694   fir8.c
+     2663462   fir8.c
      6332966   fixed_point.c
       896726   float.c
       805351   float_comparisons.c

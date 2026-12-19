@@ -23,7 +23,7 @@ Disassembly of section .text:
  f6 2e                 tst16	r6
  d1 f1                 brne8	-0xf <L0>
  c4 02 01              ldi16	r4, 0x102
- c6 fb 0e              ldi16	r6, 0xefb
+ c6 eb 0e              ldi16	r6, 0xeeb
  c3 00                 ldi8	r7, 0x0
  c1 10                 ldi8	r5, 0x10
  d7 10                 sys	memcpy_p
@@ -83,77 +83,77 @@ Disassembly of section .text:
 <L1>:
  f1 29                 mov	r6, r1
 <L2>:
- 4e                    ld8u	r7, [r6]
+ f7 17                 ld8u	r7, [r6+]
  01                    mov	r4, r5
  f3 23                 muls8.w	r4, r7
- ed ec 21              ld8u	r7, [r6+1]
+ f7 17                 ld8u	r7, [r6+]
  f4 09                 ldsp16	r5, [sp+0x2]
  f3 27                 muls8.w	r5, r7
  14                    add	r5, r4
- ed 8c 22              ld8u	r4, [r6+2]
+ f7 14                 ld8u	r4, [r6+]
  f4 13                 ldsp16	r7, [sp+0x4]
  f3 2c                 muls8.w	r7, r4
  1d                    add	r7, r5
- ed 8c 23              ld8u	r4, [r6+3]
+ f7 14                 ld8u	r4, [r6+]
  f4 19                 ldsp16	r5, [sp+0x6]
  f3 24                 muls8.w	r5, r4
  17                    add	r5, r7
- ed 8c 24              ld8u	r4, [r6+4]
+ f7 14                 ld8u	r4, [r6+]
  f4 23                 ldsp16	r7, [sp+0x8]
  f3 2c                 muls8.w	r7, r4
  1d                    add	r7, r5
- ed 8c 25              ld8u	r4, [r6+5]
+ f7 14                 ld8u	r4, [r6+]
  f4 29                 ldsp16	r5, [sp+0xa]
  f3 24                 muls8.w	r5, r4
  17                    add	r5, r7
- ed 8c 26              ld8u	r4, [r6+6]
+ f7 14                 ld8u	r4, [r6+]
  f4 33                 ldsp16	r7, [sp+0xc]
  f3 2c                 muls8.w	r7, r4
  1d                    add	r7, r5
- ed 8c 27              ld8u	r4, [r6+7]
+ f7 14                 ld8u	r4, [r6+]
  f4 39                 ldsp16	r5, [sp+0xe]
  f3 24                 muls8.w	r5, r4
  17                    add	r5, r7
- ed 8c 28              ld8u	r4, [r6+8]
+ f7 14                 ld8u	r4, [r6+]
  f0 37 10              ldsp16	r7, [sp+0x10]
  f3 2c                 muls8.w	r7, r4
  1d                    add	r7, r5
- ed 8c 29              ld8u	r4, [r6+9]
+ f7 14                 ld8u	r4, [r6+]
  f0 35 12              ldsp16	r5, [sp+0x12]
  f3 24                 muls8.w	r5, r4
  17                    add	r5, r7
- ed 8c 2a              ld8u	r4, [r6+10]
+ f7 14                 ld8u	r4, [r6+]
  f0 37 14              ldsp16	r7, [sp+0x14]
  f3 2c                 muls8.w	r7, r4
  1d                    add	r7, r5
- ed 8c 2b              ld8u	r4, [r6+11]
+ f7 14                 ld8u	r4, [r6+]
  f0 35 16              ldsp16	r5, [sp+0x16]
  f3 24                 muls8.w	r5, r4
  17                    add	r5, r7
- ed 8c 2c              ld8u	r4, [r6+12]
+ f7 14                 ld8u	r4, [r6+]
  f0 37 18              ldsp16	r7, [sp+0x18]
  f3 2c                 muls8.w	r7, r4
  1d                    add	r7, r5
- ed 8c 2d              ld8u	r4, [r6+13]
+ f7 14                 ld8u	r4, [r6+]
  f0 35 1a              ldsp16	r5, [sp+0x1a]
  f3 24                 muls8.w	r5, r4
  17                    add	r5, r7
- ed 8c 2e              ld8u	r4, [r6+14]
+ f7 14                 ld8u	r4, [r6+]
  f0 37 1c              ldsp16	r7, [sp+0x1c]
  f3 2c                 muls8.w	r7, r4
  1d                    add	r7, r5
- ed 8c 2f              ld8u	r4, [r6+15]
+ 42                    ld8u	r4, [r6]
  f0 35 1e              ldsp16	r5, [sp+0x1e]
  f3 24                 muls8.w	r5, r4
  17                    add	r5, r7
  f2 1d                 add	r3, r5
  f4 01                 ldsp16	r5, [sp+0x0]
- f4 ae                 inc16	r6
+ ca f2                 addi.s8	r6, -0xe
  f5 2a                 cmp	r6, r2
- db 71 ff              brne16	-0x8f <L2>
+ d1 81                 brne8	-0x7f <L2>
  f4 a8                 inc16	r0
  f0 0c 10              cmpi.s8	r0, 0x10
- db 67 ff              brne16	-0x99 <L1>
+ db 77 ff              brne16	-0x89 <L1>
  f0 ec 00              stm16	[0x100], r3
  d7 01                 sys	debug_break
  a0                    xor	r4, r4

@@ -11,12 +11,12 @@ Disassembly of section .text:
  d6 fc                 adjsp	-0x4
  f0 04 0a 01           ldi16	r0, 0x10a
  f1 20                 mov	r4, r0
- c6 c5 0e              ldi16	r6, 0xec5
+ c6 c1 0e              ldi16	r6, 0xec1
  c3 00                 ldi8	r7, 0x0
  c1 40                 ldi8	r5, 0x40
  d7 10                 sys	memcpy_p
  d7 01                 sys	debug_break
- c6 05 0e              ldi16	r6, 0xe05
+ c6 01 0e              ldi16	r6, 0xe01
  c3 00                 ldi8	r7, 0x0
  f0 d4 06              ldm16	r5, [0x106]
  f1 20                 mov	r4, r0
@@ -30,13 +30,13 @@ Disassembly of section .text:
  f1 20                 mov	r4, r0
  d7 13                 sys	memcmp_p
  f4 40                 stsp16	[sp+0x0], r4
- c6 45 0e              ldi16	r6, 0xe45
+ c6 41 0e              ldi16	r6, 0xe41
  c3 00                 ldi8	r7, 0x0
  f0 d0 02              ldm16	r4, [0x102]
  f1 20                 mov	r4, r0
  d7 13                 sys	memcmp_p
  f1 1c                 mov	r3, r4
- c6 85 0e              ldi16	r6, 0xe85
+ c6 81 0e              ldi16	r6, 0xe81
  c3 00                 ldi8	r7, 0x0
  f0 d0 02              ldm16	r4, [0x102]
  f1 20                 mov	r4, r0

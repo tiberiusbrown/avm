@@ -10,27 +10,27 @@ Disassembly of section .text:
  b0                    push16	r0
  f0 04 02 01           ldi16	r0, 0x102
  f1 20                 mov	r4, r0
- c6 d0 11              ldi16	r6, 0x11d0
+ c6 cc 11              ldi16	r6, 0x11cc
  c3 00                 ldi8	r7, 0x0
  c1 41                 ldi8	r5, 0x41
  d7 10                 sys	memcpy_p
  d7 01                 sys	debug_break
- c6 fb 10              ldi16	r6, 0x10fb
+ c6 f7 10              ldi16	r6, 0x10f7
  c3 00                 ldi8	r7, 0x0
  c4 00 0b              ldi16	r4, 0xb00
  d7 14                 sys	strcmp_p
  f1 14                 mov	r2, r4
- c6 7e 11              ldi16	r6, 0x117e
+ c6 7a 11              ldi16	r6, 0x117a
  c3 00                 ldi8	r7, 0x0
  f1 20                 mov	r4, r0
  d7 14                 sys	strcmp_p
  f1 1c                 mov	r3, r4
- c6 3d 11              ldi16	r6, 0x113d
+ c6 39 11              ldi16	r6, 0x1139
  c3 00                 ldi8	r7, 0x0
  f1 20                 mov	r4, r0
  d7 14                 sys	strcmp_p
  f1 0c                 mov	r1, r4
- c6 fc 10              ldi16	r6, 0x10fc
+ c6 f8 10              ldi16	r6, 0x10f8
  c3 00                 ldi8	r7, 0x0
  f1 20                 mov	r4, r0
  d7 14                 sys	strcmp_p
@@ -45,7 +45,7 @@ Disassembly of section .text:
  f2 25                 add	r5, r1
  f2 27                 add	r5, r3
  14                    add	r5, r4
- c6 bf 11              ldi16	r6, 0x11bf
+ c6 bb 11              ldi16	r6, 0x11bb
  c3 00                 ldi8	r7, 0x0
  f1 20                 mov	r4, r0
  d7 14                 sys	strcmp_p

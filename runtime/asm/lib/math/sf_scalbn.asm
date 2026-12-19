@@ -6,7 +6,7 @@ SYMBOL TABLE:
 00000000 l    d  .text.scalblnf	00000000 .text.scalblnf
 00000000 l    d  .text.scalbnf	00000000 .text.scalbnf
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.scalblnf	00000182 scalblnf
+00000000 g     F .text.scalblnf	0000017f scalblnf
 00000000         *UND*	00000000 __avm_errno
 00000000 g     F .text.scalbnf	00000103 scalbnf
 
@@ -17,7 +17,7 @@ Disassembly of section .text.scalblnf:
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
- d6 f8                 adjsp	-0x8
+ d6 fc                 adjsp	-0x4
  f2 67                 mov32	q1, q3
  f0 04 14 01           ldi16	r0, 0x114
  f2 39                 sub	r1, r1
@@ -40,7 +40,7 @@ Disassembly of section .text.scalblnf:
 <L1>:
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
  f0 04 eb fe           ldi16	r0, 0xfeeb
  f0 05 ff ff           ldi16	r1, 0xffff
  c6 ea fe              ldi16	r6, 0xfeea
@@ -54,66 +54,65 @@ Disassembly of section .text.scalblnf:
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
 <L2>:
  f2 62                 mov32	q0, q2
- f0 38 04              stsp16	[sp+0x4], r0
- f0 39 06              stsp16	[sp+0x6], r1
+ f0 38 00              stsp16	[sp+0x0], r0
+ f0 39 02              stsp16	[sp+0x2], r1
  f1 29                 mov	r6, r1
  fa 97                 lsr16i	r6, 0x7
  f1 76                 zext8	r6
  f0 03 ff              ldi8	r3, 0xff
- f4 42                 stsp16	[sp+0x0], r6
+ 02                    mov	r4, r6
  f5 2b                 cmp	r6, r3
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0x74
+		R_AVM_FAR24	.text.scalblnf+0x73
 <L3>:
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 00                 ldsp16	r4, [sp+0x0]
+ f4 09                 ldsp16	r5, [sp+0x2]
  08                    mov	r6, r4
  0d                    mov	r7, r5
  ff 00                 fadd
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
  f6 2a                 tst16	r2
  d1 04                 brne8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0xe1
+		R_AVM_FAR24	.text.scalblnf+0xde
 <L4>:
  c7 15 01              ldi16	r7, 0x115
  f5 17                 cmp	r2, r7
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0x120
+		R_AVM_FAR24	.text.scalblnf+0x11d
 <L5>:
  c7 ea fe              ldi16	r7, 0xfeea
  f5 2e                 cmp	r7, r2
  d3 04                 brslt8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0x13c
+		R_AVM_FAR24	.text.scalblnf+0x139
 <L6>:
- f4 00                 ldsp16	r4, [sp+0x0]
  f4 a4                 tst8	r4
  d0 04                 breq8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0xba
+		R_AVM_FAR24	.text.scalblnf+0xb7
 <L7>:
  f2 30                 sub	r0, r0
  f0 05 00 4c           ldi16	r1, 0x4c00
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 00                 ldsp16	r4, [sp+0x0]
+ f4 09                 ldsp16	r5, [sp+0x2]
  f2 6a                 mov32	q3, q0
  ff 02                 fmul
  f2 62                 mov32	q0, q2
- f0 38 04              stsp16	[sp+0x4], r0
- f0 39 06              stsp16	[sp+0x6], r1
+ f0 38 00              stsp16	[sp+0x0], r0
+ f0 39 02              stsp16	[sp+0x2], r1
  f1 21                 mov	r4, r1
  fa 77                 lsr16i	r4, 0x7
  f1 74                 zext8	r4
@@ -123,17 +122,17 @@ Disassembly of section .text.scalblnf:
  d3 04                 brslt8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0x14f
+		R_AVM_FAR24	.text.scalblnf+0x14c
 <L8>:
  cc 01                 cmpi.s8	r4, 0x1
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0xe9
+		R_AVM_FAR24	.text.scalblnf+0xe6
 <L9>:
  c6 7f 80              ldi16	r6, 0x807f
- f0 32 04              ldsp16	r2, [sp+0x4]
- f0 33 06              ldsp16	r3, [sp+0x6]
+ f0 32 00              ldsp16	r2, [sp+0x0]
+ f0 33 02              ldsp16	r3, [sp+0x2]
  f9 cc                 and	r6, r3
  fa 37                 lsl16i	r4, 0x7
  92                    or	r4, r6
@@ -141,22 +140,22 @@ Disassembly of section .text.scalblnf:
  f1 22                 mov	r4, r2
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+		R_AVM_FAR24	.text.scalblnf+0x116
+ f4 00                 ldsp16	r4, [sp+0x0]
+ f4 09                 ldsp16	r5, [sp+0x2]
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
  cc e9                 cmpi.s8	r4, -0x17
  08                    mov	r6, r4
  d9 04                 brsge8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0x164
+		R_AVM_FAR24	.text.scalblnf+0x161
 <L10>:
  c7 7f 80              ldi16	r7, 0x807f
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 00                 ldsp16	r4, [sp+0x0]
+ f4 09                 ldsp16	r5, [sp+0x2]
  8d                    and	r7, r5
  fa 57                 lsl16i	r6, 0x7
  c5 80 0c              ldi16	r5, 0xc80
@@ -174,16 +173,16 @@ Disassembly of section .text.scalblnf:
  d2 04                 brult8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	scalblnf
-		R_AVM_FAR24	.text.scalblnf+0x178
+		R_AVM_FAR24	.text.scalblnf+0x175
 <L11>:
- d6 08                 adjsp	0x8
+ d6 04                 adjsp	0x4
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
  bb                    pop16	r3
  ef                    ret
  c4 00 80              ldi16	r4, 0x8000
- f4 1b                 ldsp16	r7, [sp+0x6]
+ f4 0b                 ldsp16	r7, [sp+0x2]
  83                    and	r4, r7
  a5                    xor	r5, r5
  c6 80 7f              ldi16	r6, 0x7f80
@@ -197,49 +196,49 @@ Disassembly of section .text.scalblnf:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  c7 00 80              ldi16	r7, 0x8000
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 09                 ldsp16	r5, [sp+0x2]
  8d                    and	r7, r5
  02                    mov	r4, r6
  07                    mov	r5, r7
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
  c0 22                 ldi8	r4, 0x22
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	__avm_errno
  c4 00 80              ldi16	r4, 0x8000
- f4 1b                 ldsp16	r7, [sp+0x6]
+ f4 0b                 ldsp16	r7, [sp+0x2]
  83                    and	r4, r7
  c5 80 7f              ldi16	r5, 0x7f80
  94                    or	r5, r4
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  aa                    xor	r6, r6
  c7 00 80              ldi16	r7, 0x8000
- f4 10                 ldsp16	r4, [sp+0x4]
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 00                 ldsp16	r4, [sp+0x0]
+ f4 09                 ldsp16	r5, [sp+0x2]
  82                    and	r4, r6
  87                    and	r5, r7
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
  c2 22                 ldi8	r6, 0x22
  f0 5e 00 00           stm16	[0x0], r6
 		R_AVM_RELAX_DATA16	__avm_errno
  e2 00 00 00           jmpf	scalblnf
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.scalblnf+0x119
+		R_AVM_FAR24	.text.scalblnf+0x116
 
 Disassembly of section .text.scalbnf:
 

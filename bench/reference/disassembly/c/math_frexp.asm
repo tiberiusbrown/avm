@@ -11,7 +11,7 @@ Disassembly of section .text:
  d6 fe                 adjsp	-0x2
  f2 30                 sub	r0, r0
  d7 01                 sys	debug_break
- f0 06 c1 0e           ldi16	r2, 0xec1
+ f0 06 bb 0e           ldi16	r2, 0xebb
  f0 03 00              ldi8	r3, 0x0
  f0 05 02 01           ldi16	r1, 0x102
 <L0>:
@@ -24,7 +24,7 @@ Disassembly of section .text:
  f7 69                 add32	q2, q1
  f0 64 88              ldp32	q2, [q2]
  f0 16 00              leasp	r6, 0x0
- e1 c5 0a              call16	frexpf
+ e1 c1 0a              call16	frexpf
  f0 6b 82              st32	[r1], q2
  f4 00                 ldsp16	r4, [sp+0x0]
  f0 f0 00              stm16	[0x100], r4
@@ -93,7 +93,7 @@ Disassembly of section .text:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 3f              ldi8	r3, 0x3f
  f0 69 4c              cmp32	q1, q3
- d8 69                 bruge8	0x69 <L7>
+ d8 67                 bruge8	0x67 <L7>
 <L1>:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 7f              ldi8	r3, 0x7f
@@ -139,7 +139,6 @@ Disassembly of section .text:
  d2 ac                 brult8	-0x54 <L0>
 <L6>:
  f4 52                 stsp16	[sp+0x4], r6
- f4 5b                 stsp16	[sp+0x6], r7
  0b                    mov	r6, r7
  fa 54                 lsl16i	r6, 0x4
  f4 42                 stsp16	[sp+0x0], r6
@@ -153,7 +152,7 @@ Disassembly of section .text:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 3f              ldi8	r3, 0x3f
  f0 69 4c              cmp32	q1, q3
- d2 97                 brult8	-0x69 <L1>
+ d2 99                 brult8	-0x67 <L1>
 <L7>:
  f1 17                 mov	r2, r7
  f4 82                 lsl16.1	r2
@@ -168,8 +167,8 @@ Disassembly of section .text:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 7f              ldi8	r3, 0x7f
  f0 69 4c              cmp32	q1, q3
- d2 8b                 brult8	-0x75 <L3>
- d4 85                 jmp8	-0x7b <L2>
+ d2 8d                 brult8	-0x73 <L3>
+ d4 87                 jmp8	-0x79 <L2>
 
 <__avm_umulhisi3>:
  d6 fc                 adjsp	-0x4

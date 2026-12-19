@@ -26,7 +26,7 @@ Disassembly of section .text:
  aa                    xor	r6, r6
  f4 4a                 stsp16	[sp+0x2], r6
  f0 16 02              leasp	r6, 0x2
- e1 db 0a              call16	__kernel_rem_pio2f
+ e1 d7 0a              call16	__kernel_rem_pio2f
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
@@ -78,8 +78,8 @@ Disassembly of section .text:
  f1 74                 zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 39 06              call16	__avm_umulhisi3
- f0 06 92 18           ldi16	r2, 0x1892
+ e1 36 06              call16	__avm_umulhisi3
+ f0 06 8b 18           ldi16	r2, 0x188b
  f0 03 00              ldi8	r3, 0x0
  f7 66                 add32	q1, q2
  c0 7f                 ldi8	r4, 0x7f
@@ -395,15 +395,14 @@ Disassembly of section .text:
  f1 74                 zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 d1 03              call16	__avm_umulhisi3
- c6 96 18              ldi16	r6, 0x1896
+ e1 ce 03              call16	__avm_umulhisi3
+ c6 8f 18              ldi16	r6, 0x188f
  c3 00                 ldi8	r7, 0x0
  f7 6e                 add32	q3, q2
- f0 04 92 18           ldi16	r0, 0x1892
+ f0 04 8b 18           ldi16	r0, 0x188b
  f0 01 00              ldi8	r1, 0x0
  f7 62                 add32	q0, q2
  f0 64 80              ldp32	q2, [q0]
- f0 3c 16              stsp16	[sp+0x16], r4
  f0 3d 18              stsp16	[sp+0x18], r5
  04                    mov	r5, r4
  f4 41                 stsp16	[sp+0x0], r5

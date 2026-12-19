@@ -12,23 +12,23 @@ Disassembly of section .text:
  f2 42                 sub	r2, r2
  c0 20                 ldi8	r4, 0x20
  d7 01                 sys	debug_break
- c6 aa 0f              ldi16	r6, 0xfaa
+ c6 a6 0f              ldi16	r6, 0xfa6
  c3 00                 ldi8	r7, 0x0
  f0 3e 10              stsp16	[sp+0x10], r6
  f0 3f 12              stsp16	[sp+0x12], r7
- c6 8a 0f              ldi16	r6, 0xf8a
+ c6 86 0f              ldi16	r6, 0xf86
  c3 00                 ldi8	r7, 0x0
  f4 72                 stsp16	[sp+0xc], r6
  f4 7b                 stsp16	[sp+0xe], r7
- c6 77 0f              ldi16	r6, 0xf77
+ c6 73 0f              ldi16	r6, 0xf73
  c3 00                 ldi8	r7, 0x0
  f4 42                 stsp16	[sp+0x0], r6
  f4 4b                 stsp16	[sp+0x2], r7
- c6 ca 0f              ldi16	r6, 0xfca
+ c6 c6 0f              ldi16	r6, 0xfc6
  c3 00                 ldi8	r7, 0x0
  f4 62                 stsp16	[sp+0x8], r6
  f4 6b                 stsp16	[sp+0xa], r7
- c6 ea 0f              ldi16	r6, 0xfea
+ c6 e6 0f              ldi16	r6, 0xfe6
  c3 00                 ldi8	r7, 0x0
  f4 52                 stsp16	[sp+0x4], r6
  f4 5b                 stsp16	[sp+0x6], r7

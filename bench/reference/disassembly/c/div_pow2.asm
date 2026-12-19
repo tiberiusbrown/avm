@@ -185,7 +185,6 @@ Disassembly of section .text:
  fa bf                 asr16i	r4, 0xf
  a5                    xor	r5, r5
  f4 78                 stsp16	[sp+0xe], r4
- f0 3d 10              stsp16	[sp+0x10], r5
  fa 7c                 lsr16i	r4, 0xc
  f7 68                 add32	q2, q0
  0d                    mov	r7, r5
@@ -226,11 +225,11 @@ Disassembly of section .text:
  f4 b5                 dec16	r5
  09                    mov	r6, r5
  f6 2d                 tst16	r5
- d1 87                 brne8	-0x79 <L1>
+ d1 8a                 brne8	-0x76 <L1>
  f0 35 12              ldsp16	r5, [sp+0x12]
  f4 ad                 inc16	r5
  cd 14                 cmpi.s8	r5, 0x14
- db 70 ff              brne16	-0x90 <L0>
+ db 73 ff              brne16	-0x8d <L0>
  c4 00 01              ldi16	r4, 0x100
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break

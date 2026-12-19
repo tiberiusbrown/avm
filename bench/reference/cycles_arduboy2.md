@@ -16,9 +16,9 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Triangle outlines | 41456 | 504202 | 12.16x |
 | Axis-aligned and diagonal lines | 25489 | 216049 | 8.48x |
 | Floating-point platform movement | 20186 | 126360 | 6.26x |
-| Filled triangles | 122414 | 539776 | 4.41x |
-| Lines, circles and health bars | 57371 | 139279 | 2.43x |
-| Rounded rectangle outlines | 32989 | 79584 | 2.41x |
+| Filled triangles | 122414 | 527536 | 4.31x |
+| Lines, circles and health bars | 57371 | 139171 | 2.43x |
+| Rounded rectangle outlines | 32989 | 79152 | 2.40x |
 | Rectangle outlines | 21049 | 34575 | 1.64x |
 | Score HUD and integer formatting | 133500 | 190701 | 1.43x |
 | Wrapped dialog text | 262101 | 349806 | 1.33x |
@@ -31,5 +31,5 @@ Break overhead was 35 AVM cycles and 1 native AVR cycles.
 | Complete scrolling game frame | 161987 | 97154 | 0.60x |
 | Self-masked effects and erase | 36065 | 20531 | 0.57x |
 | Filled rounded rectangles | 203415 | 80476 | 0.40x |
-| Filled circles | 136250 | 34613 | 0.25x |
+| Filled circles | 136250 | 33749 | 0.25x |
 | Filled rectangles | 181929 | 19371 | 0.11x |

@@ -18,17 +18,17 @@ SYMBOL TABLE:
 00000000 l    d  .text.__fixunssfdi	00000000 .text.__fixunssfdi
 00000000 l    d  .text.__fixsfdi	00000000 .text.__fixsfdi
 00000000 l    d  .debug_frame	00000000 .debug_frame
-00000000 g     F .text.__avm_muldi3	0000009f __avm_muldi3
+00000000 g     F .text.__avm_muldi3	0000009c __avm_muldi3
 00000000         *UND*	00000000 __avm_umulhisi3
 00000000 g     F .text.__avm_udivmoddi4	0000018e __avm_udivmoddi4
 00000000 g     F .text.__avm_udivdi3	00000174 __avm_udivdi3
 00000000 g     F .text.__avm_umoddi3	00000131 __avm_umoddi3
-00000000 g     F .text.__avm_divmoddi4	00000325 __avm_divmoddi4
+00000000 g     F .text.__avm_divmoddi4	00000321 __avm_divmoddi4
 00000000 g     F .text.__avm_divdi3	0000027c __avm_divdi3
 00000000 g     F .text.__avm_moddi3	00000205 __avm_moddi3
-00000000 g     F .text.__avm_ashldi3	000000f9 __avm_ashldi3
+00000000 g     F .text.__avm_ashldi3	000000f6 __avm_ashldi3
 00000000 g     F .text.__avm_lshrdi3	00000114 __avm_lshrdi3
-00000000 g     F .text.__avm_ashrdi3	000000fc __avm_ashrdi3
+00000000 g     F .text.__avm_ashrdi3	000000fa __avm_ashrdi3
 00000000 g     F .text.__floatundisf	00000168 __floatundisf
 00000000 g     F .text.__floatdisf	000001a7 __floatdisf
 00000000 g     F .text.__fixunssfdi	000000d6 __fixunssfdi
@@ -70,9 +70,7 @@ Disassembly of section .text.__avm_muldi3:
  14                    add	r5, r4
  f0 16 1c              leasp	r6, 0x1c
  61                    ld16	r4, [r5]
- a5                    xor	r5, r5
  f4 48                 stsp16	[sp+0x2], r4
- f4 51                 stsp16	[sp+0x4], r5
  f0 39 18              stsp16	[sp+0x18], r1
  f0 38 1a              stsp16	[sp+0x1a], r0
  f2 42                 sub	r2, r2
@@ -96,7 +94,7 @@ Disassembly of section .text.__avm_muldi3:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_muldi3
-		R_AVM_FAR24	.text.__avm_muldi3+0x54
+		R_AVM_FAR24	.text.__avm_muldi3+0x51
 <L0>:
  f0 31 18              ldsp16	r1, [sp+0x18]
  f0 09 02              addi.s8	r1, 0x2
@@ -674,8 +672,8 @@ Disassembly of section .text.__avm_divmoddi4:
  f0 31 45              ldsp16	r1, [sp+0x45]
  f0 38 1c              stsp16	[sp+0x1c], r0
  f0 39 1e              stsp16	[sp+0x1e], r1
- f0 3a 2c              stsp16	[sp+0x2c], r2
- f0 3b 2e              stsp16	[sp+0x2e], r3
+ f0 3a 28              stsp16	[sp+0x28], r2
+ f0 3b 2a              stsp16	[sp+0x2a], r3
  f9 09                 or	r0, r2
  f9 2d                 or	r1, r3
  f0 34 4b              ldsp16	r4, [sp+0x4b]
@@ -706,7 +704,7 @@ Disassembly of section .text.__avm_divmoddi4:
  f2 63                 mov32	q0, q3
  e2 00 00 00           jmpf	__avm_divmoddi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x309
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x305
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  f0 04 ff ff           ldi16	r0, 0xffff
@@ -734,22 +732,20 @@ Disassembly of section .text.__avm_divmoddi4:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
  0b                    mov	r6, r7
- af                    xor	r7, r7
- f0 3e 28              stsp16	[sp+0x28], r6
- f0 3f 2a              stsp16	[sp+0x2a], r7
- f0 36 2c              ldsp16	r6, [sp+0x2c]
- f0 37 2e              ldsp16	r7, [sp+0x2e]
+ f0 3e 2c              stsp16	[sp+0x2c], r6
+ f0 36 28              ldsp16	r6, [sp+0x28]
+ f0 37 2a              ldsp16	r7, [sp+0x2a]
  f0 69 8c              cmp32	q2, q3
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0xbd
+		R_AVM_FAR24	.text.__avm_divmoddi4+0xb9
 <L2>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  f0 35 1e              ldsp16	r5, [sp+0x1e]
  e2 00 00 00           jmpf	__avm_divmoddi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_divmoddi4+0xea
+		R_AVM_FAR24	.text.__avm_divmoddi4+0xe6
  a0                    xor	r4, r4
  a5                    xor	r5, r5
  f0 04 ff ff           ldi16	r0, 0xffff
@@ -761,8 +757,8 @@ Disassembly of section .text.__avm_divmoddi4:
  0d                    mov	r7, r5
  fb 70                 cmov.ne	r6, r0
  fb 79                 cmov.ne	r7, r1
- f0 32 2c              ldsp16	r2, [sp+0x2c]
- f0 33 2e              ldsp16	r3, [sp+0x2e]
+ f0 32 28              ldsp16	r2, [sp+0x28]
+ f0 33 2a              ldsp16	r3, [sp+0x2a]
  f7 7d                 sub32	q3, q1
  f0 32 1c              ldsp16	r2, [sp+0x1c]
  f0 33 1e              ldsp16	r3, [sp+0x1e]
@@ -779,7 +775,7 @@ Disassembly of section .text.__avm_divmoddi4:
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x151
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x14d
 <L3>:
  f4 30                 ldsp16	r4, [sp+0xc]
  f4 39                 ldsp16	r5, [sp+0xe]
@@ -793,23 +789,23 @@ Disassembly of section .text.__avm_divmoddi4:
  f0 05 ff ff           ldi16	r1, 0xffff
  f0 38 20              stsp16	[sp+0x20], r0
  f0 39 22              stsp16	[sp+0x22], r1
- f0 36 28              ldsp16	r6, [sp+0x28]
+ f0 36 2c              ldsp16	r6, [sp+0x2c]
  fa 9f                 lsr16i	r6, 0xf
  f4 52                 stsp16	[sp+0x4], r6
- f0 37 2e              ldsp16	r7, [sp+0x2e]
+ f0 37 2a              ldsp16	r7, [sp+0x2a]
  0b                    mov	r6, r7
  af                    xor	r7, r7
  fa 9f                 lsr16i	r6, 0xf
  f4 42                 stsp16	[sp+0x0], r6
  f4 4b                 stsp16	[sp+0x2], r7
- f0 36 28              ldsp16	r6, [sp+0x28]
+ f0 36 2c              ldsp16	r6, [sp+0x2c]
  fa 9f                 lsr16i	r6, 0xf
  f4 00                 ldsp16	r4, [sp+0x0]
  38                    cmp	r6, r4
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x287
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x283
 <L4>:
  f0 38 00              stsp16	[sp+0x0], r0
  f0 39 02              stsp16	[sp+0x2], r1
@@ -817,7 +813,7 @@ Disassembly of section .text.__avm_divmoddi4:
  f0 35 22              ldsp16	r5, [sp+0x22]
  e2 00 00 00           jmpf	__avm_divmoddi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x2b6
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x2b2
  c2 40                 ldi8	r6, 0x40
  f2 61                 mov32	q0, q1
  f0 3a 20              stsp16	[sp+0x20], r2
@@ -830,7 +826,7 @@ Disassembly of section .text.__avm_divmoddi4:
  f4 39                 ldsp16	r5, [sp+0xe]
  e2 00 00 00           jmpf	__avm_divmoddi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x1c0
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x1bc
  f7 79                 sub32	q2, q1
  f0 32 00              ldsp16	r2, [sp+0x0]
  f0 33 02              ldsp16	r3, [sp+0x2]
@@ -866,7 +862,7 @@ Disassembly of section .text.__avm_divmoddi4:
  d1 04                 brne8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x121
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x11d
 <L5>:
  f0 3e 24              stsp16	[sp+0x24], r6
  09                    mov	r6, r5
@@ -917,7 +913,7 @@ Disassembly of section .text.__avm_divmoddi4:
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x16f
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x16b
 <L6>:
  f4 02                 ldsp16	r6, [sp+0x0]
  f4 0b                 ldsp16	r7, [sp+0x2]
@@ -925,7 +921,7 @@ Disassembly of section .text.__avm_divmoddi4:
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x24c
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x248
 <L7>:
  f0 38 20              stsp16	[sp+0x20], r0
  f0 39 22              stsp16	[sp+0x22], r1
@@ -935,11 +931,11 @@ Disassembly of section .text.__avm_divmoddi4:
  f0 3f 12              stsp16	[sp+0x12], r7
  e2 00 00 00           jmpf	__avm_divmoddi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x1a3
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x19f
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x16f
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x16b
 <L8>:
  f0 36 1c              ldsp16	r6, [sp+0x1c]
  f0 37 1e              ldsp16	r7, [sp+0x1e]
@@ -951,7 +947,7 @@ Disassembly of section .text.__avm_divmoddi4:
  d2 04                 brult8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x16f
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x16b
 <L9>:
  f0 38 20              stsp16	[sp+0x20], r0
  f0 39 22              stsp16	[sp+0x22], r1
@@ -963,7 +959,7 @@ Disassembly of section .text.__avm_divmoddi4:
  f0 3b 0a              stsp16	[sp+0xa], r3
  e2 00 00 00           jmpf	__avm_divmoddi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x1a3
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x19f
  f0 38 34              stsp16	[sp+0x34], r0
  f0 39 36              stsp16	[sp+0x36], r1
  aa                    xor	r6, r6
@@ -990,7 +986,7 @@ Disassembly of section .text.__avm_divmoddi4:
  d0 04                 breq8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_divmoddi4
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x2d4
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x2d0
 <L10>:
  f0 36 10              ldsp16	r6, [sp+0x10]
  f0 37 12              ldsp16	r7, [sp+0x12]
@@ -1000,7 +996,7 @@ Disassembly of section .text.__avm_divmoddi4:
  f0 31 0a              ldsp16	r1, [sp+0xa]
  e2 00 00 00           jmpf	__avm_divmoddi4
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_divmoddi4+0x309
+		R_AVM_FAR24	.text.__avm_divmoddi4+0x305
  f0 30 10              ldsp16	r0, [sp+0x10]
  f0 31 12              ldsp16	r1, [sp+0x12]
  f0 3c 20              stsp16	[sp+0x20], r4
@@ -1620,9 +1616,7 @@ Disassembly of section .text.__avm_ashldi3:
  d6 ec                 adjsp	-0x14
  f4 40                 stsp16	[sp+0x0], r4
  f4 49                 stsp16	[sp+0x2], r5
- a5                    xor	r5, r5
  f4 53                 stsp16	[sp+0x4], r7
- f4 59                 stsp16	[sp+0x6], r5
  f4 09                 ldsp16	r5, [sp+0x2]
  01                    mov	r4, r5
  f0 35 1f              ldsp16	r5, [sp+0x1f]
@@ -1630,7 +1624,7 @@ Disassembly of section .text.__avm_ashldi3:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashldi3
-		R_AVM_FAR24	.text.__avm_ashldi3+0x45
+		R_AVM_FAR24	.text.__avm_ashldi3+0x42
 <L0>:
  f1 14                 mov	r2, r4
  fa 7f                 lsr16i	r4, 0xf
@@ -1654,7 +1648,7 @@ Disassembly of section .text.__avm_ashldi3:
  f1 14                 mov	r2, r4
  e2 00 00 00           jmpf	__avm_ashldi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashldi3+0xee
+		R_AVM_FAR24	.text.__avm_ashldi3+0xeb
  f4 60                 stsp16	[sp+0x8], r4
  f4 72                 stsp16	[sp+0xc], r6
  f4 00                 ldsp16	r4, [sp+0x0]
@@ -1665,13 +1659,13 @@ Disassembly of section .text.__avm_ashldi3:
  d2 04                 brult8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashldi3
-		R_AVM_FAR24	.text.__avm_ashldi3+0xee
+		R_AVM_FAR24	.text.__avm_ashldi3+0xeb
 <L1>:
  cd 30                 cmpi.s8	r5, 0x30
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashldi3
-		R_AVM_FAR24	.text.__avm_ashldi3+0x6d
+		R_AVM_FAR24	.text.__avm_ashldi3+0x6a
 <L2>:
  c9 d0                 addi.s8	r5, -0x30
  fa 01                 shl16v	r4, r5
@@ -1679,12 +1673,12 @@ Disassembly of section .text.__avm_ashldi3:
  f2 30                 sub	r0, r0
  e2 00 00 00           jmpf	__avm_ashldi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashldi3+0xee
+		R_AVM_FAR24	.text.__avm_ashldi3+0xeb
  cd 20                 cmpi.s8	r5, 0x20
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashldi3
-		R_AVM_FAR24	.text.__avm_ashldi3+0x86
+		R_AVM_FAR24	.text.__avm_ashldi3+0x83
 <L3>:
  af                    xor	r7, r7
  c9 e0                 addi.s8	r5, -0x20
@@ -1695,12 +1689,12 @@ Disassembly of section .text.__avm_ashldi3:
  f4 43                 stsp16	[sp+0x0], r7
  e2 00 00 00           jmpf	__avm_ashldi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashldi3+0xa7
+		R_AVM_FAR24	.text.__avm_ashldi3+0xa4
  cd 10                 cmpi.s8	r5, 0x10
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashldi3
-		R_AVM_FAR24	.text.__avm_ashldi3+0x9e
+		R_AVM_FAR24	.text.__avm_ashldi3+0x9b
 <L4>:
  aa                    xor	r6, r6
  f0 3e 12              stsp16	[sp+0x12], r6
@@ -1710,7 +1704,7 @@ Disassembly of section .text.__avm_ashldi3:
  f4 22                 ldsp16	r6, [sp+0x8]
  e2 00 00 00           jmpf	__avm_ashldi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashldi3+0xa7
+		R_AVM_FAR24	.text.__avm_ashldi3+0xa4
  f0 3c 12              stsp16	[sp+0x12], r4
  f4 20                 ldsp16	r4, [sp+0x8]
  f4 40                 stsp16	[sp+0x0], r4
@@ -1939,7 +1933,6 @@ Disassembly of section .text.__avm_ashrdi3:
  b0                    push16	r0
  d6 ec                 adjsp	-0x14
  f4 52                 stsp16	[sp+0x4], r6
- f4 5b                 stsp16	[sp+0x6], r7
  0b                    mov	r6, r7
  af                    xor	r7, r7
  f4 42                 stsp16	[sp+0x0], r6
@@ -1950,7 +1943,7 @@ Disassembly of section .text.__avm_ashrdi3:
  d0 04                 breq8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashrdi3
-		R_AVM_FAR24	.text.__avm_ashrdi3+0x40
+		R_AVM_FAR24	.text.__avm_ashrdi3+0x3e
 <L0>:
  f4 12                 ldsp16	r6, [sp+0x4]
  06                    mov	r5, r6
@@ -1972,14 +1965,14 @@ Disassembly of section .text.__avm_ashrdi3:
  f7 87                 asr32.1	q3
  e2 00 00 00           jmpf	__avm_ashrdi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashrdi3+0xf3
+		R_AVM_FAR24	.text.__avm_ashrdi3+0xf1
  f4 12                 ldsp16	r6, [sp+0x4]
  f4 68                 stsp16	[sp+0xa], r4
  cf 40                 cmpi.s8	r7, 0x40
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashrdi3
-		R_AVM_FAR24	.text.__avm_ashrdi3+0x5a
+		R_AVM_FAR24	.text.__avm_ashrdi3+0x58
 <L1>:
  f4 00                 ldsp16	r4, [sp+0x0]
  fa bf                 asr16i	r4, 0xf
@@ -1988,7 +1981,7 @@ Disassembly of section .text.__avm_ashrdi3:
  f2 6a                 mov32	q3, q0
  e2 00 00 00           jmpf	__avm_ashrdi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashrdi3+0xf3
+		R_AVM_FAR24	.text.__avm_ashrdi3+0xf1
  f4 00                 ldsp16	r4, [sp+0x0]
  04                    mov	r5, r4
  fa cf                 asr16i	r5, 0xf
@@ -1996,7 +1989,7 @@ Disassembly of section .text.__avm_ashrdi3:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashrdi3
-		R_AVM_FAR24	.text.__avm_ashrdi3+0x75
+		R_AVM_FAR24	.text.__avm_ashrdi3+0x73
 <L2>:
  cb d0                 addi.s8	r7, -0x30
  fa 23                 asr16v	r4, r7
@@ -2006,12 +1999,12 @@ Disassembly of section .text.__avm_ashrdi3:
  0e                    mov	r7, r6
  e2 00 00 00           jmpf	__avm_ashrdi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashrdi3+0xf3
+		R_AVM_FAR24	.text.__avm_ashrdi3+0xf1
  cf 20                 cmpi.s8	r7, 0x20
  d8 04                 bruge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashrdi3
-		R_AVM_FAR24	.text.__avm_ashrdi3+0x89
+		R_AVM_FAR24	.text.__avm_ashrdi3+0x87
 <L3>:
  cb e0                 addi.s8	r7, -0x20
  f4 6a                 stsp16	[sp+0xa], r6
@@ -2019,12 +2012,12 @@ Disassembly of section .text.__avm_ashrdi3:
  f4 02                 ldsp16	r6, [sp+0x0]
  e2 00 00 00           jmpf	__avm_ashrdi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashrdi3+0x9b
+		R_AVM_FAR24	.text.__avm_ashrdi3+0x99
  cf 10                 cmpi.s8	r7, 0x10
  d8 04                 bruge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	__avm_ashrdi3
-		R_AVM_FAR24	.text.__avm_ashrdi3+0xa2
+		R_AVM_FAR24	.text.__avm_ashrdi3+0xa0
 <L4>:
  cb f0                 addi.s8	r7, -0x10
  f1 20                 mov	r4, r0
@@ -2034,7 +2027,7 @@ Disassembly of section .text.__avm_ashrdi3:
  f0 3d 12              stsp16	[sp+0x12], r5
  e2 00 00 00           jmpf	__avm_ashrdi3
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.__avm_ashrdi3+0xab
+		R_AVM_FAR24	.text.__avm_ashrdi3+0xa9
  f4 00                 ldsp16	r4, [sp+0x0]
  f0 3c 12              stsp16	[sp+0x12], r4
  f4 62                 stsp16	[sp+0x8], r6

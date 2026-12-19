@@ -25,7 +25,7 @@ Disassembly of section .text:
  f2 22                 add	r4, r2
  f0 6a 88              ld32	q2, [r4]
  f0 6a cc              ld32	q3, [r6]
- e1 c1 0a              call16	hypotf
+ e1 bd 0a              call16	hypotf
  f0 6b 82              st32	[r1], q2
  f0 09 04              addi.s8	r1, 0x4
  f4 a8                 inc16	r0
@@ -281,7 +281,7 @@ Disassembly of section .text:
  c3 fe                 ldi8	r7, 0xfe
  2c                    sub	r7, r4
  cf 0c                 cmpi.s8	r7, 0xc
- dd 44 02              bruge16	0x244 <L2>
+ dd 42 02              bruge16	0x242 <L2>
  f4 02                 ldsp16	r6, [sp+0x0]
  fa 98                 lsr16i	r6, 0x8
  f4 01                 ldsp16	r5, [sp+0x0]
@@ -349,7 +349,6 @@ Disassembly of section .text:
  f4 31                 ldsp16	r5, [sp+0xc]
  01                    mov	r4, r5
  a5                    xor	r5, r5
- f4 40                 stsp16	[sp+0x0], r4
  f4 49                 stsp16	[sp+0x2], r5
  f9 88                 and	r4, r2
  f4 40                 stsp16	[sp+0x0], r4

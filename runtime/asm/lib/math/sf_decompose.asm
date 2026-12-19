@@ -11,7 +11,7 @@ SYMBOL TABLE:
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.ldexpf	00000004 ldexpf
 00000000         *UND*	00000000 scalbnf
-00000000 g     F .text.frexpf	00000117 frexpf
+00000000 g     F .text.frexpf	00000115 frexpf
 00000000 g     F .text.modff	000000d1 modff
 00000000 g     F .text.nextafterf	000000be nextafterf
 00000000         *UND*	00000000 __avm_errno
@@ -91,7 +91,7 @@ Disassembly of section .text.frexpf:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	frexpf
-		R_AVM_FAR24	.text.frexpf+0xf3
+		R_AVM_FAR24	.text.frexpf+0xf1
 <L4>:
  f0 06 ff ff           ldi16	r2, 0xffff
  f0 03 7f              ldi8	r3, 0x7f
@@ -140,7 +140,6 @@ Disassembly of section .text.frexpf:
 		R_AVM_FAR24	.text.frexpf+0x6e
 <L6>:
  f4 52                 stsp16	[sp+0x4], r6
- f4 5b                 stsp16	[sp+0x6], r7
  0b                    mov	r6, r7
  fa 54                 lsl16i	r6, 0x4
  f4 42                 stsp16	[sp+0x0], r6

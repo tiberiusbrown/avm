@@ -18,7 +18,7 @@ SYMBOL TABLE:
 00000000 g     F .text.malloc	00000091 malloc
 00000000         *UND*	00000000 __avm_heap_start
 00000000 g     F .text.free	00000073 free
-00000000 g     F .text.realloc	000003a0 realloc
+00000000 g     F .text.realloc	0000039c realloc
 00000000 g     F .text.aligned_alloc	00000096 aligned_alloc
 00000000 g     F .text.free_sized	00000073 free_sized
 00000000 g     F .text.free_aligned_sized	00000073 free_aligned_sized
@@ -322,7 +322,7 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L2>:
  f0 33 04              ldsp16	r3, [sp+0x4]
  f0 0b fe              addi.s8	r3, -0x2
@@ -336,7 +336,7 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x189
+		R_AVM_FAR24	.text.realloc+0x187
 <L3>:
  f1 29                 mov	r6, r1
  f2 2b                 add	r6, r3
@@ -346,14 +346,14 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x206
+		R_AVM_FAR24	.text.realloc+0x202
 <L4>:
  6e                    ld16	r7, [r6]
  f6 2f                 tst16	r7
  d9 04                 brsge8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x206
+		R_AVM_FAR24	.text.realloc+0x202
 <L5>:
  f4 4b                 stsp16	[sp+0x2], r7
  c7 ff 7f              ldi16	r7, 0x7fff
@@ -368,7 +368,7 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x206
+		R_AVM_FAR24	.text.realloc+0x202
 <L6>:
  0b                    mov	r6, r7
  f2 58                 sub	r6, r0
@@ -376,7 +376,7 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x2ea
+		R_AVM_FAR24	.text.realloc+0x2e6
 <L7>:
  c7 00 80              ldi16	r7, 0x8000
  f9 1d                 or	r0, r7
@@ -389,7 +389,7 @@ Disassembly of section .text.realloc:
 		R_AVM_FAR24	.text.coalesce
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  c4 01 fc              ldi16	r4, 0xfc01
  11                    add	r4, r5
  c6 02 fc              ldi16	r6, 0xfc02
@@ -397,7 +397,7 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L8>:
  c9 02                 addi.s8	r5, 0x2
  f0 56 00 00           ldm16	r6, [0x0]
@@ -410,7 +410,7 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x16c
+		R_AVM_FAR24	.text.realloc+0x16a
 <L9>:
  f0 05 00 00           ldi16	r1, 0x0
 		R_AVM_DATA16	__avm_heap_start
@@ -423,7 +423,7 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x16c
+		R_AVM_FAR24	.text.realloc+0x16a
 <L10>:
  ed 92 20              ld16	r4, [r1+0]
  0c                    mov	r7, r4
@@ -445,7 +445,7 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x2c4
+		R_AVM_FAR24	.text.realloc+0x2c0
 <L13>:
  c4 00 80              ldi16	r4, 0x8000
  91                    or	r4, r5
@@ -455,8 +455,7 @@ Disassembly of section .text.realloc:
  f0 09 02              addi.s8	r1, 0x2
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
- f4 10                 ldsp16	r4, [sp+0x4]
+		R_AVM_FAR24	.text.realloc+0x33a
  ed b8 1e              ld16	r5, [r4-2]
  c6 ff 7f              ldi16	r6, 0x7fff
  f1 06                 mov	r0, r6
@@ -470,17 +469,17 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x129
+		R_AVM_FAR24	.text.realloc+0x127
 <L14>:
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
  11                    add	r4, r5
  f5 21                 cmp	r4, r1
  d2 04                 brult8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L15>:
  64                    ld16	r5, [r4]
  f6 2d                 tst16	r5
@@ -488,7 +487,7 @@ Disassembly of section .text.realloc:
  d9 04                 brsge8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x120
+		R_AVM_FAR24	.text.realloc+0x11e
 <L16>:
  0d                    mov	r7, r5
  1c                    add	r7, r4
@@ -496,14 +495,14 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x152
+		R_AVM_FAR24	.text.realloc+0x150
 <L17>:
  6b                    ld16	r6, [r7]
  f6 2e                 tst16	r6
  d9 04                 brsge8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x152
+		R_AVM_FAR24	.text.realloc+0x150
 <L18>:
  16                    add	r5, r6
  0d                    mov	r7, r5
@@ -512,13 +511,13 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x13e
+		R_AVM_FAR24	.text.realloc+0x13c
 <L19>:
  f5 2d                 cmp	r7, r1
  d1 04                 brne8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x28e
+		R_AVM_FAR24	.text.realloc+0x28a
 <L20>:
  71                    st16	[r4], r5
  f0 51 00 00           ldm16	r1, [0x0]
@@ -528,18 +527,18 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x129
+		R_AVM_FAR24	.text.realloc+0x127
 <L21>:
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
  c4 00 05              ldi16	r4, 0x500
  22                    sub	r4, r6
  31                    cmp	r4, r5
  d8 04                 bruge8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L22>:
  c4 00 80              ldi16	r4, 0x8000
  91                    or	r4, r5
@@ -550,17 +549,16 @@ Disassembly of section .text.realloc:
 		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  f2 38                 sub	r1, r0
  f0 0d 03              cmpi.s8	r1, 0x3
  d8 04                 bruge8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x280
+		R_AVM_FAR24	.text.realloc+0x27c
 <L23>:
  c6 00 80              ldi16	r6, 0x8000
  f9 19                 or	r0, r6
- f4 10                 ldsp16	r4, [sp+0x4]
  ee 18 1e              st16	[r4-2], r0
  14                    add	r5, r4
  f5 55                 st16	[r5], r1
@@ -572,19 +570,19 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x2e3
+		R_AVM_FAR24	.text.realloc+0x2df
 <L24>:
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_DATA16	__avm_heap_start
  f0 06 ff 7f           ldi16	r2, 0x7fff
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x1d5
+		R_AVM_FAR24	.text.realloc+0x1d1
  f5 2d                 cmp	r7, r1
  d1 04                 brne8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x2f8
+		R_AVM_FAR24	.text.realloc+0x2f4
 <L25>:
  ee b0 20              st16	[r0+0], r5
  f0 51 00 00           ldm16	r1, [0x0]
@@ -594,7 +592,7 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x2e3
+		R_AVM_FAR24	.text.realloc+0x2df
 <L26>:
  ed b0 20              ld16	r5, [r0+0]
  f6 2d                 tst16	r5
@@ -602,7 +600,7 @@ Disassembly of section .text.realloc:
  d9 04                 brsge8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x1cb
+		R_AVM_FAR24	.text.realloc+0x1c7
 <L27>:
  0d                    mov	r7, r5
  f2 2c                 add	r7, r0
@@ -610,14 +608,14 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x1bc
+		R_AVM_FAR24	.text.realloc+0x1b8
 <L28>:
  6b                    ld16	r6, [r7]
  f6 2e                 tst16	r6
  d9 04                 brsge8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x1bc
+		R_AVM_FAR24	.text.realloc+0x1b8
 <L29>:
  16                    add	r5, r6
  0d                    mov	r7, r5
@@ -626,17 +624,17 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x1ed
+		R_AVM_FAR24	.text.realloc+0x1e9
 <L30>:
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x1bc
+		R_AVM_FAR24	.text.realloc+0x1b8
  f5 2a                 cmp	r6, r2
  c7 00 05              ldi16	r7, 0x500
  d0 04                 breq8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x21d
+		R_AVM_FAR24	.text.realloc+0x219
 <L31>:
  f1 24                 mov	r5, r0
  f2 55                 sub	r5, r1
@@ -645,7 +643,7 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x2d2
+		R_AVM_FAR24	.text.realloc+0x2ce
 <L32>:
  f1 29                 mov	r6, r1
  c5 00 00              ldi16	r5, 0x0
@@ -657,19 +655,19 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x298
+		R_AVM_FAR24	.text.realloc+0x294
 <L33>:
  f0 05 00 00           ldi16	r1, 0x0
 		R_AVM_DATA16	__avm_heap_start
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x244
+		R_AVM_FAR24	.text.realloc+0x240
  f2 0d                 add	r1, r5
  f5 0a                 cmp	r1, r2
  d2 04                 brult8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x298
+		R_AVM_FAR24	.text.realloc+0x294
 <L34>:
  ed f2 20              ld16	r7, [r1+0]
  07                    mov	r5, r7
@@ -678,20 +676,20 @@ Disassembly of section .text.realloc:
  d9 04                 brsge8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x23a
+		R_AVM_FAR24	.text.realloc+0x236
 <L35>:
  f5 24                 cmp	r5, r0
  d8 04                 bruge8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x23a
+		R_AVM_FAR24	.text.realloc+0x236
 <L36>:
  f2 54                 sub	r5, r0
  cd 03                 cmpi.s8	r5, 0x3
  d8 04                 bruge8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x303
+		R_AVM_FAR24	.text.realloc+0x2ff
 <L37>:
  c7 00 80              ldi16	r7, 0x8000
  f9 e1                 or	r7, r0
@@ -703,31 +701,31 @@ Disassembly of section .text.realloc:
  d1 04                 brne8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L38>:
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x315
+		R_AVM_FAR24	.text.realloc+0x311
  c5 00 80              ldi16	r5, 0x8000
  99                    or	r6, r5
  ee d6 20              st16	[r3+0], r6
  f0 31 04              ldsp16	r1, [sp+0x4]
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  f0 5c 00 00           stm16	[0x0], r4
 		R_AVM_RELAX_DATA16	.data.heap_top
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  c5 00 05              ldi16	r5, 0x500
  f2 56                 sub	r5, r2
  f5 24                 cmp	r5, r0
  d8 04                 bruge8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L39>:
  c5 00 80              ldi16	r5, 0x8000
  f9 a1                 or	r5, r0
@@ -741,18 +739,18 @@ Disassembly of section .text.realloc:
  d1 04                 brne8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L40>:
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x315
+		R_AVM_FAR24	.text.realloc+0x311
  c5 00 80              ldi16	r5, 0x8000
  91                    or	r4, r5
  ee 92 20              st16	[r1+0], r4
  f0 09 02              addi.s8	r1, 0x2
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  c6 00 80              ldi16	r6, 0x8000
  f9 19                 or	r0, r6
  ee 16 20              st16	[r3+0], r0
@@ -764,20 +762,20 @@ Disassembly of section .text.realloc:
  f0 31 04              ldsp16	r1, [sp+0x4]
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  c5 00 80              ldi16	r5, 0x8000
  9d                    or	r7, r5
  ee f6 20              st16	[r3+0], r7
  f0 31 04              ldsp16	r1, [sp+0x4]
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  f0 58 00 00           stm16	[0x0], r0
 		R_AVM_RELAX_DATA16	.data.heap_top
  f0 31 04              ldsp16	r1, [sp+0x4]
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  c5 00 80              ldi16	r5, 0x8000
  9d                    or	r7, r5
  ee f2 20              st16	[r1+0], r7
@@ -786,7 +784,7 @@ Disassembly of section .text.realloc:
  d1 04                 brne8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33c
+		R_AVM_FAR24	.text.realloc+0x338
 <L41>:
  ca fe                 addi.s8	r6, -0x2
  f1 21                 mov	r4, r1
@@ -804,13 +802,13 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
 <L42>:
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_DATA16	__avm_heap_start
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x351
+		R_AVM_FAR24	.text.realloc+0x34d
  f2 39                 sub	r1, r1
  f1 21                 mov	r4, r1
  d6 06                 adjsp	0x6
@@ -824,7 +822,7 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
 <L43>:
  ed 90 20              ld16	r4, [r0+0]
  f6 2c                 tst16	r4
@@ -832,7 +830,7 @@ Disassembly of section .text.realloc:
  d9 04                 brsge8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x347
+		R_AVM_FAR24	.text.realloc+0x343
 <L44>:
  0c                    mov	r7, r4
  f2 2c                 add	r7, r0
@@ -840,14 +838,14 @@ Disassembly of section .text.realloc:
  d2 04                 brult8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x37c
+		R_AVM_FAR24	.text.realloc+0x378
 <L45>:
  67                    ld16	r5, [r7]
  f6 2d                 tst16	r5
  d9 04                 brsge8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x37c
+		R_AVM_FAR24	.text.realloc+0x378
 <L46>:
  11                    add	r4, r5
  0c                    mov	r7, r4
@@ -856,13 +854,13 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x368
+		R_AVM_FAR24	.text.realloc+0x364
 <L47>:
  3e                    cmp	r7, r6
  d1 04                 brne8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x398
+		R_AVM_FAR24	.text.realloc+0x394
 <L48>:
  ee 90 20              st16	[r0+0], r4
  f0 56 00 00           ldm16	r6, [0x0]
@@ -872,16 +870,16 @@ Disassembly of section .text.realloc:
  d8 04                 bruge8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	realloc
-		R_AVM_FAR24	.text.realloc+0x351
+		R_AVM_FAR24	.text.realloc+0x34d
 <L49>:
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
  f0 58 00 00           stm16	[0x0], r0
 		R_AVM_RELAX_DATA16	.data.heap_top
  e2 00 00 00           jmpf	realloc
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.realloc+0x33e
+		R_AVM_FAR24	.text.realloc+0x33a
 
 Disassembly of section .text.aligned_alloc:
 

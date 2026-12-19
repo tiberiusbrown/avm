@@ -4,7 +4,7 @@ math_ef_hypot.o:	file format elf32-avm
 SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 ef_hypot.c
 00000000 l    d  .text.hypotf	00000000 .text.hypotf
-00000000 l     F .text.avm_hypot_overflows	0000029a avm_hypot_overflows
+00000000 l     F .text.avm_hypot_overflows	00000298 avm_hypot_overflows
 00000000 l    d  .text.avm_hypot_overflows	00000000 .text.avm_hypot_overflows
 00000000 l    d  .debug_frame	00000000 .debug_frame
 00000000 g     F .text.hypotf	00000212 hypotf
@@ -326,7 +326,7 @@ Disassembly of section .text.avm_hypot_overflows:
  d2 04                 brult8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x26e
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x26c
 <L0>:
  f4 02                 ldsp16	r6, [sp+0x0]
  fa 98                 lsr16i	r6, 0x8
@@ -395,7 +395,6 @@ Disassembly of section .text.avm_hypot_overflows:
  f4 31                 ldsp16	r5, [sp+0xc]
  01                    mov	r4, r5
  a5                    xor	r5, r5
- f4 40                 stsp16	[sp+0x0], r4
  f4 49                 stsp16	[sp+0x2], r5
  f9 88                 and	r4, r2
  f4 40                 stsp16	[sp+0x0], r4
@@ -556,7 +555,7 @@ Disassembly of section .text.avm_hypot_overflows:
  d8 04                 bruge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x1ce
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x1cc
 <L1>:
  a0                    xor	r4, r4
  f4 58                 stsp16	[sp+0x6], r4
@@ -565,7 +564,7 @@ Disassembly of section .text.avm_hypot_overflows:
  f0 3c 18              stsp16	[sp+0x18], r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x1e7
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x1e5
  f0 34 20              ldsp16	r4, [sp+0x20]
  f9 80                 and	r4, r0
  f0 35 18              ldsp16	r5, [sp+0x18]
@@ -645,18 +644,18 @@ Disassembly of section .text.avm_hypot_overflows:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x273
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x271
 <L2>:
  cc ff                 cmpi.s8	r4, -0x1
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x27f
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x27d
 <L3>:
  a0                    xor	r4, r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x278
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x276
  f0 0c 04              cmpi.s8	r0, 0x4
  f8 1c                 cset.uge	r4
  d6 22                 adjsp	0x22
@@ -670,16 +669,16 @@ Disassembly of section .text.avm_hypot_overflows:
  d0 04                 breq8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_hypot_overflows
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x293
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x291
 <L4>:
  f4 38                 ldsp16	r4, [sp+0xe]
  f6 2c                 tst16	r4
  f8 0c                 cset.ne	r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x278
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x276
  32                    cmp	r4, r6
  f8 14                 cset.ult	r4
  e2 00 00 00           jmpf	avm_hypot_overflows
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_hypot_overflows+0x278
+		R_AVM_FAR24	.text.avm_hypot_overflows+0x276

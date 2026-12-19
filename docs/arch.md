@@ -1516,7 +1516,7 @@ quadrant store away during optimization. MC syntax remains operand-free.
 
 S16TOF/U16TOF capture original r4 before writing q2 (r4:r5).
 FTOS16/FTOU16 write only r4, preserving r5. The four 32-bit conversions read
-original q2 before replacing it. FCMP captures both original q2/q3 operands
+original q2 before replacing it. FCMP reads both original q2/q3 operands
 before defining r6, the low half of q3; q2 and r7 are preserved.
 These are ordinary read-before-write operations without early clobbers.
 

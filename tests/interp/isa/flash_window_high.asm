@@ -40,6 +40,24 @@ _start:
     ldi16 r7, 0xFFFE
     ld8u  r6, [r7+]
     call  debug_print_upper_regs
+    ; General-pointer loads wrap the writeback to zero, but fetch from the
+    ; original flash address even when the low and high bytes both carry.
+    reset_ld_regs
+    ldi16 r0, 0xFFFF
+    ld8u  r4, [r0+]
+    mov   r5, r0
+    call  debug_print_upper_regs
+    reset_ld_regs
+    ldi16 r0, 0xFFFE
+    ld16  r4, [r0+]
+    mov   r5, r0
+    call  debug_print_upper_regs
+    ; Ordinary F0 6C loads permit the destination to alias the pointer.
+    reset_ld_regs
+    ldi16 r0, 0xFFFE
+    .byte 0xf0, 0x6c, 0x10    ; ld16 r0, [r0]
+    mov   r4, r0
+    call  debug_print_upper_regs
     ; ld16 r5,[r4] at AS0 0xFEFE: image 0xF8FE/0xF8FF, low byte only.
     reset_ld_regs
     ldi16 r4, 0xFEFE

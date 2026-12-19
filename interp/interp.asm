@@ -3924,19 +3924,19 @@ sys_set_text_mode_func:
 sys_draw_text_func:
     ldi   PRIMARY_OPCODE, ((1 << FORMAT_STATUS_SINK_TEXT) | \
                            (1 << FORMAT_STATUS_RAW_TEXT))
-    jmp   sys_format_impl
+    jmp   sys_format_text_impl
 sys_draw_text_p_func:
     ldi   PRIMARY_OPCODE, ((1 << FORMAT_STATUS_SINK_TEXT) | \
                            (1 << FORMAT_STATUS_SOURCE_PROGRAM) | \
                            (1 << FORMAT_STATUS_RAW_TEXT))
-    jmp   sys_format_impl
+    jmp   sys_format_text_impl
 sys_draw_textfv_func:
     ldi   PRIMARY_OPCODE, (1 << FORMAT_STATUS_SINK_TEXT)
-    jmp   sys_format_impl
+    jmp   sys_format_text_impl
 sys_draw_textfv_p_func:
     ldi   PRIMARY_OPCODE, ((1 << FORMAT_STATUS_SINK_TEXT) | \
                            (1 << FORMAT_STATUS_SOURCE_PROGRAM))
-    jmp   sys_format_impl
+    jmp   sys_format_text_impl
 sys_debug_printfv_func:
     ldi   PRIMARY_OPCODE, (1 << FORMAT_STATUS_SINK_DEBUG)
     jmp   sys_format_impl
@@ -4895,6 +4895,8 @@ f0_absolute_bodies_end:
 ; destination/source overlap. Postincrement scalar forms reject either
 ; component register of qA as rD; pair forms reject qD == qA.
 
+; The shared reader releases FX before returning. Skip the redundant
+; deselect when restarting bytecode fetch on every successful load.
 f0_program_loads_start:
 
 ; F0 60 PSPEC: LDP8U rD,[qA]
@@ -4905,7 +4907,7 @@ f0_ldp8u_body:
     clt
     rcall f0_program_prepare_func
     std   Z+1, ZERO
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 61 PSPEC: LDP8S rD,[qA]
 f0_ldp8s_body:
@@ -4917,7 +4919,7 @@ f0_ldp8s_body:
     lsl   r27
     sbc   r27, r27
     std   Z+1, r27
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 62 PSPEC: LDP16 rD,[qA]
 f0_ldp16_body:
@@ -4927,7 +4929,7 @@ f0_ldp16_body:
     clh
     clt
     rcall f0_program_prepare_func
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 63 PSPEC: LDP24 qD,[qA]
 f0_ldp24_body:
@@ -4938,7 +4940,7 @@ f0_ldp24_body:
     clt
     rcall f0_program_prepare_func
     std   Z+1, ZERO
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 64 PSPEC: LDP32 qD,[qA]
 f0_ldp32_body:
@@ -4947,7 +4949,7 @@ f0_ldp32_body:
     seh
     clt
     rcall f0_program_prepare_func
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 65 PSPEC: LDP8U rD,[qA+]
 f0_ldp8u_post_body:
@@ -4957,7 +4959,7 @@ f0_ldp8u_post_body:
     set
     rcall f0_program_prepare_func
     std   Z+1, ZERO
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 66 PSPEC: LDP16 rD,[qA+]
 f0_ldp16_post_body:
@@ -4967,7 +4969,7 @@ f0_ldp16_post_body:
     clh
     set
     rcall f0_program_prepare_func
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 67 PSPEC: LDP24 qD,[qA+]
 f0_ldp24_post_body:
@@ -4978,7 +4980,7 @@ f0_ldp24_post_body:
     set
     rcall f0_program_prepare_func
     std   Z+1, ZERO
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; F0 68 PSPEC: LDP32 qD,[qA+]
 f0_ldp32_post_body:
@@ -4987,7 +4989,7 @@ f0_ldp32_post_body:
     seh
     set
     rcall f0_program_prepare_func
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; Inputs:
 ;   F0_SPEC  trailing PSPEC
@@ -5151,7 +5153,7 @@ fx_read_program_bytes_func:
     fx_disable
     ret
 
-; Alternate entry used only by the new program-memory SYS services. Their
+; Alternate entry for program-memory SYS services and the formatter. Their
 ; caller has already established a return address, so this path launches the
 ; command and tail-jumps into the shared address phase. The one-cycle landing
 ; aligns it with the fixed reader's RCALL entry without delaying either path.
@@ -5299,14 +5301,14 @@ sys_progmem_image_prepare_func:
     in    r24, SPDR
     fx_disable
     sei
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; int memcmp_P(void const *lhs, progptr/uint24_t rhs, uint16_t n)
 ;   r4 = RAM lhs/result, q3 = program rhs, r5 = n
 sys_memcmp_p_impl:
     cpi   VM_R4H, 0x0B           ; flash-window lhs with an AS1 rhs needs staging
     brlo  .Lsys_memcmp_p_lhs_ram
-    jmp   sys_memcmp_dual_p_impl
+    rjmp  sys_memcmp_dual_p_impl
 .Lsys_memcmp_p_lhs_ram:
     movw  r0, VM_R5
     mov   r27, r0
@@ -5347,7 +5349,7 @@ sys_memcmp_p_impl:
 sys_strcmp_p_impl:
     cpi   VM_R4H, 0x0B           ; flash-window lhs with an AS1 rhs needs staging
     brlo  .Lsys_strcmp_p_lhs_ram
-    jmp   sys_strcmp_dual_p_impl
+    rjmp  sys_strcmp_dual_p_impl
 .Lsys_strcmp_p_lhs_ram:
     movw  r30, VM_R4             ; Z = RAM lhs
     rcall sys_progmem_prepare_func
@@ -5377,7 +5379,7 @@ sys_strcmp_p_impl:
 sys_memcmp_rhs_flash_impl:
     cpi   VM_R4H, 0x0B           ; both operands in the flash window: not yet supported
     brlo  .Lsys_pair_ok_0
-    jmp   sys_memcmp_dual_impl
+    rjmp  sys_memcmp_dual_impl
 .Lsys_pair_ok_0:
     movw  r0, VM_R6
     mov   r27, r0
@@ -5396,7 +5398,7 @@ sys_memcmp_rhs_flash_impl:
 sys_strcmp_rhs_flash_impl:
     cpi   VM_R4H, 0x0B
     brlo  .Lsys_pair_ok_1
-    jmp   sys_strcmp_dual_impl
+    rjmp  sys_strcmp_dual_impl
 .Lsys_pair_ok_1:
     movw  r30, VM_R4             ; Z = RAM lhs
     movw  r24, VM_R5
@@ -5414,7 +5416,7 @@ sys_strcmp_rhs_flash_impl:
 sys_memcmp_lhs_flash_impl:
     cpi   VM_R5H, 0x0B
     brlo  .Lsys_pair_ok_2
-    jmp   sys_memcmp_dual_impl
+    rjmp  sys_memcmp_dual_impl
 .Lsys_pair_ok_2:
     movw  r0, VM_R6
     mov   r27, r0
@@ -5435,7 +5437,7 @@ sys_memcmp_lhs_flash_impl:
 sys_strcmp_lhs_flash_impl:
     cpi   VM_R5H, 0x0B
     brlo  .Lsys_pair_ok_3
-    jmp   sys_strcmp_dual_impl
+    rjmp  sys_strcmp_dual_impl
 .Lsys_pair_ok_3:
     movw  r30, VM_R5             ; Z = RAM rhs
     movw  r24, VM_R4
@@ -5721,7 +5723,7 @@ sys_strncpy_flash_impl:
     sbc   r1, ZERO
     brne  .Lsys_strncpy_p_pad
 .Lsys_strncpy_p_done:
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 .Lsys_strncpy_p_zero:
     rjmp  cluster_tail_18
 
@@ -5761,13 +5763,13 @@ sys_strncat_flash_impl:
     brts  .Lsys_strncat_p_done
     st    Z, ZERO                ; count exhausted before source NUL
 .Lsys_strncat_p_done:
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 .Lsys_strncat_p_zero:
     rjmp  cluster_tail_18
 
 sys_progmem_services_end:
-.if (sys_progmem_services_end - sys_progmem_services_start) != 704
-    .error "program-memory SYS subsystem must occupy exactly 352 AVR words"
+.if (sys_progmem_services_end - sys_progmem_services_start) != 692
+    .error "program-memory SYS subsystem must occupy exactly 346 AVR words"
 .endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -5821,9 +5823,9 @@ sys_memcmp_impl:
     brne  .Lsys_memcmp_loop
     rjmp  .Lsys_ram_compare_store_difference
 .Lsys_memcmp_rhs_flash_relay:
-    jmp   sys_memcmp_rhs_flash_impl
+    rjmp  sys_memcmp_rhs_flash_impl
 .Lsys_memcmp_lhs_flash_relay:
-    jmp   sys_memcmp_lhs_flash_impl
+    rjmp  sys_memcmp_lhs_flash_impl
 
 ; int strcmp(char const *lhs, char const *rhs)
 ;   r4 = lhs/result, r5 = rhs
@@ -5843,9 +5845,9 @@ sys_strcmp_impl:
     brne  .Lsys_strcmp_loop
     rjmp  .Lsys_ram_compare_store_difference
 .Lsys_strcmp_rhs_flash_relay:
-    jmp   sys_strcmp_rhs_flash_impl
+    rjmp  sys_strcmp_rhs_flash_impl
 .Lsys_strcmp_lhs_flash_relay:
-    jmp   sys_strcmp_lhs_flash_impl
+    rjmp  sys_strcmp_lhs_flash_impl
 
 ; uint16_t strlen(char const *src)
 ;   r4 = src/result
@@ -5867,7 +5869,7 @@ sys_strlen_impl:
     movw  VM_R4, r24
     rjmp  cluster_tail_18
 .Lsys_strlen_as0_relay:
-    jmp   sys_strlen_flash_impl
+    rjmp  sys_strlen_flash_impl
 
 ; Shared bounded RAM copy-until-NUL engine for strncpy and strncat.
 ; Inputs: X=source, Z=destination, r24:r25=nonzero maximum count.
@@ -5903,7 +5905,7 @@ sys_strncpy_impl:
     brne  .Lsys_strncpy_pad
     rjmp  .Lsys_ram_string_done
 .Lsys_strncpy_as0_relay:
-    jmp   sys_strncpy_flash_impl
+    rjmp  sys_strncpy_flash_impl
 
 ; char *strncat(char *dst, char const *src, uint16_t n)
 ;   r4 = dst/result, r5 = src, r6 = n
@@ -5929,11 +5931,11 @@ sys_strncat_impl:
 .Lsys_ram_string_done:
     rjmp  cluster_tail_18
 .Lsys_strncat_as0_relay:
-    jmp   sys_strncat_flash_impl
+    rjmp  sys_strncat_flash_impl
 
 sys_ram_string_services_end:
-.if (sys_ram_string_services_end - sys_ram_string_services_start) != 190
-    .error "data-memory string SYS subsystem must occupy exactly 95 AVR words"
+.if (sys_ram_string_services_end - sys_ram_string_services_start) != 176
+    .error "data-memory string SYS subsystem must occupy exactly 88 AVR words"
 .endif
 
 
@@ -5979,7 +5981,7 @@ sys_display_acknowledge:
     fx_disable
 
     rcall display_update_func
-    rjmp  seek_and_dispatch_func
+    rjmp  seek_and_dispatch_func_disabled
 
 ; Transfer the complete framebuffer to the configured OLED controller. This is
 ; a normal native AVR function so startup and SYS display share one body.
@@ -6301,45 +6303,35 @@ f0_coldmem_post_writeback:
     st    X,  r31
     rjmp  cluster_a_tail_18
 
-; Flash-window F0 6C load. Z names the complete AS0 effective address, X the
-; destination, r0 the rA register-file address, and r1 the F0 spec. The reader
-; clobbers every scratch register, so the write-back state lives on the native
-; stack until the transaction ends. P=1 then writes E+width back to rA last,
-; matching the RAM order.
+; Z holds the original AS0 address, X the destination, r0 the address
+; register's location and r1 the specifier. The alias check above makes
+; early pointer writeback safe. Keep the source intact in r25:r24 until
+; writeback is complete, so a 16-bit wrap does not change the read address.
 f0_coldmem_flash:
-    push  r0
-    push  r1
-    push  r30
-    push  r31
     movw  r24, r30
-    subi  r25, 0x06
-    movw  r30, r26               ; Z = destination register-file address
-    clr   r26
-    std   Z+1, ZERO              ; byte loads clear the high byte; words overwrite it
-    ldi   r27, 1
+    mov   r30, r0
+    clr   r31
+    mov   r0, ONE
     sbrc  r1, 4
-    ldi   r27, 2
-    mov   r0, r27
+    lsl   r0                      ; byte count for writeback and the reader
+    sbrs  r1, 0
+    rjmp  .Lf0_coldmem_read
+    mov   r1, r24
+    add   r1, r0
+    st    Z+, r1
+    mov   r1, r25
+    adc   r1, ZERO
+    st    Z, r1
+.Lf0_coldmem_read:
+    movw  r30, r26
+    std   Z+1, ZERO               ; zero-extend bytes, overwritten for words
+    subi  r25, 0x06
+    clr   r26
     clr   r1
     add   VM_PCL, ONE
     adc   VM_PCM, ZERO
     adc   VM_PCH, ZERO
     rcall fx_read_program_bytes_func
-    pop   r31
-    pop   r30
-    pop   r1
-    pop   r0
-    ldi   r24, 1
-    sbrc  r1, 4
-    ldi   r24, 2
-    add   r30, r24
-    adc   r31, ZERO
-    sbrs  r1, 0
-    rjmp  seek_and_dispatch_func_disabled
-    mov   r26, r0
-    clr   r27
-    st    X+, r30
-    st    X,  r31
     rjmp  seek_and_dispatch_func_disabled
 
 f0_coldmem_store:
@@ -6367,8 +6359,8 @@ f0_coldmem_store:
     rjmp  cluster_a_tail_18
 
 f0_coldmem_end:
-.if (f0_coldmem_end - f0_coldmem_start) != 170
-    .error "F0 general-pointer subsystem must occupy exactly eighty-five AVR words"
+.if (f0_coldmem_end - f0_coldmem_start) != 150
+    .error "F0 general-pointer subsystem must occupy exactly seventy-five AVR words"
 .endif
 
 ; F0 retains one-word veneers for every cold form. All valid secondaries
@@ -8074,161 +8066,89 @@ fx_spi_transfer_blocking:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Fixed FF marshalling and interpreter-native comparison
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Capture BOTH original operands before defining r6, the low half of q3.
+; Compare magnitudes first. If either operand is a NaN, the maximum
+; magnitude exceeds the bit pattern for infinity.
+; Leave the original operands in place until the overlapping r6 result is set.
 ff_cmp:
-    movw  r26, r16
-    movw  r24, r18
-    movw  r0, r20
-    movw  r30, r22
+    mov   r24, r19
+    mov   r25, r23
+    andi  r24, 0x7f
+    andi  r25, 0x7f
+    cp    r24, r25
+    brlo  .Lff_cmp_right_larger
+    breq  .Lff_cmp_compare_low
 
-    ; Detect a NaN left operand while restoring every temporarily masked bit.
-    bst   r25, 7
-    andi  r25, 0x7F
-    cpi   r25, 0x7F
-    brne  .Lff_direct_left_not_nan
-    sbrs  r24, 7
-    rjmp  .Lff_direct_left_not_nan
-    andi  r24, 0x7F
-    clr   r25
-    or    r25, r26
-    or    r25, r27
-    or    r25, r24
-    breq  .Lff_direct_left_nan_fraction_zero
-    ori   r24, 0x80
-    ldi   r25, 0x7F
-    bld   r25, 7
-    rjmp  .Lff_direct_left_nan
-.Lff_direct_left_nan_fraction_zero:
-    ori   r24, 0x80
-    ldi   r25, 0x7F
-    bld   r25, 7
-    rjmp  .Lff_direct_check_right_nan
-.Lff_direct_left_not_nan:
-    bld   r25, 7
-    rjmp  .Lff_direct_check_right_nan
-
-.Lff_direct_left_nan:
-    rjmp  .Lff_direct_cmp_unordered
-
-.Lff_direct_check_right_nan:
-    bst   r31, 7
-    andi  r31, 0x7F
-    cpi   r31, 0x7F
-    brne  .Lff_direct_right_not_nan
-    sbrs  r30, 7
-    rjmp  .Lff_direct_right_not_nan
-    andi  r30, 0x7F
-    clr   r31
-    or    r31, r0
-    or    r31, r1
-    or    r31, r30
-    breq  .Lff_direct_right_nan_fraction_zero
-    ori   r30, 0x80
-    ldi   r31, 0x7F
-    bld   r31, 7
-    rjmp  .Lff_direct_right_nan
-.Lff_direct_right_nan_fraction_zero:
-    ori   r30, 0x80
-    ldi   r31, 0x7F
-    bld   r31, 7
-    rjmp  .Lff_direct_compare_numeric
-.Lff_direct_right_not_nan:
-    bld   r31, 7
-    rjmp  .Lff_direct_compare_numeric
-
-.Lff_direct_right_nan:
-    rjmp  .Lff_direct_cmp_unordered
-
-.Lff_direct_compare_numeric:
-    ; FCMP treats both signed zeros as equal.
-
-    tst   r26
-    brne  .Lff_direct_compare_signs
-    tst   r27
-    brne  .Lff_direct_compare_signs
-    tst   r24
-    brne  .Lff_direct_compare_signs
-    cpi   r25, 0x00
-    breq  .Lff_direct_left_zero
-    cpi   r25, 0x80
-    brne  .Lff_direct_compare_signs
-.Lff_direct_left_zero:
-    tst   r0
-    brne  .Lff_direct_compare_signs
-    tst   r1
-    brne  .Lff_direct_compare_signs
-    tst   r30
-    brne  .Lff_direct_compare_signs
-    cpi   r31, 0x00
-    breq  .Lff_direct_equal
-    cpi   r31, 0x80
-    breq  .Lff_direct_equal
-
-.Lff_direct_compare_signs:
-    sbrc  r25, 7
-    rjmp  .Lff_direct_left_negative
-    sbrc  r31, 7
-    rjmp  .Lff_direct_greater
-    rjmp  .Lff_direct_compare_positive
-
-.Lff_direct_left_negative:
-    sbrs  r31, 7
-    rjmp  .Lff_direct_less
-
-    ; Both negative: larger raw magnitude is numerically smaller.
-    cp    r25, r31
-    brlo  .Lff_direct_greater
-    brne  .Lff_direct_less
-    cp    r24, r30
-    brlo  .Lff_direct_greater
-    brne  .Lff_direct_less
-    cp    r27, r1
-    brlo  .Lff_direct_greater
-    brne  .Lff_direct_less
-    cp    r26, r0
-    brlo  .Lff_direct_greater
-    brne  .Lff_direct_less
-    rjmp  .Lff_direct_equal
-
-.Lff_direct_compare_positive:
-    cp    r25, r31
-    brlo  .Lff_direct_less
-    brne  .Lff_direct_greater
-    cp    r24, r30
-    brlo  .Lff_direct_less
-    brne  .Lff_direct_greater
-    cp    r27, r1
-    brlo  .Lff_direct_less
-    brne  .Lff_direct_greater
-    cp    r26, r0
-    brlo  .Lff_direct_less
-    brne  .Lff_direct_greater
-
-.Lff_direct_equal:
-    rjmp  .Lff_direct_cmp_equal
-.Lff_direct_less:
-    rjmp  .Lff_direct_cmp_less
-.Lff_direct_greater:
-    rjmp  .Lff_direct_cmp_greater
-
-.Lff_direct_cmp_less:
-    ldi   r24, 0xFF
-    ldi   r25, 0xFF
-    rjmp  .Lff_direct_cmp_store
-.Lff_direct_cmp_equal:
-    clr   r24
-    clr   r25
-    rjmp  .Lff_direct_cmp_store
-.Lff_direct_cmp_greater:
-    ldi   r24, 1
-    clr   r25
-    rjmp  .Lff_direct_cmp_store
-.Lff_direct_cmp_unordered:
-    ldi   r24, 2
-    clr   r25
-.Lff_direct_cmp_store:
-    movw  r20, r24
+.Lff_cmp_left_larger:
+    cpi   r24, 0x7f
+    breq  .Lff_cmp_left_special
+.Lff_cmp_left_order:
+    sbrc  r19, 7
+    rjmp  .Lff_cmp_less
+.Lff_cmp_greater:
+    mov   r20, ONE
+    mov   r21, ZERO
     rjmp  ff_cluster_tail_18
+
+.Lff_cmp_right_larger:
+    cpi   r25, 0x7f
+    breq  .Lff_cmp_right_special
+.Lff_cmp_right_order:
+    sbrc  r23, 7
+    rjmp  .Lff_cmp_greater
+.Lff_cmp_less:
+    ldi   r20, 0xff
+    ldi   r21, 0xff
+    rjmp  ff_cluster_tail_18
+
+.Lff_cmp_compare_low:
+    cp    r16, r20
+    cpc   r17, r21
+    cpc   r18, r22
+    brlo  .Lff_cmp_right_larger
+    brne  .Lff_cmp_left_larger
+
+    ; Equal magnitudes share the same NaN classification. Equal signs or
+    ; two zero magnitudes compare equal. Otherwise the left sign decides.
+    cpi   r24, 0x7f
+    breq  .Lff_cmp_equal_special
+.Lff_cmp_equal_magnitude:
+    cp    r19, r23
+    breq  .Lff_cmp_equal
+    or    r24, r16
+    or    r24, r17
+    or    r24, r18
+    brne  .Lff_cmp_left_order
+.Lff_cmp_equal:
+    clr   r20
+    clr   r21
+    rjmp  ff_cluster_tail_18
+
+    ; With the high magnitude byte at 0x7f, the low 24 bits exceed infinity
+    ; exactly when they exceed 0x800000. Compare from low byte to high byte.
+.Lff_cmp_left_special:
+    ldi   r30, 0x80
+    cp    ZERO, r16
+    cpc   ZERO, r17
+    cpc   r30, r18
+    brsh  .Lff_cmp_left_order
+.Lff_cmp_unordered:
+    ldi   r20, 2
+    clr   r21
+    rjmp  ff_cluster_tail_18
+.Lff_cmp_right_special:
+    ldi   r30, 0x80
+    cp    ZERO, r20
+    cpc   ZERO, r21
+    cpc   r30, r22
+    brlo  .Lff_cmp_unordered
+    rjmp  .Lff_cmp_right_order
+.Lff_cmp_equal_special:
+    ldi   r30, 0x80
+    cp    ZERO, r16
+    cpc   ZERO, r17
+    cpc   r30, r18
+    brlo  .Lff_cmp_unordered
+    rjmp  .Lff_cmp_equal_magnitude
 
 ; Native binary helpers take A=r22:r25 and B=r18:r21. Preserve q3 before
 ; marshalling, capture q2 high first, then q3, then q2 low (overlap-safe).
@@ -8419,7 +8339,7 @@ ff_poly:
     pop   r13
     pop   r12
     pop   r8
-    jmp   ff_cluster_tail_18
+    rjmp  ff_cluster_tail_18
 
 ff_poly_coefficient:
     in    r18, SPDR
@@ -9126,21 +9046,17 @@ avrlibm_embedded_end:
 sys_memmove_impl:
     cpi   VM_R5H, 0x0B           ; AS0 flash-window source is a forward flash copy
     brsh  sys_memcpy_flash_impl
-    movw  r30, VM_R4             ; Z = destination
-    movw  r26, VM_R5             ; X = source
     movw  r24, VM_R6             ; r25:r24 = remaining count
-
     sbiw  r24, 0
     breq  .Lsys_memcpy_done
-
-    cp    r30, r26
-    cpc   r31, r27
-    breq  .Lsys_memcpy_done
-    brlo  .Lsys_memcpy_loop
-
-    movw  r0, r30                ; distance = dst - src
+    movw  r26, VM_R5             ; X = source
+    movw  r0, VM_R4              ; distance = dst - src
     sub   r0, r26
     sbc   r1, r27
+    breq  .Lsys_memcpy_done
+    movw  r30, VM_R4             ; Z = destination, preserving carry
+    brlo  .Lsys_memcpy_loop
+
     cp    r0, r24
     cpc   r1, r25
     brsh  .Lsys_memcpy_loop
@@ -9149,21 +9065,17 @@ sys_memmove_impl:
     adc   r27, r25
     add   r30, r24               ; Z = dst + n
     adc   r31, r25
-    ; Copy pairs from the end; native T retains the odd-byte remainder.
-    bst   r24, 0
-    lsr   r25
-    ror   r24
-    sbiw  r24, 0
-    breq  .Lsys_memmove_backward_remainder
+    ; 0 < distance < n guarantees a first pair.
+    sbiw  r24, 2
 .Lsys_memmove_backward_pairs:
     ld    r0, -X
     st    -Z, r0
     ld    r0, -X
     st    -Z, r0
-    sbiw  r24, 1
-    brne  .Lsys_memmove_backward_pairs
-.Lsys_memmove_backward_remainder:
-    brtc  .Lsys_memcpy_done
+    sbiw  r24, 2
+    brsh  .Lsys_memmove_backward_pairs
+    sbrs  r24, 0
+    rjmp  .Lsys_memcpy_done
     ld    r0, -X
     st    -Z, r0
     rjmp  .Lsys_memcpy_done
@@ -9173,27 +9085,26 @@ sys_memmove_impl:
 sys_memcpy_impl:
     cpi   VM_R5H, 0x0B           ; AS0 flash-window source takes the reader path
     brsh  sys_memcpy_flash_impl
-    movw  r30, VM_R4             ; Z = destination
-    movw  r26, VM_R5             ; X = source
     movw  r24, VM_R6             ; r25:r24 = remaining count
     sbiw  r24, 0
     breq  .Lsys_memcpy_done
+    movw  r30, VM_R4             ; Z = destination
+    movw  r26, VM_R5             ; X = source
 .Lsys_memcpy_loop:
-    ; Native T retains the low count bit while r24:r25 counts byte pairs.
-    bst   r24, 0
-    lsr   r25
-    ror   r24
-    sbiw  r24, 0
-    breq  .Lsys_memcpy_remainder
+    ; Debit two bytes per pair. On underflow the low bit still gives
+    ; the parity of the original count. Both callers exclude zero.
+    sbiw  r24, 2
+    brlo  .Lsys_memcpy_single
 .Lsys_memcpy_pairs:
     ld    r0, X+
     st    Z+, r0
     ld    r0, X+
     st    Z+, r0
-    sbiw  r24, 1
-    brne  .Lsys_memcpy_pairs
-.Lsys_memcpy_remainder:
-    brtc  .Lsys_memcpy_done
+    sbiw  r24, 2
+    brsh  .Lsys_memcpy_pairs
+    sbrs  r24, 0
+    rjmp  .Lsys_memcpy_done
+.Lsys_memcpy_single:
     ld    r0, X+
     st    Z+, r0
 .Lsys_memcpy_done:
@@ -9231,7 +9142,7 @@ sys_memcpy_p_impl:
 
     movw  r30, VM_R4             ; reader destination
     call  fx_read_program_bytes_func
-    jmp   seek_and_dispatch_func
+    jmp   seek_and_dispatch_func_disabled
 
 .Lsys_flash_memcpy_zero:
     jmp   cluster_tail_18
@@ -9239,25 +9150,20 @@ sys_memcpy_p_impl:
 ; void *memset(void *dst, int16_t val, uint16_t n)
 ;   r4 = dst/result, r5 = val, r6 = n
 sys_memset_impl:
-    movw  r30, VM_R4             ; Z = destination
     movw  r24, VM_R6             ; r25:r24 = remaining count
-    mov   r0, VM_R5L             ; low8(val), as required by C memset
     sbiw  r24, 0
     breq  .Lsys_memset_done
-    ; Handle two bytes per count update, then the optional odd byte.
-    bst   r24, 0
-    lsr   r25
-    ror   r24
-    sbiw  r24, 0
-    breq  .Lsys_memset_remainder
+    movw  r30, VM_R4             ; Z = destination
+    sbiw  r24, 2
+    brlo  .Lsys_memset_single
 .Lsys_memset_pairs:
-    st    Z+, r0
-    st    Z+, r0
-    sbiw  r24, 1
-    brne  .Lsys_memset_pairs
-.Lsys_memset_remainder:
-    brtc  .Lsys_memset_done
-    st    Z+, r0
+    st    Z+, VM_R5L
+    st    Z+, VM_R5L
+    sbiw  r24, 2
+    brsh  .Lsys_memset_pairs
+    sbrc  r24, 0
+.Lsys_memset_single:
+    st    Z+, VM_R5L
 .Lsys_memset_done:
     jmp   cluster_tail_18
 
@@ -10711,7 +10617,14 @@ sprite_delay_7:
 ; service does not run audio work; ticks are serviced at the following seek.
 
 sys_draw_tilemap_start:
+.Ltilemap_empty:
+    ; At least 18 cycles have elapsed since SYS launched the buffered opcode.
+    jmp   cluster_tail_18
+
 sys_draw_tilemap_impl:
+    mul   VM_R7L, VM_R7H             ; Z is set if either dimension is zero
+    breq  .Ltilemap_empty
+
     add   VM_PCL, ONE
     adc   VM_PCM, ZERO
     adc   VM_PCH, ZERO
@@ -10725,9 +10638,6 @@ sys_draw_tilemap_impl:
     push  r0
     cpi   r30, 30
     brne  .Ltilemap_save
-
-    mul   r22, r23                    ; Z is set for an empty grid
-    breq  .Ltilemap_done
 
     sub   r12, r22                    ; (stride - cols) entries, in bytes
     sbc   r13, ZERO
@@ -11135,7 +11045,7 @@ sys_send_display_command_impl:
     ; The blocking helper acknowledges the final completed transfer as well.
     display_disable
     display_data_mode
-    jmp   seek_and_dispatch_func
+    jmp   seek_and_dispatch_func_disabled
 
 ; Immutable configuration queries share a dispatcher and the normal fetch
 ; tail. Width/height are logical visible pixels, not controller RAM geometry.
@@ -11655,9 +11565,9 @@ sys_save_exists_impl:
 ;
 ; SYS_VSNPRINTF and draw_textfv use r6 as a data-space format pointer.
 ; SYS_VSNPRINTF_P, draw_textfv_P, and debug_printfv_P use q3[23:0] and ignore
-; q3[31:24]. All formatted services abandon the speculative following-opcode
-; fetch, own the FX stream for the complete call, and restart bytecode dispatch
-; unconditionally.
+; q3[31:24]. Text sinks with no font keep the speculative following opcode
+; buffered. All other formatter calls own the FX stream and restart bytecode
+; dispatch on return.
 ;
 ; Working register allocation while formatting:
 ;   r8:r9    produced byte count (modulo 2^16; overflow status is sticky)
@@ -11671,8 +11581,17 @@ sys_save_exists_impl:
 ;   Y        bounded-buffer destination, or current text cursor x
 ;
 ; The local va_list cursor and all format/program pointers are held in the
-; temporary workspace beginning at data_end_private. The dedicated formatter
+; temporary workspace beginning at data_end_private. The formatter
 ; FX reader may therefore use X, Z, and r24-r27 freely.
+
+.Lformat_text_no_font:
+    ; The SYS veneer, font check, and JMP allow the buffered opcode to finish.
+    jmp   cluster_tail_18
+
+sys_format_text_impl:
+    lds   r25, data_text_line_height
+    tst   r25
+    breq  .Lformat_text_no_font
 
 sys_format_impl:
     ; Preserve the source/sink status before SPDR replaces PRIMARY_OPCODE.
@@ -11787,7 +11706,6 @@ sys_format_impl:
 .Lformat_text_setup:
     ; Text output keeps current x in native Y after preserving the architectural
     ; VM stack pointer. Initial x and current baseline y remain in private SRAM.
-    ; line_height==0 avoids parsing or consuming arguments.
     sts   data_text_initial_x+0, VM_R4L
     sts   data_text_initial_x+1, VM_R4H
     movw  r28, VM_R4
@@ -11799,11 +11717,6 @@ sys_format_impl:
     sts   data_text_current_y+1, VM_R5H
     ; Formatted drawing shares the logical count in r8:r9 with buffer/debug
     ; sinks. The glyph renderer preserves this pair across each glyph.
-    lds   r24, data_text_line_height
-    tst   r24
-    brne  1f
-    rjmp   text_finish
-1:
     sbrs  r17, FORMAT_STATUS_RAW_TEXT
     rjmp  format_core
 
@@ -12064,43 +11977,10 @@ format_emit_post_padding:
     ret
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Dedicated formatter program-memory reader
+; Formatter program-memory reader
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-; Open-loop delays: calling sprite_delay_16 immediately after OUT SPDR places
-; the following IN SPDR on cycle 17. Interrupts can extend but cannot shorten
-; the interval.
-; Input r26:r25:r24=image-relative logical address. Start the first data-byte
-; transfer. X, Y, and Z are untouched; r24-r27 are clobbered.
-format_fx_begin_read:
-    lds   r27, data_page_data+0
-    add   r25, r27
-    lds   r27, data_page_data+1
-    adc   r26, r27
-
-    fx_enable
-    ldi   r27, SFC_READ
-    out   SPDR, r27
-    rcall sprite_delay_16
-    in    r27, SPDR
-
-    out   SPDR, r26
-    rcall sprite_delay_16
-    in    r27, SPDR
-
-    out   SPDR, r25
-    rcall sprite_delay_16
-    in    r27, SPDR
-
-    out   SPDR, r24
-    rcall sprite_delay_16
-    in    r27, SPDR
-
-    out   SPDR, ZERO
-    ret
-
-; Copy a short program-space chunk through the formatter-owned reader.
-;
+; Copy a short program-space chunk using the shared address phase.
 ; Inputs:
 ;   r26:r25:r24 = logical source
 ;   Z           = destination
@@ -12115,7 +11995,7 @@ format_read_program_chunk:
     sts   data_format_read_source+1, r25
     sts   data_format_read_source+2, r26
 
-    rcall format_fx_begin_read
+    call  fx_start_program_read_func
     clr   r22
     clr   r23
 
@@ -15196,6 +15076,8 @@ audio_service_func:
     lds  r30, data_audio_ticks_pending
     sts  data_audio_ticks_pending, ZERO
     sei
+    tst  r30
+    breq .Laudio_service_done
     lds  r24, data_tones_mode
     tst  r24
     breq 1f
@@ -15230,13 +15112,11 @@ audio_service_func:
 .Laudio_service_done:
     ret
 
-; r21 = elapsed 4 ms ticks. Catch-up fades have the same slope as single ticks.
+; r21 = nonzero elapsed 4 ms ticks. Catch-up fades have the same slope as single ticks.
 ; On handoff, only the remaining interval belongs to the newly started music.
 audio_fade_advance:
     lds  r25, data_audio_fade_volume
     tst  r25
-    breq 1f
-    tst  r21
     breq 1f
     sts  data_audio_dirty, ONE
     lds  r24, data_audio_music_volume
@@ -15735,72 +15615,42 @@ sys_audio_impl:
     rcall audio_service_func ; apply elapsed time before changing ownership
     audio_save
     sts  data_audio_reseed, ZERO
-    mov  r0, VM_R5H ; raw tone increment high byte; r19 is borrowed below
-    mov  r24, VM_R7L
-    ldi  r30, lo8(data_audio_music)
-    ldi  r31, hi8(data_audio_music)
-    ldi  r19, lo8(data_audio_music_notes)
-    cpi  r24, 1
-    brne 1f
-    ldi  r30, lo8(data_audio_sfx)
-    ldi  r19, lo8(data_audio_sfx_notes)
-1:
-    cpi  r24, 2
-    brsh .Laudio_command
-    ; Copy arguments before borrowing the VM registers for stream preparation.
-    movw r24, VM_R4L
-    mov  r26, VM_R5L
-    movw r16, r30
-    mov  r18, r19
-    rcall audio_play_stream
-    rjmp .Laudio_command_commit
-.Laudio_command:
-    cpi  r24, 2 ; stop music
-    breq .Laudio_stop_music
-    cpi  r24, 3 ; pause (freeze logical clock, mute music)
-    breq .Laudio_pause
-    cpi  r24, 4 ; resume
-    breq .Laudio_resume
-    cpi  r24, 5 ; shared output gain, 0..255 (32=unity)
-    breq .Laudio_master
-    cpi  r24, 6 ; enable output
-    breq .Laudio_enable_command
-    cpi  r24, 7 ; disable, stop both streams
-    breq .Laudio_disable_command
-    cpi  r24, 8 ; stop SFX
-    brne 1f
+    cpi  VM_R7L, 21
+    brsh .Laudio_unassigned
+    ldi  r30, lo8(pm(sys_audio_dispatch_table))
+    ldi  r31, hi8(pm(sys_audio_dispatch_table))
+    add  r30, VM_R7L
+    adc  r31, ZERO
+    ijmp
+
+sys_audio_dispatch_table:
+    rjmp .Laudio_play_music
+    rjmp .Laudio_play_sfx
+    rjmp .Laudio_stop_music
+    rjmp .Laudio_pause
+    rjmp .Laudio_resume
+    rjmp .Laudio_master
+    rjmp audio_enable_output
+    rjmp .Laudio_disable_command
     rjmp .Laudio_stop_sfx
-1:
-    cpi  r24, 9 ; status
-    brne 1f
     rjmp .Laudio_status
-1:
-    cpi  r24, 11 ; music master
-    brne 1f
-    rjmp .Laudio_music_master
-1:
-    cpi  r24, 12 ; SFX master, including direct tones
-    brne 1f
-    rjmp .Laudio_sfx_master
-1:
-    cpi  r24, 13 ; synthesis rate: r4=0 (8 kHz), 1 (16 kHz)
-    brne 1f
-    rjmp .Laudio_rate
-1:
-    cpi  r24, 14 ; music looping: r4=0 disables, nonzero enables
-    brne 1f
-    sts  data_audio_music_loop, VM_R4L
-    rjmp .Laudio_command_done
-1:
-    cpi  r24, 10 ; direct SFX tone: r4 channel and pulse duty, r5 raw increment, r6 amplitude and waveform
-    brne 1f
     rjmp .Laudio_tone
-1:
-    cpi  r24, 16 ; queue music with asynchronous fade
-    brne 1f
+    rjmp .Laudio_music_master
+    rjmp .Laudio_sfx_master
+    rjmp .Laudio_rate
+    rjmp .Laudio_set_loop
+.Laudio_unassigned:
+    rjmp .Laudio_command_done ; command 15 is reserved
     rjmp audio_queue_fade
-1:
-    rjmp tones_commands
+    rjmp tones_cmd_play      ; command 17: legacy tagged pointer
+    rjmp tones_cmd_stop
+    rjmp tones_cmd_volume
+    rjmp tones_cmd_play      ; command 20: full 24-bit flash pointer
+sys_audio_dispatch_table_end:
+.if (sys_audio_dispatch_table_end - sys_audio_dispatch_table) != 42
+    .error "audio SYS dispatch table must contain 21 one-word entries"
+.endif
+
 .Laudio_stop_music:
     sts  data_audio_fade_volume, ZERO
     sts  data_audio_music+AUDIO_STATUS, ZERO
@@ -15826,14 +15676,15 @@ sys_audio_impl:
 .Laudio_master:
     sts  data_audio_volume, VM_R4L
     rjmp .Laudio_command_done
+.Laudio_set_loop:
+    sts  data_audio_music_loop, VM_R4L
+    rjmp .Laudio_command_done
 .Laudio_music_master:
     sts  data_audio_music_volume, VM_R4L
     rjmp .Laudio_command_commit
 .Laudio_sfx_master:
     sts  data_audio_sfx_volume, VM_R4L
     rjmp .Laudio_command_commit
-.Laudio_enable_command:
-    rjmp audio_enable_output
 .Laudio_disable_command:
     lds  r24, data_tones_mode
     tst  r24
@@ -15879,6 +15730,18 @@ audio_shutdown:
     mov  VM_R4L, r24
     mov  VM_R4H, ZERO
     jmp seek_and_dispatch_func_disabled
+.Laudio_play_sfx:
+    movw r24, VM_R4L
+    mov  r26, VM_R5L
+    ldi  r16, lo8(data_audio_sfx)
+    ldi  r17, hi8(data_audio_sfx)
+    ldi  r18, lo8(data_audio_sfx_notes)
+    rcall audio_play_stream
+    rjmp .Laudio_command_commit
+.Laudio_play_music:
+    movw r24, VM_R4L
+    mov  r26, VM_R5L
+    rcall audio_play_music
 .Laudio_command_commit:
     rcall audio_commit
 .Laudio_command_done:
@@ -15979,7 +15842,7 @@ audio_enable_phase:
     adiw r30, 4
 1:
     st   Z, VM_R5L
-    std  Z+1, r0
+    std  Z+1, VM_R5H
     ; Amplitude 0..31 in bits 0..4; bit 5 selects triangle, clear selects pulse.
     mov  r24, VM_R6L
     andi r24, 63
@@ -16020,10 +15883,7 @@ audio_queue_fade:
     rjmp .Laudio_command_done
 1:
     ; A zero starting volume has no fade interval and cannot arm the sentinel.
-    movw r24, VM_R4L
-    mov  r26, VM_R5L
-    rcall audio_play_music
-    rjmp .Laudio_command_commit
+    rjmp .Laudio_play_music
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Tone mode
@@ -16034,23 +15894,14 @@ audio_queue_fade:
 ; it plays. Voice 1 uses Timer3. When only the Timer4 output sounds, a high-volume
 ; note drives both speaker pins in antiphase.
 ;
-; SYS 0x38 commands, entered after audio_save (other commands are ignored):
+; Tone commands dispatched by SYS 0x38 after audio_save:
 ;   17  legacy play: r4:r5 = 24-bit sequence pointer (bit 23 = SRAM), r6 = voice 0..2
 ;   18  stop: r4 = voice mask
 ;   19  volume mode: r4 = 0 per note, 1 always normal, 2 always high
 ;   20  flash play: r4:r5 = 24-bit flash pointer, r6 = voice 0..2
-tones_commands:
-    cpi  r24, 17
-    breq tones_cmd_play
-    cpi  r24, 20
-    breq tones_cmd_play
-    cpi  r24, 18
-    breq tones_cmd_stop
-    cpi  r24, 19
-    brne 1f
+tones_cmd_volume:
     sts  data_tones_volume_mode, VM_R4L
-1:
-    rjmp .Laudio_command_done ; reserved commands ignored
+    rjmp .Laudio_command_done
 
 ; Command 6. Tone output is already enabled, and stays in tone mode.
 audio_enable_output:
@@ -16179,10 +16030,8 @@ tones_stop_timer4:
     sts  TCNT4, ZERO
     ret
 
-; Foreground service: r30 = elapsed 4 ms ticks.
+; Foreground service: r30 = nonzero elapsed 4 ms ticks.
 tones_service:
-    tst  r30
-    breq 1f
     audio_save
     mov  r18, r30
     clr  r19
@@ -16199,7 +16048,6 @@ tones_service:
     rcall tones_advance
     rcall tones_output
     audio_restore
-1:
     ret
 
 ; r16:r17 = voice record, r18:r19 = elapsed milliseconds (preserved). Time past
@@ -16791,4 +16639,4 @@ trap_dispatch_func:
     pop  VM_PCH
     pop  VM_PCM
     pop  VM_PCL
-    jmp  seek_and_dispatch_func
+    jmp  seek_and_dispatch_func_disabled

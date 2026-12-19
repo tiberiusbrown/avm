@@ -202,7 +202,8 @@ struct harness {
     }
     // Direct execution of every short FF entry, including register aliases,
     // mixed/consecutive fetches and carry boundaries.
-    void short_ff(unsigned op, uint32_t address, unsigned flags) {
+    void short_ff(unsigned op, uint32_t address, unsigned flags,
+                  uint32_t q2 = bits(6.0f), uint32_t q3 = bits(2.0f)) {
         cpu().st(absim::reg::addr::TIMSK1, 0);
         cpu().st(absim::reg::addr::TCCR1B, 0);
         auto resume = cpu().pc;
@@ -213,7 +214,7 @@ struct harness {
         word(4, address); cpu().data[6] = uint8_t(address >> 16);
         cpu().pc = uint16_t(sym("seek_and_dispatch_func")); tick();
         until([&]{ return boundary(); });
-        std::array<uint32_t, 4> q = {0xff812345u, 0x80000001u, bits(6.0f), bits(2.0f)};
+        std::array<uint32_t, 4> q = {0xff812345u, 0x80000001u, q2, q3};
         if (op == 12) q[2] = 0x12348011;
         if (op == 13) q[2] = 0x1234fff1;
         if (op == 16) q[2] = uint32_t(-1234567);
@@ -237,7 +238,14 @@ struct harness {
         else if (op == 16) store(16, bits(float(int32_t(q[2]))), 4);
         else if (op == 17) store(16, bits(float(q[2])), 4);
         else if (op == 18 || op == 19) store(16, 6, 4);
-        else if (op == 20) store(20, 1, 2);
+        else if (op == 20) {
+            float a = value(q2), b = value(q3);
+            uint16_t result = 0;
+            if (std::isunordered(a, b)) result = 2;
+            else if (a < b) result = 0xffff;
+            else if (a > b) result = 1;
+            store(20, result, 2);
+        }
         auto sp = cpu().sp();
         tick(); until([&]{return (boundary() && pc() != address) || cpu().pc == sym("invalid_secondary_instruction_func");});
         if (op >= 30) {
@@ -249,6 +257,7 @@ struct harness {
             for (unsigned r=8; r<24; ++r) if (expected[r] != cpu().data[r]) {
                 std::ostringstream msg;
                 msg << "short FF op=" << std::hex << op << " address=" << address
+                    << " q2=" << q[2] << " q3=" << q[3]
                     << " PC=" << pc() << " native r" << std::dec << r
                     << " expected=" << std::hex << unsigned(expected[r]) << " actual=" << unsigned(cpu().data[r]);
                 throw std::runtime_error(msg.str());
@@ -258,6 +267,9 @@ struct harness {
             require(cpu().sp() == sp && word(28) == 0x980, "short FF stack corruption");
         };
         check();
+        if (op == 20)
+            require(std::equal(expected.begin()+0x100, expected.begin()+0xa00, cpu().data.begin()+0x100),
+                    "FCMP guest memory preservation");
         require(pc() == ((address+2)&0xffffff), "short FF PC carry");
         // Next FF toggles q0, then NOP, then FF clears q1 sign.
         expected[11] ^= 0x80;
@@ -403,6 +415,22 @@ int main(int argc, char **argv) {
             for (unsigned flags = 0; flags < 8; ++flags)
                 for (uint32_t address : {0x200u, 0xffffu, 0xffffffu})
                     h.short_ff(op, address, 0xac | (flags & 3) | ((flags & 4) << 2));
+        }
+        constexpr uint32_t cmp_edges[] = {
+            0, 0x80000000u, 1, 0x80000001u, 0x007fffffu, 0x807fffffu,
+            0x00800000u, 0x80800000u, 0x3f800000u, 0xbf800000u,
+            0x7f7fffffu, 0xff7fffffu, 0x7f800000u, 0xff800000u,
+            0x7f800001u, 0xff800001u, 0x7f800100u, 0xff800100u,
+            0x7f810000u, 0xff810000u, 0x7fc00000u, 0xffc00000u,
+        };
+        for (uint32_t a : cmp_edges) for (uint32_t b : cmp_edges)
+            h.short_ff(0x14, 0x200, 0xbd, a, b);
+        uint32_t cmp_state = 0x46434d50;
+        for (unsigned i = 0; i < 512; ++i) {
+            uint32_t a = random(cmp_state), b = random(cmp_state);
+            h.short_ff(0x14, 0x200, 0xbd, a, b);
+            // Put the first differing bit at every position, including the sign.
+            h.short_ff(0x14, 0x200, 0xbd, a, a ^ (uint32_t(1) << (i % 32)));
         }
         // FF 1E is the first reserved encoding; no compatibility entry remains.
         h.short_ff(0x1e, 0x200, 0xbd);

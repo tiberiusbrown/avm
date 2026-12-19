@@ -8,7 +8,7 @@ Disassembly of section .text:
  b2                    push16	r2
  b1                    push16	r1
  b0                    push16	r0
- d6 f4                 adjsp	-0xc
+ d6 f2                 adjsp	-0xe
  c4 34 12              ldi16	r4, 0x1234
  f0 f0 14              stm16	[0x114], r4
  c4 d0 8a              ldi16	r4, 0x8ad0
@@ -145,88 +145,112 @@ Disassembly of section .text:
  c1 10                 ldi8	r5, 0x10
  c6 34 01              ldi16	r6, 0x134
  f0 06 04 01           ldi16	r2, 0x104
- c7 14 01              ldi16	r7, 0x114
+ f0 07 14 01           ldi16	r3, 0x114
 <L1>:
  f4 61                 stsp16	[sp+0x8], r5
- f7 3c                 ld16	r4, [r7+]
- f4 53                 stsp16	[sp+0x4], r7
- f0 6c e5              ld8u	r7, [r2+]
- f7 35                 ld16	r5, [r6+]
- f4 5a                 stsp16	[sp+0x6], r6
- fa 27                 asr16v	r5, r7
- f4 49                 stsp16	[sp+0x2], r5
- c1 10                 ldi8	r5, 0x10
- 27                    sub	r5, r7
- 08                    mov	r6, r4
- fa 0b                 shl16v	r6, r7
+ f0 6c 97              ld16	r4, [r3+]
+ f0 6c a5              ld8u	r5, [r2+]
+ f7 37                 ld16	r7, [r6+]
+ f4 72                 stsp16	[sp+0xc], r6
+ fa 2d                 asr16v	r7, r5
+ f4 6b                 stsp16	[sp+0xa], r7
+ c2 10                 ldi8	r6, 0x10
+ 29                    sub	r6, r5
  0c                    mov	r7, r4
- fa 1d                 lsr16v	r7, r5
- 9e                    or	r7, r6
+ fa 0d                 shl16v	r7, r5
  04                    mov	r5, r4
- 15                    add	r5, r5
- f1 2a                 mov	r6, r2
- f1 15                 mov	r2, r5
- f2 4b                 sub	r3, r3
- f7 61                 add32	q0, q1
- f1 16                 mov	r2, r6
- fa 73                 lsr16i	r4, 0x3
- a5                    xor	r5, r5
- f9 82                 xor	r4, r0
- f9 a6                 xor	r5, r1
- 0b                    mov	r6, r7
+ fa 16                 lsr16v	r5, r6
+ 97                    or	r5, r7
+ 08                    mov	r6, r4
+ 1a                    add	r6, r6
  af                    xor	r7, r7
- f7 6e                 add32	q3, q2
- f4 21                 ldsp16	r5, [sp+0x8]
- f4 08                 ldsp16	r4, [sp+0x2]
- f1 04                 mov	r0, r4
+ f7 63                 add32	q0, q3
+ fa 73                 lsr16i	r4, 0x3
+ 08                    mov	r6, r4
+ f9 c2                 xor	r6, r0
+ f9 e6                 xor	r7, r1
+ 01                    mov	r4, r5
+ a5                    xor	r5, r5
+ f7 6b                 add32	q2, q3
+ f4 32                 ldsp16	r6, [sp+0xc]
+ f4 2b                 ldsp16	r7, [sp+0xa]
+ f1 07                 mov	r0, r7
  f2 39                 sub	r1, r1
- f9 1a                 xor	r0, r6
- f9 3e                 xor	r1, r7
- f4 13                 ldsp16	r7, [sp+0x4]
- f4 1a                 ldsp16	r6, [sp+0x6]
- f4 b5                 dec16	r5
- f6 2d                 tst16	r5
- d1 b8                 brne8	-0x48 <L1>
- c1 08                 ldi8	r5, 0x8
- c6 04 01              ldi16	r6, 0x104
- c4 54 01              ldi16	r4, 0x154
-<L2>:
- f4 48                 stsp16	[sp+0x2], r4
- f4 59                 stsp16	[sp+0x6], r5
- f0 6a 88              ld32	q2, [r4]
- f4 60                 stsp16	[sp+0x8], r4
- f4 69                 stsp16	[sp+0xa], r5
- f7 14                 ld8u	r4, [r6+]
- f4 52                 stsp16	[sp+0x4], r6
- f1 14                 mov	r2, r4
- f2 4b                 sub	r3, r3
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
- f2 6b                 mov32	q3, q1
- e1 e2 0a              call16	__avm_ashlsi3
- f7 62                 add32	q0, q2
- f4 20                 ldsp16	r4, [sp+0x8]
- f4 29                 ldsp16	r5, [sp+0xa]
- f2 6b                 mov32	q3, q1
- e1 03 0b              call16	__avm_lshrsi3
- f4 12                 ldsp16	r6, [sp+0x4]
  f9 12                 xor	r0, r4
  f9 36                 xor	r1, r5
- f4 08                 ldsp16	r4, [sp+0x2]
- f4 19                 ldsp16	r5, [sp+0x6]
- c8 04                 addi.s8	r4, 0x4
+ f4 21                 ldsp16	r5, [sp+0x8]
  f4 b5                 dec16	r5
  f6 2d                 tst16	r5
- d1 c7                 brne8	-0x39 <L2>
+ d1 c2                 brne8	-0x3e <L1>
+ c1 08                 ldi8	r5, 0x8
+ c6 04 01              ldi16	r6, 0x104
+ c7 54 01              ldi16	r7, 0x154
+<L2>:
+ f4 61                 stsp16	[sp+0x8], r5
+ f0 6a 8e              ld32	q2, [r7]
+ f1 17                 mov	r2, r7
+ f7 17                 ld8u	r7, [r6+]
+ f4 5a                 stsp16	[sp+0x6], r6
+ f0 03 10              ldi8	r3, 0x10
+ f9 7c                 and	r3, r7
+ c2 0f                 ldi8	r6, 0xf
+ 8e                    and	r7, r6
+ f4 6b                 stsp16	[sp+0xa], r7
+ ae                    xor	r7, r6
+ 08                    mov	r6, r4
+ f4 8e                 lsr16.1	r6
+ fa 1b                 lsr16v	r6, r7
+ f4 52                 stsp16	[sp+0x4], r6
+ 09                    mov	r6, r5
+ 1a                    add	r6, r6
+ fa 0b                 shl16v	r6, r7
+ f4 4a                 stsp16	[sp+0x2], r6
+ 0c                    mov	r7, r4
+ f4 2a                 ldsp16	r6, [sp+0xa]
+ fa 1e                 lsr16v	r7, r6
+ f4 0a                 ldsp16	r6, [sp+0x2]
+ 9e                    or	r7, r6
+ f4 73                 stsp16	[sp+0xc], r7
+ 0d                    mov	r7, r5
+ f4 2a                 ldsp16	r6, [sp+0xa]
+ fa 0e                 shl16v	r7, r6
+ f4 12                 ldsp16	r6, [sp+0x4]
+ 9e                    or	r7, r6
+ f4 2a                 ldsp16	r6, [sp+0xa]
+ fa 16                 lsr16v	r5, r6
+ fa 02                 shl16v	r4, r6
+ f4 a3                 tst8	r3
+ fb 7c                 cmov.ne	r7, r4
+ f4 6b                 stsp16	[sp+0xa], r7
+ aa                    xor	r6, r6
+ fb 66                 cmov.ne	r4, r6
+ f4 33                 ldsp16	r7, [sp+0xc]
+ fb 7d                 cmov.ne	r7, r5
+ f4 73                 stsp16	[sp+0xc], r7
+ fb 6e                 cmov.ne	r5, r6
+ f1 2e                 mov	r7, r2
+ f4 32                 ldsp16	r6, [sp+0xc]
+ f1 16                 mov	r2, r6
+ f1 1d                 mov	r3, r5
+ f4 29                 ldsp16	r5, [sp+0xa]
+ f4 1a                 ldsp16	r6, [sp+0x6]
+ f7 62                 add32	q0, q2
+ f4 21                 ldsp16	r5, [sp+0x8]
+ f9 0a                 xor	r0, r2
+ f9 2e                 xor	r1, r3
+ cb 04                 addi.s8	r7, 0x4
+ f4 b5                 dec16	r5
+ f6 2d                 tst16	r5
+ d1 98                 brne8	-0x68 <L2>
  f4 01                 ldsp16	r5, [sp+0x0]
  f4 ad                 inc16	r5
  cd 08                 cmpi.s8	r5, 0x8
- db 60 ff              brne16	-0xa0 <L0>
+ db 3a ff              brne16	-0xc6 <L0>
  c4 00 01              ldi16	r4, 0x100
  f0 6b 08              st32	[r4], q0
  d7 01                 sys	debug_break
  a0                    xor	r4, r4
- d6 0c                 adjsp	0xc
+ d6 0e                 adjsp	0xe
  b8                    pop16	r0
  b9                    pop16	r1
  ba                    pop16	r2
@@ -237,64 +261,6 @@ Disassembly of section .text:
  0c                    mov	r7, r4
  d7 11                 sys	memset
  03                    mov	r4, r7
- ef                    ret
-
-<__avm_ashlsi3>:
- f6 2f                 tst16	r7
- d1 23                 brne8	0x23 <L1>
- ce 10                 cmpi.s8	r6, 0x10
- d8 12                 bruge8	0x12 <L0>
- f6 2e                 tst16	r6
- d0 1f                 breq8	0x1f <L2>
- 0c                    mov	r7, r4
- fa 06                 shl16v	r5, r6
- fa 02                 shl16v	r4, r6
- f6 4e                 neg16	r6
- ca 10                 addi.s8	r6, 0x10
- fa 1e                 lsr16v	r7, r6
- 97                    or	r5, r7
- d4 11                 jmp8	0x11 <L2>
-<L0>:
- ce 20                 cmpi.s8	r6, 0x20
- d8 09                 bruge8	0x9 <L1>
- ca f0                 addi.s8	r6, -0x10
- fa 02                 shl16v	r4, r6
- 04                    mov	r5, r4
- c0 00                 ldi8	r4, 0x0
- d4 04                 jmp8	0x4 <L2>
-<L1>:
- c0 00                 ldi8	r4, 0x0
- c1 00                 ldi8	r5, 0x0
-<L2>:
- ef                    ret
-
-<__avm_lshrsi3>:
- f6 2f                 tst16	r7
- d1 23                 brne8	0x23 <L1>
- ce 10                 cmpi.s8	r6, 0x10
- d8 12                 bruge8	0x12 <L0>
- f6 2e                 tst16	r6
- d0 1f                 breq8	0x1f <L2>
- 0d                    mov	r7, r5
- fa 12                 lsr16v	r4, r6
- fa 16                 lsr16v	r5, r6
- f6 4e                 neg16	r6
- ca 10                 addi.s8	r6, 0x10
- fa 0e                 shl16v	r7, r6
- 93                    or	r4, r7
- d4 11                 jmp8	0x11 <L2>
-<L0>:
- ce 20                 cmpi.s8	r6, 0x20
- d8 09                 bruge8	0x9 <L1>
- ca f0                 addi.s8	r6, -0x10
- fa 16                 lsr16v	r5, r6
- 01                    mov	r4, r5
- c1 00                 ldi8	r5, 0x0
- d4 04                 jmp8	0x4 <L2>
-<L1>:
- c0 00                 ldi8	r4, 0x0
- c1 00                 ldi8	r5, 0x0
-<L2>:
  ef                    ret
 
 <__avm_umulhisi3>:

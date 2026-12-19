@@ -128,9 +128,8 @@ SYMBOL TABLE:
 00000000 g     F .text.stdc_count_ones_ul	0000004b stdc_count_ones_ul
 00000000 g     F .text.stdc_has_single_bit_ul	00000028 stdc_has_single_bit_ul
 00000000 g     F .text.stdc_bit_width_ul	00000009 stdc_bit_width_ul
-00000000 g     F .text.stdc_bit_floor_ul	00000020 stdc_bit_floor_ul
-00000000         *UND*	00000000 __avm_ashlsi3
-00000000 g     F .text.stdc_bit_ceil_ul	00000028 stdc_bit_ceil_ul
+00000000 g     F .text.stdc_bit_floor_ul	0000002a stdc_bit_floor_ul
+00000000 g     F .text.stdc_bit_ceil_ul	00000033 stdc_bit_ceil_ul
 00000000 g     F .text.stdc_leading_zeros_ull	00000046 stdc_leading_zeros_ull
 00000000         *UND*	00000000 __avm_lshrdi3
 00000000 g     F .text.stdc_leading_ones_ull	00000046 stdc_leading_ones_ull
@@ -4053,7 +4052,7 @@ Disassembly of section .text.stdc_bit_floor_ul:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	stdc_bit_floor_ul
-		R_AVM_FAR24	.text.stdc_bit_floor_ul+0x1f
+		R_AVM_FAR24	.text.stdc_bit_floor_ul+0x29
 <L0>:
  02                    mov	r4, r6
  07                    mov	r5, r7
@@ -4062,13 +4061,18 @@ Disassembly of section .text.stdc_bit_floor_ul:
 		R_AVM_FAR24	stdc_leading_zeros_ul
  c1 1f                 ldi8	r5, 0x1f
  24                    sub	r5, r4
- 09                    mov	r6, r5
- af                    xor	r7, r7
+ c2 10                 ldi8	r6, 0x10
+ 89                    and	r6, r5
+ c3 0f                 ldi8	r7, 0xf
+ 8d                    and	r7, r5
  c0 01                 ldi8	r4, 0x1
+ fa 03                 shl16v	r4, r7
  a5                    xor	r5, r5
- e3 00 00 00           callf	stdc_bit_floor_ul
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	__avm_ashlsi3
+ f4 a6                 tst8	r6
+ 09                    mov	r6, r5
+ fb 74                 cmov.ne	r6, r4
+ fb 65                 cmov.ne	r4, r5
+ 06                    mov	r5, r6
  ef                    ret
 
 Disassembly of section .text.stdc_bit_ceil_ul:
@@ -4093,13 +4097,19 @@ Disassembly of section .text.stdc_bit_ceil_ul:
 		R_AVM_FAR24	stdc_leading_zeros_ul
  c1 20                 ldi8	r5, 0x20
  24                    sub	r5, r4
- 09                    mov	r6, r5
- af                    xor	r7, r7
+ c2 10                 ldi8	r6, 0x10
+ 89                    and	r6, r5
+ c3 0f                 ldi8	r7, 0xf
+ 8d                    and	r7, r5
  c0 01                 ldi8	r4, 0x1
+ fa 03                 shl16v	r4, r7
  a5                    xor	r5, r5
- e2 00 00 00           jmpf	stdc_bit_ceil_ul
-		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	__avm_ashlsi3
+ f4 a6                 tst8	r6
+ 09                    mov	r6, r5
+ fb 74                 cmov.ne	r6, r4
+ fb 65                 cmov.ne	r4, r5
+ 06                    mov	r5, r6
+ ef                    ret
 
 Disassembly of section .text.stdc_leading_zeros_ull:
 

@@ -48,7 +48,7 @@
      1626112   ctype_tolower.c
      1626112   ctype_toupper.c
      1441327   div_pow2.c
-      461284   divmod.c
+      456868   divmod.c
        20902   draw_text.c
        20949   draw_text_P.c
       698192   dynamic_stack.c
@@ -324,7 +324,7 @@
       946559   rotate32.c
      1218632   saturating_math.c
       701062   select.c
-      384223   shifts.c
+      322463   shifts.c
      1626323   short_circuit.c
       354586   sieve.c
       284922   small_memops.c
@@ -334,21 +334,21 @@
      6705266   state_machine.c
      4179073   stdio_scan_float.c
      4580769   stdio_scan_integer.c
-     2992961   stdio_scan_string.c
+     2984129   stdio_scan_string.c
       153690   stdlib_abs.c
       920300   stdlib_atoi.c
-     5760015   stdlib_atol.c
+     5724687   stdlib_atol.c
     48186541   stdlib_atoll.c
       213643   stdlib_div.c
       185519   stdlib_labs.c
-     1465128   stdlib_ldiv.c
+     1455288   stdlib_ldiv.c
       781965   stdlib_llabs.c
     33645183   stdlib_lldiv.c
      4396440   stdlib_strtod.c
      4379160   stdlib_strtof.c
-     6632423   stdlib_strtol.c
+     6597095   stdlib_strtol.c
     56829971   stdlib_strtoll.c
-     6704615   stdlib_strtoul.c
+     6669287   stdlib_strtoul.c
     58189443   stdlib_strtoull.c
      2127176   string_memchr.c
      4531630   string_memchr_p.c

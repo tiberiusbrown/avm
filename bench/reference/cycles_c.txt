@@ -8,7 +8,7 @@
        51763   bounded_shifts.c
      1265654   bubble1.c
      1124534   bubble2.c
-     1736356   bubble4.c
+     1631524   bubble4.c
       978511   byte_comparisons.c
       692338   byte_load_liveout.c
      9116645   byte_phi_stream.c

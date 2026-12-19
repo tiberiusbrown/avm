@@ -41,7 +41,7 @@ SYMBOL TABLE:
 00000000 g     F .text._ZNSt3__119__shared_weak_count10__add_weakEv	00000014 std::__1::__shared_weak_count::__add_weak()
 00000000 g     F .text._ZNSt3__119__shared_weak_count16__release_sharedEv	00000070 std::__1::__shared_weak_count::__release_shared()
 00000000 g     F .text._ZNSt3__119__shared_weak_count14__release_weakEv	0000003a std::__1::__shared_weak_count::__release_weak()
-00000000 g     F .text._ZNSt3__119__shared_weak_count4lockEv	0000002e std::__1::__shared_weak_count::lock()
+00000000 g     F .text._ZNSt3__119__shared_weak_count4lockEv	0000002b std::__1::__shared_weak_count::lock()
 00000000 g     F .text._ZNKSt3__119__shared_weak_count13__get_deleterERKSt9type_info	00000002 std::__1::__shared_weak_count::__get_deleter(std::type_info const&) const
 00000000 g     F .text._ZNSt3__15alignEjjRPvRj	0000003f std::__1::align(unsigned int, unsigned int, void*&, unsigned int&)
 00000000 g     O .rodata._ZTVNSt3__114__shared_countE	0000000f vtable for std::__1::__shared_count
@@ -322,17 +322,15 @@ Disassembly of section .text._ZNSt3__119__shared_weak_count4lockEv:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZNSt3__119__shared_weak_count4lockEv
-		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count4lockEv+0x2a
+		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count4lockEv+0x27
 <L0>:
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
  f7 6c                 add32	q3, q0
- 04                    mov	r5, r4
- c9 03                 addi.s8	r5, 0x3
  f0 6b ca              st32	[r5], q3
  e2 00 00 00           jmpf	_ZNSt3__119__shared_weak_count4lockEv
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count4lockEv+0x2b
+		R_AVM_FAR24	.text._ZNSt3__119__shared_weak_count4lockEv+0x28
  a0                    xor	r4, r4
  b8                    pop16	r0
  b9                    pop16	r1

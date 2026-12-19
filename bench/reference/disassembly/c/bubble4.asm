@@ -27,7 +27,7 @@ Disassembly of section .text:
  06                    mov	r5, r6
  f1 75                 zext8	r5
  cd 02                 cmpi.s8	r5, 0x2
- d2 3d                 brult8	0x3d <L5>
+ d2 3a                 brult8	0x3a <L5>
 <L2>:
  c3 01                 ldi8	r7, 0x1
  f1 76                 zext8	r6
@@ -50,16 +50,14 @@ Disassembly of section .text:
  f0 69 40              cmp32	q1, q0
  d9 e8                 brsge8	-0x18 <L3>
  f0 6b 08              st32	[r4], q0
- 04                    mov	r5, r4
- c9 fc                 addi.s8	r5, -0x4
  f0 6b 4a              st32	[r5], q1
  f4 43                 stsp16	[sp+0x0], r7
  f4 af                 inc16	r7
  c8 04                 addi.s8	r4, 0x4
  f4 b6                 dec16	r6
  f6 2e                 tst16	r6
- d1 dd                 brne8	-0x23 <L4>
- d4 ba                 jmp8	-0x46 <L1>
+ d1 e0                 brne8	-0x20 <L4>
+ d4 bd                 jmp8	-0x43 <L1>
 <L5>:
  d7 01                 sys	debug_break
  a0                    xor	r4, r4

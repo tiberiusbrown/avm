@@ -645,10 +645,20 @@ def main():
                             "error": "AVM watchpoint must be within data RAM 0x100-0x9ff"},
             f"AVM command error was not machine-readable: {rejected.stdout}")
 
-    with tempfile.TemporaryDirectory(prefix="lldb-invalid-", dir=work) as raw:
-        incompatible = Path(raw) / "wrong-abi.elf"
+    with tempfile.TemporaryDirectory(prefix="lldb-abi-", dir=work) as raw:
         contents = bytearray(c_image.read_bytes())
-        contents[36] = 1  # ELF e_flags, incompatible AVM ABI version.
+        require(int.from_bytes(contents[36:40], "little") == 3,
+                "the debugger fixture must use the current ELF ABI")
+        legacy = Path(raw) / "legacy.elf"
+        contents[36:40] = (2).to_bytes(4, "little")
+        legacy.write_bytes(contents)
+        _, records = lldb(executable, legacy, "breakpoint set --name main",
+                          "run", "avm stop")
+        require(records[-1]["reason"] == "breakpoint",
+                "a linked V2 executable must still run")
+
+        incompatible = Path(raw) / "wrong-abi.elf"
+        contents[36:40] = (1).to_bytes(4, "little")
         incompatible.write_bytes(contents)
         rejected = subprocess.run(
             [str(executable), "--batch", "-o", "run", str(incompatible)],

@@ -2,6 +2,9 @@
 avm_fixture(codegen/c/affine_store_values.c KIND C SUITE core OPT_LEVELS ALL EXPECTED codegen/c/affine_store_values_output.txt)
 avm_fixture(codegen/c/aggregate_readonly_args.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/aggregate_return_update.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
+avm_fixture(codegen/c/avm_argument_abi.c KIND C SUITE core OPT_LEVELS ALL
+    COMPILE_OPTIONS -std=c23 -mllvm -verify-machineinstrs
+    SUPPORT_SOURCES support/c/avm_argument_abi_other.c EXPECT_PASS)
 avm_fixture(codegen/c/bit_count_exhaustive.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/bitint_stdbit.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/bitint_widths_01_04.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
@@ -80,6 +83,9 @@ avm_fixture(codegen/c/sprite_overwrite.c KIND C SUITE core OPT_LEVELS ALL EXPECT
 avm_fixture(codegen/c/sprite_plus_mask.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/sprite_self_masked.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/stack_address_arithmetic.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
+avm_fixture(codegen/c/stack_alignment.c KIND C SUITE core OPT_LEVELS ALL
+    COMPILE_OPTIONS -mllvm -verify-machineinstrs
+    SUPPORT_SOURCES support/c/stack_alignment_other.c EXPECT_PASS)
 avm_fixture(codegen/c/tilemap.c KIND C SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/c/vla.c KIND C SUITE core OPT_LEVELS ALL COMPILE_OPTIONS -mllvm -verify-machineinstrs EXPECT_PASS)
 avm_fixture(codegen/c/vsnprintf.c KIND C SUITE core OPT_LEVELS ALL EXPECTED codegen/c/vsnprintf_output.txt)
@@ -88,6 +94,8 @@ avm_fixture(codegen/c/widening_byte_multiply.c KIND C SUITE core OPT_LEVELS ALL 
 avm_fixture(codegen/cpp/abstract_dispatch.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/cpp/aggregate_byte_compare.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/cpp/aggregate_byte_packing.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
+avm_fixture(codegen/cpp/avm_member_abi.cpp KIND CXX SUITE core OPT_LEVELS ALL
+    SUPPORT_SOURCES support/cpp/avm_member_abi_other.cpp EXPECT_PASS)
 avm_fixture(codegen/cpp/concepts_freestanding.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/cpp/covariant_returns.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)
 avm_fixture(codegen/cpp/cuchar_std.cpp KIND CXX SUITE core OPT_LEVELS ALL EXPECT_PASS)

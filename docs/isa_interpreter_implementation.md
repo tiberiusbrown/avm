@@ -2291,10 +2291,11 @@ copies and result copies around each operation, then recomputes propagated
 singleton classes against all remaining uses. This preserves UpperGPR and
 subregister constraints while allowing live values to spill or use other pairs.
 FNEG/FABS retain unrestricted q-register allocation.
-The assembler, emitter, printer, and disassembler use the map above. Runtime
-and ELF ABI version 2 reject older ABI versions. The current FF opcode
-compaction is an intentional ISA compatibility break: rebuild all objects and
-images, including those already using ABI version 2.
+The assembler, emitter, printer, and disassembler use the map above.
+The fixed-register FF encoding first appeared in ELF ABI 2. Its instruction
+bytes are unchanged in ABI 3. Recompile object files and LTO inputs for the
+current linker. The image packer and debugger accept linked executables
+from either version. See [versioning](arch.md#74-versioning).
 
 ### Compact native math package (`FF 16-1D`)
 

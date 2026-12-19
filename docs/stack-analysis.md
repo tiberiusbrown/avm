@@ -112,6 +112,11 @@ one with missing metadata still makes the bound incomplete. The target-set
 operands exist only in compiler metadata; stored code addresses remain 24 bits
 and the final image contains no target-set tables or extra dispatch operations.
 
+A byte offset applied to a function address preserves the original target
+set only when the offset is provably zero. A nonzero or unknown displacement
+from a function or a loaded table entry leaves an unresolved call. Indexing
+the table before loading an entry still uses the object-offset rules above.
+
 Closed-world visibility does not itself prove arbitrary pointer flow. Unknown
 memory loads, integer-derived pointers and opaque assembly remain gaps. ThinLTO
 does not yet export multi-target virtual-call sets between its partitions;

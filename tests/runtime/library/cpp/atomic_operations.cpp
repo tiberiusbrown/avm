@@ -21,10 +21,12 @@ static_assert(std::atomic<std::int32_t>::is_always_lock_free);
 static_assert(std::atomic<int *>::is_always_lock_free);
 static_assert(!std::atomic<std::int64_t>::is_always_lock_free);
 static_assert(sizeof(std::atomic<std::int64_t>) == 8);
-static_assert(sizeof(void (*)()) == 3);
-// libc++ pads an atomic whose value is three bytes, so only the value width is required.
-static_assert(sizeof(std::atomic<void (*)()>) >= sizeof(void (*)()));
-static_assert(sizeof(const char AVM_PROGMEM *) == 3);
+static_assert(alignof(std::atomic<std::int16_t>) == 1);
+static_assert(alignof(std::atomic<std::int32_t>) == 1);
+static_assert(sizeof(std::atomic<void (*)()>) == 3);
+static_assert(alignof(std::atomic<void (*)()>) == 1);
+static_assert(sizeof(std::atomic<const char AVM_PROGMEM *>) == 3);
+static_assert(alignof(std::atomic<const char AVM_PROGMEM *>) == 1);
 static_assert(std::is_same_v<std::atomic_int, std::atomic<int>>);
 static_assert(std::is_same_v<std::atomic_uint_least16_t, std::atomic<std::uint_least16_t>>);
 static_assert(std::is_same_v<std::atomic_int_fast8_t, std::atomic<std::int_fast8_t>>);

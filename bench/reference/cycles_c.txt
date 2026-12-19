@@ -311,11 +311,13 @@
       151144   poly8_guest.c
       104485   poly8_native.c
       285159   popcount.c
+      378537   private_spill_join.c
      1861058   progmem_record_index.c
      2248914   progmem_walk.c
       499056   progmem_widen_ldp16.c
       688648   progmem_widen_ldp32_bytes.c
       499082   progmem_widen_ldp32_words.c
+      413335   record_field_lookup.c
      1412178   record_scan.c
       138473   record_stride.c
       379037   record_stride_nested.c
@@ -328,6 +330,7 @@
      1626323   short_circuit.c
       354586   sieve.c
       284922   small_memops.c
+       67806   spilled_complement.c
       149214   stack_array.c
       241989   stack_base_nested.c
      2376919   stack_frames.c

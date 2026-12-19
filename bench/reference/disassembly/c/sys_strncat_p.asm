@@ -8,13 +8,13 @@ Disassembly of section .text:
  b0                    push16	r0
  d6 fe                 adjsp	-0x2
  d7 01                 sys	debug_break
- f0 04 fd 0d           ldi16	r0, 0xdfd
+ f0 04 f9 0d           ldi16	r0, 0xdf9
  f0 01 00              ldi8	r1, 0x0
  c4 04 01              ldi16	r4, 0x104
  f0 d4 74              ldm16	r5, [0x174]
  f2 6a                 mov32	q3, q0
  d7 17                 sys	strncat_p
- c6 01 0e              ldi16	r6, 0xe01
+ c6 fd 0d              ldi16	r6, 0xdfd
  c3 00                 ldi8	r7, 0x0
  c4 78 01              ldi16	r4, 0x178
  f0 d4 00              ldm16	r5, [0x100]
@@ -28,7 +28,7 @@ Disassembly of section .text:
  f0 d4 00              ldm16	r5, [0x100]
  f4 01                 ldsp16	r5, [sp+0x0]
  d7 17                 sys	strncat_p
- c6 02 0e              ldi16	r6, 0xe02
+ c6 fe 0d              ldi16	r6, 0xdfe
  c3 00                 ldi8	r7, 0x0
  c4 2c 01              ldi16	r4, 0x12c
  f0 d4 02              ldm16	r5, [0x102]

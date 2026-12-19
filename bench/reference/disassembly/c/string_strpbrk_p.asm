@@ -16,15 +16,15 @@ Disassembly of section .text:
  21                    sub	r4, r5
  f0 3c 10              stsp16	[sp+0x10], r4
  c6 02 01              ldi16	r6, 0x102
- f0 04 b0 0e           ldi16	r0, 0xeb0
+ f0 04 ac 0e           ldi16	r0, 0xeac
  f0 01 00              ldi8	r1, 0x0
  f0 38 0c              stsp16	[sp+0xc], r0
  f0 39 0e              stsp16	[sp+0xe], r1
- f0 04 b3 0e           ldi16	r0, 0xeb3
+ f0 04 af 0e           ldi16	r0, 0xeaf
  f0 01 00              ldi8	r1, 0x0
  f0 38 08              stsp16	[sp+0x8], r0
  f0 39 0a              stsp16	[sp+0xa], r1
- f0 04 b7 0e           ldi16	r0, 0xeb7
+ f0 04 b3 0e           ldi16	r0, 0xeb3
  f0 01 00              ldi8	r1, 0x0
  f0 38 04              stsp16	[sp+0x4], r0
  f0 39 06              stsp16	[sp+0x6], r1

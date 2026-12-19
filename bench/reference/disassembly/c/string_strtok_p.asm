@@ -12,11 +12,11 @@ Disassembly of section .text:
  a5                    xor	r5, r5
  d7 01                 sys	debug_break
  f0 06 02 01           ldi16	r2, 0x102
- c6 4f 0f              ldi16	r6, 0xf4f
+ c6 4b 0f              ldi16	r6, 0xf4b
  c3 00                 ldi8	r7, 0x0
  f4 52                 stsp16	[sp+0x4], r6
  f4 5b                 stsp16	[sp+0x6], r7
- c6 52 0f              ldi16	r6, 0xf52
+ c6 4e 0f              ldi16	r6, 0xf4e
  c3 00                 ldi8	r7, 0x0
  f1 05                 mov	r0, r5
  f4 42                 stsp16	[sp+0x0], r6

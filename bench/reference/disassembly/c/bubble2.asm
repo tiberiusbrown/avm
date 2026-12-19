@@ -9,7 +9,7 @@ Disassembly of section .text:
  b1                    push16	r1
  b0                    push16	r0
  c4 00 01              ldi16	r4, 0x100
- c6 fb 0d              ldi16	r6, 0xdfb
+ c6 f7 0d              ldi16	r6, 0xdf7
  c3 00                 ldi8	r7, 0x0
  c1 80                 ldi8	r5, 0x80
  d7 10                 sys	memcpy_p

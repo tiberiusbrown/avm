@@ -12,15 +12,15 @@ Disassembly of section .text:
  f2 42                 sub	r2, r2
  c0 20                 ldi8	r4, 0x20
  d7 01                 sys	debug_break
- c6 05 0f              ldi16	r6, 0xf05
+ c6 ff 0e              ldi16	r6, 0xeff
  c3 00                 ldi8	r7, 0x0
  f4 6a                 stsp16	[sp+0xa], r6
  f4 73                 stsp16	[sp+0xc], r7
- c6 08 0f              ldi16	r6, 0xf08
+ c6 02 0f              ldi16	r6, 0xf02
  c3 00                 ldi8	r7, 0x0
  f4 5a                 stsp16	[sp+0x6], r6
  f4 63                 stsp16	[sp+0x8], r7
- c6 23 0f              ldi16	r6, 0xf23
+ c6 1d 0f              ldi16	r6, 0xf1d
  c3 00                 ldi8	r7, 0x0
  f4 4a                 stsp16	[sp+0x2], r6
  f4 53                 stsp16	[sp+0x4], r7
@@ -157,15 +157,14 @@ Disassembly of section .text:
  04                    mov	r5, r4
  41                    ld8u	r4, [r5]
  f4 a4                 tst8	r4
- f4 59                 stsp16	[sp+0x6], r5
- d0 39                 breq8	0x39 <L4>
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 51                 stsp16	[sp+0x4], r5
+ d0 37                 breq8	0x37 <L4>
  f4 42                 stsp16	[sp+0x0], r6
  f4 4b                 stsp16	[sp+0x2], r7
  f0 00 01              ldi8	r0, 0x1
  f2 39                 sub	r1, r1
 <L0>:
- f4 51                 stsp16	[sp+0x4], r5
+ f4 59                 stsp16	[sp+0x6], r5
  f2 67                 mov32	q1, q3
 <L1>:
  f0 60 a4              ldp8u	r5, [q1]
@@ -181,7 +180,7 @@ Disassembly of section .text:
  af                    xor	r7, r7
  f0 69 4c              cmp32	q1, q3
  d0 11                 breq8	0x11 <L3>
- f4 11                 ldsp16	r5, [sp+0x4]
+ f4 19                 ldsp16	r5, [sp+0x6]
  ed 8a 21              ld8u	r4, [r5+1]
  f4 ad                 inc16	r5
  f4 a4                 tst8	r4
@@ -190,9 +189,9 @@ Disassembly of section .text:
  d1 d6                 brne8	-0x2a <L0>
  d4 02                 jmp8	0x2 <L4>
 <L3>:
- f4 11                 ldsp16	r5, [sp+0x4]
+ f4 19                 ldsp16	r5, [sp+0x6]
 <L4>:
- f4 18                 ldsp16	r4, [sp+0x6]
+ f4 10                 ldsp16	r4, [sp+0x4]
  24                    sub	r5, r4
  01                    mov	r4, r5
  d6 08                 adjsp	0x8

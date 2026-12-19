@@ -20,7 +20,7 @@ Disassembly of section .text:
  11                    add	r4, r5
  f0 6a 88              ld32	q2, [r4]
  f0 16 02              leasp	r6, 0x2
- e1 e0 0a              call16	__ieee754_rem_pio2f
+ e1 dc 0a              call16	__ieee754_rem_pio2f
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f2 69                 mov32	q2, q1
@@ -146,7 +146,7 @@ Disassembly of section .text:
  15                    add	r5, r5
  01                    mov	r4, r5
  06                    mov	r5, r6
- f0 06 cf 1a           ldi16	r2, 0x1acf
+ f0 06 c8 1a           ldi16	r2, 0x1ac8
  f0 03 00              ldi8	r3, 0x0
  f7 66                 add32	q1, q2
  f0 68 c4              ldp32	q3, [q1+]
@@ -179,7 +179,7 @@ Disassembly of section .text:
  d5 45                 call8	__kernel_rem_pio2f
  d4 03                 jmp8	0x3 <L6>
 <L5>:
- e1 99 06              call16	avm_rem_pio2f_medium
+ e1 96 06              call16	avm_rem_pio2f_medium
 <L6>:
  d6 08                 adjsp	0x8
  b8                    pop16	r0
@@ -232,8 +232,8 @@ Disassembly of section .text:
  f1 74                 zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 31 07              call16	__avm_umulhisi3
- f0 06 37 2f           ldi16	r2, 0x2f37
+ e1 2e 07              call16	__avm_umulhisi3
+ f0 06 30 2f           ldi16	r2, 0x2f30
  f0 03 00              ldi8	r3, 0x0
  f7 66                 add32	q1, q2
  c0 7f                 ldi8	r4, 0x7f
@@ -549,15 +549,14 @@ Disassembly of section .text:
  f1 74                 zext8	r4
  c8 81                 addi.s8	r4, -0x7f
  c1 0a                 ldi8	r5, 0xa
- e1 c9 04              call16	__avm_umulhisi3
- c6 3b 2f              ldi16	r6, 0x2f3b
+ e1 c6 04              call16	__avm_umulhisi3
+ c6 34 2f              ldi16	r6, 0x2f34
  c3 00                 ldi8	r7, 0x0
  f7 6e                 add32	q3, q2
- f0 04 37 2f           ldi16	r0, 0x2f37
+ f0 04 30 2f           ldi16	r0, 0x2f30
  f0 01 00              ldi8	r1, 0x0
  f7 62                 add32	q0, q2
  f0 64 80              ldp32	q2, [q0]
- f0 3c 16              stsp16	[sp+0x16], r4
  f0 3d 18              stsp16	[sp+0x18], r5
  04                    mov	r5, r4
  f4 41                 stsp16	[sp+0x0], r5
@@ -1123,7 +1122,7 @@ Disassembly of section .text:
  b9                    pop16	r1
  ba                    pop16	r2
  bb                    pop16	r3
- e0 ea f8              jmp16	__kernel_rem_pio2f
+ e0 ed f8              jmp16	__kernel_rem_pio2f
 <L4>:
  aa                    xor	r6, r6
  c7 80 f5              ldi16	r7, 0xf580

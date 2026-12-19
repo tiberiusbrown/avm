@@ -25,13 +25,12 @@ Disassembly of section .text:
  a1                    xor	r4, r5
  a4                    xor	r5, r4
  a1                    xor	r4, r5
- c6 71 0e              ldi16	r6, 0xe71
+ c6 6b 0e              ldi16	r6, 0xe6b
  c3 00                 ldi8	r7, 0x0
  f7 6b                 add32	q2, q3
  08                    mov	r6, r4
  0d                    mov	r7, r5
  f4 62                 stsp16	[sp+0x8], r6
- f4 6b                 stsp16	[sp+0xa], r7
  f1 22                 mov	r4, r2
  f7 20                 ld16	r0, [r4+]
  f5 31                 ld8u	r1, [r4]
@@ -96,12 +95,12 @@ Disassembly of section .text:
  f0 06 00 01           ldi16	r2, 0x100
  f4 ac                 inc16	r4
  cc 04                 cmpi.s8	r4, 0x4
- db 69 ff              brne16	-0x97 <L1>
+ db 6b ff              brne16	-0x95 <L1>
  f0 37 10              ldsp16	r7, [sp+0x10]
  f4 af                 inc16	r7
  cf 20                 cmpi.s8	r7, 0x20
  a0                    xor	r4, r4
- db 5b ff              brne16	-0xa5 <L0>
+ db 5d ff              brne16	-0xa3 <L0>
  f0 f4 03              stm16	[0x103], r5
  d7 01                 sys	debug_break
  d6 12                 adjsp	0x12

@@ -5,7 +5,7 @@ SYMBOL TABLE:
 00000000 l    df *ABS*	00000000 kf_rem_pio2.c
 00000000 l    d  .text.__kernel_rem_pio2f	00000000 .text.__kernel_rem_pio2f
 00000000 l     O .rodata.avm_reduce_windows	00000500 avm_reduce_windows
-00000000 l     F .text.avm_reduce_extended	000003fb avm_reduce_extended
+00000000 l     F .text.avm_reduce_extended	000003f8 avm_reduce_extended
 00000000 l    d  .text.avm_reduce_extended	00000000 .text.avm_reduce_extended
 00000000 l    d  .text.avm_rem_pio2f_medium	00000000 .text.avm_rem_pio2f_medium
 00000000 l    d  .rodata.avm_reduce_windows	00000000 .rodata.avm_reduce_windows
@@ -380,7 +380,6 @@ Disassembly of section .text.avm_reduce_extended:
 		R_AVM_PROG_HI8	.rodata.avm_reduce_windows
  f7 62                 add32	q0, q2
  f0 64 80              ldp32	q2, [q0]
- f0 3c 16              stsp16	[sp+0x16], r4
  f0 3d 18              stsp16	[sp+0x18], r5
  04                    mov	r5, r4
  f4 41                 stsp16	[sp+0x0], r5
@@ -796,7 +795,7 @@ Disassembly of section .text.avm_reduce_extended:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	avm_reduce_extended
-		R_AVM_FAR24	.text.avm_reduce_extended+0x3a7
+		R_AVM_FAR24	.text.avm_reduce_extended+0x3a4
 <L0>:
  c4 ff ff              ldi16	r4, 0xffff
  c5 ff ff              ldi16	r5, 0xffff
@@ -813,7 +812,7 @@ Disassembly of section .text.avm_reduce_extended:
  f4 ae                 inc16	r6
  e2 00 00 00           jmpf	avm_reduce_extended
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text.avm_reduce_extended+0x3ab
+		R_AVM_FAR24	.text.avm_reduce_extended+0x3a8
  f2 61                 mov32	q0, q1
  f4 38                 ldsp16	r4, [sp+0xe]
  f4 4a                 stsp16	[sp+0x2], r6

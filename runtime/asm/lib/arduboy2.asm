@@ -22,7 +22,7 @@ SYMBOL TABLE:
 00000000 l    d  .text._ZN12Arduboy2Base8drawLineEiiiih	00000000 .text._ZN12Arduboy2Base8drawLineEiiiih
 00000000 l     F .text._ZN12_GLOBAL__N_14lineILh1EEEviiii	000002ef void (anonymous namespace)::line<(unsigned char)1>(int, int, int, int)
 00000000 l     F .text._ZN12_GLOBAL__N_14lineILh0EEEviiii	000002ef void (anonymous namespace)::line<(unsigned char)0>(int, int, int, int)
-00000000 l     F .text._ZN12_GLOBAL__N_14lineILh2EEEviiii	000005ce void (anonymous namespace)::line<(unsigned char)2>(int, int, int, int)
+00000000 l     F .text._ZN12_GLOBAL__N_14lineILh2EEEviiii	000005cc void (anonymous namespace)::line<(unsigned char)2>(int, int, int, int)
 00000000 l    d  .text._ZN12Arduboy2Base12drawTriangleEiiiiiih	00000000 .text._ZN12Arduboy2Base12drawTriangleEiiiiiih
 00000000 l    d  .text._ZN12Arduboy2Base13drawRoundRectEiihhhh	00000000 .text._ZN12Arduboy2Base13drawRoundRectEiihhhh
 00000000 l     O .rodata._ZN15arduboy2_shapesL15corner_outlinesE	000003f0 arduboy2_shapes::corner_outlines
@@ -74,17 +74,17 @@ SYMBOL TABLE:
 00000000 g     F .text._ZN12Arduboy2Base10fillScreenEh	00000055 Arduboy2Base::fillScreen(unsigned char)
 00000000 g     F .text._ZN12Arduboy2Base9drawPixelEiih	00000048 Arduboy2Base::drawPixel(int, int, unsigned char)
 00000000 g     F .text._ZN12Arduboy2Base8getPixelEhh	00000027 Arduboy2Base::getPixel(unsigned char, unsigned char)
-00000000 g     F .text._ZN12Arduboy2Base8fillRectEiihhh	000000e5 Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)
-00000000 g     F .text._ZN12Arduboy2Base8drawRectEiihhh	000002d8 Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)
+00000000 g     F .text._ZN12Arduboy2Base8fillRectEiihhh	000000e3 Arduboy2Base::fillRect(int, int, unsigned char, unsigned char, unsigned char)
+00000000 g     F .text._ZN12Arduboy2Base8drawRectEiihhh	000002d6 Arduboy2Base::drawRect(int, int, unsigned char, unsigned char, unsigned char)
 00000000 g     F .text._ZN12Arduboy2Base8drawLineEiiiih	00000035 Arduboy2Base::drawLine(int, int, int, int, unsigned char)
 00000000 g     F .text._ZN12Arduboy2Base12drawTriangleEiiiiiih	00000098 Arduboy2Base::drawTriangle(int, int, int, int, int, int, unsigned char)
-00000000 g     F .text._ZN12Arduboy2Base13drawRoundRectEiihhhh	00000dd0 Arduboy2Base::drawRoundRect(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
-00000000 g     F .text._ZN12Arduboy2Base13fillRoundRectEiihhhh	00000757 Arduboy2Base::fillRoundRect(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
-00000000 g     F .text._ZN12Arduboy2Base12fillTriangleEiiiiiih	00000a75 Arduboy2Base::fillTriangle(int, int, int, int, int, int, unsigned char)
+00000000 g     F .text._ZN12Arduboy2Base13drawRoundRectEiihhhh	00000dc2 Arduboy2Base::drawRoundRect(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
+00000000 g     F .text._ZN12Arduboy2Base13fillRoundRectEiihhhh	00000755 Arduboy2Base::fillRoundRect(int, int, unsigned char, unsigned char, unsigned char, unsigned char)
+00000000 g     F .text._ZN12Arduboy2Base12fillTriangleEiiiiiih	00000a67 Arduboy2Base::fillTriangle(int, int, int, int, int, int, unsigned char)
 00000000         *UND*	00000000 __avm_umulhisi3
 00000000         *UND*	00000000 __avm_udivmodsi4
-00000000 g     F .text._ZN12Arduboy2Base10drawCircleEiihh	000007a0 Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)
-00000000 g     F .text._ZN12Arduboy2Base10fillCircleEiihh	0000027b Arduboy2Base::fillCircle(int, int, unsigned char, unsigned char)
+00000000 g     F .text._ZN12Arduboy2Base10drawCircleEiihh	00000799 Arduboy2Base::drawCircle(int, int, unsigned char, unsigned char)
+00000000 g     F .text._ZN12Arduboy2Base10fillCircleEiihh	00000272 Arduboy2Base::fillCircle(int, int, unsigned char, unsigned char)
 00000000 g     F .text._ZN12Arduboy2Base10drawBitmapEiiPU3AS1Khhhh	00000248 Arduboy2Base::drawBitmap(int, int, unsigned char const AS1*, unsigned char, unsigned char, unsigned char)
 00000000 g     F .text._ZN12Arduboy2Base16drawSlowXYBitmapEiiPU3AS1Khhhh	00000146 Arduboy2Base::drawSlowXYBitmap(int, int, unsigned char const AS1*, unsigned char, unsigned char, unsigned char)
 00000000 g     F .text._ZN7Sprites16drawExternalMaskEiiPU3AS1KhS1_hh	000002ae Sprites::drawExternalMask(int, int, unsigned char const AS1*, unsigned char const AS1*, unsigned char, unsigned char)
@@ -690,7 +690,6 @@ Disassembly of section .text._ZN12Arduboy2Base8fillRectEiihhh:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8fillRectEiihhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base8fillRectEiihhh+0x8a
 <L8>:
- f4 13                 ldsp16	r7, [sp+0x4]
  2e                    sub	r7, r6
  07                    mov	r5, r7
  c7 ff ff              ldi16	r7, 0xffff
@@ -713,7 +712,7 @@ Disassembly of section .text._ZN12Arduboy2Base8fillRectEiihhh:
  d0 04                 breq8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8fillRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8fillRectEiihhh+0xc8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8fillRectEiihhh+0xc6
 <L9>:
  f5 22                 cmp	r4, r2
  d9 04                 brsge8	0x4 <L10>
@@ -743,26 +742,26 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d3 04                 brslt8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L0>:
  c1 7f                 ldi8	r5, 0x7f
  f5 26                 cmp	r5, r2
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L1>:
  f4 a3                 tst8	r3
  d1 04                 brne8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L2>:
  f4 a0                 tst8	r0
  d1 04                 brne8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L3>:
  a0                    xor	r4, r4
  04                    mov	r5, r4
@@ -771,7 +770,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d3 04                 brslt8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L4>:
  04                    mov	r5, r4
  f2 54                 sub	r5, r0
@@ -780,7 +779,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L5>:
  f4 a1                 tst8	r1
  d1 04                 brne8	0x4 <L6>
@@ -815,7 +814,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d7 27                 sys	draw_filled_rect_white
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
  f1 22                 mov	r4, r2
  f0 31 0e              ldsp16	r1, [sp+0xe]
  f1 25                 mov	r5, r1
@@ -834,7 +833,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d7 28                 sys	draw_filled_rect_black
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
  f0 3b 00              stsp16	[sp+0x0], r3
  f0 38 04              stsp16	[sp+0x4], r0
  f0 3a 02              stsp16	[sp+0x2], r2
@@ -925,7 +924,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d8 04                 bruge8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L12>:
  f0 32 0e              ldsp16	r2, [sp+0xe]
  f2 14                 add	r2, r4
@@ -934,7 +933,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d2 04                 brult8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x1c8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x1c6
 <L13>:
  f4 0a                 ldsp16	r6, [sp+0x2]
  02                    mov	r4, r6
@@ -963,7 +962,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d3 04                 brslt8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x1c8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x1c6
 <L14>:
  f4 33                 ldsp16	r7, [sp+0xc]
  07                    mov	r5, r7
@@ -981,7 +980,6 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x177
 <L15>:
- f4 30                 ldsp16	r4, [sp+0xc]
  23                    sub	r4, r7
  c5 ff ff              ldi16	r5, 0xffff
  09                    mov	r6, r5
@@ -1005,7 +1003,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d0 04                 breq8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x1b6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x1b4
 <L16>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
 		R_AVM_RELAX	*ABS*
@@ -1017,7 +1015,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d1 04                 brne8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L17>:
  c8 fe                 addi.s8	r4, -0x2
  f4 50                 stsp16	[sp+0x4], r4
@@ -1028,14 +1026,14 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d8 04                 bruge8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x250
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x24e
 <L18>:
  f4 38                 ldsp16	r4, [sp+0xe]
  cc 3f                 cmpi.s8	r4, 0x3f
  d3 04                 brslt8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x250
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x24e
 <L19>:
  f4 11                 ldsp16	r5, [sp+0x4]
  f1 75                 zext8	r5
@@ -1046,7 +1044,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d9 04                 brsge8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x250
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x24e
 <L20>:
  f4 2a                 ldsp16	r6, [sp+0xa]
  ce 01                 cmpi.s8	r6, 0x1
@@ -1060,7 +1058,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d3 04                 brslt8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x250
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x24e
 <L21>:
  c6 00 00              ldi16	r6, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -1094,7 +1092,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d9 04                 brsge8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x222
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x220
 <L22>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 02                 cmpi.s8	r4, 0x2
@@ -1105,14 +1103,14 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d8 04                 bruge8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L23>:
  f4 3a                 ldsp16	r6, [sp+0xe]
  ce 3f                 cmpi.s8	r6, 0x3f
  d3 04                 brslt8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L24>:
  f2 0c                 add	r1, r4
  f4 b1                 dec16	r1
@@ -1120,7 +1118,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d8 04                 bruge8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L25>:
  f1 75                 zext8	r5
  03                    mov	r4, r7
@@ -1130,7 +1128,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d9 04                 brsge8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L26>:
  f4 28                 ldsp16	r4, [sp+0xa]
  cc 01                 cmpi.s8	r4, 0x1
@@ -1143,7 +1141,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d3 04                 brslt8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2cf
 <L27>:
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -1175,7 +1173,7 @@ Disassembly of section .text._ZN12Arduboy2Base8drawRectEiihhh:
  d9 04                 brsge8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base8drawRectEiihhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x2a1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base8drawRectEiihhh+0x29f
 <L28>:
  d6 10                 adjsp	0x10
  b8                    pop16	r0
@@ -1351,13 +1349,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x344
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x341
 <L0>:
  ce 02                 cmpi.s8	r6, 0x2
  d1 04                 brne8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x14d
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x14a
 <L1>:
  ce 01                 cmpi.s8	r6, 0x1
  f1 18                 mov	r3, r0
@@ -1365,13 +1363,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d0 04                 breq8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x45a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x454
 <L2>:
  f4 a5                 tst8	r5
  d0 04                 breq8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L3>:
  a5                    xor	r5, r5
  09                    mov	r6, r5
@@ -1380,7 +1378,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L4>:
  09                    mov	r6, r5
  f4 03                 ldsp16	r7, [sp+0x0]
@@ -1390,7 +1388,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L5>:
  f4 08                 ldsp16	r4, [sp+0x2]
  0c                    mov	r7, r4
@@ -1415,13 +1413,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L6>:
  f5 16                 cmp	r2, r6
  d3 04                 brslt8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L7>:
  f0 32 00              ldsp16	r2, [sp+0x0]
  f5 1a                 cmp	r3, r2
@@ -1434,20 +1432,20 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xac7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xabf
 <L8>:
  f0 0f 02              cmpi.s8	r3, 0x2
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xac7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xabf
 <L9>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xac7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xabf
 <L10>:
  f1 2b                 mov	r6, r3
  f1 1a                 mov	r3, r2
@@ -1482,14 +1480,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L11>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 11                 cmpi.s8	r4, 0x11
  d2 04                 brult8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xda7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd9d
 <L12>:
  f1 22                 mov	r4, r2
  c2 ff                 ldi8	r6, 0xff
@@ -1507,7 +1505,6 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
 		R_AVM_PROG_LO16	.rodata._ZN15arduboy2_shapesL15corner_outlinesE+0x20
  f0 03 00              ldi8	r3, 0x0
 		R_AVM_PROG_HI8	.rodata._ZN15arduboy2_shapesL15corner_outlinesE+0x20
- f0 30 00              ldsp16	r0, [sp+0x0]
  f7 66                 add32	q1, q2
  f4 09                 ldsp16	r5, [sp+0x2]
  f1 21                 mov	r4, r1
@@ -1528,14 +1525,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d7 20                 sys	draw_sprite_self_masked
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
  87                    and	r5, r7
  f4 a5                 tst8	r5
  f1 20                 mov	r4, r0
  d0 04                 breq8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L13>:
  f2 42                 sub	r2, r2
  f1 26                 mov	r5, r2
@@ -1544,7 +1541,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L14>:
  f1 26                 mov	r5, r2
  f4 02                 ldsp16	r6, [sp+0x0]
@@ -1554,7 +1551,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L15>:
  f4 0b                 ldsp16	r7, [sp+0x2]
  0b                    mov	r6, r7
@@ -1582,14 +1579,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L16>:
  f4 19                 ldsp16	r5, [sp+0x6]
  f5 25                 cmp	r5, r1
  d3 04                 brslt8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L17>:
  f4 01                 ldsp16	r5, [sp+0x0]
  31                    cmp	r4, r5
@@ -1602,13 +1599,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa79
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa71
 <L18>:
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa79
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa71
 <L19>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 02                 cmpi.s8	r4, 0x2
@@ -1616,7 +1613,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa79
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa71
 <L20>:
  01                    mov	r4, r5
  10                    add	r4, r4
@@ -1633,7 +1630,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb1a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb12
 <L21>:
  f4 08                 ldsp16	r4, [sp+0x2]
  f4 39                 ldsp16	r5, [sp+0xe]
@@ -1648,14 +1645,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x275
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x272
 <L22>:
  f0 34 1a              ldsp16	r4, [sp+0x1a]
  cc 40                 cmpi.s8	r4, 0x40
  d3 04                 brslt8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x275
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x272
 <L23>:
  f4 01                 ldsp16	r5, [sp+0x0]
  f1 75                 zext8	r5
@@ -1667,7 +1664,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x275
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x272
 <L24>:
  f0 36 1a              ldsp16	r6, [sp+0x1a]
  ce 01                 cmpi.s8	r6, 0x1
@@ -1680,7 +1677,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x275
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x272
 <L25>:
  f0 05 00 00           ldi16	r1, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -1711,7 +1708,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x247
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x244
 <L26>:
  f0 32 20              ldsp16	r2, [sp+0x20]
  f4 b2                 dec16	r2
@@ -1720,14 +1717,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2eb
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2e8
 <L27>:
  f0 34 1a              ldsp16	r4, [sp+0x1a]
  cc 40                 cmpi.s8	r4, 0x40
  d3 04                 brslt8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2eb
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2e8
 <L28>:
  f4 03                 ldsp16	r7, [sp+0x0]
  f1 77                 zext8	r7
@@ -1741,7 +1738,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2eb
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2e8
 <L29>:
  f0 34 1a              ldsp16	r4, [sp+0x1a]
  cc 01                 cmpi.s8	r4, 0x1
@@ -1753,7 +1750,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2eb
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2e8
 <L30>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -1784,7 +1781,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2bd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x2ba
 <L31>:
  f0 34 12              ldsp16	r4, [sp+0x12]
  f1 74                 zext8	r4
@@ -1793,7 +1790,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L32>:
  c6 ff ff              ldi16	r6, 0xffff
  f0 30 0e              ldsp16	r0, [sp+0xe]
@@ -1830,14 +1827,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  f1 17                 mov	r2, r7
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x67a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x674
  87                    and	r5, r7
  f4 a5                 tst8	r5
  f1 20                 mov	r4, r0
  d0 04                 breq8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L33>:
  a5                    xor	r5, r5
  09                    mov	r6, r5
@@ -1846,7 +1843,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L34>:
  09                    mov	r6, r5
  f4 03                 ldsp16	r7, [sp+0x0]
@@ -1856,7 +1853,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L35>:
  f4 0b                 ldsp16	r7, [sp+0x2]
  03                    mov	r4, r7
@@ -1882,13 +1879,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L36>:
  f5 1e                 cmp	r3, r6
  d3 04                 brslt8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L37>:
  f0 32 00              ldsp16	r2, [sp+0x0]
  f5 22                 cmp	r4, r2
@@ -1901,13 +1898,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa90
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa88
 <L38>:
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa90
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa88
 <L39>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 02                 cmpi.s8	r4, 0x2
@@ -1915,7 +1912,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa90
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa88
 <L40>:
  08                    mov	r6, r4
  f1 1a                 mov	r3, r2
@@ -1950,14 +1947,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L41>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 11                 cmpi.s8	r4, 0x11
  d2 04                 brult8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd81
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd77
 <L42>:
  f1 22                 mov	r4, r2
  c2 ff                 ldi8	r6, 0xff
@@ -1975,7 +1972,6 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
 		R_AVM_PROG_LO16	.rodata._ZN15arduboy2_shapesL15corner_outlinesE+0x20
  f0 03 00              ldi8	r3, 0x0
 		R_AVM_PROG_HI8	.rodata._ZN15arduboy2_shapesL15corner_outlinesE+0x20
- f0 30 00              ldsp16	r0, [sp+0x0]
  f7 66                 add32	q1, q2
  f4 09                 ldsp16	r5, [sp+0x2]
  f1 21                 mov	r4, r1
@@ -1996,12 +1992,12 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d7 21                 sys	draw_sprite_erase
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
  f4 a5                 tst8	r5
  d0 04                 breq8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L43>:
  a0                    xor	r4, r4
  04                    mov	r5, r4
@@ -2010,7 +2006,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L44>:
  04                    mov	r5, r4
  f4 02                 ldsp16	r6, [sp+0x0]
@@ -2020,7 +2016,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L45>:
  f4 0b                 ldsp16	r7, [sp+0x2]
  0b                    mov	r6, r7
@@ -2047,14 +2043,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L46>:
  f4 19                 ldsp16	r5, [sp+0x6]
  34                    cmp	r5, r4
  d3 04                 brslt8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L47>:
  f4 01                 ldsp16	r5, [sp+0x0]
  f5 1d                 cmp	r3, r5
@@ -2067,20 +2063,20 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xafe
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xaf6
 <L48>:
  f0 0f 02              cmpi.s8	r3, 0x2
  d1 04                 brne8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xafe
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xaf6
 <L49>:
  f4 00                 ldsp16	r4, [sp+0x0]
  cc 02                 cmpi.s8	r4, 0x2
  d1 04                 brne8	0x4 <L50>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xafe
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xaf6
 <L50>:
  01                    mov	r4, r5
  10                    add	r4, r4
@@ -2098,7 +2094,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L51>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc4b
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc41
 <L51>:
  f4 09                 ldsp16	r5, [sp+0x2]
  f4 38                 ldsp16	r4, [sp+0xe]
@@ -2114,14 +2110,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L52>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x585
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x57f
 <L52>:
  f0 34 12              ldsp16	r4, [sp+0x12]
  cc 40                 cmpi.s8	r4, 0x40
  d3 04                 brslt8	0x4 <L53>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x585
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x57f
 <L53>:
  f4 01                 ldsp16	r5, [sp+0x0]
  f1 75                 zext8	r5
@@ -2133,7 +2129,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L54>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x585
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x57f
 <L54>:
  f0 36 12              ldsp16	r6, [sp+0x12]
  ce 01                 cmpi.s8	r6, 0x1
@@ -2146,7 +2142,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L55>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x585
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x57f
 <L55>:
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -2181,7 +2177,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L56>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x554
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x54e
 <L56>:
  f0 31 1a              ldsp16	r1, [sp+0x1a]
  f4 b1                 dec16	r1
@@ -2190,14 +2186,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L57>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5f7
 <L57>:
  f0 34 12              ldsp16	r4, [sp+0x12]
  cc 40                 cmpi.s8	r4, 0x40
  d3 04                 brslt8	0x4 <L58>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5f7
 <L58>:
  f4 03                 ldsp16	r7, [sp+0x0]
  f1 77                 zext8	r7
@@ -2211,7 +2207,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L59>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5f7
 <L59>:
  f0 34 12              ldsp16	r4, [sp+0x12]
  cc 01                 cmpi.s8	r4, 0x1
@@ -2223,7 +2219,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L60>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5f7
 <L60>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -2255,7 +2251,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L61>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5cd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x5c7
 <L61>:
  f0 34 20              ldsp16	r4, [sp+0x20]
  f1 74                 zext8	r4
@@ -2264,7 +2260,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L62>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L62>:
  f0 32 0e              ldsp16	r2, [sp+0xe]
  c7 ff ff              ldi16	r7, 0xffff
@@ -2303,7 +2299,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  f1 19                 mov	r3, r1
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x887
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x881
  f4 ad                 inc16	r5
  f4 b3                 dec16	r3
  f4 10                 ldsp16	r4, [sp+0x4]
@@ -2318,7 +2314,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L63>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L63>:
  f0 3b 10              stsp16	[sp+0x10], r3
  f1 22                 mov	r4, r2
@@ -2354,7 +2350,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L64>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x65e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x658
 <L64>:
  02                    mov	r4, r6
  f0 31 04              ldsp16	r1, [sp+0x4]
@@ -2370,13 +2366,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L65>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x6fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x6f7
 <L65>:
  ce 40                 cmpi.s8	r6, 0x40
  d2 04                 brult8	0x4 <L66>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x6fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x6f7
 <L66>:
  c3 07                 ldi8	r7, 0x7
  8e                    and	r7, r6
@@ -2400,14 +2396,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L67>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x72f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x729
 <L67>:
  c0 7f                 ldi8	r4, 0x7f
  f5 22                 cmp	r4, r2
  d8 04                 bruge8	0x4 <L68>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x72f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x729
 <L68>:
  c0 07                 ldi8	r4, 0x7
  82                    and	r4, r6
@@ -2432,13 +2428,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L69>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x75f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x759
 <L69>:
  ce 40                 cmpi.s8	r6, 0x40
  d2 04                 brult8	0x4 <L70>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x75f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x759
 <L70>:
  c0 07                 ldi8	r4, 0x7
  82                    and	r4, r6
@@ -2459,14 +2455,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L71>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x78a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x784
 <L71>:
  c0 7f                 ldi8	r4, 0x7f
  f5 22                 cmp	r4, r2
  d8 04                 bruge8	0x4 <L72>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x78a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x784
 <L72>:
  c1 07                 ldi8	r5, 0x7
  86                    and	r5, r6
@@ -2490,7 +2486,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L73>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x65e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x658
 <L73>:
  f4 08                 ldsp16	r4, [sp+0x2]
  f4 39                 ldsp16	r5, [sp+0xe]
@@ -2504,13 +2500,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L74>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x7d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x7cb
 <L74>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L75>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x7d1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x7cb
 <L75>:
  c1 07                 ldi8	r5, 0x7
  84                    and	r5, r4
@@ -2535,13 +2531,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L76>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x803
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x7fd
 <L76>:
  f5 2d                 cmp	r7, r1
  d8 04                 bruge8	0x4 <L77>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x803
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x7fd
 <L77>:
  c1 07                 ldi8	r5, 0x7
  81                    and	r4, r5
@@ -2566,13 +2562,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L78>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x834
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x82e
 <L78>:
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L79>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x834
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x82e
 <L79>:
  c1 07                 ldi8	r5, 0x7
  87                    and	r5, r7
@@ -2595,14 +2591,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L80>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x65e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x658
 <L80>:
  c0 7f                 ldi8	r4, 0x7f
  f5 21                 cmp	r4, r1
  d8 04                 bruge8	0x4 <L81>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x65e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x658
 <L81>:
  c0 07                 ldi8	r4, 0x7
  8c                    and	r7, r4
@@ -2622,7 +2618,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  f4 29                 ldsp16	r5, [sp+0xa]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x65e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x658
  f4 2b                 ldsp16	r7, [sp+0xa]
  f4 af                 inc16	r7
  f0 34 10              ldsp16	r4, [sp+0x10]
@@ -2638,7 +2634,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L82>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L82>:
  f1 23                 mov	r4, r3
  f4 40                 stsp16	[sp+0x0], r4
@@ -2672,7 +2668,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L83>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x867
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x861
 <L83>:
  f0 3b 20              stsp16	[sp+0x20], r3
  f1 0e                 mov	r1, r6
@@ -2687,13 +2683,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L84>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x904
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x8fe
 <L84>:
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L85>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x904
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x8fe
 <L85>:
  09                    mov	r6, r5
  c0 07                 ldi8	r4, 0x7
@@ -2717,14 +2713,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L86>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x935
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x92f
 <L86>:
  c0 7f                 ldi8	r4, 0x7f
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L87>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x935
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x92f
 <L87>:
  01                    mov	r4, r5
  c2 07                 ldi8	r6, 0x7
@@ -2750,13 +2746,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L88>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x966
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x960
 <L88>:
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L89>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x966
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x960
 <L89>:
  01                    mov	r4, r5
  c2 07                 ldi8	r6, 0x7
@@ -2777,13 +2773,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L90>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x98e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x988
 <L90>:
  f5 10                 cmp	r2, r0
  d8 04                 bruge8	0x4 <L91>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x98e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x988
 <L91>:
  09                    mov	r6, r5
  c0 07                 ldi8	r4, 0x7
@@ -2808,7 +2804,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d1 04                 brne8	0x4 <L92>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x867
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x861
 <L92>:
  f4 08                 ldsp16	r4, [sp+0x2]
  f4 39                 ldsp16	r5, [sp+0xe]
@@ -2821,13 +2817,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L93>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x9d8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x9d2
 <L93>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L94>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x9d8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x9d2
 <L94>:
  08                    mov	r6, r4
  c1 07                 ldi8	r5, 0x7
@@ -2852,14 +2848,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L95>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa0a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa04
 <L95>:
  c1 7f                 ldi8	r5, 0x7f
  f5 25                 cmp	r5, r1
  d8 04                 bruge8	0x4 <L96>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa0a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa04
 <L96>:
  c1 07                 ldi8	r5, 0x7
  81                    and	r4, r5
@@ -2885,15 +2881,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L97>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa40
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa38
 <L97>:
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L98>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa40
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xa38
 <L98>:
- f4 01                 ldsp16	r5, [sp+0x0]
  c0 07                 ldi8	r4, 0x7
  84                    and	r5, r4
  c0 01                 ldi8	r4, 0x1
@@ -2916,14 +2911,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L99>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x867
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x861
 <L99>:
  c0 7f                 ldi8	r4, 0x7f
  f5 21                 cmp	r4, r1
  d8 04                 bruge8	0x4 <L100>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x867
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x861
 <L100>:
  c0 07                 ldi8	r4, 0x7
  f4 01                 ldsp16	r5, [sp+0x0]
@@ -2944,7 +2939,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  f0 33 20              ldsp16	r3, [sp+0x20]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x867
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x861
  d6 ff                 adjsp	-0x1
  08                    mov	r6, r4
  c0 02                 ldi8	r4, 0x2
@@ -2958,19 +2953,19 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d6 01                 adjsp	0x1
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
  f4 a4                 tst8	r4
  d1 04                 brne8	0x4 <L101>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L101>:
  f4 00                 ldsp16	r4, [sp+0x0]
  f4 a4                 tst8	r4
  d1 04                 brne8	0x4 <L102>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L102>:
  f1 21                 mov	r4, r1
  f1 28                 mov	r6, r0
@@ -2990,19 +2985,19 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d7 28                 sys	draw_filled_rect_black
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
  f4 a3                 tst8	r3
  d1 04                 brne8	0x4 <L103>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L103>:
  f4 00                 ldsp16	r4, [sp+0x0]
  f4 a4                 tst8	r4
  d1 04                 brne8	0x4 <L104>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 <L104>:
  f1 21                 mov	r4, r1
  f1 28                 mov	r6, r0
@@ -3022,7 +3017,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d7 27                 sys	draw_filled_rect_white
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
  d6 ff                 adjsp	-0x1
  c0 03                 ldi8	r4, 0x3
  f1 30                 stsp8	[sp+0x0], r4
@@ -3052,7 +3047,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L105>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbb6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbac
 <L105>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  f0 35 1a              ldsp16	r5, [sp+0x1a]
@@ -3060,7 +3055,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L106>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbb6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbac
 <L106>:
  f0 35 1c              ldsp16	r5, [sp+0x1c]
  01                    mov	r4, r5
@@ -3083,14 +3078,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  f4 50                 stsp16	[sp+0x4], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb72
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb6a
  f4 08                 ldsp16	r4, [sp+0x2]
  f4 19                 ldsp16	r5, [sp+0x6]
  34                    cmp	r5, r4
  d3 04                 brslt8	0x4 <L107>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbb6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbac
 <L107>:
  f4 13                 ldsp16	r7, [sp+0x4]
  c1 07                 ldi8	r5, 0x7
@@ -3106,9 +3101,8 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L108>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb67
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb5f
 <L108>:
- f4 10                 ldsp16	r4, [sp+0x4]
  23                    sub	r4, r7
  0b                    mov	r6, r7
  c7 ff ff              ldi16	r7, 0xffff
@@ -3130,11 +3124,11 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d0 04                 breq8	0x4 <L109>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xba4
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb9a
 <L109>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb67
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb5f
  f0 34 14              ldsp16	r4, [sp+0x14]
  0c                    mov	r7, r4
  f4 b7                 dec16	r7
@@ -3142,7 +3136,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L110>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x1f5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x1f2
 <L110>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  f0 35 1a              ldsp16	r5, [sp+0x1a]
@@ -3150,7 +3144,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L111>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x1f5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x1f2
 <L111>:
  f0 35 1c              ldsp16	r5, [sp+0x1c]
  f0 30 0c              ldsp16	r0, [sp+0xc]
@@ -3172,14 +3166,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  03                    mov	r4, r7
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc01
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbf7
  f1 2c                 mov	r7, r0
  f4 11                 ldsp16	r5, [sp+0x4]
  37                    cmp	r5, r7
  d3 04                 brslt8	0x4 <L112>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x1f5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x1f2
 <L112>:
  08                    mov	r6, r4
  c0 07                 ldi8	r4, 0x7
@@ -3196,7 +3190,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L113>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbf6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbec
 <L113>:
  04                    mov	r5, r4
  26                    sub	r5, r6
@@ -3220,11 +3214,11 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d0 04                 breq8	0x4 <L114>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc36
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc2c
 <L114>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbf6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xbec
  f4 28                 ldsp16	r4, [sp+0xa]
  f2 34                 sub	r0, r4
  f1 70                 zext8	r0
@@ -3236,7 +3230,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L115>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xce8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xcde
 <L115>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  f0 35 12              ldsp16	r5, [sp+0x12]
@@ -3244,7 +3238,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L116>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xce8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xcde
 <L116>:
  f0 35 1c              ldsp16	r5, [sp+0x1c]
  01                    mov	r4, r5
@@ -3267,14 +3261,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  f4 50                 stsp16	[sp+0x4], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xca2
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc98
  f4 08                 ldsp16	r4, [sp+0x2]
  f4 19                 ldsp16	r5, [sp+0x6]
  34                    cmp	r5, r4
  d3 04                 brslt8	0x4 <L117>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xce8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xcde
 <L117>:
  f4 11                 ldsp16	r5, [sp+0x4]
  09                    mov	r6, r5
@@ -3290,7 +3284,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L118>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc97
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc8d
 <L118>:
  f4 12                 ldsp16	r6, [sp+0x4]
  29                    sub	r6, r5
@@ -3316,11 +3310,11 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d0 04                 breq8	0x4 <L119>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xcd6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xccc
 <L119>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc97
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xc8d
  f0 35 12              ldsp16	r5, [sp+0x12]
  f0 34 14              ldsp16	r4, [sp+0x14]
  f1 14                 mov	r2, r4
@@ -3330,14 +3324,14 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L120>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x4fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x4f7
 <L120>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  34                    cmp	r5, r4
  d3 04                 brslt8	0x4 <L121>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x4fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x4f7
 <L121>:
  f0 34 1c              ldsp16	r4, [sp+0x1c]
  f0 30 0c              ldsp16	r0, [sp+0xc]
@@ -3360,13 +3354,13 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  f4 50                 stsp16	[sp+0x4], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd3a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd30
  f4 18                 ldsp16	r4, [sp+0x6]
  f5 22                 cmp	r4, r2
  d3 04                 brslt8	0x4 <L122>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x4fd
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0x4f7
 <L122>:
  f4 12                 ldsp16	r6, [sp+0x4]
  06                    mov	r5, r6
@@ -3382,7 +3376,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L123>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd30
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd26
 <L123>:
  f4 13                 ldsp16	r7, [sp+0x4]
  2e                    sub	r7, r6
@@ -3408,11 +3402,11 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
  d0 04                 breq8	0x4 <L124>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd6f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd65
 <L124>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd30
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xd26
  c4 ff ff              ldi16	r4, 0xffff
  f4 03                 ldsp16	r7, [sp+0x0]
  a3                    xor	r4, r7
@@ -3432,10 +3426,9 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
 		R_AVM_FAR24	.text._ZN15arduboy2_shapes11walk_cornerIZN12_GLOBAL__N_118drawRoundRect_implILh0EEEviihhhEUliiE0_ZNS2_ILh0EEEviihhhEUliiE1_EEvhT_T0_
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
- c4 ff ff              ldi16	r4, 0xffff
- f0 30 00              ldsp16	r0, [sp+0x0]
- f9 82                 xor	r4, r0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
+ f1 20                 mov	r4, r0
+ f4 9c                 not16	r4
  f4 1a                 ldsp16	r6, [sp+0x6]
  18                    add	r6, r4
  f4 23                 ldsp16	r7, [sp+0x8]
@@ -3452,7 +3445,7 @@ Disassembly of section .text._ZN12Arduboy2Base13drawRoundRectEiihhhh:
 		R_AVM_FAR24	.text._ZN15arduboy2_shapes11walk_cornerIZN12_GLOBAL__N_118drawRoundRect_implILh1EEEviihhhEUliiE0_ZNS2_ILh1EEEviihhhEUliiE1_EEvhT_T0_
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13drawRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb13
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13drawRoundRectEiihhhh+0xb0b
 
 Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
 
@@ -3522,7 +3515,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f0 0f 01              cmpi.s8	r3, 0x1
  04                    mov	r5, r4
  fd 6b                 cmov.sge	r5, r3
- f4 61                 stsp16	[sp+0x8], r5
+ f4 69                 stsp16	[sp+0xa], r5
  f4 13                 ldsp16	r7, [sp+0x4]
  cf 01                 cmpi.s8	r7, 0x1
  04                    mov	r5, r4
@@ -3545,7 +3538,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x3da
 <L5>:
- f4 20                 ldsp16	r4, [sp+0x8]
+ f4 28                 ldsp16	r4, [sp+0xa]
  f5 21                 cmp	r4, r1
  d3 04                 brslt8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
@@ -3580,7 +3573,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 80                 lsl16.1	r0
  f2 58                 sub	r6, r0
  f1 76                 zext8	r6
- f4 68                 stsp16	[sp+0xa], r4
+ f4 60                 stsp16	[sp+0x8], r4
  07                    mov	r5, r7
  f0 33 02              ldsp16	r3, [sp+0x2]
  f1 2f                 mov	r7, r3
@@ -3601,7 +3594,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x63b
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x639
 <L9>:
  03                    mov	r4, r7
  f4 0b                 ldsp16	r7, [sp+0x2]
@@ -3682,7 +3675,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f0 0f 01              cmpi.s8	r3, 0x1
  04                    mov	r5, r4
  fd 6b                 cmov.sge	r5, r3
- f4 61                 stsp16	[sp+0x8], r5
+ f4 69                 stsp16	[sp+0xa], r5
  f4 13                 ldsp16	r7, [sp+0x4]
  cf 01                 cmpi.s8	r7, 0x1
  04                    mov	r5, r4
@@ -3705,7 +3698,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x3da
 <L13>:
- f4 20                 ldsp16	r4, [sp+0x8]
+ f4 28                 ldsp16	r4, [sp+0xa]
  f5 21                 cmp	r4, r1
  d3 04                 brslt8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
@@ -3740,7 +3733,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 80                 lsl16.1	r0
  f2 58                 sub	r6, r0
  f1 76                 zext8	r6
- f4 68                 stsp16	[sp+0xa], r4
+ f4 60                 stsp16	[sp+0x8], r4
  07                    mov	r5, r7
  f0 33 02              ldsp16	r3, [sp+0x2]
  f1 2f                 mov	r7, r3
@@ -3761,7 +3754,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d2 04                 brult8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6c7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6c5
 <L17>:
  03                    mov	r4, r7
  f4 0b                 ldsp16	r7, [sp+0x2]
@@ -3819,7 +3812,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x3da
 <L18>:
  af                    xor	r7, r7
- f4 63                 stsp16	[sp+0x8], r7
+ f4 6b                 stsp16	[sp+0xa], r7
  2e                    sub	r7, r6
  f4 11                 ldsp16	r5, [sp+0x4]
  3d                    cmp	r7, r5
@@ -3856,7 +3849,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f5 05                 cmp	r0, r5
  f0 38 0e              stsp16	[sp+0xe], r0
  fd 28                 cmov.slt	r5, r0
- f4 69                 stsp16	[sp+0xa], r5
+ f4 61                 stsp16	[sp+0x8], r5
  3d                    cmp	r7, r5
  d3 04                 brslt8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
@@ -3940,7 +3933,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x327
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  f5 21                 cmp	r4, r1
  d3 04                 brslt8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
@@ -3954,7 +3947,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 ad                 inc16	r5
  f5 25                 cmp	r5, r1
  f1 21                 mov	r4, r1
- f4 69                 stsp16	[sp+0xa], r5
+ f4 61                 stsp16	[sp+0x8], r5
  fd 25                 cmov.slt	r4, r5
  f4 58                 stsp16	[sp+0x6], r4
  f4 30                 ldsp16	r4, [sp+0xc]
@@ -4012,9 +4005,9 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f0 04 00 00           ldi16	r0, 0x0
 		R_AVM_DATA16	__avm_framebuffer
  f2 07                 add	r0, r7
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  23                    sub	r4, r7
- f4 68                 stsp16	[sp+0xa], r4
+ f4 60                 stsp16	[sp+0x8], r4
  f4 1b                 ldsp16	r7, [sp+0x6]
  0b                    mov	r6, r7
  c0 07                 ldi8	r4, 0x7
@@ -4038,7 +4031,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  c5 80 0f              ldi16	r5, 0xf80
  8d                    and	r7, r5
  f2 2c                 add	r7, r0
- f4 29                 ldsp16	r5, [sp+0xa]
+ f4 21                 ldsp16	r5, [sp+0x8]
  4b                    ld8u	r6, [r7]
  a8                    xor	r6, r4
  f6 1e                 st8	[r7+], r6
@@ -4077,7 +4070,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x415
- f4 21                 ldsp16	r5, [sp+0x8]
+ f4 29                 ldsp16	r5, [sp+0xa]
  01                    mov	r4, r5
  10                    add	r4, r4
  f0 32 06              ldsp16	r2, [sp+0x6]
@@ -4101,9 +4094,9 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f0 30 04              ldsp16	r0, [sp+0x4]
  f4 42                 stsp16	[sp+0x0], r6
  f2 36                 sub	r0, r6
- f4 20                 ldsp16	r4, [sp+0x8]
+ f4 28                 ldsp16	r4, [sp+0xa]
  f2 4c                 sub	r3, r4
- f0 3b 0a              stsp16	[sp+0xa], r3
+ f0 3b 08              stsp16	[sp+0x8], r3
  10                    add	r4, r4
  f4 70                 stsp16	[sp+0xc], r4
  c0 7f                 ldi8	r4, 0x7f
@@ -4113,7 +4106,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x4a3
 <L34>:
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  cc 40                 cmpi.s8	r4, 0x40
  d3 04                 brslt8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
@@ -4127,14 +4120,14 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  af                    xor	r7, r7
  0b                    mov	r6, r7
  29                    sub	r6, r5
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  38                    cmp	r6, r4
  d3 04                 brslt8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x4a3
 <L36>:
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  cc 01                 cmpi.s8	r4, 0x1
  fd 7c                 cmov.sge	r7, r4
  14                    add	r5, r4
@@ -4184,7 +4177,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f2 0c                 add	r1, r4
  c0 7f                 ldi8	r4, 0x7f
  f5 21                 cmp	r4, r1
- f0 30 0a              ldsp16	r0, [sp+0xa]
+ f0 30 08              ldsp16	r0, [sp+0x8]
  d8 04                 bruge8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
@@ -4261,23 +4254,22 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 19                 ldsp16	r5, [sp+0x6]
  24                    sub	r5, r4
  f4 59                 stsp16	[sp+0x6], r5
- f4 20                 ldsp16	r4, [sp+0x8]
+ f4 28                 ldsp16	r4, [sp+0xa]
  f4 42                 stsp16	[sp+0x0], r6
  32                    cmp	r4, r6
  f4 ac                 inc16	r4
- f4 60                 stsp16	[sp+0x8], r4
+ f4 68                 stsp16	[sp+0xa], r4
  d3 04                 brslt8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x3fe
 <L44>:
  f0 33 04              ldsp16	r3, [sp+0x4]
- f4 20                 ldsp16	r4, [sp+0x8]
  f2 4c                 sub	r3, r4
  f0 35 10              ldsp16	r5, [sp+0x10]
  f4 00                 ldsp16	r4, [sp+0x0]
  24                    sub	r5, r4
- f4 69                 stsp16	[sp+0xa], r5
+ f4 61                 stsp16	[sp+0x8], r5
  10                    add	r4, r4
  f4 70                 stsp16	[sp+0xc], r4
  c0 7f                 ldi8	r4, 0x7f
@@ -4285,14 +4277,14 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d8 04                 bruge8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5bc
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5ba
 <L45>:
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  cc 40                 cmpi.s8	r4, 0x40
  d3 04                 brslt8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5bc
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5ba
 <L46>:
  f4 31                 ldsp16	r5, [sp+0xc]
  f4 08                 ldsp16	r4, [sp+0x2]
@@ -4301,14 +4293,14 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  af                    xor	r7, r7
  03                    mov	r4, r7
  21                    sub	r4, r5
- f4 2a                 ldsp16	r6, [sp+0xa]
+ f4 22                 ldsp16	r6, [sp+0x8]
  32                    cmp	r4, r6
  d3 04                 brslt8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5bc
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5ba
 <L47>:
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  cc 01                 cmpi.s8	r4, 0x1
  fd 7c                 cmov.sge	r7, r4
  14                    add	r5, r4
@@ -4319,7 +4311,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d3 04                 brslt8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5bc
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x5ba
 <L48>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -4351,14 +4343,14 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x58c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x58a
 <L49>:
- f0 33 08              ldsp16	r3, [sp+0x8]
+ f0 33 0a              ldsp16	r3, [sp+0xa]
  f4 38                 ldsp16	r4, [sp+0xe]
  f2 1c                 add	r3, r4
  c0 7f                 ldi8	r4, 0x7f
  f5 23                 cmp	r4, r3
- f0 30 0a              ldsp16	r0, [sp+0xa]
+ f0 30 08              ldsp16	r0, [sp+0x8]
  d8 04                 bruge8	0x4 <L50>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
@@ -4426,7 +4418,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L54>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x607
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x605
 <L54>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
@@ -4434,7 +4426,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f2 47                 sub	r2, r7
  f4 b6                 dec16	r6
  f0 3e 10              stsp16	[sp+0x10], r6
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  f4 50                 stsp16	[sp+0x4], r4
  f4 71                 stsp16	[sp+0xc], r5
  09                    mov	r6, r5
@@ -4442,7 +4434,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x66a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x668
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f2 14                 add	r2, r4
@@ -4451,13 +4443,13 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 b6                 dec16	r6
  f0 08 02              addi.s8	r0, 0x2
  f5 0f                 cmp	r1, r7
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  d3 04                 brslt8	0x4 <L55>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x3da
 <L55>:
- f0 39 08              stsp16	[sp+0x8], r1
+ f0 39 0a              stsp16	[sp+0xa], r1
  f4 11                 ldsp16	r5, [sp+0x4]
  f4 b5                 dec16	r5
  f4 51                 stsp16	[sp+0x4], r5
@@ -4466,7 +4458,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L56>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x698
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x696
 <L56>:
  23                    sub	r4, r7
  f1 0f                 mov	r1, r7
@@ -4483,14 +4475,14 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  03                    mov	r4, r7
  10                    add	r4, r4
  f2 44                 sub	r2, r4
- f0 33 08              ldsp16	r3, [sp+0x8]
+ f0 33 0a              ldsp16	r3, [sp+0xa]
  f1 0b                 mov	r1, r3
  f4 a9                 inc16	r1
  f5 1f                 cmp	r3, r7
  d3 04                 brslt8	0x4 <L57>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x652
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x650
 <L57>:
  f4 31                 ldsp16	r5, [sp+0xc]
  27                    sub	r5, r7
@@ -4510,11 +4502,11 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 1b                 ldsp16	r7, [sp+0x6]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x652
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x650
  f2 47                 sub	r2, r7
  f4 b6                 dec16	r6
  f0 3e 10              stsp16	[sp+0x10], r6
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  f4 50                 stsp16	[sp+0x4], r4
  f4 71                 stsp16	[sp+0xc], r5
  f1 05                 mov	r0, r5
@@ -4522,7 +4514,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f2 39                 sub	r1, r1
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6f8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6f6
  f1 21                 mov	r4, r1
  10                    add	r4, r4
  f2 14                 add	r2, r4
@@ -4531,13 +4523,13 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 b0                 dec16	r0
  f0 0b 02              addi.s8	r3, 0x2
  f5 0f                 cmp	r1, r7
- f4 28                 ldsp16	r4, [sp+0xa]
+ f4 20                 ldsp16	r4, [sp+0x8]
  d3 04                 brslt8	0x4 <L58>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x3da
 <L58>:
- f0 39 08              stsp16	[sp+0x8], r1
+ f0 39 0a              stsp16	[sp+0xa], r1
  f4 11                 ldsp16	r5, [sp+0x4]
  f4 b5                 dec16	r5
  f4 51                 stsp16	[sp+0x4], r5
@@ -4546,7 +4538,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  d9 04                 brsge8	0x4 <L59>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x728
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x726
 <L59>:
  23                    sub	r4, r7
  f1 0f                 mov	r1, r7
@@ -4563,14 +4555,14 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  03                    mov	r4, r7
  10                    add	r4, r4
  f2 44                 sub	r2, r4
- f0 30 08              ldsp16	r0, [sp+0x8]
+ f0 30 0a              ldsp16	r0, [sp+0xa]
  f1 08                 mov	r1, r0
  f4 a9                 inc16	r1
  f5 07                 cmp	r0, r7
  d3 04                 brslt8	0x4 <L60>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6df
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6dd
 <L60>:
  f4 31                 ldsp16	r5, [sp+0xc]
  27                    sub	r5, r7
@@ -4590,7 +4582,7 @@ Disassembly of section .text._ZN12Arduboy2Base13fillRoundRectEiihhhh:
  f4 1b                 ldsp16	r7, [sp+0x6]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base13fillRoundRectEiihhhh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6df
+		R_AVM_FAR24	.text._ZN12Arduboy2Base13fillRoundRectEiihhhh+0x6dd
 
 Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
 
@@ -4620,80 +4612,80 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xcf
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xd1
 <L2>:
- f4 7a                 stsp16	[sp+0xe], r6
+ f4 72                 stsp16	[sp+0xc], r6
  f1 0d                 mov	r1, r5
- f0 3c 26              stsp16	[sp+0x26], r4
+ f0 3c 28              stsp16	[sp+0x28], r4
  f5 19                 cmp	r3, r1
  d9 04                 brsge8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xdf
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xe1
 <L3>:
  f1 11                 mov	r2, r1
- f0 35 26              ldsp16	r5, [sp+0x26]
+ f0 35 28              ldsp16	r5, [sp+0x28]
  f1 0b                 mov	r1, r3
- f0 38 26              stsp16	[sp+0x26], r0
+ f0 38 28              stsp16	[sp+0x28], r0
  f5 17                 cmp	r2, r7
  d9 04                 brsge8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xeb
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xed
 <L4>:
- f0 33 0e              ldsp16	r3, [sp+0xe]
- f0 3a 2e              stsp16	[sp+0x2e], r2
- f4 79                 stsp16	[sp+0xe], r5
+ f0 33 0c              ldsp16	r3, [sp+0xc]
+ f0 3a 2c              stsp16	[sp+0x2c], r2
+ f4 71                 stsp16	[sp+0xc], r5
  f1 17                 mov	r2, r7
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xf0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xf2
  3d                    cmp	r7, r5
  d3 04                 brslt8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x14d
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x14f
 <L5>:
- f4 7a                 stsp16	[sp+0xe], r6
+ f4 72                 stsp16	[sp+0xc], r6
  f1 0d                 mov	r1, r5
- f0 3c 26              stsp16	[sp+0x26], r4
+ f0 3c 28              stsp16	[sp+0x28], r4
  f5 19                 cmp	r3, r1
  d9 04                 brsge8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x15d
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x15f
 <L6>:
  f1 11                 mov	r2, r1
- f0 35 26              ldsp16	r5, [sp+0x26]
+ f0 35 28              ldsp16	r5, [sp+0x28]
  f1 0b                 mov	r1, r3
- f0 38 26              stsp16	[sp+0x26], r0
+ f0 38 28              stsp16	[sp+0x28], r0
  f5 17                 cmp	r2, r7
  d9 04                 brsge8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x169
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x16b
 <L7>:
- f0 33 0e              ldsp16	r3, [sp+0xe]
- f0 3a 2e              stsp16	[sp+0x2e], r2
- f4 79                 stsp16	[sp+0xe], r5
+ f0 33 0c              ldsp16	r3, [sp+0xc]
+ f0 3a 2c              stsp16	[sp+0x2c], r2
+ f4 71                 stsp16	[sp+0xc], r5
  f1 17                 mov	r2, r7
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x16e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x170
  3d                    cmp	r7, r5
  d3 04                 brslt8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1cb
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1cd
 <L8>:
- f4 6a                 stsp16	[sp+0xa], r6
+ f0 3e 14              stsp16	[sp+0x14], r6
  f1 15                 mov	r2, r5
  f4 48                 stsp16	[sp+0x2], r4
  f5 1a                 cmp	r3, r2
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1da
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1dd
 <L9>:
  f1 0a                 mov	r1, r2
  f1 24                 mov	r5, r0
@@ -4705,25 +4697,25 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d9 04                 brsge8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1e6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1e9
 <L10>:
- f4 29                 ldsp16	r5, [sp+0xa]
+ f0 35 14              ldsp16	r5, [sp+0x14]
  f0 3d 18              stsp16	[sp+0x18], r5
  f0 39 00              stsp16	[sp+0x0], r1
- f0 38 0a              stsp16	[sp+0xa], r0
+ f0 38 14              stsp16	[sp+0x14], r0
  f1 0f                 mov	r1, r7
  f6 2a                 tst16	r2
  d9 04                 brsge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L11>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1f3
- f4 78                 stsp16	[sp+0xe], r4
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x1f6
+ f4 70                 stsp16	[sp+0xc], r4
  f1 0f                 mov	r1, r7
- f0 3e 26              stsp16	[sp+0x26], r6
+ f0 3e 28              stsp16	[sp+0x28], r6
  0d                    mov	r7, r5
  f5 19                 cmp	r3, r1
  d3 04                 brslt8	0x4 <L12>
@@ -4740,26 +4732,26 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
 		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x48
 <L13>:
  f1 1d                 mov	r3, r5
- f0 3f 2e              stsp16	[sp+0x2e], r7
- f0 39 28              stsp16	[sp+0x28], r1
+ f0 3f 2c              stsp16	[sp+0x2c], r7
+ f0 39 2a              stsp16	[sp+0x2a], r1
  f6 29                 tst16	r1
  d9 04                 brsge8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L14>:
  f0 0e 40              cmpi.s8	r2, 0x40
  d3 04                 brslt8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L15>:
- f0 37 28              ldsp16	r7, [sp+0x28]
+ f0 37 2a              ldsp16	r7, [sp+0x2a]
  f5 2e                 cmp	r7, r2
  d0 04                 breq8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x2b4
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x2b9
 <L16>:
  32                    cmp	r4, r6
  06                    mov	r5, r6
@@ -4776,13 +4768,13 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d9 04                 brsge8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L17>:
  f6 2f                 tst16	r7
  d9 04                 brsge8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L18>:
  a5                    xor	r5, r5
  f0 0c 01              cmpi.s8	r0, 0x1
@@ -4793,15 +4785,15 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f4 ae                 inc16	r6
  f1 76                 zext8	r6
  01                    mov	r4, r5
- f0 35 28              ldsp16	r5, [sp+0x28]
+ f0 35 2a              ldsp16	r5, [sp+0x2a]
  c3 01                 ldi8	r7, 0x1
  d7 27                 sys	draw_filled_rect_white
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
- f4 78                 stsp16	[sp+0xe], r4
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
+ f4 70                 stsp16	[sp+0xc], r4
  f1 0f                 mov	r1, r7
- f0 3e 26              stsp16	[sp+0x26], r6
+ f0 3e 28              stsp16	[sp+0x28], r6
  0d                    mov	r7, r5
  f5 19                 cmp	r3, r1
  d3 04                 brslt8	0x4 <L19>
@@ -4818,26 +4810,26 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
 		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x7e
 <L20>:
  f1 1d                 mov	r3, r5
- f0 3f 2e              stsp16	[sp+0x2e], r7
- f0 39 28              stsp16	[sp+0x28], r1
+ f0 3f 2c              stsp16	[sp+0x2c], r7
+ f0 39 2a              stsp16	[sp+0x2a], r1
  f6 29                 tst16	r1
  d9 04                 brsge8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L21>:
  f0 0e 40              cmpi.s8	r2, 0x40
  d3 04                 brslt8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L22>:
- f0 37 28              ldsp16	r7, [sp+0x28]
+ f0 37 2a              ldsp16	r7, [sp+0x2a]
  f5 2e                 cmp	r7, r2
  d0 04                 breq8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x541
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x53e
 <L23>:
  32                    cmp	r4, r6
  06                    mov	r5, r6
@@ -4854,13 +4846,13 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d9 04                 brsge8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L24>:
  f6 2f                 tst16	r7
  d9 04                 brsge8	0x4 <L25>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L25>:
  a5                    xor	r5, r5
  f0 0c 01              cmpi.s8	r0, 0x1
@@ -4871,13 +4863,13 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f4 ae                 inc16	r6
  f1 76                 zext8	r6
  01                    mov	r4, r5
- f0 35 28              ldsp16	r5, [sp+0x28]
+ f0 35 2a              ldsp16	r5, [sp+0x2a]
  c3 01                 ldi8	r7, 0x1
  d7 28                 sys	draw_filled_rect_black
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
- f4 68                 stsp16	[sp+0xa], r4
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
+ f0 3c 14              stsp16	[sp+0x14], r4
  f1 17                 mov	r2, r7
  f4 4a                 stsp16	[sp+0x2], r6
  0d                    mov	r7, r5
@@ -4885,7 +4877,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xa1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xa2
 <L26>:
  f1 0b                 mov	r1, r3
  f1 18                 mov	r3, r0
@@ -4893,7 +4885,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xb6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xb7
 <L27>:
  f0 38 18              stsp16	[sp+0x18], r0
  f4 43                 stsp16	[sp+0x0], r7
@@ -4901,19 +4893,19 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d9 04                 brsge8	0x4 <L28>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L28>:
  f0 0d 40              cmpi.s8	r1, 0x40
  d3 04                 brslt8	0x4 <L29>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L29>:
  f5 11                 cmp	r2, r1
  d0 04                 breq8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x7ce
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x7c3
 <L30>:
  32                    cmp	r4, r6
  06                    mov	r5, r6
@@ -4930,13 +4922,13 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d9 04                 brsge8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L31>:
  f6 2f                 tst16	r7
  d9 04                 brsge8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L32>:
  cf 7f                 cmpi.s8	r7, 0x7f
  fc 2f                 cmov.ult	r5, r7
@@ -4952,7 +4944,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L33>:
  f2 25                 add	r5, r1
  c0 80                 ldi8	r4, 0x80
@@ -4963,19 +4955,19 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f2 25                 add	r5, r1
  f0 3d 18              stsp16	[sp+0x18], r5
  f1 25                 mov	r5, r1
- f4 68                 stsp16	[sp+0xa], r4
+ f0 3c 14              stsp16	[sp+0x14], r4
  24                    sub	r5, r4
  f4 41                 stsp16	[sp+0x0], r5
  f1 2a                 mov	r6, r2
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x268
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x26c
  f4 08                 ldsp16	r4, [sp+0x2]
  f5 22                 cmp	r4, r2
  d3 04                 brslt8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L34>:
  0e                    mov	r7, r6
  c0 07                 ldi8	r4, 0x7
@@ -4986,12 +4978,12 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f4 49                 stsp16	[sp+0x2], r5
  fd 35                 cmov.slt	r6, r5
  f4 ae                 inc16	r6
- f4 29                 ldsp16	r5, [sp+0xa]
+ f0 35 14              ldsp16	r5, [sp+0x14]
  f5 0d                 cmp	r1, r5
  d2 04                 brult8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x25e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x262
 <L35>:
  02                    mov	r4, r6
  23                    sub	r4, r7
@@ -5015,18 +5007,18 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d0 04                 breq8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x29e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x2a3
 <L36>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x25e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x262
  c0 01                 ldi8	r4, 0x1
  c5 ff ff              ldi16	r5, 0xffff
- f0 31 26              ldsp16	r1, [sp+0x26]
+ f0 31 28              ldsp16	r1, [sp+0x28]
  f5 0b                 cmp	r1, r3
- f0 3c 12              stsp16	[sp+0x12], r4
+ f0 3c 10              stsp16	[sp+0x10], r4
  fd 25                 cmov.slt	r4, r5
- f0 3c 1a              stsp16	[sp+0x1a], r4
+ f0 3c 1c              stsp16	[sp+0x1c], r4
  f1 27                 mov	r5, r3
  f2 55                 sub	r5, r1
  f1 21                 mov	r4, r1
@@ -5036,11 +5028,11 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  c0 3f                 ldi8	r4, 0x3f
  cf 3f                 cmpi.s8	r7, 0x3f
  fc 27                 cmov.ult	r4, r7
- f0 3c 10              stsp16	[sp+0x10], r4
+ f4 78                 stsp16	[sp+0xe], r4
  a0                    xor	r4, r4
  f0 0e 01              cmpi.s8	r2, 0x1
  fd 62                 cmov.sge	r4, r2
- f0 3c 30              stsp16	[sp+0x30], r4
+ f0 3c 2e              stsp16	[sp+0x2e], r4
  f1 03                 mov	r0, r3
  f1 1f                 mov	r3, r7
  f2 4a                 sub	r3, r2
@@ -5059,9 +5051,9 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x333
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x337
 <L37>:
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  f2 52                 sub	r4, r2
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
@@ -5074,7 +5066,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_udivmodsi4
- f0 37 28              ldsp16	r7, [sp+0x28]
+ f0 37 2a              ldsp16	r7, [sp+0x2a]
  d6 02                 adjsp	0x2
  f2 62                 mov32	q0, q2
  a0                    xor	r4, r4
@@ -5093,64 +5085,64 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  3d                    cmp	r7, r5
  fd 34                 cmov.slt	r6, r4
  f4 42                 stsp16	[sp+0x0], r6
- f0 37 2e              ldsp16	r7, [sp+0x2e]
- f0 34 28              ldsp16	r4, [sp+0x28]
+ f0 37 2c              ldsp16	r7, [sp+0x2c]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
  33                    cmp	r4, r7
  f0 3b 08              stsp16	[sp+0x8], r3
  d1 04                 brne8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x359
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x35d
 <L38>:
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  33                    cmp	r4, r7
  d3 04                 brslt8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x3f1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x3f4
 <L39>:
- f4 3a                 ldsp16	r6, [sp+0xe]
+ f4 32                 ldsp16	r6, [sp+0xc]
  f0 33 02              ldsp16	r3, [sp+0x2]
  f5 2b                 cmp	r6, r3
  c1 01                 ldi8	r5, 0x1
  c4 ff ff              ldi16	r4, 0xffff
  fd 2c                 cmov.slt	r5, r4
- f0 3d 22              stsp16	[sp+0x22], r5
+ f0 3d 24              stsp16	[sp+0x24], r5
  f1 27                 mov	r5, r3
  26                    sub	r5, r6
  02                    mov	r4, r6
  f2 53                 sub	r4, r3
  f5 1e                 cmp	r3, r6
  fd 2c                 cmov.slt	r5, r4
- f0 34 28              ldsp16	r4, [sp+0x28]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
  33                    cmp	r4, r7
  f8 0c                 cset.ne	r4
  0b                    mov	r6, r7
  28                    sub	r6, r4
- f0 34 10              ldsp16	r4, [sp+0x10]
+ f4 38                 ldsp16	r4, [sp+0xe]
  32                    cmp	r4, r6
  fd 34                 cmov.slt	r6, r4
- f0 3e 1e              stsp16	[sp+0x1e], r6
+ f0 3e 20              stsp16	[sp+0x20], r6
  a0                    xor	r4, r4
  0b                    mov	r6, r7
  f2 5a                 sub	r6, r2
- f0 3d 14              stsp16	[sp+0x14], r5
+ f0 3d 12              stsp16	[sp+0x12], r5
  0d                    mov	r7, r5
  04                    mov	r5, r4
- f0 3e 1c              stsp16	[sp+0x1c], r6
+ f0 3e 1e              stsp16	[sp+0x1e], r6
  ec 3e                 udiv16	r7, r6
  f6 2a                 tst16	r2
  09                    mov	r6, r5
- f0 3b 2a              stsp16	[sp+0x2a], r3
+ f0 3b 18              stsp16	[sp+0x18], r3
  d3 04                 brslt8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x3d5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x3d8
 <L40>:
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  f2 52                 sub	r4, r2
  f1 13                 mov	r2, r3
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f0 35 12              ldsp16	r5, [sp+0x12]
  f1 1f                 mov	r3, r7
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
@@ -5158,7 +5150,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d6 fe                 adjsp	-0x2
  f0 16 50              leasp	r6, 0x50
  f4 42                 stsp16	[sp+0x0], r6
- f0 36 1e              ldsp16	r6, [sp+0x1e]
+ f0 36 20              ldsp16	r6, [sp+0x20]
  af                    xor	r7, r7
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
@@ -5167,79 +5159,79 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d6 02                 adjsp	0x2
  a5                    xor	r5, r5
  24                    sub	r5, r4
- f4 3a                 ldsp16	r6, [sp+0xe]
+ f4 32                 ldsp16	r6, [sp+0xc]
  f5 2a                 cmp	r6, r2
  fd 25                 cmov.slt	r4, r5
  a5                    xor	r5, r5
  f1 1a                 mov	r3, r2
  f2 23                 add	r4, r3
- f0 3c 2a              stsp16	[sp+0x2a], r4
+ f0 3c 18              stsp16	[sp+0x18], r4
  f0 36 4e              ldsp16	r6, [sp+0x4e]
  27                    sub	r5, r7
  f1 17                 mov	r2, r7
- f4 3b                 ldsp16	r7, [sp+0xe]
+ f4 33                 ldsp16	r7, [sp+0xc]
  f5 2f                 cmp	r7, r3
  0d                    mov	r7, r5
  f1 26                 mov	r5, r2
  fd 2f                 cmov.slt	r5, r7
- f0 3d 20              stsp16	[sp+0x20], r5
- f0 35 30              ldsp16	r5, [sp+0x30]
- f0 34 1e              ldsp16	r4, [sp+0x1e]
+ f0 3d 22              stsp16	[sp+0x22], r5
+ f0 35 2e              ldsp16	r5, [sp+0x2e]
+ f0 34 20              ldsp16	r4, [sp+0x20]
  31                    cmp	r4, r5
  d3 04                 brslt8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8f5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e9
 <L41>:
- f0 35 2e              ldsp16	r5, [sp+0x2e]
- f0 36 30              ldsp16	r6, [sp+0x30]
+ f0 35 2c              ldsp16	r5, [sp+0x2c]
+ f0 36 2e              ldsp16	r6, [sp+0x2e]
  36                    cmp	r5, r6
  f1 1d                 mov	r3, r5
  fd 1e                 cmov.slt	r3, r6
- f0 34 28              ldsp16	r4, [sp+0x28]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
  31                    cmp	r4, r5
  d1 04                 brne8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L42>:
- f0 34 10              ldsp16	r4, [sp+0x10]
+ f4 38                 ldsp16	r4, [sp+0xe]
  f5 23                 cmp	r4, r3
  d8 04                 bruge8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L43>:
  f0 38 02              stsp16	[sp+0x2], r0
- f0 32 0e              ldsp16	r2, [sp+0xe]
- f0 37 26              ldsp16	r7, [sp+0x26]
+ f0 32 0c              ldsp16	r2, [sp+0xc]
+ f0 37 28              ldsp16	r7, [sp+0x28]
  f5 2e                 cmp	r7, r2
- f0 34 12              ldsp16	r4, [sp+0x12]
+ f0 34 10              ldsp16	r4, [sp+0x10]
  c5 ff ff              ldi16	r5, 0xffff
  fd 25                 cmov.slt	r4, r5
- f0 3c 12              stsp16	[sp+0x12], r4
+ f0 3c 10              stsp16	[sp+0x10], r4
  f1 26                 mov	r5, r2
  27                    sub	r5, r7
  03                    mov	r4, r7
  f2 52                 sub	r4, r2
  f5 17                 cmp	r2, r7
  fd 2c                 cmov.slt	r5, r4
- f0 34 28              ldsp16	r4, [sp+0x28]
- f0 37 2e              ldsp16	r7, [sp+0x2e]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
+ f0 37 2c              ldsp16	r7, [sp+0x2c]
  23                    sub	r4, r7
  0d                    mov	r7, r5
  ec 3c                 udiv16	r7, r4
- f0 3f 2a              stsp16	[sp+0x2a], r7
+ f0 3f 30              stsp16	[sp+0x30], r7
  0b                    mov	r6, r7
  fe 34                 mul16	r6, r4
  0d                    mov	r7, r5
  2e                    sub	r7, r6
- f0 3c 28              stsp16	[sp+0x28], r4
- f0 3f 14              stsp16	[sp+0x14], r7
+ f0 3c 2a              stsp16	[sp+0x2a], r4
+ f0 3f 12              stsp16	[sp+0x12], r7
  23                    sub	r4, r7
- f0 37 2e              ldsp16	r7, [sp+0x2e]
- f0 3c 16              stsp16	[sp+0x16], r4
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 37 2c              ldsp16	r7, [sp+0x2c]
+ f4 68                 stsp16	[sp+0xa], r4
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  3c                    cmp	r7, r4
  aa                    xor	r6, r6
  f1 02                 mov	r0, r2
@@ -5256,81 +5248,81 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d6 fe                 adjsp	-0x2
  f0 16 48              leasp	r6, 0x48
  f4 42                 stsp16	[sp+0x0], r6
- f0 36 2a              ldsp16	r6, [sp+0x2a]
+ f0 36 2c              ldsp16	r6, [sp+0x2c]
  af                    xor	r7, r7
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_udivmodsi4
- f0 37 10              ldsp16	r7, [sp+0x10]
+ f4 3b                 ldsp16	r7, [sp+0xe]
  d6 02                 adjsp	0x2
  f1 29                 mov	r6, r1
  f2 62                 mov32	q0, q2
  f1 0e                 mov	r1, r6
  a5                    xor	r5, r5
  f2 54                 sub	r5, r0
- f0 36 26              ldsp16	r6, [sp+0x26]
+ f0 36 28              ldsp16	r6, [sp+0x28]
  3b                    cmp	r6, r7
  fd 05                 cmov.slt	r0, r5
  f2 07                 add	r0, r7
  f0 36 46              ldsp16	r6, [sp+0x46]
  a5                    xor	r5, r5
  0d                    mov	r7, r5
- f0 34 2a              ldsp16	r4, [sp+0x2a]
+ f0 34 30              ldsp16	r4, [sp+0x30]
  24                    sub	r5, r4
- f4 69                 stsp16	[sp+0xa], r5
- f0 32 26              ldsp16	r2, [sp+0x26]
- f4 39                 ldsp16	r5, [sp+0xe]
+ f0 3d 14              stsp16	[sp+0x14], r5
+ f0 32 28              ldsp16	r2, [sp+0x28]
+ f4 31                 ldsp16	r5, [sp+0xc]
  f5 15                 cmp	r2, r5
  04                    mov	r5, r4
- f4 28                 ldsp16	r4, [sp+0xa]
+ f0 34 14              ldsp16	r4, [sp+0x14]
  fd 2c                 cmov.slt	r5, r4
- f0 3d 2a              stsp16	[sp+0x2a], r5
+ f0 3d 30              stsp16	[sp+0x30], r5
  f1 17                 mov	r2, r7
  f4 21                 ldsp16	r5, [sp+0x8]
  f2 45                 sub	r2, r5
- f0 3a 26              stsp16	[sp+0x26], r2
- f0 35 16              ldsp16	r5, [sp+0x16]
+ f0 3a 28              stsp16	[sp+0x28], r2
+ f4 29                 ldsp16	r5, [sp+0xa]
  2d                    sub	r7, r5
- f4 7b                 stsp16	[sp+0xe], r7
+ f4 73                 stsp16	[sp+0xc], r7
  f4 08                 ldsp16	r4, [sp+0x2]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x502
  f4 21                 ldsp16	r5, [sp+0x8]
  f5 0d                 cmp	r1, r5
- f0 31 26              ldsp16	r1, [sp+0x26]
+ f0 31 28              ldsp16	r1, [sp+0x28]
  f4 19                 ldsp16	r5, [sp+0x6]
  fc 0d                 cmov.ult	r1, r5
  aa                    xor	r6, r6
- f0 3b 18              stsp16	[sp+0x18], r3
- f0 33 1a              ldsp16	r3, [sp+0x1a]
+ f0 3b 14              stsp16	[sp+0x14], r3
+ f0 33 1c              ldsp16	r3, [sp+0x1c]
  fc 1e                 cmov.ult	r3, r6
- f0 35 16              ldsp16	r5, [sp+0x16]
+ f4 29                 ldsp16	r5, [sp+0xa]
  f5 15                 cmp	r2, r5
- f0 37 12              ldsp16	r7, [sp+0x12]
+ f0 37 10              ldsp16	r7, [sp+0x10]
  fc 3e                 cmov.ult	r7, r6
- f4 3a                 ldsp16	r6, [sp+0xe]
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f4 32                 ldsp16	r6, [sp+0xc]
+ f0 35 12              ldsp16	r5, [sp+0x12]
  fc 35                 cmov.ult	r6, r5
  f1 26                 mov	r5, r2
- f0 32 2a              ldsp16	r2, [sp+0x2a]
+ f0 32 30              ldsp16	r2, [sp+0x30]
  f2 02                 add	r0, r2
  19                    add	r6, r5
  f2 07                 add	r0, r7
- f4 29                 ldsp16	r5, [sp+0xa]
+ f0 35 18              ldsp16	r5, [sp+0x18]
  f2 0d                 add	r1, r5
  f4 03                 ldsp16	r7, [sp+0x0]
  f4 08                 ldsp16	r4, [sp+0x2]
  13                    add	r4, r7
  f2 23                 add	r4, r3
- f0 33 18              ldsp16	r3, [sp+0x18]
- f0 35 10              ldsp16	r5, [sp+0x10]
+ f0 33 14              ldsp16	r3, [sp+0x14]
+ f4 39                 ldsp16	r5, [sp+0xe]
  f5 27                 cmp	r5, r3
  f4 ab                 inc16	r3
  d1 04                 brne8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L45>:
  f1 16                 mov	r2, r6
  f5 04                 cmp	r0, r4
@@ -5342,17 +5334,17 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  fd 3c                 cmov.slt	r7, r4
  c2 7f                 ldi8	r6, 0x7f
  3b                    cmp	r6, r7
- f0 39 0a              stsp16	[sp+0xa], r1
+ f0 39 18              stsp16	[sp+0x18], r1
  d9 04                 brsge8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x4b8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x4b9
 <L46>:
  f6 2d                 tst16	r5
  d9 04                 brsge8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x4b8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x4b9
 <L47>:
  a0                    xor	r4, r4
  cf 01                 cmpi.s8	r7, 0x1
@@ -5362,20 +5354,19 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  28                    sub	r6, r4
  f4 ae                 inc16	r6
  f1 76                 zext8	r6
- f0 31 0a              ldsp16	r1, [sp+0xa]
  f1 27                 mov	r5, r3
  c3 01                 ldi8	r7, 0x1
  d7 27                 sys	draw_filled_rect_white
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x4b8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x4b9
  c0 01                 ldi8	r4, 0x1
  c5 ff ff              ldi16	r5, 0xffff
- f0 31 26              ldsp16	r1, [sp+0x26]
+ f0 31 28              ldsp16	r1, [sp+0x28]
  f5 0b                 cmp	r1, r3
- f0 3c 12              stsp16	[sp+0x12], r4
+ f0 3c 10              stsp16	[sp+0x10], r4
  fd 25                 cmov.slt	r4, r5
- f0 3c 1a              stsp16	[sp+0x1a], r4
+ f0 3c 1c              stsp16	[sp+0x1c], r4
  f1 27                 mov	r5, r3
  f2 55                 sub	r5, r1
  f1 21                 mov	r4, r1
@@ -5385,11 +5376,11 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  c0 3f                 ldi8	r4, 0x3f
  cf 3f                 cmpi.s8	r7, 0x3f
  fc 27                 cmov.ult	r4, r7
- f0 3c 10              stsp16	[sp+0x10], r4
+ f4 78                 stsp16	[sp+0xe], r4
  a0                    xor	r4, r4
  f0 0e 01              cmpi.s8	r2, 0x1
  fd 62                 cmov.sge	r4, r2
- f0 3c 30              stsp16	[sp+0x30], r4
+ f0 3c 2e              stsp16	[sp+0x2e], r4
  f1 03                 mov	r0, r3
  f1 1f                 mov	r3, r7
  f2 4a                 sub	r3, r2
@@ -5408,9 +5399,9 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x5c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x5bc
 <L48>:
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  f2 52                 sub	r4, r2
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
@@ -5423,7 +5414,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_udivmodsi4
- f0 37 28              ldsp16	r7, [sp+0x28]
+ f0 37 2a              ldsp16	r7, [sp+0x2a]
  d6 02                 adjsp	0x2
  f2 62                 mov32	q0, q2
  a0                    xor	r4, r4
@@ -5442,64 +5433,64 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  3d                    cmp	r7, r5
  fd 34                 cmov.slt	r6, r4
  f4 42                 stsp16	[sp+0x0], r6
- f0 37 2e              ldsp16	r7, [sp+0x2e]
- f0 34 28              ldsp16	r4, [sp+0x28]
+ f0 37 2c              ldsp16	r7, [sp+0x2c]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
  33                    cmp	r4, r7
  f0 3b 08              stsp16	[sp+0x8], r3
  d1 04                 brne8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x5e6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x5e2
 <L49>:
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  33                    cmp	r4, r7
  d3 04                 brslt8	0x4 <L50>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x67e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x679
 <L50>:
- f4 3a                 ldsp16	r6, [sp+0xe]
+ f4 32                 ldsp16	r6, [sp+0xc]
  f0 33 02              ldsp16	r3, [sp+0x2]
  f5 2b                 cmp	r6, r3
  c1 01                 ldi8	r5, 0x1
  c4 ff ff              ldi16	r4, 0xffff
  fd 2c                 cmov.slt	r5, r4
- f0 3d 22              stsp16	[sp+0x22], r5
+ f0 3d 24              stsp16	[sp+0x24], r5
  f1 27                 mov	r5, r3
  26                    sub	r5, r6
  02                    mov	r4, r6
  f2 53                 sub	r4, r3
  f5 1e                 cmp	r3, r6
  fd 2c                 cmov.slt	r5, r4
- f0 34 28              ldsp16	r4, [sp+0x28]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
  33                    cmp	r4, r7
  f8 0c                 cset.ne	r4
  0b                    mov	r6, r7
  28                    sub	r6, r4
- f0 34 10              ldsp16	r4, [sp+0x10]
+ f4 38                 ldsp16	r4, [sp+0xe]
  32                    cmp	r4, r6
  fd 34                 cmov.slt	r6, r4
- f0 3e 1e              stsp16	[sp+0x1e], r6
+ f0 3e 20              stsp16	[sp+0x20], r6
  a0                    xor	r4, r4
  0b                    mov	r6, r7
  f2 5a                 sub	r6, r2
- f0 3d 14              stsp16	[sp+0x14], r5
+ f0 3d 12              stsp16	[sp+0x12], r5
  0d                    mov	r7, r5
  04                    mov	r5, r4
- f0 3e 1c              stsp16	[sp+0x1c], r6
+ f0 3e 1e              stsp16	[sp+0x1e], r6
  ec 3e                 udiv16	r7, r6
  f6 2a                 tst16	r2
  09                    mov	r6, r5
- f0 3b 2a              stsp16	[sp+0x2a], r3
+ f0 3b 18              stsp16	[sp+0x18], r3
  d3 04                 brslt8	0x4 <L51>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x662
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x65d
 <L51>:
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  f2 52                 sub	r4, r2
  f1 13                 mov	r2, r3
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f0 35 12              ldsp16	r5, [sp+0x12]
  f1 1f                 mov	r3, r7
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
@@ -5507,7 +5498,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d6 fe                 adjsp	-0x2
  f0 16 54              leasp	r6, 0x54
  f4 42                 stsp16	[sp+0x0], r6
- f0 36 1e              ldsp16	r6, [sp+0x1e]
+ f0 36 20              ldsp16	r6, [sp+0x20]
  af                    xor	r7, r7
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
@@ -5516,86 +5507,86 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d6 02                 adjsp	0x2
  a5                    xor	r5, r5
  24                    sub	r5, r4
- f4 3a                 ldsp16	r6, [sp+0xe]
+ f4 32                 ldsp16	r6, [sp+0xc]
  f5 2a                 cmp	r6, r2
  fd 25                 cmov.slt	r4, r5
  a5                    xor	r5, r5
  f1 1a                 mov	r3, r2
  f2 23                 add	r4, r3
- f0 3c 2a              stsp16	[sp+0x2a], r4
+ f0 3c 18              stsp16	[sp+0x18], r4
  f0 36 52              ldsp16	r6, [sp+0x52]
  27                    sub	r5, r7
  f1 17                 mov	r2, r7
- f4 3b                 ldsp16	r7, [sp+0xe]
+ f4 33                 ldsp16	r7, [sp+0xc]
  f5 2f                 cmp	r7, r3
  0d                    mov	r7, r5
  f1 26                 mov	r5, r2
  fd 2f                 cmov.slt	r5, r7
- f0 3d 20              stsp16	[sp+0x20], r5
- f0 35 30              ldsp16	r5, [sp+0x30]
- f0 34 1e              ldsp16	r4, [sp+0x1e]
+ f0 3d 22              stsp16	[sp+0x22], r5
+ f0 35 2e              ldsp16	r5, [sp+0x2e]
+ f0 34 20              ldsp16	r4, [sp+0x20]
  31                    cmp	r4, r5
  d3 04                 brslt8	0x4 <L52>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9b5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9a8
 <L52>:
- f0 35 2e              ldsp16	r5, [sp+0x2e]
- f0 36 30              ldsp16	r6, [sp+0x30]
+ f0 35 2c              ldsp16	r5, [sp+0x2c]
+ f0 36 2e              ldsp16	r6, [sp+0x2e]
  36                    cmp	r5, r6
  f1 1d                 mov	r3, r5
  fd 1e                 cmov.slt	r3, r6
- f0 34 28              ldsp16	r4, [sp+0x28]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
  31                    cmp	r4, r5
  d1 04                 brne8	0x4 <L53>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L53>:
- f0 34 10              ldsp16	r4, [sp+0x10]
+ f4 38                 ldsp16	r4, [sp+0xe]
  f5 23                 cmp	r4, r3
  d8 04                 bruge8	0x4 <L54>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L54>:
  f0 38 02              stsp16	[sp+0x2], r0
- f0 32 0e              ldsp16	r2, [sp+0xe]
- f0 37 26              ldsp16	r7, [sp+0x26]
+ f0 32 0c              ldsp16	r2, [sp+0xc]
+ f0 37 28              ldsp16	r7, [sp+0x28]
  f5 2e                 cmp	r7, r2
- f0 34 12              ldsp16	r4, [sp+0x12]
+ f0 34 10              ldsp16	r4, [sp+0x10]
  c5 ff ff              ldi16	r5, 0xffff
  fd 25                 cmov.slt	r4, r5
- f0 3c 12              stsp16	[sp+0x12], r4
+ f0 3c 10              stsp16	[sp+0x10], r4
  f1 26                 mov	r5, r2
  27                    sub	r5, r7
  03                    mov	r4, r7
  f2 52                 sub	r4, r2
  f5 17                 cmp	r2, r7
  fd 2c                 cmov.slt	r5, r4
- f0 34 28              ldsp16	r4, [sp+0x28]
- f0 37 2e              ldsp16	r7, [sp+0x2e]
+ f0 34 2a              ldsp16	r4, [sp+0x2a]
+ f0 37 2c              ldsp16	r7, [sp+0x2c]
  23                    sub	r4, r7
  0d                    mov	r7, r5
  ec 3c                 udiv16	r7, r4
- f0 3f 2a              stsp16	[sp+0x2a], r7
+ f0 3f 30              stsp16	[sp+0x30], r7
  0b                    mov	r6, r7
  fe 34                 mul16	r6, r4
  0d                    mov	r7, r5
  2e                    sub	r7, r6
- f0 3c 28              stsp16	[sp+0x28], r4
- f0 3f 14              stsp16	[sp+0x14], r7
+ f0 3c 2a              stsp16	[sp+0x2a], r4
+ f0 3f 12              stsp16	[sp+0x12], r7
  23                    sub	r4, r7
- f0 37 2e              ldsp16	r7, [sp+0x2e]
- f0 3c 16              stsp16	[sp+0x16], r4
- f0 34 30              ldsp16	r4, [sp+0x30]
+ f0 37 2c              ldsp16	r7, [sp+0x2c]
+ f4 68                 stsp16	[sp+0xa], r4
+ f0 34 2e              ldsp16	r4, [sp+0x2e]
  3c                    cmp	r7, r4
  aa                    xor	r6, r6
  f1 02                 mov	r0, r2
  d3 04                 brslt8	0x4 <L55>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x719
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x711
 <L55>:
  f1 23                 mov	r4, r3
  23                    sub	r4, r7
@@ -5605,81 +5596,81 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d6 fe                 adjsp	-0x2
  f0 16 4c              leasp	r6, 0x4c
  f4 42                 stsp16	[sp+0x0], r6
- f0 36 2a              ldsp16	r6, [sp+0x2a]
+ f0 36 2c              ldsp16	r6, [sp+0x2c]
  af                    xor	r7, r7
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_udivmodsi4
- f0 37 10              ldsp16	r7, [sp+0x10]
+ f4 3b                 ldsp16	r7, [sp+0xe]
  d6 02                 adjsp	0x2
  f1 29                 mov	r6, r1
  f2 62                 mov32	q0, q2
  f1 0e                 mov	r1, r6
  a5                    xor	r5, r5
  f2 54                 sub	r5, r0
- f0 36 26              ldsp16	r6, [sp+0x26]
+ f0 36 28              ldsp16	r6, [sp+0x28]
  3b                    cmp	r6, r7
  fd 05                 cmov.slt	r0, r5
  f2 07                 add	r0, r7
  f0 36 4a              ldsp16	r6, [sp+0x4a]
  a5                    xor	r5, r5
  0d                    mov	r7, r5
- f0 34 2a              ldsp16	r4, [sp+0x2a]
+ f0 34 30              ldsp16	r4, [sp+0x30]
  24                    sub	r5, r4
- f4 69                 stsp16	[sp+0xa], r5
- f0 32 26              ldsp16	r2, [sp+0x26]
- f4 39                 ldsp16	r5, [sp+0xe]
+ f0 3d 14              stsp16	[sp+0x14], r5
+ f0 32 28              ldsp16	r2, [sp+0x28]
+ f4 31                 ldsp16	r5, [sp+0xc]
  f5 15                 cmp	r2, r5
  04                    mov	r5, r4
- f4 28                 ldsp16	r4, [sp+0xa]
+ f0 34 14              ldsp16	r4, [sp+0x14]
  fd 2c                 cmov.slt	r5, r4
- f0 3d 2a              stsp16	[sp+0x2a], r5
+ f0 3d 30              stsp16	[sp+0x30], r5
  f1 17                 mov	r2, r7
  f4 21                 ldsp16	r5, [sp+0x8]
  f2 45                 sub	r2, r5
- f0 3a 26              stsp16	[sp+0x26], r2
- f0 35 16              ldsp16	r5, [sp+0x16]
+ f0 3a 28              stsp16	[sp+0x28], r2
+ f4 29                 ldsp16	r5, [sp+0xa]
  2d                    sub	r7, r5
- f4 7b                 stsp16	[sp+0xe], r7
+ f4 73                 stsp16	[sp+0xc], r7
  f4 08                 ldsp16	r4, [sp+0x2]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x78f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x787
  f4 21                 ldsp16	r5, [sp+0x8]
  f5 0d                 cmp	r1, r5
- f0 31 26              ldsp16	r1, [sp+0x26]
+ f0 31 28              ldsp16	r1, [sp+0x28]
  f4 19                 ldsp16	r5, [sp+0x6]
  fc 0d                 cmov.ult	r1, r5
  aa                    xor	r6, r6
- f0 3b 18              stsp16	[sp+0x18], r3
- f0 33 1a              ldsp16	r3, [sp+0x1a]
+ f0 3b 14              stsp16	[sp+0x14], r3
+ f0 33 1c              ldsp16	r3, [sp+0x1c]
  fc 1e                 cmov.ult	r3, r6
- f0 35 16              ldsp16	r5, [sp+0x16]
+ f4 29                 ldsp16	r5, [sp+0xa]
  f5 15                 cmp	r2, r5
- f0 37 12              ldsp16	r7, [sp+0x12]
+ f0 37 10              ldsp16	r7, [sp+0x10]
  fc 3e                 cmov.ult	r7, r6
- f4 3a                 ldsp16	r6, [sp+0xe]
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f4 32                 ldsp16	r6, [sp+0xc]
+ f0 35 12              ldsp16	r5, [sp+0x12]
  fc 35                 cmov.ult	r6, r5
  f1 26                 mov	r5, r2
- f0 32 2a              ldsp16	r2, [sp+0x2a]
+ f0 32 30              ldsp16	r2, [sp+0x30]
  f2 02                 add	r0, r2
  19                    add	r6, r5
  f2 07                 add	r0, r7
- f4 29                 ldsp16	r5, [sp+0xa]
+ f0 35 18              ldsp16	r5, [sp+0x18]
  f2 0d                 add	r1, r5
  f4 03                 ldsp16	r7, [sp+0x0]
  f4 08                 ldsp16	r4, [sp+0x2]
  13                    add	r4, r7
  f2 23                 add	r4, r3
- f0 33 18              ldsp16	r3, [sp+0x18]
- f0 35 10              ldsp16	r5, [sp+0x10]
+ f0 33 14              ldsp16	r3, [sp+0x14]
+ f4 39                 ldsp16	r5, [sp+0xe]
  f5 27                 cmp	r5, r3
  f4 ab                 inc16	r3
  d1 04                 brne8	0x4 <L56>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L56>:
  f1 16                 mov	r2, r6
  f5 04                 cmp	r0, r4
@@ -5691,17 +5682,17 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  fd 3c                 cmov.slt	r7, r4
  c2 7f                 ldi8	r6, 0x7f
  3b                    cmp	r6, r7
- f0 39 0a              stsp16	[sp+0xa], r1
+ f0 39 18              stsp16	[sp+0x18], r1
  d9 04                 brsge8	0x4 <L57>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x745
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x73e
 <L57>:
  f6 2d                 tst16	r5
  d9 04                 brsge8	0x4 <L58>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x745
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x73e
 <L58>:
  a0                    xor	r4, r4
  cf 01                 cmpi.s8	r7, 0x1
@@ -5711,13 +5702,12 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  28                    sub	r6, r4
  f4 ae                 inc16	r6
  f1 76                 zext8	r6
- f0 31 0a              ldsp16	r1, [sp+0xa]
  f1 27                 mov	r5, r3
  c3 01                 ldi8	r7, 0x1
  d7 28                 sys	draw_filled_rect_black
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x745
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x73e
  c0 01                 ldi8	r4, 0x1
  c5 ff ff              ldi16	r5, 0xffff
  f4 0a                 ldsp16	r6, [sp+0x2]
@@ -5758,12 +5748,12 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L59>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x857
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x84c
 <L59>:
  02                    mov	r4, r6
  f2 51                 sub	r4, r1
  f1 27                 mov	r5, r3
- f0 3e 1a              stsp16	[sp+0x1a], r6
+ f0 3e 1c              stsp16	[sp+0x1c], r6
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	__avm_umulhisi3
@@ -5784,7 +5774,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  fd 25                 cmov.slt	r4, r5
  f0 36 42              ldsp16	r6, [sp+0x42]
  06                    mov	r5, r6
- f0 36 1a              ldsp16	r6, [sp+0x1a]
+ f0 36 1c              ldsp16	r6, [sp+0x1c]
  f0 37 18              ldsp16	r7, [sp+0x18]
  f0 3d 3a              stsp16	[sp+0x3a], r5
  13                    add	r4, r7
@@ -5795,7 +5785,7 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d3 04                 brslt8	0x4 <L60>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x869
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x85e
 <L60>:
  f4 18                 ldsp16	r4, [sp+0x6]
  a5                    xor	r5, r5
@@ -5805,26 +5795,25 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f0 3c 3e              stsp16	[sp+0x3e], r4
  f0 30 00              ldsp16	r0, [sp+0x0]
  f5 02                 cmp	r0, r2
- f1 24                 mov	r5, r0
- f4 71                 stsp16	[sp+0xc], r5
+ f0 38 16              stsp16	[sp+0x16], r0
  d1 04                 brne8	0x4 <L61>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x886
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x87a
 <L61>:
  f5 28                 cmp	r6, r0
  d3 04                 brslt8	0x4 <L62>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8b7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ab
 <L62>:
  f1 1e                 mov	r3, r6
  0b                    mov	r6, r7
  f1 2d                 mov	r7, r1
  d6 f8                 adjsp	-0x8
  f0 3b 04              stsp16	[sp+0x4], r3
- f0 34 12              ldsp16	r4, [sp+0x12]
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f0 34 1c              ldsp16	r4, [sp+0x1c]
+ f0 35 1e              ldsp16	r5, [sp+0x1e]
  f4 40                 stsp16	[sp+0x0], r4
  f4 49                 stsp16	[sp+0x2], r5
  f5 02                 cmp	r0, r2
@@ -5849,14 +5838,14 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  d1 04                 brne8	0x4 <L63>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L63>:
  f4 21                 ldsp16	r5, [sp+0x8]
  34                    cmp	r5, r4
  d8 04                 bruge8	0x4 <L64>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8ee
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x8e2
 <L64>:
  f1 2b                 mov	r6, r3
  f1 2e                 mov	r7, r2
@@ -5867,8 +5856,8 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f4 42                 stsp16	[sp+0x0], r6
  f4 4b                 stsp16	[sp+0x2], r7
  f0 14 46              leasp	r4, 0x46
- f0 36 12              ldsp16	r6, [sp+0x12]
- f0 37 14              ldsp16	r7, [sp+0x14]
+ f0 36 1c              ldsp16	r6, [sp+0x1c]
+ f0 37 1e              ldsp16	r7, [sp+0x1e]
  e3 00 00 00           callf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZZN12_GLOBAL__N_117fillTriangle_implILh2EEEviiiiiiENKUl5PointS1_iiE_clES1_S1_ii
@@ -5879,86 +5868,86 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  ba                    pop16	r2
  bb                    pop16	r3
  ef                    ret
- f0 37 1c              ldsp16	r7, [sp+0x1c]
+ f0 37 1e              ldsp16	r7, [sp+0x1e]
  fe 17                 mul16	r2, r7
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f0 35 12              ldsp16	r5, [sp+0x12]
  f2 56                 sub	r5, r2
- f0 3d 14              stsp16	[sp+0x14], r5
+ f0 3d 12              stsp16	[sp+0x12], r5
  2d                    sub	r7, r5
  a5                    xor	r5, r5
  f0 32 08              ldsp16	r2, [sp+0x8]
  f2 56                 sub	r5, r2
  f0 3d 40              stsp16	[sp+0x40], r5
  a5                    xor	r5, r5
- f0 3f 1c              stsp16	[sp+0x1c], r7
+ f0 3f 1e              stsp16	[sp+0x1e], r7
  27                    sub	r5, r7
- f0 3d 24              stsp16	[sp+0x24], r5
- f0 33 30              ldsp16	r3, [sp+0x30]
- f0 32 2a              ldsp16	r2, [sp+0x2a]
+ f0 3d 26              stsp16	[sp+0x26], r5
+ f0 33 2e              ldsp16	r3, [sp+0x2e]
+ f0 32 18              ldsp16	r2, [sp+0x18]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x970
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x965
  f4 21                 ldsp16	r5, [sp+0x8]
  f5 0d                 cmp	r1, r5
  f0 31 40              ldsp16	r1, [sp+0x40]
  f4 19                 ldsp16	r5, [sp+0x6]
  fc 0d                 cmov.ult	r1, r5
- f0 3b 16              stsp16	[sp+0x16], r3
- f0 34 1a              ldsp16	r4, [sp+0x1a]
+ f0 3b 30              stsp16	[sp+0x30], r3
+ f0 34 1c              ldsp16	r4, [sp+0x1c]
  aa                    xor	r6, r6
  fc 26                 cmov.ult	r4, r6
- f0 35 1c              ldsp16	r5, [sp+0x1c]
- f4 2b                 ldsp16	r7, [sp+0xa]
+ f0 35 1e              ldsp16	r5, [sp+0x1e]
+ f0 37 14              ldsp16	r7, [sp+0x14]
  3d                    cmp	r7, r5
- f0 35 22              ldsp16	r5, [sp+0x22]
+ f0 35 24              ldsp16	r5, [sp+0x24]
  fc 2e                 cmov.ult	r5, r6
- f0 36 24              ldsp16	r6, [sp+0x24]
- f0 33 14              ldsp16	r3, [sp+0x14]
+ f0 36 26              ldsp16	r6, [sp+0x26]
+ f0 33 12              ldsp16	r3, [sp+0x12]
  fc 33                 cmov.ult	r6, r3
- f0 37 20              ldsp16	r7, [sp+0x20]
- f0 32 2a              ldsp16	r2, [sp+0x2a]
+ f0 37 22              ldsp16	r7, [sp+0x22]
+ f0 32 18              ldsp16	r2, [sp+0x18]
  f2 17                 add	r2, r7
- f4 2b                 ldsp16	r7, [sp+0xa]
+ f0 37 14              ldsp16	r7, [sp+0x14]
  1b                    add	r6, r7
  f2 15                 add	r2, r5
- f0 35 18              ldsp16	r5, [sp+0x18]
+ f4 29                 ldsp16	r5, [sp+0xa]
  f2 0d                 add	r1, r5
  f4 01                 ldsp16	r5, [sp+0x0]
  f0 30 02              ldsp16	r0, [sp+0x2]
  f2 05                 add	r0, r5
  f2 04                 add	r0, r4
- f0 33 16              ldsp16	r3, [sp+0x16]
- f0 34 1e              ldsp16	r4, [sp+0x1e]
+ f0 33 30              ldsp16	r3, [sp+0x30]
+ f0 34 20              ldsp16	r4, [sp+0x20]
  f5 23                 cmp	r4, r3
  f4 ab                 inc16	r3
  d1 04                 brne8	0x4 <L65>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x3f1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x3f4
 <L65>:
- f4 6a                 stsp16	[sp+0xa], r6
+ f0 3e 14              stsp16	[sp+0x14], r6
  f5 10                 cmp	r2, r0
  f1 2a                 mov	r6, r2
  fd 30                 cmov.slt	r6, r0
  f5 02                 cmp	r0, r2
- f0 3a 2a              stsp16	[sp+0x2a], r2
+ f0 3a 18              stsp16	[sp+0x18], r2
  f1 26                 mov	r5, r2
  f1 20                 mov	r4, r0
  f4 48                 stsp16	[sp+0x2], r4
  fd 28                 cmov.slt	r5, r0
  c3 7f                 ldi8	r7, 0x7f
  3d                    cmp	r7, r5
- f0 39 18              stsp16	[sp+0x18], r1
+ f0 39 0a              stsp16	[sp+0xa], r1
  d9 04                 brsge8	0x4 <L66>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x91e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x912
 <L66>:
  f6 2e                 tst16	r6
  d9 04                 brsge8	0x4 <L67>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x91e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x912
 <L67>:
  cd 01                 cmpi.s8	r5, 0x1
  a0                    xor	r4, r4
@@ -5969,93 +5958,92 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f4 af                 inc16	r7
  0b                    mov	r6, r7
  f1 76                 zext8	r6
- f0 31 18              ldsp16	r1, [sp+0x18]
  f1 27                 mov	r5, r3
  c3 01                 ldi8	r7, 0x1
  d7 27                 sys	draw_filled_rect_white
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x91e
- f0 37 1c              ldsp16	r7, [sp+0x1c]
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x912
+ f0 37 1e              ldsp16	r7, [sp+0x1e]
  fe 17                 mul16	r2, r7
- f0 35 14              ldsp16	r5, [sp+0x14]
+ f0 35 12              ldsp16	r5, [sp+0x12]
  f2 56                 sub	r5, r2
- f0 3d 14              stsp16	[sp+0x14], r5
+ f0 3d 12              stsp16	[sp+0x12], r5
  2d                    sub	r7, r5
  a5                    xor	r5, r5
  f0 32 08              ldsp16	r2, [sp+0x8]
  f2 56                 sub	r5, r2
  f0 3d 40              stsp16	[sp+0x40], r5
  a5                    xor	r5, r5
- f0 3f 1c              stsp16	[sp+0x1c], r7
+ f0 3f 1e              stsp16	[sp+0x1e], r7
  27                    sub	r5, r7
- f0 3d 24              stsp16	[sp+0x24], r5
- f0 33 30              ldsp16	r3, [sp+0x30]
- f0 32 2a              ldsp16	r2, [sp+0x2a]
+ f0 3d 26              stsp16	[sp+0x26], r5
+ f0 33 2e              ldsp16	r3, [sp+0x2e]
+ f0 32 18              ldsp16	r2, [sp+0x18]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xa30
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0xa24
  f4 21                 ldsp16	r5, [sp+0x8]
  f5 0d                 cmp	r1, r5
  f0 31 40              ldsp16	r1, [sp+0x40]
  f4 19                 ldsp16	r5, [sp+0x6]
  fc 0d                 cmov.ult	r1, r5
- f0 3b 16              stsp16	[sp+0x16], r3
- f0 34 1a              ldsp16	r4, [sp+0x1a]
+ f0 3b 30              stsp16	[sp+0x30], r3
+ f0 34 1c              ldsp16	r4, [sp+0x1c]
  aa                    xor	r6, r6
  fc 26                 cmov.ult	r4, r6
- f0 35 1c              ldsp16	r5, [sp+0x1c]
- f4 2b                 ldsp16	r7, [sp+0xa]
+ f0 35 1e              ldsp16	r5, [sp+0x1e]
+ f0 37 14              ldsp16	r7, [sp+0x14]
  3d                    cmp	r7, r5
- f0 35 22              ldsp16	r5, [sp+0x22]
+ f0 35 24              ldsp16	r5, [sp+0x24]
  fc 2e                 cmov.ult	r5, r6
- f0 36 24              ldsp16	r6, [sp+0x24]
- f0 33 14              ldsp16	r3, [sp+0x14]
+ f0 36 26              ldsp16	r6, [sp+0x26]
+ f0 33 12              ldsp16	r3, [sp+0x12]
  fc 33                 cmov.ult	r6, r3
- f0 37 20              ldsp16	r7, [sp+0x20]
- f0 32 2a              ldsp16	r2, [sp+0x2a]
+ f0 37 22              ldsp16	r7, [sp+0x22]
+ f0 32 18              ldsp16	r2, [sp+0x18]
  f2 17                 add	r2, r7
- f4 2b                 ldsp16	r7, [sp+0xa]
+ f0 37 14              ldsp16	r7, [sp+0x14]
  1b                    add	r6, r7
  f2 15                 add	r2, r5
- f0 35 18              ldsp16	r5, [sp+0x18]
+ f4 29                 ldsp16	r5, [sp+0xa]
  f2 0d                 add	r1, r5
  f4 01                 ldsp16	r5, [sp+0x0]
  f0 30 02              ldsp16	r0, [sp+0x2]
  f2 05                 add	r0, r5
  f2 04                 add	r0, r4
- f0 33 16              ldsp16	r3, [sp+0x16]
- f0 34 1e              ldsp16	r4, [sp+0x1e]
+ f0 33 30              ldsp16	r3, [sp+0x30]
+ f0 34 20              ldsp16	r4, [sp+0x20]
  f5 23                 cmp	r4, r3
  f4 ab                 inc16	r3
  d1 04                 brne8	0x4 <L68>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x67e
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x679
 <L68>:
- f4 6a                 stsp16	[sp+0xa], r6
+ f0 3e 14              stsp16	[sp+0x14], r6
  f5 10                 cmp	r2, r0
  f1 2a                 mov	r6, r2
  fd 30                 cmov.slt	r6, r0
  f5 02                 cmp	r0, r2
- f0 3a 2a              stsp16	[sp+0x2a], r2
+ f0 3a 18              stsp16	[sp+0x18], r2
  f1 26                 mov	r5, r2
  f1 20                 mov	r4, r0
  f4 48                 stsp16	[sp+0x2], r4
  fd 28                 cmov.slt	r5, r0
  c3 7f                 ldi8	r7, 0x7f
  3d                    cmp	r7, r5
- f0 39 18              stsp16	[sp+0x18], r1
+ f0 39 0a              stsp16	[sp+0xa], r1
  d9 04                 brsge8	0x4 <L69>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9de
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9d1
 <L69>:
  f6 2e                 tst16	r6
  d9 04                 brsge8	0x4 <L70>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9de
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9d1
 <L70>:
  cd 01                 cmpi.s8	r5, 0x1
  a0                    xor	r4, r4
@@ -6066,13 +6054,12 @@ Disassembly of section .text._ZN12Arduboy2Base12fillTriangleEiiiiiih:
  f4 af                 inc16	r7
  0b                    mov	r6, r7
  f1 76                 zext8	r6
- f0 31 18              ldsp16	r1, [sp+0x18]
  f1 27                 mov	r5, r3
  c3 01                 ldi8	r7, 0x1
  d7 28                 sys	draw_filled_rect_black
  e2 00 00 00           jmpf	_ZN12Arduboy2Base12fillTriangleEiiiiiih
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9de
+		R_AVM_FAR24	.text._ZN12Arduboy2Base12fillTriangleEiiiiiih+0x9d1
 
 Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
 
@@ -6093,7 +6080,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L0>:
  c1 80                 ldi8	r5, 0x80
  f2 25                 add	r5, r1
@@ -6101,14 +6088,14 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d3 04                 brslt8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L1>:
  f4 09                 ldsp16	r5, [sp+0x2]
  34                    cmp	r5, r4
  d9 04                 brsge8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L2>:
  f1 21                 mov	r4, r1
  c8 40                 addi.s8	r4, 0x40
@@ -6117,7 +6104,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L3>:
  cf 02                 cmpi.s8	r7, 0x2
  d2 04                 brult8	0x4 <L4>
@@ -6160,12 +6147,12 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2bc
 <L6>:
  d7 20                 sys	draw_sprite_self_masked
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
  c0 01                 ldi8	r4, 0x1
  cf 03                 cmpi.s8	r7, 0x3
  fc 7c                 cmov.uge	r7, r4
@@ -6174,19 +6161,19 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d1 04                 brne8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c5
 <L7>:
  cf 01                 cmpi.s8	r7, 0x1
  d0 04                 breq8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x4f5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x4ee
 <L8>:
  f4 a1                 tst8	r1
  d1 04                 brne8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x70d
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x706
 <L9>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -6201,8 +6188,8 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  f0 00 03              ldi8	r0, 0x3
  f4 09                 ldsp16	r5, [sp+0x2]
  fa 44                 lsl16i	r5, 0x4
+ f4 51                 stsp16	[sp+0x4], r5
  f4 79                 stsp16	[sp+0xe], r5
- f4 61                 stsp16	[sp+0x8], r5
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
 		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0xfe
@@ -6220,22 +6207,22 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  12                    add	r4, r6
  f2 20                 add	r4, r0
  f0 08 02              addi.s8	r0, 0x2
- f4 39                 ldsp16	r5, [sp+0xe]
+ f4 11                 ldsp16	r5, [sp+0x4]
  c9 10                 addi.s8	r5, 0x10
- f4 79                 stsp16	[sp+0xe], r5
+ f4 51                 stsp16	[sp+0x4], r5
  f4 01                 ldsp16	r5, [sp+0x0]
  f4 b5                 dec16	r5
  f4 41                 stsp16	[sp+0x0], r5
- f4 21                 ldsp16	r5, [sp+0x8]
+ f4 39                 ldsp16	r5, [sp+0xe]
  c9 f0                 addi.s8	r5, -0x10
- f4 61                 stsp16	[sp+0x8], r5
+ f4 79                 stsp16	[sp+0xe], r5
  f4 1a                 ldsp16	r6, [sp+0x6]
  f5 29                 cmp	r6, r1
  f0 33 12              ldsp16	r3, [sp+0x12]
  d3 04                 brslt8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L10>:
  f0 38 0c              stsp16	[sp+0xc], r0
  f4 68                 stsp16	[sp+0xa], r4
@@ -6248,27 +6235,26 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  f4 ae                 inc16	r6
  cb 81                 addi.s8	r7, -0x7f
  cf 80                 cmpi.s8	r7, -0x80
- f4 51                 stsp16	[sp+0x4], r5
+ f4 61                 stsp16	[sp+0x8], r5
  d8 04                 bruge8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x149
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x147
 <L11>:
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x149
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x147
 <L12>:
  f0 34 10              ldsp16	r4, [sp+0x10]
  f2 22                 add	r4, r2
- f4 11                 ldsp16	r5, [sp+0x4]
  fa 44                 lsl16i	r5, 0x4
  f0 07 80 03           ldi16	r3, 0x380
  f9 74                 and	r3, r5
  f2 1c                 add	r3, r4
  c0 07                 ldi8	r4, 0x7
- f4 11                 ldsp16	r5, [sp+0x4]
+ f4 21                 ldsp16	r5, [sp+0x8]
  81                    and	r4, r5
  c1 01                 ldi8	r5, 0x1
  fa 04                 shl16v	r5, r4
@@ -6283,13 +6269,13 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x17a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x178
 <L13>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x17a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x178
 <L14>:
  f0 35 10              ldsp16	r5, [sp+0x10]
  f2 26                 add	r5, r2
@@ -6310,23 +6296,23 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d1 04                 brne8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1e5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1e3
 <L15>:
  f4 01                 ldsp16	r5, [sp+0x0]
  f2 1d                 add	r3, r5
- f4 11                 ldsp16	r5, [sp+0x4]
+ f4 21                 ldsp16	r5, [sp+0x8]
  f0 00 7f              ldi8	r0, 0x7f
  f5 03                 cmp	r0, r3
  d8 04                 bruge8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1bc
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1ba
 <L16>:
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1bc
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1ba
 <L17>:
  c2 07                 ldi8	r6, 0x7
  89                    and	r6, r5
@@ -6350,13 +6336,13 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1e5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1e3
 <L18>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1e5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x1e3
 <L19>:
  c2 07                 ldi8	r6, 0x7
  88                    and	r6, r4
@@ -6390,21 +6376,21 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x225
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x223
 <L21>:
  c0 7f                 ldi8	r4, 0x7f
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x225
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x223
 <L22>:
  c1 07                 ldi8	r5, 0x7
  87                    and	r5, r7
  c0 01                 ldi8	r4, 0x1
  fa 01                 shl16v	r4, r5
  c5 80 03              ldi16	r5, 0x380
- f4 3a                 ldsp16	r6, [sp+0xe]
+ f4 12                 ldsp16	r6, [sp+0x4]
  86                    and	r5, r6
  f2 24                 add	r5, r0
  c6 00 00              ldi16	r6, 0x0
@@ -6420,21 +6406,21 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x254
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x252
 <L23>:
  c1 7f                 ldi8	r5, 0x7f
  f5 27                 cmp	r5, r3
  d8 04                 bruge8	0x4 <L24>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x254
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x252
 <L24>:
  c1 07                 ldi8	r5, 0x7
  8d                    and	r7, r5
  c1 01                 ldi8	r5, 0x1
  fa 07                 shl16v	r5, r7
  c6 80 03              ldi16	r6, 0x380
- f4 3b                 ldsp16	r7, [sp+0xe]
+ f4 13                 ldsp16	r7, [sp+0x4]
  8b                    and	r6, r7
  f2 2b                 add	r6, r3
  c7 00 00              ldi16	r7, 0x0
@@ -6457,29 +6443,29 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L26>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x28f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x28d
 <L26>:
  c1 7f                 ldi8	r5, 0x7f
  34                    cmp	r5, r4
  d8 04                 bruge8	0x4 <L27>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x28f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x28d
 <L27>:
  c2 07                 ldi8	r6, 0x7
  8b                    and	r6, r7
  c1 01                 ldi8	r5, 0x1
  fa 06                 shl16v	r5, r6
- f4 51                 stsp16	[sp+0x4], r5
+ f4 61                 stsp16	[sp+0x8], r5
  c6 80 03              ldi16	r6, 0x380
- f4 21                 ldsp16	r5, [sp+0x8]
+ f4 39                 ldsp16	r5, [sp+0xe]
  89                    and	r6, r5
  18                    add	r6, r4
  c5 00 00              ldi16	r5, 0x0
 		R_AVM_DATA16	__avm_framebuffer
  19                    add	r6, r5
  46                    ld8u	r5, [r6]
- f4 10                 ldsp16	r4, [sp+0x4]
+ f4 20                 ldsp16	r4, [sp+0x8]
  94                    or	r5, r4
  59                    st8	[r6], r5
  cf 40                 cmpi.s8	r7, 0x40
@@ -6501,7 +6487,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  c1 01                 ldi8	r5, 0x1
  fa 07                 shl16v	r5, r7
  c6 80 03              ldi16	r6, 0x380
- f4 23                 ldsp16	r7, [sp+0x8]
+ f4 3b                 ldsp16	r7, [sp+0xe]
  8b                    and	r6, r7
  f2 2b                 add	r6, r3
  c4 00 00              ldi16	r4, 0x0
@@ -6524,7 +6510,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d1 04                 brne8	0x4 <L30>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x73d
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x736
 <L30>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -6534,7 +6520,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  c0 01                 ldi8	r4, 0x1
  f2 51                 sub	r4, r1
  a5                    xor	r5, r5
- f4 59                 stsp16	[sp+0x6], r5
+ f4 41                 stsp16	[sp+0x0], r5
  f0 04 ff ff           ldi16	r0, 0xffff
  f0 02 03              ldi8	r2, 0x3
  f4 09                 ldsp16	r5, [sp+0x2]
@@ -6543,7 +6529,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  f4 51                 stsp16	[sp+0x4], r5
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x328
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x326
  f1 25                 mov	r5, r1
  f4 b5                 dec16	r5
  09                    mov	r6, r5
@@ -6561,9 +6547,9 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  f4 31                 ldsp16	r5, [sp+0xc]
  c9 10                 addi.s8	r5, 0x10
  f4 71                 stsp16	[sp+0xc], r5
- f4 19                 ldsp16	r5, [sp+0x6]
+ f4 01                 ldsp16	r5, [sp+0x0]
  f4 b5                 dec16	r5
- f4 59                 stsp16	[sp+0x6], r5
+ f4 41                 stsp16	[sp+0x0], r5
  f4 11                 ldsp16	r5, [sp+0x4]
  c9 f0                 addi.s8	r5, -0x10
  f4 51                 stsp16	[sp+0x4], r5
@@ -6573,7 +6559,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d3 04                 brslt8	0x4 <L31>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L31>:
  f4 60                 stsp16	[sp+0x8], r4
  f1 28                 mov	r6, r0
@@ -6581,7 +6567,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  f4 08                 ldsp16	r4, [sp+0x2]
  1c                    add	r7, r4
  f1 27                 mov	r5, r3
- f4 42                 stsp16	[sp+0x0], r6
+ f4 5a                 stsp16	[sp+0x6], r6
  16                    add	r5, r6
  f4 a8                 inc16	r0
  c9 81                 addi.s8	r5, -0x7f
@@ -6589,16 +6575,15 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L32>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x370
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x36c
 <L32>:
  cf 40                 cmpi.s8	r7, 0x40
  d2 04                 brult8	0x4 <L33>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x370
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x36c
 <L33>:
  f4 28                 ldsp16	r4, [sp+0xa]
- f4 02                 ldsp16	r6, [sp+0x0]
  12                    add	r4, r6
  0b                    mov	r6, r7
  fa 54                 lsl16i	r6, 0x4
@@ -6621,17 +6606,17 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L34>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3a6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3a2
 <L34>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L35>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3a6
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3a2
 <L35>:
  f4 29                 ldsp16	r5, [sp+0xa]
  f0 3f 10              stsp16	[sp+0x10], r7
- f4 02                 ldsp16	r6, [sp+0x0]
+ f4 1a                 ldsp16	r6, [sp+0x6]
  16                    add	r5, r6
  08                    mov	r6, r4
  fa 54                 lsl16i	r6, 0x4
@@ -6648,29 +6633,29 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  89                    and	r6, r5
  ee ce 21              st8	[r7+1], r6
  f0 37 10              ldsp16	r7, [sp+0x10]
- f4 01                 ldsp16	r5, [sp+0x0]
+ f4 19                 ldsp16	r5, [sp+0x6]
  cd ff                 cmpi.s8	r5, -0x1
  f0 38 0e              stsp16	[sp+0xe], r0
  d1 04                 brne8	0x4 <L36>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x417
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x410
 <L36>:
  f1 27                 mov	r5, r3
- f4 1a                 ldsp16	r6, [sp+0x6]
+ f4 02                 ldsp16	r6, [sp+0x0]
  16                    add	r5, r6
  c2 7f                 ldi8	r6, 0x7f
  39                    cmp	r6, r5
  d8 04                 bruge8	0x4 <L37>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3ef
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3e8
 <L37>:
  cf 40                 cmpi.s8	r7, 0x40
  d2 04                 brult8	0x4 <L38>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3ef
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x3e8
 <L38>:
  f0 3f 10              stsp16	[sp+0x10], r7
  c2 07                 ldi8	r6, 0x7
@@ -6685,24 +6670,23 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  8e                    and	r7, r6
  f4 2a                 ldsp16	r6, [sp+0xa]
  1e                    add	r7, r6
- f4 1a                 ldsp16	r6, [sp+0x6]
+ f4 02                 ldsp16	r6, [sp+0x0]
  1e                    add	r7, r6
  4b                    ld8u	r6, [r7]
  f9 cc                 and	r6, r3
  5e                    st8	[r7], r6
  c2 7f                 ldi8	r6, 0x7f
- f0 30 0e              ldsp16	r0, [sp+0xe]
  39                    cmp	r6, r5
  d8 04                 bruge8	0x4 <L39>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x417
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x410
 <L39>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L40>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x417
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x410
 <L40>:
  c1 07                 ldi8	r5, 0x7
  84                    and	r5, r4
@@ -6715,7 +6699,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  88                    and	r6, r4
  f4 28                 ldsp16	r4, [sp+0xa]
  18                    add	r6, r4
- f4 18                 ldsp16	r4, [sp+0x6]
+ f4 00                 ldsp16	r4, [sp+0x0]
  18                    add	r6, r4
  42                    ld8u	r4, [r6]
  81                    and	r4, r5
@@ -6724,27 +6708,27 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d1 04                 brne8	0x4 <L41>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2f1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2ef
 <L41>:
  f1 19                 mov	r3, r1
  f0 34 12              ldsp16	r4, [sp+0x12]
  f2 1c                 add	r3, r4
  f4 09                 ldsp16	r5, [sp+0x2]
- f4 00                 ldsp16	r4, [sp+0x0]
+ f4 18                 ldsp16	r4, [sp+0x6]
  14                    add	r5, r4
  f4 ad                 inc16	r5
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L42>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x458
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x451
 <L42>:
  c0 7f                 ldi8	r4, 0x7f
  f5 23                 cmp	r4, r3
  d8 04                 bruge8	0x4 <L43>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x458
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x451
 <L43>:
  c0 07                 ldi8	r4, 0x7
  81                    and	r4, r5
@@ -6768,14 +6752,14 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L44>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x486
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x47f
 <L44>:
  c2 7f                 ldi8	r6, 0x7f
  38                    cmp	r6, r4
  d8 04                 bruge8	0x4 <L45>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x486
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x47f
 <L45>:
  c2 07                 ldi8	r6, 0x7
  86                    and	r5, r6
@@ -6793,28 +6777,28 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  4e                    ld8u	r7, [r6]
  8d                    and	r7, r5
  5b                    st8	[r6], r7
- f4 01                 ldsp16	r5, [sp+0x0]
+ f4 19                 ldsp16	r5, [sp+0x6]
  cd ff                 cmpi.s8	r5, -0x1
  d1 04                 brne8	0x4 <L46>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2f1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2ef
 <L46>:
  f4 09                 ldsp16	r5, [sp+0x2]
- f4 1a                 ldsp16	r6, [sp+0x6]
+ f4 02                 ldsp16	r6, [sp+0x0]
  16                    add	r5, r6
  cd 40                 cmpi.s8	r5, 0x40
  d2 04                 brult8	0x4 <L47>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x4c8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x4c1
 <L47>:
  c2 7f                 ldi8	r6, 0x7f
  f5 2b                 cmp	r6, r3
  d8 04                 bruge8	0x4 <L48>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x4c8
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x4c1
 <L48>:
  c2 07                 ldi8	r6, 0x7
  89                    and	r6, r5
@@ -6838,14 +6822,14 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L49>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2f1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2ef
 <L49>:
  c2 7f                 ldi8	r6, 0x7f
  38                    cmp	r6, r4
  d8 04                 bruge8	0x4 <L50>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2f1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2ef
 <L50>:
  c2 07                 ldi8	r6, 0x7
  86                    and	r5, r6
@@ -6865,12 +6849,12 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  58                    st8	[r6], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2f1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2ef
  f4 a1                 tst8	r1
  d1 04                 brne8	0x4 <L51>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x770
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x769
 <L51>:
  c4 00 00              ldi16	r4, 0x0
 		R_AVM_DATA16	__avm_framebuffer
@@ -6887,7 +6871,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  f4 51                 stsp16	[sp+0x4], r5
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x553
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x54c
  f1 25                 mov	r5, r1
  f4 b5                 dec16	r5
  09                    mov	r6, r5
@@ -6917,7 +6901,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d3 04                 brslt8	0x4 <L52>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L52>:
  f0 38 06              stsp16	[sp+0x6], r0
  f4 60                 stsp16	[sp+0x8], r4
@@ -6933,13 +6917,13 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L53>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x59a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x593
 <L53>:
  ce 40                 cmpi.s8	r6, 0x40
  d2 04                 brult8	0x4 <L54>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x59a
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x593
 <L54>:
  f4 28                 ldsp16	r4, [sp+0xa]
  f2 23                 add	r4, r3
@@ -6963,13 +6947,13 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L55>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x5ca
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x5c3
 <L55>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L56>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x5ca
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x5c3
 <L56>:
  f4 29                 ldsp16	r5, [sp+0xa]
  f2 27                 add	r5, r3
@@ -6991,7 +6975,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d1 04                 brne8	0x4 <L57>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x62f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x628
 <L57>:
  f0 30 12              ldsp16	r0, [sp+0x12]
  f4 01                 ldsp16	r5, [sp+0x0]
@@ -7001,13 +6985,13 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L58>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x609
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x602
 <L58>:
  ce 40                 cmpi.s8	r6, 0x40
  d2 04                 brult8	0x4 <L59>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x609
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x602
 <L59>:
  0e                    mov	r7, r6
  c2 07                 ldi8	r6, 0x7
@@ -7031,13 +7015,13 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d8 04                 bruge8	0x4 <L60>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x62f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x628
 <L60>:
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L61>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x62f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x628
 <L61>:
  c2 07                 ldi8	r6, 0x7
  88                    and	r6, r4
@@ -7059,7 +7043,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d1 04                 brne8	0x4 <L62>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x51c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x515
 <L62>:
  f1 01                 mov	r0, r1
  f0 34 12              ldsp16	r4, [sp+0x12]
@@ -7071,14 +7055,14 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L63>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x672
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x66b
 <L63>:
  c0 7f                 ldi8	r4, 0x7f
  f5 20                 cmp	r4, r0
  d8 04                 bruge8	0x4 <L64>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x672
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x66b
 <L64>:
  c1 07                 ldi8	r5, 0x7
  87                    and	r5, r7
@@ -7101,14 +7085,14 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L65>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x6a1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x69a
 <L65>:
  c1 7f                 ldi8	r5, 0x7f
  f5 26                 cmp	r5, r2
  d8 04                 bruge8	0x4 <L66>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x6a1
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x69a
 <L66>:
  c1 07                 ldi8	r5, 0x7
  8d                    and	r7, r5
@@ -7129,7 +7113,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d1 04                 brne8	0x4 <L67>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x51c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x515
 <L67>:
  f4 09                 ldsp16	r5, [sp+0x2]
  f4 02                 ldsp16	r6, [sp+0x0]
@@ -7138,14 +7122,14 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L68>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x6de
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x6d7
 <L68>:
  c2 7f                 ldi8	r6, 0x7f
  38                    cmp	r6, r4
  d8 04                 bruge8	0x4 <L69>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x6de
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x6d7
 <L69>:
  c2 07                 ldi8	r6, 0x7
  89                    and	r6, r5
@@ -7168,14 +7152,14 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  d2 04                 brult8	0x4 <L70>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x51c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x515
 <L70>:
  c2 7f                 ldi8	r6, 0x7f
  f5 2a                 cmp	r6, r2
  d8 04                 bruge8	0x4 <L71>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x51c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x515
 <L71>:
  c2 07                 ldi8	r6, 0x7
  86                    and	r5, r6
@@ -7193,20 +7177,20 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  54                    st8	[r5], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x51c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x515
  c0 7f                 ldi8	r4, 0x7f
  f5 23                 cmp	r4, r3
  d8 04                 bruge8	0x4 <L72>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L72>:
  f4 08                 ldsp16	r4, [sp+0x2]
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L73>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L73>:
  c0 07                 ldi8	r4, 0x7
  f4 09                 ldsp16	r5, [sp+0x2]
@@ -7225,20 +7209,20 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  54                    st8	[r5], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
  c0 7f                 ldi8	r4, 0x7f
  f5 23                 cmp	r4, r3
  d8 04                 bruge8	0x4 <L74>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L74>:
  f4 08                 ldsp16	r4, [sp+0x2]
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L75>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L75>:
  c0 07                 ldi8	r4, 0x7
  f4 0a                 ldsp16	r6, [sp+0x2]
@@ -7259,20 +7243,20 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  59                    st8	[r6], r5
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
  c0 7f                 ldi8	r4, 0x7f
  f5 23                 cmp	r4, r3
  d8 04                 bruge8	0x4 <L76>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L76>:
  f4 08                 ldsp16	r4, [sp+0x2]
  cc 40                 cmpi.s8	r4, 0x40
  d2 04                 brult8	0x4 <L77>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 <L77>:
  c0 07                 ldi8	r4, 0x7
  f4 09                 ldsp16	r5, [sp+0x2]
@@ -7291,7 +7275,7 @@ Disassembly of section .text._ZN12Arduboy2Base10drawCircleEiihh:
  54                    st8	[r5], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10drawCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2c0
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10drawCircleEiihh+0x2be
 
 Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
 
@@ -7312,24 +7296,22 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d9 04                 brsge8	0x4 <L0>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x274
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x26b
 <L0>:
- f4 30                 ldsp16	r4, [sp+0xc]
  33                    cmp	r4, r7
  d9 04                 brsge8	0x4 <L1>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x274
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x26b
 <L1>:
  c3 80                 ldi8	r7, 0x80
  06                    mov	r5, r6
  17                    add	r5, r7
- f4 30                 ldsp16	r4, [sp+0xc]
  31                    cmp	r4, r5
  d3 04                 brslt8	0x4 <L2>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x274
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x26b
 <L2>:
  06                    mov	r5, r6
  c9 40                 addi.s8	r5, 0x40
@@ -7338,14 +7320,14 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d3 04                 brslt8	0x4 <L3>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x274
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x26b
 <L3>:
  f0 35 12              ldsp16	r5, [sp+0x12]
  cd 02                 cmpi.s8	r5, 0x2
  d2 04                 brult8	0x4 <L4>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x8d
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x87
 <L4>:
  06                    mov	r5, r6
  f4 b5                 dec16	r5
@@ -7354,11 +7336,10 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d2 04                 brult8	0x4 <L5>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x8d
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x87
 <L5>:
  f0 35 16              ldsp16	r5, [sp+0x16]
  26                    sub	r5, r6
- f4 30                 ldsp16	r4, [sp+0xc]
  22                    sub	r4, r6
  f4 70                 stsp16	[sp+0xc], r4
  f1 06                 mov	r0, r6
@@ -7382,14 +7363,14 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d0 04                 breq8	0x4 <L6>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x26f
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x266
 <L6>:
  f4 30                 ldsp16	r4, [sp+0xc]
  aa                    xor	r6, r6
  d7 20                 sys	draw_sprite_self_masked
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x274
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x26b
  06                    mov	r5, r6
  f3 15                 mulu8.w	r5, r5
  f1 1d                 mov	r3, r5
@@ -7400,7 +7381,7 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d2 04                 brult8	0x4 <L7>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0xb4
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0xae
 <L7>:
  f1 2a                 mov	r6, r2
  1a                    add	r6, r6
@@ -7412,7 +7393,7 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d8 04                 bruge8	0x4 <L8>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0xa5
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x9f
 <L8>:
  f4 69                 stsp16	[sp+0xa], r5
  f1 2a                 mov	r6, r2
@@ -7432,9 +7413,8 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d9 04                 brsge8	0x4 <L9>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x252
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x249
 <L9>:
- f0 30 14              ldsp16	r0, [sp+0x14]
  f0 34 16              ldsp16	r4, [sp+0x16]
  f2 04                 add	r0, r4
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -7446,13 +7426,13 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d1 04                 brne8	0x4 <L10>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x105
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0xfc
 <L10>:
  cc 01                 cmpi.s8	r4, 0x1
  d0 04                 breq8	0x4 <L11>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x114
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x10b
 <L11>:
  0b                    mov	r6, r7
  f1 76                 zext8	r6
@@ -7462,7 +7442,7 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d7 27                 sys	draw_filled_rect_white
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x193
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x18a
  0b                    mov	r6, r7
  f1 76                 zext8	r6
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -7471,12 +7451,12 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d7 28                 sys	draw_filled_rect_black
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x193
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x18a
  f0 0c 40              cmpi.s8	r0, 0x40
  d2 04                 brult8	0x4 <L12>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x193
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x18a
 <L12>:
  f4 38                 ldsp16	r4, [sp+0xe]
  f1 74                 zext8	r4
@@ -7496,13 +7476,13 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  f4 40                 stsp16	[sp+0x0], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x146
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x13d
  f4 08                 ldsp16	r4, [sp+0x2]
  f5 20                 cmp	r4, r0
  d3 04                 brslt8	0x4 <L13>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x193
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x18a
 <L13>:
  f4 03                 ldsp16	r7, [sp+0x0]
  0b                    mov	r6, r7
@@ -7519,7 +7499,7 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d3 04                 brslt8	0x4 <L14>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x13c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x133
 <L14>:
  f4 02                 ldsp16	r6, [sp+0x0]
  2b                    sub	r6, r7
@@ -7547,18 +7527,18 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d0 04                 breq8	0x4 <L15>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x181
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x178
 <L15>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x13c
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x133
  f0 34 14              ldsp16	r4, [sp+0x14]
  f6 2c                 tst16	r4
  f4 3a                 ldsp16	r6, [sp+0xe]
  d1 04                 brne8	0x4 <L16>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x252
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x249
 <L16>:
  f0 30 16              ldsp16	r0, [sp+0x16]
  f0 35 14              ldsp16	r5, [sp+0x14]
@@ -7568,13 +7548,13 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d1 04                 brne8	0x4 <L17>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1c9
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1c0
 <L17>:
  cd 01                 cmpi.s8	r5, 0x1
  d0 04                 breq8	0x4 <L18>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1d7
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1ce
 <L18>:
  f1 76                 zext8	r6
  f4 18                 ldsp16	r4, [sp+0x6]
@@ -7583,7 +7563,7 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d7 27                 sys	draw_filled_rect_white
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x252
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x249
  f1 76                 zext8	r6
  f4 18                 ldsp16	r4, [sp+0x6]
  f1 24                 mov	r5, r0
@@ -7591,12 +7571,12 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d7 28                 sys	draw_filled_rect_black
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x252
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x249
  f0 0c 40              cmpi.s8	r0, 0x40
  d2 04                 brult8	0x4 <L19>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x252
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x249
 <L19>:
  f1 76                 zext8	r6
  f4 1b                 ldsp16	r7, [sp+0x6]
@@ -7617,13 +7597,13 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  f4 40                 stsp16	[sp+0x0], r4
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x209
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x200
  f4 09                 ldsp16	r5, [sp+0x2]
  f5 24                 cmp	r5, r0
  d3 04                 brslt8	0x4 <L20>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x252
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x249
 <L20>:
  f4 01                 ldsp16	r5, [sp+0x0]
  0d                    mov	r7, r5
@@ -7640,7 +7620,7 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d3 04                 brslt8	0x4 <L21>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1ff
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1f6
 <L21>:
  f4 03                 ldsp16	r7, [sp+0x0]
  2d                    sub	r7, r5
@@ -7666,18 +7646,18 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  d0 04                 breq8	0x4 <L22>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x240
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x237
 <L22>:
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1ff
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x1f6
  f0 36 10              ldsp16	r6, [sp+0x10]
  f0 30 14              ldsp16	r0, [sp+0x14]
  f5 06                 cmp	r0, r6
  d1 04                 brne8	0x4 <L23>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x274
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x26b
 <L23>:
  f1 24                 mov	r5, r0
  15                    add	r5, r5
@@ -7687,7 +7667,7 @@ Disassembly of section .text._ZN12Arduboy2Base10fillCircleEiihh:
  f4 29                 ldsp16	r5, [sp+0xa]
  e2 00 00 00           jmpf	_ZN12Arduboy2Base10fillCircleEiihh
 		R_AVM_RELAX	*ABS*
-		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x97
+		R_AVM_FAR24	.text._ZN12Arduboy2Base10fillCircleEiihh+0x91
  f4 30                 ldsp16	r4, [sp+0xc]
  aa                    xor	r6, r6
  d7 21                 sys	draw_sprite_erase
@@ -10529,7 +10509,6 @@ Disassembly of section .text._ZN12_GLOBAL__N_14lineILh2EEEviiii:
  e2 00 00 00           jmpf	_ZN12_GLOBAL__N_14lineILh2EEEviiii
 		R_AVM_FAR24	.text._ZN12_GLOBAL__N_14lineILh2EEEviiii+0x57d
 <L50>:
- f4 00                 ldsp16	r4, [sp+0x0]
  23                    sub	r4, r7
  c6 ff ff              ldi16	r6, 0xffff
  06                    mov	r5, r6
@@ -10553,7 +10532,7 @@ Disassembly of section .text._ZN12_GLOBAL__N_14lineILh2EEEviiii:
  d0 04                 breq8	0x4 <L51>
 		R_AVM_RELAX	*ABS*
  e2 00 00 00           jmpf	_ZN12_GLOBAL__N_14lineILh2EEEviiii
-		R_AVM_FAR24	.text._ZN12_GLOBAL__N_14lineILh2EEEviiii+0x5bc
+		R_AVM_FAR24	.text._ZN12_GLOBAL__N_14lineILh2EEEviiii+0x5ba
 <L51>:
  e2 00 00 00           jmpf	_ZN12_GLOBAL__N_14lineILh2EEEviiii
 		R_AVM_RELAX	*ABS*

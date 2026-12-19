@@ -10,7 +10,7 @@ Disassembly of section .text:
  b0                    push16	r0
  c4 12 01              ldi16	r4, 0x112
  f0 f0 02              stm16	[0x102], r4
- c6 5a 0e              ldi16	r6, 0xe5a
+ c6 56 0e              ldi16	r6, 0xe56
  c3 00                 ldi8	r7, 0x0
  c1 18                 ldi8	r5, 0x18
  d7 10                 sys	memcpy_p
@@ -18,41 +18,41 @@ Disassembly of section .text:
  f0 e4 04              stm16	[0x104], r1
  f0 06 2a 01           ldi16	r2, 0x12a
  f1 22                 mov	r4, r2
- c6 72 0e              ldi16	r6, 0xe72
+ c6 6e 0e              ldi16	r6, 0xe6e
  c3 00                 ldi8	r7, 0x0
  d7 10                 sys	memcpy_p
  f0 04 a2 01           ldi16	r0, 0x1a2
  f0 e0 06              stm16	[0x106], r0
  f0 07 42 01           ldi16	r3, 0x142
  f1 23                 mov	r4, r3
- c6 8a 0e              ldi16	r6, 0xe8a
+ c6 86 0e              ldi16	r6, 0xe86
  c3 00                 ldi8	r7, 0x0
  d7 10                 sys	memcpy_p
  f0 e8 08              stm16	[0x108], r2
  f1 21                 mov	r4, r1
- c6 a2 0e              ldi16	r6, 0xea2
+ c6 9e 0e              ldi16	r6, 0xe9e
  c3 00                 ldi8	r7, 0x0
  d7 10                 sys	memcpy_p
  c4 72 01              ldi16	r4, 0x172
  f0 f0 0a              stm16	[0x10a], r4
- c6 ba 0e              ldi16	r6, 0xeba
+ c6 b6 0e              ldi16	r6, 0xeb6
  c3 00                 ldi8	r7, 0x0
  d7 10                 sys	memcpy_p
  f0 05 ba 01           ldi16	r1, 0x1ba
  f0 e4 0c              stm16	[0x10c], r1
  f0 06 8a 01           ldi16	r2, 0x18a
  f1 22                 mov	r4, r2
- c6 d2 0e              ldi16	r6, 0xed2
+ c6 ce 0e              ldi16	r6, 0xece
  c3 00                 ldi8	r7, 0x0
  d7 10                 sys	memcpy_p
  f0 ec 0e              stm16	[0x10e], r3
  f1 20                 mov	r4, r0
- c6 ea 0e              ldi16	r6, 0xeea
+ c6 e6 0e              ldi16	r6, 0xee6
  c3 00                 ldi8	r7, 0x0
  d7 10                 sys	memcpy_p
  f0 e8 10              stm16	[0x110], r2
  f1 21                 mov	r4, r1
- c6 02 0f              ldi16	r6, 0xf02
+ c6 fe 0e              ldi16	r6, 0xefe
  c3 00                 ldi8	r7, 0x0
  d7 10                 sys	memcpy_p
  aa                    xor	r6, r6

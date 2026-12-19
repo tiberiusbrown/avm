@@ -1,6 +1,6 @@
      1096787   aggregate_args.c
       975452   aggregate_return.c
-     1751975   aliasing.c
+     1256375   aliasing.c
      1691915   bit_count.c
      1645150   bitfields.c
       728686   boolean_select.c

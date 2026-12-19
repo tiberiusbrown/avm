@@ -71,6 +71,50 @@ static NOINLINE uint16_t shared_value(uint16_t seed, uint16_t *full)
     return check_shared(bytes, seed);
 }
 
+enum { stream_length = 64, buffer_length = 2 * stream_length + 3 };
+
+static NOINLINE uint16_t update_streams(uint8_t *left, uint8_t *right)
+{
+    uint16_t checksum = 0;
+    for(uint8_t i = 0; i < stream_length; ++i) {
+        uint8_t a = left[i];
+        uint8_t b = right[i];
+        left[i] = (uint8_t)(a + b);
+        right[i] = (uint8_t)(b ^ left[i]);
+        checksum = (uint16_t)(checksum + left[i] + right[i]);
+    }
+    return checksum;
+}
+
+static NOINLINE uint16_t check_aliasing(uint8_t left, uint8_t right)
+{
+    static uint8_t bytes[buffer_length];
+    static volatile uint8_t expected[buffer_length];
+    for(uint16_t i = 0; i < buffer_length; ++i) {
+        uint8_t initial = (uint8_t)(i * 19u + 3u);
+        bytes[i] = initial;
+        expected[i] = initial;
+    }
+
+    // Use ordered volatile accesses for the oracle. For equal indices the
+    // second store replaces the byte that contributes twice to the checksum.
+    uint16_t checksum = 0;
+    for(uint16_t l = left, r = right; l < left + stream_length; ++l, ++r) {
+        uint8_t a = expected[l];
+        uint8_t b = expected[r];
+        uint8_t sum = (uint8_t)(a + b);
+        uint8_t mixed = (uint8_t)(b ^ sum);
+        expected[l] = sum;
+        expected[r] = mixed;
+        checksum = (uint16_t)(checksum + mixed + (l == r ? mixed : sum));
+    }
+
+    uint16_t failures = update_streams(bytes + left, bytes + right) != checksum;
+    for(uint16_t i = 0; i < buffer_length; ++i)
+        failures += bytes[i] != expected[i];
+    return failures;
+}
+
 int avm_test_main(void)
 {
     static const uint16_t seeds[] = {
@@ -87,6 +131,10 @@ int avm_test_main(void)
         failures += shared_value(seed, &full);
         failures += full != (uint16_t)(seed - 126u);
     }
+    failures += check_aliasing(1, 1);
+    failures += check_aliasing(1, 2);
+    failures += check_aliasing(2, 1);
+    failures += check_aliasing(1, stream_length + 2);
     test_line16("failures", failures);
     return failures != 0;
 }

@@ -308,8 +308,17 @@ def main():
     p.add_argument('--functions',nargs='+',choices=FUNCTIONS,default=FUNCTIONS)
     p.add_argument('--rounds',type=int,default=2,help='adaptive rounds after the initial corpus (default: 2)')
     p.add_argument('--profile',choices=['fast','full'],default='full')
+    p.add_argument('--shard',default='0/1',metavar='INDEX/COUNT',
+                   help='check every COUNT-th selected function starting at INDEX, so shards can run in parallel')
     p.add_argument('--fixtures',action='store_true')
     args=p.parse_args()
+    try:
+        shard_index,shard_count=map(int,args.shard.split('/'))
+    except ValueError:
+        p.error('--shard must have the form INDEX/COUNT')
+    if not 0<=shard_index<shard_count: p.error('--shard INDEX must be less than COUNT')
+    args.functions=args.functions[shard_index::shard_count]
+    if not args.functions: p.error('shard has no functions')
     start=time.perf_counter()
     if args.samples<0 or args.rounds<0: p.error('samples and rounds must be nonnegative')
     if args.profile=='fast' and args.fixtures: p.error('fast runs must not overwrite committed fixtures')

@@ -17,8 +17,10 @@ def main():
     args=p.parse_args()
     root=args.build
     measured=json.loads((root/'tests/c99-accuracy.json').read_text())['functions']
-    full=root/'tests/math-accuracy.json'
-    additional=json.loads(full.read_text())['functions'] if full.exists() else {}
+    # avm_math_accuracy_tests_run_N checks a shard of the functions each.
+    additional={}
+    for shard in sorted((root/'tests').glob('math-accuracy-[0-9]*.json')):
+        additional.update(json.loads(shard.read_text())['functions'])
     host={}
     for line in (root/'c99-reference.log').read_text().splitlines():
         m=re.match(r'(\w+) count=(\d+) abs=(\S+) at (\w+) rel=(\S+) at (\w+) ULP=(\d+) at (\w+)',line)

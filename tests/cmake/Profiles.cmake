@@ -13,4 +13,4 @@ set(AVM_FAST_CHECKS
 set(AVM_EXTENDED_CHECKS
     avm_lldb_long_replay_run
     avm_prof_throughput_run avm_trap_lookup_bench_run
-    avm_math_accuracy_tests_run avm_complex_reference_tests_run)
+    ${AVM_MATH_ACCURACY_CHECKS} avm_complex_reference_tests_run)

@@ -40,12 +40,13 @@ jobs:
           cmake --preset dev -G Ninja
           -DPython3_EXECUTABLE=${{ github.workspace }}/build/python/bin/python
           -DAVM_MATH_PYTHON_EXECUTABLE=${{ github.workspace }}/build/python/bin/python
+          -DLLVM_PARALLEL_LINK_JOBS=2
           -DCMAKE_C_COMPILER_LAUNCHER=sccache
           -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
       - name: Build validation prerequisites
-        run: cmake --build build --config RelWithDebInfo --parallel 2 --target avm_validation_build
+        run: cmake --build build --config RelWithDebInfo --parallel 4 --target avm_validation_build
       - name: Run complete AVM validation
-        run: ctest --test-dir build -C RelWithDebInfo -L '^full$' --output-on-failure --output-junit build/validation/results.xml
+        run: ctest --test-dir build -C RelWithDebInfo -L '^full$' -j 4 --output-on-failure --output-junit build/validation/results.xml
       - name: Upload validation results
         if: always()
         uses: actions/upload-artifact@v4

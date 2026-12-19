@@ -195,15 +195,25 @@ add_dependencies(avm_tests_run avm_shortcuts_tests_run)
 if(Python3_FOUND)
     set(AVM_MATH_PYTHON_EXECUTABLE "${Python3_EXECUTABLE}" CACHE FILEPATH
         "Python interpreter with mpmath for high-precision math validation")
-    avm_add_check(avm_math_accuracy_tests_run
-        COMMAND "${AVM_MATH_PYTHON_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/math/accuracy_reference.py"
-            --probe "$<TARGET_FILE:avm_math_accuracy_probe>"
-            --output "${CMAKE_CURRENT_BINARY_DIR}/math-accuracy.json"
-            --samples 10000 --rounds 2
-        DEPENDS avm_math_accuracy_probe
-        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-        COMMENT "Checking production math against 100-digit mpmath references"
-        USES_TERMINAL VERBATIM)
+    # The mpmath reference run is single-threaded, so it is split into shards
+    # of the function list that validation can run in parallel.
+    set(AVM_MATH_ACCURACY_SHARD_COUNT 4)
+    set(AVM_MATH_ACCURACY_CHECKS)
+    math(EXPR last_shard "${AVM_MATH_ACCURACY_SHARD_COUNT} - 1")
+    foreach(shard RANGE ${last_shard})
+        set(check avm_math_accuracy_tests_run_${shard})
+        avm_add_check(${check}
+            COMMAND "${AVM_MATH_PYTHON_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/math/accuracy_reference.py"
+                --probe "$<TARGET_FILE:avm_math_accuracy_probe>"
+                --output "${CMAKE_CURRENT_BINARY_DIR}/math-accuracy-${shard}.json"
+                --samples 10000 --rounds 2
+                --shard ${shard}/${AVM_MATH_ACCURACY_SHARD_COUNT}
+            DEPENDS avm_math_accuracy_probe
+            WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+            COMMENT "Checking production math against 100-digit mpmath references (shard ${shard})"
+            USES_TERMINAL VERBATIM)
+        list(APPEND AVM_MATH_ACCURACY_CHECKS ${check})
+    endforeach()
 endif()
 
 # Exercise FF/FPOLY arithmetic, ISA behavior and active SPI stream timing.
@@ -263,7 +273,7 @@ if(Python3_FOUND)
         COMMAND "${AVM_MATH_PYTHON_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/math/generate_reduction_table.py" --check
         DEPENDS avm_math_accuracy_probe USES_TERMINAL VERBATIM)
     add_dependencies(avm_math_fast avm_math_accuracy_fast)
-    add_dependencies(avm_math_full avm_math_accuracy_tests_run)
+    add_dependencies(avm_math_full ${AVM_MATH_ACCURACY_CHECKS})
 
 endif()
 

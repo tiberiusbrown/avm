@@ -260,7 +260,8 @@ subnormals and exceptional values. Dense exponential sweeps cover both signs
 and the entire scaling range. All failures, maximum absolute/relative/ULP
 errors, worst inputs and ULP distributions are reported.
 
-`avm_math_accuracy_tests_run` uses mpmath at 100 decimal digits against the same
+`avm_math_accuracy_tests_run_0` through `_3` (four function shards that can run
+in parallel) use mpmath at 100 decimal digits against the same
 production reference objects. Its deterministic corpus and adaptive searches
 export worst inputs to interpreter fixtures at all six optimization levels.
 [Committed generated accuracy results](../../../bench/README.md)
@@ -788,7 +789,7 @@ reflection. Public entry points contain conditional errno stores on error
 paths and no errno loads or save/restore sequences.
 
 Validation passed `avm_math_fast`, `avm_math_full`,
-`avm_math_accuracy_tests_run`, `avm_c99_tests_run`, and `avm_bench_run` in
+the `avm_math_accuracy_tests_run_N` shards, `avm_c99_tests_run`, and `avm_bench_run` in
 RelWithDebInfo. The full math suite ran 438 guest tests across all six
 optimization levels; the broader benchmark dependency suite ran 1,491 guest
 tests. The full high-precision target checked 1,591,205 cases across 31

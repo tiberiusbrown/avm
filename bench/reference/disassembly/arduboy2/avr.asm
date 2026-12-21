@@ -2311,8 +2311,8 @@ Disassembly of section .text:
     1878:	8f e0       	ldi	r24, 0x0F	; 15
     187a:	8d 0f       	add	r24, r29
     187c:	0e 94 dc 0f 	call	0x1fb8	; 0x1fb8 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-    1880:	81 30       	cpi	r24, 0x01	; 1
-    1882:	71 f4       	brne	.+28     	; 0x18a0 <filled_triangles()+0xec>
+    1880:	88 23       	and	r24, r24
+    1882:	71 f0       	breq	.+28     	; 0x18a0 <filled_triangles()+0xec>
     1884:	0f 5f       	subi	r16, 0xFF	; 255
     1886:	1f 4f       	sbci	r17, 0xFF	; 255
     1888:	08 30       	cpi	r16, 0x08	; 8
@@ -2520,8 +2520,8 @@ Disassembly of section .text:
     1a26:	6c 0f       	add	r22, r28
     1a28:	8e 2d       	mov	r24, r14
     1a2a:	0e 94 dc 0f 	call	0x1fb8	; 0x1fb8 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-    1a2e:	81 30       	cpi	r24, 0x01	; 1
-    1a30:	71 f4       	brne	.+28     	; 0x1a4e <filled_circles()+0xc6>
+    1a2e:	88 23       	and	r24, r24
+    1a30:	71 f0       	breq	.+28     	; 0x1a4e <filled_circles()+0xc6>
     1a32:	0f 5f       	subi	r16, 0xFF	; 255
     1a34:	1f 4f       	sbci	r17, 0xFF	; 255
     1a36:	fa 94       	dec	r15
@@ -2737,8 +2737,8 @@ Disassembly of section .text:
     1be4:	6c 0f       	add	r22, r28
     1be6:	8f 2d       	mov	r24, r15
     1be8:	0e 94 dc 0f 	call	0x1fb8	; 0x1fb8 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-    1bec:	81 30       	cpi	r24, 0x01	; 1
-    1bee:	69 f4       	brne	.+26     	; 0x1c0a <filled_rounded_rectangles()+0xce>
+    1bec:	88 23       	and	r24, r24
+    1bee:	69 f0       	breq	.+26     	; 0x1c0a <filled_rounded_rectangles()+0xce>
     1bf0:	0f 5f       	subi	r16, 0xFF	; 255
     1bf2:	1f 4f       	sbci	r17, 0xFF	; 255
     1bf4:	08 30       	cpi	r16, 0x08	; 8
@@ -2943,8 +2943,8 @@ Disassembly of section .text:
     1d8c:	6c 0f       	add	r22, r28
     1d8e:	8f 2d       	mov	r24, r15
     1d90:	0e 94 dc 0f 	call	0x1fb8	; 0x1fb8 <Arduboy2Base::getPixel(unsigned char, unsigned char)>
-    1d94:	81 30       	cpi	r24, 0x01	; 1
-    1d96:	61 f4       	brne	.+24     	; 0x1db0 <filled_rectangles()+0xc4>
+    1d94:	88 23       	and	r24, r24
+    1d96:	61 f0       	breq	.+24     	; 0x1db0 <filled_rectangles()+0xc4>
     1d98:	0f 5f       	subi	r16, 0xFF	; 255
     1d9a:	1f 4f       	sbci	r17, 0xFF	; 255
     1d9c:	08 30       	cpi	r16, 0x08	; 8

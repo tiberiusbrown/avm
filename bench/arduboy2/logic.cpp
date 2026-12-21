@@ -14,6 +14,17 @@ struct Actor {
 
 bool button_press()
 {
+#ifdef AVM_BENCH_RUNTIME
+    avm_poll_buttons();
+    benchmark_break();
+    avm_poll_buttons();
+    uint8_t actions = 0;
+    if(avm_pressed(AVM_BUTTON_R) && avm_not_pressed(AVM_BUTTON_L))
+        actions |= 1;
+    if(avm_just_pressed(AVM_BUTTON_A) && avm_any_pressed(AVM_BUTTON_A | AVM_BUTTON_B))
+        actions |= 2;
+    input_result = actions | (avm_buttons() == (AVM_BUTTON_R | AVM_BUTTON_A) ? 4 : 0);
+#else
     arduboy.pollButtons();
     benchmark_break();
     arduboy.pollButtons();
@@ -23,6 +34,7 @@ bool button_press()
     if(arduboy.justPressed(A_BUTTON) && arduboy.anyPressed(A_BUTTON | B_BUTTON))
         actions |= 2;
     input_result = actions | (arduboy.buttonsState() == (RIGHT_BUTTON | A_BUTTON) ? 4 : 0);
+#endif
     benchmark_break();
     return input_result == 7;
 }
@@ -31,10 +43,17 @@ bool button_release()
 {
     // The preceding input case leaves the last polled sample pressed.
     benchmark_break();
+#ifdef AVM_BENCH_RUNTIME
+    avm_poll_buttons();
+    input_result = (avm_just_released(AVM_BUTTON_A) ? 1 : 0) |
+                   (avm_just_released(AVM_BUTTON_R) ? 2 : 0) |
+                   (avm_not_pressed(AVM_BUTTON_A | AVM_BUTTON_R) ? 4 : 0);
+#else
     arduboy.pollButtons();
     input_result = (arduboy.justReleased(A_BUTTON) ? 1 : 0) |
                    (arduboy.justReleased(RIGHT_BUTTON) ? 2 : 0) |
                    (arduboy.notPressed(A_BUTTON | RIGHT_BUTTON) ? 4 : 0);
+#endif
     benchmark_break();
     return input_result == 7;
 }
@@ -51,7 +70,7 @@ bool enemy_turn()
         for(auto &enemy : enemies) {
             enemy.x += enemy.x < player.x ? 1 : -1;
             enemy.y += enemy.y < player.y ? 1 : -1;
-            if(arduboy.collide(Rect(enemy.x, enemy.y, 5, 5), player))
+            if(benchmark_collide(Rect(enemy.x, enemy.y, 5, 5), player))
                 ++hits;
         }
     }
@@ -72,7 +91,7 @@ bool platform_physics()
         y += vy;
         vy += 34;
         vx -= vx > 24 ? 3 : 0;
-        if(vy > 0 && arduboy.collide(Rect(x / 64, y / 64, 6, 7), platform)) {
+        if(vy > 0 && benchmark_collide(Rect(x / 64, y / 64, 6, 7), platform)) {
             y = (platform.y - 7) * 64;
             vy = 0;
         }
@@ -95,7 +114,7 @@ bool platform_physics_float()
         y += vy;
         vy += 34.0f / 64.0f;
         vx -= vx > 24.0f / 64.0f ? 3.0f / 64.0f : 0.0f;
-        if(vy > 0 && arduboy.collide(Rect(int16_t(x), int16_t(y), 6, 7), platform)) {
+        if(vy > 0 && benchmark_collide(Rect(int16_t(x), int16_t(y), 6, 7), platform)) {
             y = platform.y - 7;
             vy = 0;
         }
@@ -111,13 +130,17 @@ bool particle_update()
     for(uint8_t i = 0; i < 24; ++i)
         particles[i] = Actor{int16_t(start_x + i / 4), int16_t(20 + i % 5),
                              int8_t(i % 7 - 3), int8_t(i % 5 - 4)};
-    arduboy.clear();
+    benchmark_clear();
     benchmark_break();
     for(auto &particle : particles) {
         particle.x += particle.dx;
         particle.y += ++particle.dy;
+#ifdef AVM_BENCH_RUNTIME
+        avm_draw_filled_rect_white(particle.x, particle.y, 1, 1);
+#else
         arduboy.drawPixel(particle.x, particle.y);
+#endif
     }
     benchmark_break();
-    return arduboy.getPixel(27, 17) && !arduboy.getPixel(0, 0);
+    return benchmark_pixel(27, 17) && !benchmark_pixel(0, 0);
 }

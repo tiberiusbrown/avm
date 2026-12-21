@@ -22,10 +22,11 @@ This retains per-workload disassemblies and updates the cycle and instruction-mi
 
 Numerical semantics and precision policy are described in the [math runtime guide](../runtime/lib/math/README.md). Candidate-generation and research report scripts live under `tools/research/math/`; their working results belong under `build/research/`.
 
-## Arduboy2 AVM and native AVR comparison
+## Native Arduboy2, AVM wrapper, and AVM runtime comparison
 
 `avm_bench_run` builds the same [27 Arduboy2 workloads](arduboy2/workloads.inc)
-against the AVM runtime wrapper and against the native AVR library. The cases
+against the native AVR library and the AVM Arduboy2 wrapper. A third build
+uses direct AVM runtime calls for workloads with comparable operations. The cases
 cover input edges, enemy behavior, physics, particles, tile and sprite
 rendering, fallback bitmap paths, HUD graphics, numeric and scaled text,
 fullscreen fill, display transfer, and a combined frame.
@@ -36,6 +37,15 @@ background outside each shape.
 A line workload measures horizontal, vertical, shallow, and steep segments.
 The platform movement pair simulates the same 24 ticks with six-bit
 fixed-point fractions and binary32 floating point.
+
+The direct build uses a batched tile map and adds a sprite header to the
+headerless icon. Its dialog uses explicit line breaks at the same positions as
+the compatibility wrapper.
+The title uses a 2× bitmap font prepared at compile time, and the score and
+frame labels use the runtime text formatter. A dash in the report marks
+workloads without comparable direct primitives, such as external-mask sprites,
+diagonal lines, circles, and triangles. The AVM plus-mask routines use
+interleaved image and mask bytes.
 
 The native build uses `avr-g++ -O2` for the ATmega32U4 with
 [Arduboy2 6.0.0](https://downloads.arduino.cc/libraries/github.com/MLXXXp/Arduboy2-6.0.0.zip) and
@@ -48,17 +58,19 @@ the verified archives on subsequent builds. Run just the comparison with
 cmake --build build --config RelWithDebInfo --parallel --target avm_arduboy2_bench_run
 ```
 
-Ardens runs both images on the same emulated hardware and applies the same
-button transitions at the timing boundaries. A common header emits
+Ardens runs all three images on the same emulated hardware and applies the
+same button transitions at the timing boundaries. A common header emits
 `avm_debug_break()` on AVM and an inline `break` instruction on native AVR.
 Each result subtracts its own adjacent-break overhead. Measurements exclude
 boot, workload setup, and result checks. Interrupts are disabled after boot
-to keep the comparison independent of timer interrupt phase.
+to keep the comparison independent of timer interrupt phase. The runner
+checks that the two AVM builds produce the same framebuffer and OLED output
+for each shared graphics workload.
 
 The report is written to `build/bench/results/cycles_arduboy2.md` and sorts
-workloads by descending AVM / AVR cycle ratio. Ratios above 1 mean the AVM
-case took more cycles. The
-[reference report](reference/cycles_arduboy2.md) and both disassemblies
+workloads by descending wrapper / native cycle ratio. Both ratios use the
+native Arduboy2 build as the denominator. The
+[reference report](reference/cycles_arduboy2.md) and all three disassemblies
 are refreshed by `avm_bench_update`.
 
 ## Shorter synthesis interrupt and stopped muted voices

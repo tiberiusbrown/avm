@@ -6,7 +6,7 @@ enum class Shape { triangle, circle, rounded_rectangle, rectangle };
 template<Shape shape, bool filled>
 bool render_shapes()
 {
-    arduboy.clear();
+    benchmark_clear();
     benchmark_break();
     // Eight nonoverlapping 32x32 cells. Vary dimensions within each workload.
     for(uint8_t i = 0; i < 8; ++i) {
@@ -14,6 +14,17 @@ bool render_shapes()
         const int16_t y = (i >> 2) * 32;
         const uint8_t w = 20 + (i & 3) * 2;
         const uint8_t h = 19 + (i >> 2) * 4;
+#ifdef AVM_BENCH_RUNTIME
+        static_assert(shape == Shape::rectangle);
+        if(filled) {
+            avm_draw_filled_rect_white(x + 3, y + 4, w, h);
+        } else {
+            avm_draw_filled_rect_white(x + 3, y + 4, w, 1);
+            avm_draw_filled_rect_white(x + 3, y + h + 3, w, 1);
+            avm_draw_filled_rect_white(x + 3, y + 5, 1, h - 2);
+            avm_draw_filled_rect_white(x + w + 2, y + 5, 1, h - 2);
+        }
+#else
         if(shape == Shape::triangle) {
             if(filled)
                 arduboy.fillTriangle(x + 4, y + 4, x + w, y + 6, x + 13, y + h + 4);
@@ -35,6 +46,7 @@ bool render_shapes()
             else
                 arduboy.drawRect(x + 3, y + 4, w, h);
         }
+#endif
     }
     benchmark_break();
 
@@ -43,23 +55,26 @@ bool render_shapes()
         const uint8_t y = (i >> 2) * 32;
         const uint8_t edge_x = x + (shape == Shape::triangle ? 4 : 15);
         const uint8_t edge_y = y + (shape == Shape::circle ? 10 - i : 4);
-        if(!arduboy.getPixel(edge_x, edge_y) || arduboy.getPixel(x, y) ||
-           arduboy.getPixel(x + 15, y + 15) != filled)
+        if(!benchmark_pixel(edge_x, edge_y) || benchmark_pixel(x, y) ||
+           benchmark_pixel(x + 15, y + 15) != filled)
             return false;
     }
     return true;
 }
 }
 
+#ifndef AVM_BENCH_RUNTIME
 bool outline_triangles() { return render_shapes<Shape::triangle, false>(); }
 bool filled_triangles() { return render_shapes<Shape::triangle, true>(); }
 bool outline_circles() { return render_shapes<Shape::circle, false>(); }
 bool filled_circles() { return render_shapes<Shape::circle, true>(); }
 bool outline_rounded_rectangles() { return render_shapes<Shape::rounded_rectangle, false>(); }
 bool filled_rounded_rectangles() { return render_shapes<Shape::rounded_rectangle, true>(); }
+#endif
 bool outline_rectangles() { return render_shapes<Shape::rectangle, false>(); }
 bool filled_rectangles() { return render_shapes<Shape::rectangle, true>(); }
 
+#ifndef AVM_BENCH_RUNTIME
 bool lines()
 {
     arduboy.clear();
@@ -82,3 +97,4 @@ bool lines()
     }
     return true;
 }
+#endif

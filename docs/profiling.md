@@ -1,168 +1,96 @@
-# Profiling AVM source
+# Profiling an AVM game
 
-Build the game with `-g`, then use the installed SDK tools:
+Use the SDK's `avm-prof` to find the parts of your game that use the most
+emulated cycles. It runs the game in the SDK's Ardens emulator and uses the
+ELF to attribute the costs to functions and source lines.
 
-```text
-avm-prof record game.elf --for 5s --replay inputs.json -o run.avmp
-avm-prof report run.avmp --html profile.html
-avm-prof diff before.avmp after.avmp --html diff.html
+## Record and read a profile
+
+Build the game with optimizations and `-g`. The default settings in
+`avm_add_program()` enable both. With the SDK's `bin` directory on your path,
+record a five-second window from the [SDK quickstart](../README.md).
+
+```sh
+avm-prof record build/my_game/my_game.elf --warmup 1s --for 5s -o run.avmp
+avm-prof report run.avmp --top 10 --html profile.html
 ```
 
-`record` packages the ELF with the SDK's `avm-image` and runs it under the
-matching `interp.hex`. The window starts at AVM entry unless `--warmup 1s`
-(or another duration) is supplied. Durations are whole `cycles`, `ms`, or `s`
-at 16 MHz. Replay events are scheduled at entry, before warmup. The recorder
-runs without wall clock pacing. It requires a nonzero `--for` duration and
-never replaces an existing output file. Its exit status is 2 if execution
-stops before the requested end; the written profile is marked incomplete and
-contains the stop reason.
+Open `profile.html` in a browser. It contains function totals, annotated
+source, and AVM disassembly. The `.avmp` file holds the samples and source
+information available at recording time. You can generate another report
+from it after moving the ELF.
 
-The primary metric is **elapsed emulated cycles** between coherent AVM
-instruction boundaries. At a boundary, the previous AVM PC has just completed
-its interval and the current PC has not executed. This measures all native
-interpreter work, interrupt activity, and waiting between those boundaries.
-It is not an intrinsic latency of the AVM opcode. A timed run stops at the
-next guest boundary and can overshoot its requested cycle. The file records
-requested and actual end cycles. A native fault can leave a partial interval;
-those cycles are reported separately and never counted as a completed AVM
-instruction. A debugger write to the AVM PC is recorded as a discontinuity.
-If native execution goes two million emulator advances without another guest
-boundary, the stop reason is `boundary_timeout` and the unfinished interval
-is kept in the partial-cycle bucket.
+`--warmup` advances the emulated game before counting cycles. Omit it to
+measure from AVM entry. Durations accept whole `cycles`, `ms`, or `s`.
+Choose unused output filenames. If the game stops before the requested
+window ends, the recorder writes an incomplete profile with the stop reason
+and exits with status 2.
 
-`report` reads only the `.avmp` file. It prints the hottest functions and
-source lines, and its self-contained HTML page includes the function table,
-source heat map, instruction bytes, and AVM disassembly. The report remains
-usable after the ELF is removed. If a source file is unavailable, its file and
-line identity and PC costs remain. Use `--source-map OLD=NEW` on `record` or
-`report` to find source moved to a new checkout. An optimized build can move
-or omit DWARF locations; inspect the instruction drill-down when a source
-line seems surprising. A stripped ELF retains any available symbol or raw PC
-hotspots.
+## Interpret the results
 
-`--native` adds an independent AVR interpreter view. It enables Ardens's
-existing native-PC profiler only for the selected window and uses the matching
-installed `avm/interp.elf` to name routines. The ELF's `.text` bytes are
-checked against `interp.hex` before names are accepted. Native active,
-waiting/idle, and unclassified cycles are shown separately. AVR addresses in
-this view must not be summed into AVM source costs.
+Elapsed cycles measure the time between AVM instructions on the emulated
+16 MHz AVR. Each interval can include native interpreter work, interrupts,
+and idle time. At 16 MHz, 16,000 cycles are one millisecond, and a 16 ms
+frame interval spans 256,000 cycles. The recorder may end a little beyond its
+requested time because stopping occurs at an AVM instruction boundary.
 
-## Comparable input schedules
+- Start with the function table and look at execution counts as well as cycle
+  totals. A large total can come from a cheap function called many times.
+- Time under `avm_wait_frame` or `avm_next_frame` can include time spent
+  waiting for the clock. Inspect work on update and draw paths when looking
+  for a frame's computational cost.
+- Optimizations can inline functions or move instructions between lines.
+  Use inline-call information and the instruction view to verify the source
+  attribution. When source paths have moved, use `--source-map OLD=NEW`
+  when recording or generating a report.
+- Add `--native` to `record` to see AVR interpreter routine costs and the
+  split between active and idle cycles. This is another view of the same
+  execution window. Read its totals independently from the AVM source totals.
 
-A version-1 replay contains ordered button events with cycle offsets, as
-described in [lldb.md](lldb.md). `avm replay export` adds ELF, image, and
-initial peripheral identity fields; both the debugger and profiler verify
-these when loading it. To use the same button schedule with another build:
+## Compare two builds
 
-```text
+Keep an ELF for each version and choose a reproducible workload. For example,
+profile the same menu navigation or the same few seconds of gameplay. Use a
+[button replay](lldb.md) so both runs see the
+same input at the same emulated cycles. The standalone profiler schedules
+replay offsets from game entry, including any events during warmup.
+
+If your schedule came from `avm replay export`, remove the launch binding
+with the following command. Align the input offsets with where you want the
+sequence to start in the standalone run.
+
+```sh
 avm-prof inputs portable exported.json -o inputs.json
-avm-prof record before.elf --for 5s --replay inputs.json -o before.avmp
-avm-prof record after.elf --for 5s --replay inputs.json -o after.avmp
+```
+
+```sh
+avm-prof record before.elf --warmup 1s --for 5s --replay inputs.json -o before.avmp
+avm-prof record after.elf --warmup 1s --for 5s --replay inputs.json -o after.avmp
 avm-prof diff before.avmp after.avmp --html diff.html
 ```
 
-The converted file has no binding `identity`; its original identity is kept
-as `provenance`. Each recording stores its actual initial EEPROM, FX save,
-ADC, and USB identity. `diff` shows changes in firmware, replay schedule,
-window length, peripheral identity, end PC, and display hash before the cost
-comparison. These checks reveal workload drift but cannot prove equivalent
-behavior. Functions match by linkage name and compilation unit. Source lines
-are trustworthy only when the source-file hashes match; changed or missing
-sources are shown as tentative.
+Use the same SDK, input events, warmup, and recording duration where
+possible. The diff reports changes in the firmware, input schedule, initial
+peripherals, and final display before showing cycle differences. Check these
+when two versions appear to have done different work. Functions match by
+linkage name and compilation unit. Source-line comparisons become tentative
+when the recorded source content differs.
 
-## Interactive LLDB windows
+## Profile a section in LLDB
 
-At any stopped AVM boundary:
+When a breakpoint is a better start marker than a warmup duration, stop
+there in [avm-lldb](lldb.md) and start the profile. You can use multiple
+steps or timed runs in the same window.
 
 ```text
 (lldb) avm profile start
 (lldb) avm run-for 250ms
-(lldb) avm profile status
 (lldb) avm profile stop
 (lldb) avm profile report --top 10
-(lldb) avm profile save run.avmp
+(lldb) avm profile save section.avmp
 ```
 
-`avm profile start --native` also collects native AVR hotspots. Collection
-continues across `continue`, stepping, and repeated `avm run-for` commands.
-The profile commands use the `avm` JSON result/error convention. `save`
-symbolizes hit PCs after collection and writes the same `.avmp` version as
-the standalone recorder. LLDB's `target.source-map` is applied at save and
-report time. Relaunch resets the measurement; a PC write reanchors it.
-
-## `.avmp` version 1
-
-The UTF-8 JSON object has `version: 1` and `metric: "elapsed emulated cycles"`.
-`window` contains `start_cycle`, `end_cycle`, `requested_end_cycle`, AVM start
-and end PCs, completed and partial cycles, discontinuities, completeness, stop
-reason, and native active/elapsed totals. `pcs` stores one row per hit AVM PC:
-cycles, execution count, instruction bytes and disassembly, function and
-linkage name, compilation unit, source file/line/column and hash, available
-source text, and an inline chain. A PC is a program-space address, so its bytes,
-disassembly and function come from the ELF's code section even where the number
-also lies inside the data-space `.flash` window. `native_pcs` stores AVR byte addresses and
-active-cycle costs. `identity` contains ELF, packaged image, interpreter,
-initial EEPROM and FX save hashes plus ADC and USB fields. The root also has
-the replay-event hash, optional replay provenance, end-display hash, and
-interpreter-ELF hash. All 64-bit counts and cycle values are canonical decimal
-strings, so JSON and HTML readers never lose precision. The reader rejects
-unsupported versions, duplicate PCs, overflowed values, and profiles whose
-per-PC and partial costs do not reconcile with the window.
-
-The SDK profiler is built only with `AVM_WITH_ARDENS=ON`. Windows/MSVC is the
-verified host platform for this checkout. LLVM sample-PGO export is outside
-version 1.
-
-In a serial Windows/MSVC measurement on 2026-10-01, the 20-million-cycle
-fixture took median host times of 0.285 s with collection off, 0.284 s with
-guest collection, and 0.287 s with native collection (three trials each).
-The observed changes were −0.2% and +0.7%, within the run-to-run noise.
-These host times measure profiler overhead; they are not game cycle costs.
-
-## Representative instruction mix
-
-With Ardens enabled, generate the committed plain-text benchmark report with:
-
-```text
-cmake --build build --config RelWithDebInfo --target avm_instruction_mix --parallel
-```
-
-`avm_bench_run` also depends on this target. The standalone target builds only
-the interpreter, runner, baseline, and the C/C++ images selected by
-`bench/instruction_mix_benchmarks.txt`, reusing the normal benchmark image rules
-and configured `AVM_OPT_LEVEL`. It does not run the assembly latency suite,
-tests, other compiled benchmarks, or MIR diagnostics. The only report is
-`bench/reference/instruction_mix.txt`.
-
-The runner's `--instruction-mix` mode steps Ardens with AVR instruction merging
-disabled. Like the debugger profiler, it charges each completed instruction the
-elapsed AVR cycles to the next primary dispatch boundary. Classification is
-cached by guest PC, and independent workloads run in parallel (`--jobs N`).
-The production LLVM AVM MC decoder supplies the operation and actual encoded
-length; its distinct operation identifiers and actual prefix distinguish upper,
-general, lower-register, and extended forms before assembly-printer aliases.
-SYS selectors use the authoritative `AVMSystemCalls.inc` service names.
-Operand values are not separate encoding forms. FPOLY is a variable-size form.
-The runner links the existing MC libraries without adding LLDB or the code
-generator to its profiling library.
-
-The family taxonomy in `bench/instruction_mix.cpp` explicitly lists decoded
-operations. New decoded operations without a family fail with an actionable
-message. Coverage enumerates valid primary/secondary selectors and operand
-descriptors through the same decoder, excluding invalid slots and pseudos;
-unobserved forms are retained in the report's coverage section.
-
-Each workload uses the existing two DEBUG_BREAK stops and interrupt suppression.
-The leading marker tail and final marker head must individually match those
-from the adjacent-marker baseline. Their sum is subtracted exactly; neither
-marker contributes an execution. The sum of boundary costs must equal the raw
-stop-to-stop interval minus that baseline and must match an independent normal
-benchmark run. Any discrepancy fails before replacing the report. Setup outside
-the markers is excluded. The report omits timestamps and host paths.
-
-The primary balanced percentages give each workload equal weight; pooled
-percentages weight all measured cycles equally. Tables sort by balanced share,
-then label. Counts, cycle totals and pooled cycles per execution are preserved;
-only displayed percentages are rounded. The per-workload section shows marker
-accounting and the six largest families. Focused synthetic profiler tests run via
-`avm_instruction_mix_tests_run` and are included in `avm_validation_full`.
+Use `avm profile start --native` to collect AVR routine costs as well, or
+`avm profile status` to inspect an active collection. Relaunching the game
+resets the profile. Use `avm-prof report section.avmp --html section.html`
+to get the browser view of an interactive capture.

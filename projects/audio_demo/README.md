@@ -66,7 +66,7 @@ instruments are source definitions and add no runtime state. Every loop
 initializes all owned channels. Control-only changes preserve oscillator phase.
 See `tremolo.avms` for a small score with a smooth custom contour, release,
 beat-synchronized tremolo, a reusable phrase, and tied notes. The complete
-syntax is documented in [audio.md](../../docs/audio.md#asset-compiler-and-notation).
+syntax is documented in the [AVMS guide](../../docs/audio.md#avms-file-structure-and-score-settings).
 `effects.avms` demonstrates tracker arpeggios, glissando, slides, simultaneous
 LFO targets, reusable effects, cuts and noise retriggering in one short score.
 
@@ -91,15 +91,13 @@ Or configure this directory with an installed AVM SDK:
 
 ```sh
 cmake -S projects/audio_demo -B build/audio-demo -DCMAKE_BUILD_TYPE=RelWithDebInfo -DAVM_SDK_ROOT=/path/to/avm-sdk
-cmake --build build/audio-demo --config RelWithDebInfo
+cmake --build build/audio-demo --config RelWithDebInfo --target avm_audio_demo
 ```
 
-This uses the installed SDK's Clang, linker, image packer,
-and interpreter through the installed CMake integration. The repository build
-uses the same public driver without installing the SDK first. Products stay in
-the selected build directory; building the demo does not overwrite the tracked package.
-Both builds copy the package to `projects/audio_demo/audio_demo.arduboy`.
-Objects, ELF, and the development FX image stay in `projects/audio_demo/build`.
+Both builds write `avm_audio_demo.fx.arduboy`, `avm_audio_demo.fxc.arduboy`,
+the ELF, and the development image under the selected build directory. Build
+the `avm_audio_demo_update` target to copy the FX package to the tracked
+`projects/audio_demo/audio_demo.arduboy`.
 The checked-in `music.h`, `effect.h`, and `songs/*.h` let ordinary SDK builds
 run without Python. Their editable sources are the corresponding `.avms` files.
 

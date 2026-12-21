@@ -13,6 +13,7 @@
 #include <iostream>
 #include <memory>
 #include <map>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -98,7 +99,7 @@ struct options_t {
     fs::path mix_manifest = AVM_BENCH_MIX_MANIFEST;
     fs::path mix_output = AVM_BENCH_MIX_OUTPUT;
     fs::path boundary_metadata = AVM_BENCH_BOUNDARY_METADATA;
-    fs::path arduboy2_avm, arduboy2_avr, arduboy2_output;
+    fs::path arduboy2_avm, arduboy2_avr, arduboy2_runtime, arduboy2_output;
     runner_selection selection;
     bool instruction_output_explicit = false, c_output_explicit = false, cxx_output_explicit = false;
 };
@@ -123,7 +124,7 @@ std::string usage_text()
         "--jobs defaults to logical processor count; --jobs 1 runs sequentially.\n"
         "Instruction benchmarks always run sequentially.\n"
         "--instruction-mix profiles the committed representative manifest only.\n"
-        "--arduboy2-comparison AVM_BIN AVR_HEX OUTPUT compares Arduboy2 workloads.\n"
+        "--arduboy2-comparison AVM_WRAPPER_BIN AVR_HEX AVM_RUNTIME_BIN OUTPUT compares Arduboy2 workloads.\n"
         "Compiled benchmarks use AVM_OPT_LEVEL; --opt is only for avm_tests.";
 }
 
@@ -174,6 +175,7 @@ options_t parse_options(int argc, char** argv)
         else if(arg == "--arduboy2-comparison") {
             options.arduboy2_avm = require_value(arg);
             options.arduboy2_avr = require_value(arg);
+            options.arduboy2_runtime = require_value(arg);
             options.arduboy2_output = require_value(arg);
         }
         else if(arg == "--instruction-mix")
@@ -388,7 +390,7 @@ void run_to_debug_break(absim::arduboy_t& arduboy, bool suppress_interrupts = tr
     }
 }
 
-// Both firmware builds receive the same physical button states. The manifest
+// All firmware builds receive the same physical button states. The manifest
 // records the Arduboy2 logical bits, which match PF7..PF4 for direction and
 // are translated to PE6 and PB4 for A and B on the original hardware.
 void set_arduboy2_buttons(absim::arduboy_t& device, std::uint8_t buttons)
@@ -415,34 +417,43 @@ std::uint64_t arduboy2_break(absim::arduboy_t& device, std::string_view target,
 
 void run_arduboy2_comparison(options_t const& options)
 {
+    enum class DirectWork { logic, framebuffer, unavailable };
     constexpr struct {
         std::string_view label;
         std::uint8_t buttons;
+        DirectWork direct;
     } workloads[] = {
-#define WORKLOAD(function, label, buttons) {label, buttons},
+#define WORKLOAD(function, label, buttons, direct) {label, buttons, DirectWork::direct},
 #include "arduboy2/workloads.inc"
 #undef WORKLOAD
     };
-    auto avm = std::make_unique<absim::arduboy_t>();
+    auto wrapper = std::make_unique<absim::arduboy_t>();
+    auto runtime = std::make_unique<absim::arduboy_t>();
     auto avr = std::make_unique<absim::arduboy_t>();
-    load_file(*avm, options.interpreter, "interpreter.hex");
-    load_file(*avm, options.arduboy2_avm, "fxdata.bin");
+    load_file(*wrapper, options.interpreter, "interpreter.hex");
+    load_file(*wrapper, options.arduboy2_avm, "fxdata.bin");
+    load_file(*runtime, options.interpreter, "interpreter.hex");
+    load_file(*runtime, options.arduboy2_runtime, "fxdata.bin");
     load_file(*avr, options.arduboy2_avr, "arduboy2.hex");
 
-    set_arduboy2_buttons(*avm, 0);
-    set_arduboy2_buttons(*avr, 0);
     // Native Arduboy2 boot uses Arduino timers for OLED reset delays. Start
-    // suppressing interrupts only after boot on both machines.
-    const auto avm_first = arduboy2_break(*avm, "AVM", "startup", false);
-    const auto avr_first = arduboy2_break(*avr, "AVR", "startup", false);
-    const auto avm_baseline = arduboy2_break(*avm, "AVM", "baseline") - avm_first;
-    const auto avr_baseline = arduboy2_break(*avr, "AVR", "baseline") - avr_first;
-    if(!avm_baseline || !avr_baseline)
-        throw std::runtime_error("Arduboy2 baseline must be nonzero on both platforms");
+    // suppressing interrupts only after boot for every executable.
+    auto calibrate = [](absim::arduboy_t& device, std::string_view target) {
+        set_arduboy2_buttons(device, 0);
+        const auto first = arduboy2_break(device, target, "startup", false);
+        const auto baseline = arduboy2_break(device, target, "baseline") - first;
+        if(!baseline)
+            throw std::runtime_error(std::string(target) + " baseline must be nonzero");
+        return baseline;
+    };
+    const auto avr_baseline = calibrate(*avr, "Native AVR");
+    const auto wrapper_baseline = calibrate(*wrapper, "AVM wrapper");
+    const auto runtime_baseline = calibrate(*runtime, "AVM runtime");
 
     struct Result {
         std::string_view label;
-        std::uint64_t avr_cycles, avm_cycles;
+        std::uint64_t avr_cycles, wrapper_cycles;
+        std::optional<std::uint64_t> runtime_cycles;
     };
     std::vector<Result> results;
     for(auto const& workload : workloads) {
@@ -457,14 +468,31 @@ void run_arduboy2_comparison(options_t const& options)
                                          std::string(workload.label));
             return end - begin - baseline;
         };
-        results.push_back({workload.label, measure(*avr, "AVR", avr_baseline),
-                           measure(*avm, "AVM", avm_baseline)});
+        Result result{workload.label, measure(*avr, "Native AVR", avr_baseline),
+                      measure(*wrapper, "AVM wrapper", wrapper_baseline), std::nullopt};
+        if(workload.direct != DirectWork::unavailable) {
+            result.runtime_cycles = measure(*runtime, "AVM runtime", runtime_baseline);
+            if(workload.direct == DirectWork::framebuffer) {
+                constexpr std::size_t framebuffer = 0x500;
+                constexpr std::size_t framebuffer_size = 128 * 64 / 8;
+                const auto* expected = &wrapper->core_state.cpu.data[framebuffer];
+                const auto* actual = &runtime->core_state.cpu.data[framebuffer];
+                if(!std::equal(expected, expected + framebuffer_size, actual))
+                    throw std::runtime_error("AVM runtime framebuffer differs for " +
+                                             std::string(workload.label));
+                if(wrapper->peripherals.display.ram != runtime->peripherals.display.ram)
+                    throw std::runtime_error("AVM runtime OLED pixels differ for " +
+                                             std::string(workload.label));
+            }
+        }
+        results.push_back(result);
     }
-    arduboy2_break(*avm, "AVM", "final workload validation");
-    arduboy2_break(*avr, "AVR", "final workload validation");
+    arduboy2_break(*wrapper, "AVM wrapper", "final workload validation");
+    arduboy2_break(*runtime, "AVM runtime", "final workload validation");
+    arduboy2_break(*avr, "Native AVR", "final workload validation");
 
     auto ratio = [](Result const& result) {
-        return double(result.avm_cycles) / double(result.avr_cycles);
+        return double(result.wrapper_cycles) / double(result.avr_cycles);
     };
     std::stable_sort(results.begin(), results.end(), [&](Result const& a, Result const& b) {
         return ratio(a) > ratio(b);
@@ -472,19 +500,32 @@ void run_arduboy2_comparison(options_t const& options)
 
     std::ostringstream report;
     report << "# Arduboy2 cycle comparison\n\n"
+           << "> **For new games, prefer the [native AVM runtime APIs](../../runtime/README.md).**\n\n"
            << "Elapsed ATmega32U4 cycles in Ardens after subtracting adjacent-break overhead. "
-           << "AVM uses the SDK wrapper (" AVM_BENCH_OPT_LEVEL "), and native AVR uses "
-           << "Arduboy2 6.0.0 with Arduino AVR Core 1.8.6 (avr-g++ -O2). "
+           << "Native Arduboy2 uses Arduboy2 6.0.0 with Arduino AVR Core 1.8.6 (avr-g++ -O2). "
+           << "Both AVM builds use " AVM_BENCH_OPT_LEVEL ". The wrapper uses the Arduboy2 API, "
+           << "and the runtime build calls the AVM APIs directly. "
            << "Boot, workload setup, and result checks are outside the timed intervals. "
-           << "Interrupts are disabled after boot. Rows are sorted by descending AVM / AVR ratio.\n\n"
-           << "Break overhead was " << avm_baseline << " AVM cycles and " << avr_baseline
-           << " native AVR cycles.\n\n"
-           << "| Workload | Native AVR cycles | AVM cycles | AVM / AVR |\n"
-           << "| --- | ---: | ---: | ---: |\n" << std::fixed << std::setprecision(2);
+           << "Interrupts are disabled after boot. The two AVM builds are checked for identical "
+           << "framebuffer and OLED output on shared graphics workloads.\n\n"
+           << "The direct runtime uses a batched tile map, sprite headers on bitmaps, and explicit "
+           << "line breaks for the dialog. The 2× title glyphs are stored at their rendered size. "
+           << "A dash marks a drawing workload without a comparable direct runtime primitive. "
+           << "AVM has no external-mask sprite routine. Its plus-mask routines use interleaved "
+           << "image and mask bytes. Rows are sorted by descending wrapper / native ratio.\n\n"
+           << "Adjacent-break overhead in cycles was " << avr_baseline << " on native AVR, " << wrapper_baseline
+           << " with the AVM wrapper, and " << runtime_baseline << " with the AVM runtime.\n\n"
+           << "| Workload | Native Arduboy2 cycles | AVM Arduboy2 wrapper cycles | AVM runtime cycles | Wrapper / native | Runtime / native |\n"
+           << "| --- | ---: | ---: | ---: | ---: | ---: |\n" << std::fixed << std::setprecision(2);
 
-    for(auto const& result : results)
-        report << "| " << result.label << " | " << result.avr_cycles << " | " << result.avm_cycles
-               << " | " << ratio(result) << "x |\n";
+    for(auto const& result : results) {
+        report << "| " << result.label << " | " << result.avr_cycles << " | " << result.wrapper_cycles << " | ";
+        if(result.runtime_cycles)
+            report << *result.runtime_cycles << " | " << ratio(result) << "x | "
+                   << double(*result.runtime_cycles) / double(result.avr_cycles) << "x |\n";
+        else
+            report << "— | " << ratio(result) << "x | — |\n";
+    }
 
     auto output = open_output(options.arduboy2_output);
     output << report.str();

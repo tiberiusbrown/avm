@@ -3,38 +3,34 @@
 #ifndef __AVM_TILEMAP_H
 #define __AVM_TILEMAP_H
 
+/** @file
+ *  @brief Draw tile-map windows using a selected AVM sprite sheet.
+ */
+
 #include <stdbool.h>
 #include <stdint.h>
 
-/*
- * Tile map drawing with the sprite selected by avm_set_sprite().
+/** @defgroup avm_tilemap_api Tile maps
+ *  @ingroup avm_runtime
+ *  Draw a window of map entries with the sprite sheet selected by avm_set_sprite().
  *
- * Each function draws a window of cols by rows map entries with one system call.
- * The entry tiles[row * stride + col] is the frame drawn at
- * (x + col * width, y + row * height), where width and height are those of the
- * selected sprite. stride is the number of entries from the start of one map row
- * to the start of the next; it is usually the width of the stored map, and it may
- * be negative. The result is that of drawing each entry in row-major order with
- * the single-sprite function of the same mode, except that drawing ends at the
- * first row below the screen. Coordinates wrap modulo 65536, as int16_t
- * arithmetic does.
+ * Entry `tiles[row * stride + col]` is the frame drawn at
+ * `(x + col * width, y + row * height)`, using the selected sheet's tile size.
+ * The result matches draws in row-major order up to the first row below the
+ * framebuffer. Coordinate arithmetic wraps modulo 65536.
  *
- * Naming:
- *   avm_draw_tilemap_<mode>          uint16_t entries
- *   avm_draw_tilemap_u8_<mode>       uint8_t entries
- *   ..._skip                         all-ones entries (0xFFFF or 0xFF) are not
- *                                    drawn
- *
- * tiles is an ordinary pointer: RAM, or a const array in the AS0 flash window.
- * avm_draw_tilemap_ex() takes the mode, the entry width and the skip behavior
- * as arguments.
+ * The `avm_draw_tilemap_<mode>` variants use `uint16_t` entries, and the
+ * `avm_draw_tilemap_u8_<mode>` variants use `uint8_t` entries. The `_skip`
+ * suffix skips all-ones entries (`0xFFFF` or `0xFF`).
+ * @{
  */
 
+/** Blend modes shared by sprite and tile-map draws. */
 typedef enum {
-    AVM_DRAW_MODE_OVERWRITE = 0,
-    AVM_DRAW_MODE_PLUS_MASK = 1,
-    AVM_DRAW_MODE_SELF_MASKED = 2,
-    AVM_DRAW_MODE_ERASE = 3,
+    AVM_DRAW_MODE_OVERWRITE = 0, /**< Replace both colors. */
+    AVM_DRAW_MODE_PLUS_MASK = 1, /**< Replace pixels selected by a separate mask. */
+    AVM_DRAW_MODE_SELF_MASKED = 2, /**< Set pixels selected by the image. */
+    AVM_DRAW_MODE_ERASE = 3, /**< Clear pixels selected by the image. */
 } avm_draw_mode_t;
 
 /* Arguments of the __avm_draw_tilemap builtin: the grid dimensions share one
@@ -52,9 +48,17 @@ typedef enum {
 extern "C" {
 #endif
 
-/* The raw form. tiles points at uint16_t entries when tiles_u16 is true and at
-   uint8_t entries otherwise. */
-
+/** Draw a tile-map window with run-time selection of the entry type and drawing mode.
+ *  @param x Left edge of the first tile in pixels.
+ *  @param y Top edge of the first tile in pixels.
+ *  @param tiles Ordinary pointer to the first map entry in RAM or the read-only flash window.
+ *  @param cols Number of columns to draw.
+ *  @param rows Number of rows to draw.
+ *  @param stride Distance in entries between row starts. Negative values step backwards.
+ *  @param mode Pixel operation for each tile.
+ *  @param tiles_u16 Use `uint16_t` entries when true and `uint8_t` entries otherwise.
+ *  @param skip_all_ones Skip the all-ones value for the selected entry type when true.
+ */
 static __inline__ void avm_draw_tilemap_ex(
     int16_t x,
     int16_t y,
@@ -90,16 +94,19 @@ static __inline__ void avm_draw_tilemap_ex(
     __AVM_TILEMAP_FUNCTION(                                                      \
         avm_draw_tilemap_u8_##suffix##_skip, uint8_t, mode, 0, 1)
 
-/*
- * Defines, for each mode:
- *   avm_draw_tilemap_overwrite        avm_draw_tilemap_u8_overwrite
- *   avm_draw_tilemap_overwrite_skip   avm_draw_tilemap_u8_overwrite_skip
- * and the same for plus_mask, self_masked and erase.
+/** @name Named tile-map functions
+ *  The name selects the draw mode, entry width, and whether to skip all-ones entries.
+ *  @{
+ */
+/** Draw a tile-map window using the options in the function name.
+ *  See avm_draw_tilemap_ex() for coordinates, map layout, and stride.
  */
 __AVM_TILEMAP_FAMILY(overwrite, AVM_DRAW_MODE_OVERWRITE)
 __AVM_TILEMAP_FAMILY(plus_mask, AVM_DRAW_MODE_PLUS_MASK)
 __AVM_TILEMAP_FAMILY(self_masked, AVM_DRAW_MODE_SELF_MASKED)
 __AVM_TILEMAP_FAMILY(erase, AVM_DRAW_MODE_ERASE)
+/** @} */
+/** @} */
 
 #undef __AVM_TILEMAP_FAMILY
 #undef __AVM_TILEMAP_FUNCTION

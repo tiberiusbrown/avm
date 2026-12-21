@@ -20,24 +20,33 @@ ExternalProject_Add(avm_bench_arduino_avr_core
     CONFIGURE_COMMAND "" BUILD_COMMAND "" INSTALL_COMMAND "" EXCLUDE_FROM_ALL TRUE)
 
 set(bench_sources)
-set(bench_objects)
 foreach(name main logic sprites hud frame shapes)
-    set(source "${CMAKE_CURRENT_SOURCE_DIR}/${name}.cpp")
-    set(object "${CMAKE_CURRENT_BINARY_DIR}/avm/${name}.o")
-    list(APPEND bench_sources "${source}")
-    list(APPEND bench_objects "${object}")
-    avm_add_object(OUTPUT "${object}" SOURCE "${source}" LANGUAGE CXX
-        DEPENDS avm_sysroot)
+    list(APPEND bench_sources "${CMAKE_CURRENT_SOURCE_DIR}/${name}.cpp")
 endforeach()
 
-set(avm_image "${CMAKE_CURRENT_BINARY_DIR}/avm/arduboy2.bin")
 set(listings "${AVM_BENCH_BUILD_DIR}/disassembly/arduboy2")
-avm_add_image(OBJECTS ${bench_objects}
-    OUTPUT_ELF "${CMAKE_CURRENT_BINARY_DIR}/avm/arduboy2.elf"
-    OUTPUT_IMAGE "${avm_image}" ENTRY _start
-    STARTUP "${AVM_SYSROOT_DIR}/lib/crt0.o"
-    LIBRARIES "${AVM_SYSROOT_DIR}/lib/libavm.a" "${AVM_SYSROOT_DIR}/lib/libavm-builtins.a"
-    DISASSEMBLY "${listings}/avm.asm" GC_SECTIONS DEPENDS avm_sysroot)
+foreach(variant IN ITEMS avm avm-runtime)
+    set(compile_options)
+    if(variant STREQUAL "avm-runtime")
+        list(APPEND compile_options -DAVM_BENCH_RUNTIME)
+    endif()
+    set(bench_objects)
+    foreach(source IN LISTS bench_sources)
+        get_filename_component(name "${source}" NAME_WE)
+        set(object "${CMAKE_CURRENT_BINARY_DIR}/${variant}/${name}.o")
+        list(APPEND bench_objects "${object}")
+        avm_add_object(OUTPUT "${object}" SOURCE "${source}" LANGUAGE CXX
+            COMPILE_OPTIONS ${compile_options} DEPENDS avm_sysroot)
+    endforeach()
+
+    set(${variant}_image "${CMAKE_CURRENT_BINARY_DIR}/${variant}/arduboy2.bin")
+    avm_add_image(OBJECTS ${bench_objects}
+        OUTPUT_ELF "${CMAKE_CURRENT_BINARY_DIR}/${variant}/arduboy2.elf"
+        OUTPUT_IMAGE "${${variant}_image}" ENTRY _start
+        STARTUP "${AVM_SYSROOT_DIR}/lib/crt0.o"
+        LIBRARIES "${AVM_SYSROOT_DIR}/lib/libavm.a" "${AVM_SYSROOT_DIR}/lib/libavm-builtins.a"
+        DISASSEMBLY "${listings}/${variant}.asm" GC_SECTIONS DEPENDS avm_sysroot)
+endforeach()
 
 set(avr_dir "${CMAKE_CURRENT_BINARY_DIR}/avr")
 set(avr_hex "${avr_dir}/arduboy2.hex")
@@ -55,6 +64,8 @@ add_custom_command(OUTPUT "${avr_hex}" "${avr_dir}/arduboy2.elf" "${listings}/av
 
 add_custom_target(avm_arduboy2_bench_run
     COMMAND "$<TARGET_FILE:avm_bench>" --arduboy2-comparison "${avm_image}" "${avr_hex}"
-        "${AVM_BENCH_BUILD_DIR}/results/cycles_arduboy2.md"
-    DEPENDS avm_bench "${avm_image}" "${avr_hex}" "${listings}/avm.asm" "${listings}/avr.asm"
-    COMMENT "Comparing AVM and native AVR Arduboy2 workloads" USES_TERMINAL VERBATIM)
+        "${avm-runtime_image}" "${AVM_BENCH_BUILD_DIR}/results/cycles_arduboy2.md"
+    DEPENDS avm_bench "${avm_image}" "${avr_hex}" "${avm-runtime_image}"
+        "${listings}/avm.asm" "${listings}/avr.asm" "${listings}/avm-runtime.asm"
+    COMMENT "Comparing native AVR, the AVM Arduboy2 wrapper, and direct AVM APIs"
+    USES_TERMINAL VERBATIM)

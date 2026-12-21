@@ -29,6 +29,6 @@ endif()
 
 add_custom_target(avm_audio_demo_update
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-        "${CMAKE_CURRENT_BINARY_DIR}/avm_audio_demo.arduboy"
+        "${CMAKE_CURRENT_BINARY_DIR}/avm_audio_demo.fx.arduboy"
         "${CMAKE_CURRENT_SOURCE_DIR}/audio_demo.arduboy"
     DEPENDS avm_audio_demo VERBATIM)

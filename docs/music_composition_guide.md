@@ -1,6 +1,6 @@
 # Composing AVMS Music for the Arduboy Piezo
 
-This guide describes how to write clear, expressive game music with AVMS's three tonal voices and one noise voice. It focuses on **musical arrangement, articulation, and sound design** rather than cataloging every language feature. For complete grammar, effects, compilation, and playback details, see [AVMS score format and hardware PWM audio](audio.md).
+This guide covers musical arrangement, articulation, and sound design for AVMS's three tonal voices and one noise voice. The audio guide covers notation, effects, compilation, and playback. [Music and sound effects for AVM games](audio.md)
 
 The examples use valid AVMS source notation. Treat their instruments, volumes, note registers, tempos, and envelope lengths as **starting points**, not acoustic specifications. The piezo speaker and the complete game mix are the final judges.
 
@@ -75,7 +75,7 @@ The channel declaration is `channel NUMBER [INSTRUMENT] [octave OCTAVE] { ... }`
 
 **Important:** In a channel, `c4` means a **quarter-note C**, not C in octave 4. Choose pitch octave with `octave 4` or the `'` and `,` modifiers. An explicit denominator updates the inherited duration for following notes; the starting duration is a quarter note. Notated pitches must resolve to C1–B6.
 
-The compiler tunes every written note five cents flat and then corrects each by at most six cents more (see [Note tuning](audio.md#note-tuning)) so that no common pitch lands where the 15625 Hz synthesis beats roughly. Write the notes you mean and do not detune by hand; pitches written in Hz are exact.
+The compiler tunes every written note five cents flat and then corrects each by at most six cents more to reduce beating at the 15,625 Hz synthesis rate. Pitches written in Hz bypass this tuning adjustment. See the note-tuning section in the [audio guide](audio.md).
 
 All channels need not contain the same number of notes, but the **longest written channel timeline determines a music score's end**. Use terminal rests when a release tail or phrase needs room to finish.
 
@@ -481,7 +481,7 @@ python tools/avm_music.py adventure.avms adventure.bin --stats
 python tools/avm_music.py adventure.avms adventure.h --name adventure
 ```
 
-Include the generated header in the guest project and pass its exported name to `avm_audio_play()` as in [the audio API guide](audio.md#asset-compiler-and-exports).
+Include the generated header in the guest project and pass its exported name to `avm_audio_play()`. [Audio guide](audio.md)
 
 ## 11. Composer's review checklist
 

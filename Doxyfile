@@ -1,0 +1,35 @@
+PROJECT_NAME           = "AVM SDK"
+OUTPUT_DIRECTORY       = build/docs
+USE_MDFILE_AS_MAINPAGE = runtime/README.md
+
+# Publish the SDK guides and the native game API.
+INPUT = README.md \
+        runtime/README.md runtime/font-notices.md \
+        docs/audio.md docs/music_composition_guide.md docs/lldb.md docs/profiling.md \
+        runtime/include/avm.h \
+        runtime/include/avm/audio.h runtime/include/avm/framebuffer.h \
+        runtime/include/avm/pgmspace.h runtime/include/avm/runtime.h \
+        runtime/include/avm/tilemap.h runtime/include/avm/tones.h
+
+MARKDOWN_ID_STYLE      = GITHUB
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+SOURCE_BROWSER         = NO
+VERBATIM_HEADERS       = NO
+
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = YES
+DISTRIBUTE_GROUP_DOC   = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_AS_ERROR          = FAIL_ON_WARNINGS
+QUIET                  = YES
+
+# Read the C++ overloads and selectively expand the API declaration macros.
+# Keep AVM_PROGMEM in signatures so the two pointer types stay distinct.
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = __cplusplus "__attribute__(x)="
+EXPAND_AS_DEFINED      = AVM_SYS_INLINE AVM_CONSTANT \
+                         __AVM_TILEMAP_FAMILY __AVM_TILEMAP_FUNCTION
+SKIP_FUNCTION_MACROS   = NO
